@@ -19,24 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-DISCLAIMER / 免责声明
-
-本仓库是对中文互联网产品公开设计语言的研究整理，与文中提及的任何品牌
-及其所有者无关联、未获其授权或背书。
-
-- 文中出现的色值、字号、圆角、间距、阴影等设计 token，取自各品牌公开发布的
-  官方开源组件库、官方设计规范文档，或其官方网站生产环境的 CSS。这些数值
-  本身不受著作权保护，但**不构成对任何品牌视觉标识的使用许可**。
-- 各品牌的名称、字标（wordmark）、logo、图形标识均为其各自所有者的注册商标
-  或未注册标识，本仓库**不收录、不生成、不建议生成**这些标识。需要 logo 占位
-  时，请使用带「LOGO」字样的中性色块，由使用者自行放入已获授权的资产。
-- 使用本仓库的 DESIGN.md 生成的界面，其视觉相似性可能触及他人权益。使用者
-  自行承担由此产生的全部法律与商业风险。
-- 标注为「需人工复核」的数值未经官方来源证实，可能不准确，请勿直接用于生产。
-
-Design tokens are facts about publicly observable interfaces and are not
-protectable; brand names, wordmarks and logos are. This repository documents
-the former and deliberately omits the latter.

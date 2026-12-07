@@ -1,0 +1,2441 @@
+{
+  "weibo": {
+    "name_zh": "微博",
+    "tagline": "灰底之上只留一抹橙的导视型界面",
+    "primary": {
+      "hex": "#FF8200",
+      "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+      "verified": false,
+      "note": "来自第三方脚本对 weibo.com getComputedStyle 的实测值；官方视觉规范未公开 hex，需人工复核"
+    },
+    "palette": [
+      {
+        "name": "brand-orange",
+        "hex": "#FF8200",
+        "role": "品牌橙/主按钮/选中态",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "wordmark-ink",
+        "hex": "#231916",
+        "role": "新浪字标暖黑",
+        "source": "https://oh-my-design.kr/ko/design-systems/weibo",
+        "verified": false
+      },
+      {
+        "name": "text-primary",
+        "hex": "#333333",
+        "role": "正文主色（官方站点 CSS 常用值）",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#666666",
+        "role": "次要文字",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "text-tertiary",
+        "hex": "#999999",
+        "role": "三级文字",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "border",
+        "hex": "#D9D9D9",
+        "role": "分割线/边框",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "bg-page",
+        "hex": "#F2F2F2",
+        "role": "页面灰底",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "bg-container",
+        "hex": "#FFFFFF",
+        "role": "卡片容器",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "link-blue",
+        "hex": "#0C73C2",
+        "role": "链接蓝（Web 端传统链接色）",
+        "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+        "verified": false
+      },
+      {
+        "name": "grid-unit-green",
+        "hex": null,
+        "role": "视觉规范 10px 单元块（仅尺寸，无色值公开）",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false
+      },
+      {
+        "name": "grid-unit-red",
+        "hex": null,
+        "role": "视觉规范 15px 单元块（仅尺寸，无色值公开）",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false
+      },
+      {
+        "name": "grid-unit-purple",
+        "hex": null,
+        "role": "视觉规范 20px 单元块（仅尺寸，无色值公开）",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false
+      }
+    ],
+    "font_family": {
+      "value": "宋体、新宋体、黑体、微软雅黑（中文）；Arial、Tahoma（英文）",
+      "source": "https://open.weibo.com/darwin/wiki/index.php?title=%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83&diff=6426&oldid=6341",
+      "note": "官方 2011 版平台应用设计规范建议值；现行客户端字体栈未公开，需人工复核"
+    },
+    "type_scale": [
+      {
+        "token": "body",
+        "size": "12px",
+        "weight": null,
+        "line_height": null,
+        "usage": "正文、链接（官方建议）",
+        "source": "https://open.weibo.com/darwin/wiki/index.php?title=%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83&diff=6426&oldid=6341",
+        "verified": true
+      },
+      {
+        "token": "title",
+        "size": "14px",
+        "weight": "bold",
+        "line_height": null,
+        "usage": "标题（官方建议加粗）",
+        "source": "https://open.weibo.com/darwin/wiki/index.php?title=%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83&diff=6426&oldid=6341",
+        "verified": true
+      },
+      {
+        "token": "nav-height",
+        "size": "25px",
+        "weight": null,
+        "line_height": null,
+        "usage": "顶部导航高度（非字号）",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "icon-limit",
+        "size": "20px",
+        "weight": null,
+        "line_height": null,
+        "usage": "个人主页页卡 icon 限定高度",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "H1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "caption",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "radius": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "button",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "input",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "tag",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "avatar",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "grid-unit-10",
+        "value": "10px",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "grid-unit-15",
+        "value": "15px",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "grid-unit-20",
+        "value": "20px",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "layout-560-20-380",
+        "value": "560px / 20px / 380px 两栏",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "layout-940",
+        "value": "940px 通栏",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "module-base",
+        "value": "30px 模数单位",
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": true
+      },
+      {
+        "token": "xs",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sm",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "md",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "lg",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "dropdown",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "toast",
+        "value": null,
+        "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "sources": [
+      "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+      "https://open.weibo.com/darwin/wiki/index.php?title=%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83&diff=6426&oldid=6341",
+      "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+      "https://oh-my-design.kr/ko/design-systems/weibo"
+    ],
+    "notes": "微博官方仅公开 2011/2014 版设计规范（栅格、导航高度、字号建议、Logo 规范），未公开色值 token、圆角与阴影 token；主色 #FF8200 与灰阶来自第三方对 weibo.com 的实测，非官方文档，需人工复核。"
+  },
+  "netease-music": {
+    "name_zh": "网易云音乐",
+    "tagline": "大面积留白配一抹红，克制而热烈",
+    "primary": {
+      "hex": "#C20C0C",
+      "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+      "verified": true,
+      "note": "取自 music.163.com 官方 core CSS 的 .s-fc6 强调/错误红；官网按钮另有 #FF5A4C→#FF1D12 渐变"
+    },
+    "palette": [
+      {
+        "name": "accent-red",
+        "hex": "#C20C0C",
+        "role": "强调红/错误态文字（.s-fc6、.u-txt-err）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "brand-red-deep",
+        "hex": "#D91716",
+        "role": "进度条主红",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "btn-gradient-start",
+        "hex": "#FF5A4C",
+        "role": "主按钮渐变起点",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "btn-gradient-end",
+        "hex": "#FF1D12",
+        "role": "主按钮渐变终点",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "link-blue",
+        "hex": "#0C73C2",
+        "role": "链接/可点击标题（.s-fc7）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "text-primary",
+        "hex": "#333333",
+        "role": "正文主色（body 默认）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#666666",
+        "role": "次要文字（.s-fc3）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "text-tertiary",
+        "hex": "#999999",
+        "role": "三级文字（.s-fc4）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "text-quaternary",
+        "hex": "#555555",
+        "role": "四级文字（.s-fc5）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "text-disabled",
+        "hex": "#AEAEAE",
+        "role": "弱化文字（.s-fc8）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "border",
+        "hex": "#CDCDCD",
+        "role": "输入框/描边",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "divider",
+        "hex": "#D9D9D9",
+        "role": "分割线",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "bg-page",
+        "hex": "#F7F7F7",
+        "role": "浅灰底",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "bg-container",
+        "hex": "#FFFFFF",
+        "role": "容器白",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "error-red-alt",
+        "hex": "#BB2128",
+        "role": "警示红（.s-fc9）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "name": "error-red-alt2",
+        "hex": "#D33A31",
+        "role": "警示红（.s-fc10）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      }
+    ],
+    "font_family": {
+      "value": "Arial, Helvetica, sans-serif（body 默认）；NotoSansHans-Regular；Microsoft Yahei, simsun, Arial, Helvetica, sans-serif",
+      "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+      "note": "取自官方 core CSS 的 font-family 声明"
+    },
+    "type_scale": [
+      {
+        "token": "f-fs0",
+        "size": "12px",
+        "weight": null,
+        "line_height": null,
+        "usage": "默认正文（body font-size）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "f-fs1",
+        "size": "14px",
+        "weight": null,
+        "line_height": null,
+        "usage": "常规正文",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "f-fs15",
+        "size": "15px",
+        "weight": null,
+        "line_height": null,
+        "usage": "提示文字",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "f-fs2",
+        "size": "16px",
+        "weight": null,
+        "line_height": null,
+        "usage": "小标题",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "f-fs3",
+        "size": "18px",
+        "weight": null,
+        "line_height": null,
+        "usage": "标题",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "f-fs4",
+        "size": "20px",
+        "weight": null,
+        "line_height": null,
+        "usage": "大标题",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "f-fs9",
+        "size": "30px",
+        "weight": null,
+        "line_height": null,
+        "usage": "展示标题",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "toast-text",
+        "size": "15px",
+        "weight": null,
+        "line_height": "30px",
+        "usage": "Toast 文案",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css",
+        "verified": true
+      }
+    ],
+    "radius": [
+      {
+        "token": "small",
+        "value": "2px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "default",
+        "value": "3px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "medium",
+        "value": "4px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "large",
+        "value": "6px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "xl",
+        "value": "8px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "pill-15",
+        "value": "15px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "pill-18",
+        "value": "18px（主按钮）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "circle",
+        "value": "50%",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      }
+    ],
+    "spacing": [
+      {
+        "token": "sep",
+        "value": "5px（.f-sep 左右外边距）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "toast-padding",
+        "value": "10px 15px",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css",
+        "verified": true
+      },
+      {
+        "token": "toast-top-offset",
+        "value": "15px",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css",
+        "verified": true
+      },
+      {
+        "token": "xs",
+        "value": null,
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sm",
+        "value": null,
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "md",
+        "value": null,
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "lg",
+        "value": null,
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xl",
+        "value": null,
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "toast-inset",
+        "value": "inset 0 0 6px rgba(0,0,0,0.4)",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css",
+        "verified": true
+      },
+      {
+        "token": "layer",
+        "value": "0 3px 10px rgba(0,0,0,0.4)",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "layer-2",
+        "value": "0 2px 5px rgba(0,0,0,0.3)",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "card",
+        "value": "0 2px 20px 0 rgba(0,0,0,0.14)",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "popover",
+        "value": "0 5px 16px rgba(0,0,0,0.3)",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      },
+      {
+        "token": "glow",
+        "value": "0 0 8px rgba(0,0,0,0.1)",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+        "verified": true
+      }
+    ],
+    "sources": [
+      "https://music.163.com/",
+      "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css",
+      "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+    ],
+    "notes": "全部数值取自 music.163.com 官方首页 CSS（core / pt_frame），为 Web 端实测 token，非独立设计系统文档；官方未公开完整 design token 体系，间距/字重体系需人工复核。"
+  },
+  "amap": {
+    "name_zh": "高德地图",
+    "tagline": "以蓝为方向感的工具型界面",
+    "primary": {
+      "hex": "#0091FF",
+      "source": "https://www.color5.com/color-system/brand-color/50781.html",
+      "verified": false,
+      "note": "第三方品牌色库收录值；官方未公开 VI 色值文档，需人工复核（另有 #0085FE / #0277CE 等第三方取值）"
+    },
+    "palette": [
+      {
+        "name": "brand-blue",
+        "hex": "#0091FF",
+        "role": "品牌主色（第三方收录）",
+        "source": "https://www.color5.com/color-system/brand-color/50781.html",
+        "verified": false
+      },
+      {
+        "name": "brand-blue-alt",
+        "hex": "#0085FE",
+        "role": "第三方品牌资产库取值",
+        "source": "https://brandfetch.com/amap.com",
+        "verified": false
+      },
+      {
+        "name": "brand-blue-alt2",
+        "hex": "#0277CE",
+        "role": "第三方 logo 库取值",
+        "source": "https://www.logo.dev/search/brands/amap.com",
+        "verified": false
+      },
+      {
+        "name": "accent-green",
+        "hex": "#B4ECAF",
+        "role": "第三方品牌资产库辅色",
+        "source": "https://brandfetch.com/amap.com",
+        "verified": false
+      },
+      {
+        "name": "neutral-dark",
+        "hex": "#4D4D4D",
+        "role": "第三方品牌资产库中性色",
+        "source": "https://brandfetch.com/amap.com",
+        "verified": false
+      },
+      {
+        "name": "map-style-normal",
+        "hex": null,
+        "role": "amap://styles/normal 默认地图样式（色值由样式 ID 决定）",
+        "source": "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+        "verified": false
+      },
+      {
+        "name": "map-style-darkblue",
+        "hex": null,
+        "role": "amap://styles/darkblue 深蓝样式",
+        "source": "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+        "verified": false
+      },
+      {
+        "name": "map-style-blue",
+        "hex": null,
+        "role": "amap://styles/blue 蓝色样式",
+        "source": "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+        "verified": false
+      },
+      {
+        "name": "map-style-fresh",
+        "hex": null,
+        "role": "amap://styles/fresh 清新样式",
+        "source": "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+        "verified": false
+      },
+      {
+        "name": "map-style-grey",
+        "hex": null,
+        "role": "amap://styles/grey 灰度样式",
+        "source": "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+        "verified": false
+      },
+      {
+        "name": "custom-road",
+        "hex": null,
+        "role": "自定义样式 road geometry color（示例值，非官方默认）",
+        "source": "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+        "verified": false
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://www.amap.com/",
+      "note": "需人工复核：官网首页未暴露可解析的字体栈声明"
+    },
+    "type_scale": [
+      {
+        "token": "H1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "body",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "caption",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "label",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "display",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "radius": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "button",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "input",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "chip",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sheet",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "marker",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "xs",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sm",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "md",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "lg",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xl",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xxl",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sheet",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "popover",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "toast",
+        "value": null,
+        "source": "https://www.amap.com/",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "sources": [
+      "https://www.amap.com/",
+      "https://lbs.amap.com/api/javascript-api/reference/map/#MapOption",
+      "https://www.color5.com/color-system/brand-color/50781.html",
+      "https://brandfetch.com/amap.com"
+    ],
+    "notes": "高德未公开设计系统 token 站点；官方仅提供地图样式 ID 与自定义样式 JSON 机制。主色与辅色均来自第三方品牌色库，标记为未核实，需人工复核。"
+  },
+  "feishu": {
+    "name_zh": "飞书",
+    "tagline": "蓝白秩序里的高效协作界面",
+    "primary": {
+      "hex": "#3370FF",
+      "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+      "verified": false,
+      "note": "取自引用飞书开放平台色系家族的第三方仓库 palette；官方色彩页为图片/动态渲染，未能抓到文本色值，需人工复核"
+    },
+    "palette": [
+      {
+        "name": "blue-600",
+        "hex": "#3370FF",
+        "role": "品牌蓝/主色（blue 家族 -600）",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "yellow",
+        "hex": "#D99904",
+        "role": "yellow 家族（可视化分类色）",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "turquoise",
+        "hex": "#04B49C",
+        "role": "turquoise 家族",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "orange",
+        "hex": "#ED6D0C",
+        "role": "orange 家族",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "purple",
+        "hex": "#7F3BF5",
+        "role": "purple 家族",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "red",
+        "hex": "#F54A45",
+        "role": "red 家族/错误",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "carmine",
+        "hex": "#F14BA9",
+        "role": "carmine 家族",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "green",
+        "hex": "#2EA121",
+        "role": "green 家族/成功",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      },
+      {
+        "name": "text-primary",
+        "hex": "#1F2329",
+        "role": "正文文字色",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#646A73",
+        "role": "备注/次要文字",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "name": "link",
+        "hex": "#1C4CBA",
+        "role": "超链接文字色",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "name": "icon-default",
+        "hex": "#2B2F36",
+        "role": "默认图标色 N800",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/icon",
+        "verified": true
+      },
+      {
+        "name": "bg-white",
+        "hex": "#FFFFFF",
+        "role": "bg-white 浅色背景",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "name": "bg-dark",
+        "hex": "#1A1A1A",
+        "role": "bg-white 深色模式背景",
+        "source": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md",
+        "verified": false
+      }
+    ],
+    "font_family": {
+      "value": "系统字体（PC：PingFang SC / Microsoft YaHei）；字重 Regular 400 / Medium 500 / Semibold 600",
+      "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+      "note": "官方字体页给出字重代码；具体字体族名称页面对图片渲染，需人工复核"
+    },
+    "type_scale": [
+      {
+        "token": "card-title",
+        "size": "16px",
+        "weight": "Medium 500",
+        "line_height": null,
+        "usage": "卡片标题",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "card-body",
+        "size": "14px",
+        "weight": "Regular 400",
+        "line_height": null,
+        "usage": "普通文本/列表",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "card-note",
+        "size": "12px",
+        "weight": null,
+        "line_height": null,
+        "usage": "备注/辅助说明",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "weight-regular",
+        "size": null,
+        "weight": "400",
+        "line_height": null,
+        "usage": "常规字重",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": true
+      },
+      {
+        "token": "weight-medium",
+        "size": null,
+        "weight": "500",
+        "line_height": null,
+        "usage": "Medium 字重",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": true
+      },
+      {
+        "token": "weight-semibold",
+        "size": null,
+        "weight": "600",
+        "line_height": null,
+        "usage": "大标题加粗",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": true
+      },
+      {
+        "token": "H1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "display",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/font",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "radius": [
+      {
+        "token": "Radius-XS",
+        "value": "4px",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": true
+      },
+      {
+        "token": "Radius-S",
+        "value": "6px",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": true
+      },
+      {
+        "token": "Radius-M",
+        "value": "8px",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": true
+      },
+      {
+        "token": "Radius-L",
+        "value": "10px",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": true
+      },
+      {
+        "token": "Radius-XL",
+        "value": "全圆角",
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": true
+      },
+      {
+        "token": "card",
+        "value": "12dp",
+        "source": "https://open.feishu.cn/document/plugin-docs-center/publish/review-guidelines",
+        "verified": true
+      },
+      {
+        "token": "button",
+        "value": "8dp",
+        "source": "https://open.feishu.cn/document/plugin-docs-center/publish/review-guidelines",
+        "verified": true
+      }
+    ],
+    "spacing": [
+      {
+        "token": "title-content",
+        "value": "12px",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "component-gap",
+        "value": "16px",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "column-gap",
+        "value": "16px",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "text-image-gap",
+        "value": "16px",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "note-image",
+        "value": "16px",
+        "source": "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+        "verified": true
+      },
+      {
+        "token": "xs",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sm",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "md",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "lg",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xl",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "dropdown",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "toast",
+        "value": null,
+        "source": "https://open.feishu.cn/document/design-specification/design-language/style",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "sources": [
+      "https://open.feishu.cn/document/design-specification/design-language/style",
+      "https://open.feishu.cn/document/design-specification/design-language/font",
+      "https://open.feishu.cn/document/design-specification/design-language/color",
+      "https://open.feishu.cn/document/design-specification/design-language/icon",
+      "https://open.feishu.cn/document/tools-and-resources/design-specification/message-card-design-specifications",
+      "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-visual/references/workflows/dataviz/references/palette.md"
+    ],
+    "notes": "官方样式页给出圆角 4/6/8/10px 与投影章节（投影具体数值未能抓取到文本）；官方消息卡片规范给出 12/14/16px 字号、#1F2329/#646A73/#1C4CBA 色值与 12/16px 间距。品牌主色 #3370FF 来自引用官方色系家族的第三方仓库，需人工复核。"
+  },
+  "dingtalk": {
+    "name_zh": "钉钉",
+    "tagline": "高饱和蓝驱动的效率型协作界面",
+    "primary": {
+      "hex": "#007FFF",
+      "source": "https://www.dingtalk.com/",
+      "verified": true,
+      "note": "取自 dingtalk.com 官方首页内联 CSS（border-color:#007fff7a）；设计团队文章亦称品牌标准色 #007FFF"
+    },
+    "palette": [
+      {
+        "name": "brand-blue",
+        "hex": "#007FFF",
+        "role": "品牌标准色（官网 CSS 实测 / 设计文章）",
+        "source": "https://www.dingtalk.com/",
+        "verified": true
+      },
+      {
+        "name": "brand-blue-alpha",
+        "hex": "#007FFF7A",
+        "role": "官网描边色（48% 透明度品牌蓝）",
+        "source": "https://www.dingtalk.com/",
+        "verified": true
+      },
+      {
+        "name": "theme_primary1_color",
+        "hex": null,
+        "role": "主题主色 token（协议不固定色值）",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "theme_primary2_color",
+        "hex": null,
+        "role": "浅主题色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "theme_primary3_color",
+        "hex": null,
+        "role": "主题背景色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "theme_primary_hover_color",
+        "hex": null,
+        "role": "主题悬停色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "theme_primary_press_color",
+        "hex": null,
+        "role": "主题按下色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_red1_color",
+        "hex": null,
+        "role": "危险状态色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_orange1_color",
+        "hex": null,
+        "role": "警示状态色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_green1_color",
+        "hex": null,
+        "role": "成功状态色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_level1_base_color",
+        "hex": null,
+        "role": "一级文字与图标 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_level2_base_color",
+        "hex": null,
+        "role": "二级文字与图标 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_level3_base_color",
+        "hex": null,
+        "role": "三级文字与图标 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_level4_base_color",
+        "hex": null,
+        "role": "禁用文字与图标 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_link_color",
+        "hex": null,
+        "role": "超链接与高亮边框 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_bg_color",
+        "hex": null,
+        "role": "区域背景色 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_line_light_color",
+        "hex": null,
+        "role": "弱分割线 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "name": "common_line_hard_color",
+        "hex": null,
+        "role": "强分割线 token",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+      "note": "需人工复核：官方卡片协议仅提供字号 token ID，未公开字体族"
+    },
+    "type_scale": [
+      {
+        "token": "common_largetitle_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "大标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_supertitle_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "特大标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_h1_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "一级标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_h2_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "二级标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_h3_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "三级标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_h4_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "四级标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_body_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "正文",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_action_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "操作文字",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_description_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "辅助说明",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_footnote_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "脚注",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_tiny_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "小号提示",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      },
+      {
+        "token": "common_subhead_text_style__font_size",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "副标题",
+        "source": "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+        "verified": false
+      }
+    ],
+    "radius": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "button",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "input",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "tag",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "xs",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sm",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "md",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "lg",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xl",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "dropdown",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "toast",
+        "value": null,
+        "source": "https://open.dingtalk.com/document/development/design-specification.md",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "sources": [
+      "https://open.dingtalk.com/document/development/json-card-design-specification.md",
+      "https://open.dingtalk.com/document/development/design-specification.md",
+      "https://www.dingtalk.com/",
+      "https://ding.design/#/cate/1/page/785",
+      "https://www.uweb.net.cn/zhishiku/wangzhankaifajishu/25144.html"
+    ],
+    "notes": "钉钉官方 JSON 卡片规范明确「实际色值与透明度由客户端按当前平台与主题解析，协议不固定色值」，因此色值仅品牌蓝 #007FFF 可从官网 CSS 实测取得；其余 token 仅有语义 ID，具体数值需人工复核。ding.design 站点为前端渲染，未能抓取文本。"
+  },
+  "qq": {
+    "name_zh": "QQ",
+    "tagline": "天蓝主色配黄红标志色的年轻化界面",
+    "primary": {
+      "hex": "#1EBAFC",
+      "source": "https://qq.design/brand/BrandDesign/Color/",
+      "verified": true,
+      "note": "取自 qq.design 官方品牌颜色规范色板图（QQ蓝 R30/G186/B252，PANTONE 2191 C）"
+    },
+    "palette": [
+      {
+        "name": "QQ蓝",
+        "hex": "#1EBAFC",
+        "role": "主色",
+        "source": "https://qq.design/brand/BrandDesign/Color/",
+        "verified": true
+      },
+      {
+        "name": "QQ黄",
+        "hex": "#F9AE08",
+        "role": "标志色1",
+        "source": "https://qq.design/brand/BrandDesign/Color/",
+        "verified": true
+      },
+      {
+        "name": "QQ红",
+        "hex": "#EA1C26",
+        "role": "标志色2",
+        "source": "https://qq.design/brand/BrandDesign/Color/",
+        "verified": true
+      },
+      {
+        "name": "QQ黑",
+        "hex": "#000000",
+        "role": "标志色3",
+        "source": "https://qq.design/brand/BrandDesign/Color/",
+        "verified": true
+      },
+      {
+        "name": "QQ灰1",
+        "hex": "#ADADAD",
+        "role": "辅色1",
+        "source": "https://qq.design/brand/BrandDesign/Color/",
+        "verified": true
+      },
+      {
+        "name": "QQ灰2",
+        "hex": "#D6D6D6",
+        "role": "辅色2",
+        "source": "https://qq.design/brand/BrandDesign/Color/",
+        "verified": true
+      },
+      {
+        "name": "td-brand-color",
+        "hex": "#0052D9",
+        "role": "TDesign 品牌色（腾讯系组件库默认）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-brand-color-6",
+        "hex": "#366EF4",
+        "role": "品牌色 hover",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-error-color",
+        "hex": "#D54941",
+        "role": "错误色",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-warning-color",
+        "hex": "#E37318",
+        "role": "告警色",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-success-color",
+        "hex": "#2BA471",
+        "role": "成功色",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-text-color-primary",
+        "hex": "rgba(0,0,0,90%)",
+        "role": "主要文字",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-text-color-secondary",
+        "hex": "rgba(0,0,0,60%)",
+        "role": "次要文字",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-bg-color-page",
+        "hex": "#EEEEEE",
+        "role": "页面背景",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-bg-color-container",
+        "hex": "#FFFFFF",
+        "role": "容器背景",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "name": "td-border-level-1-color",
+        "hex": "#E8E8E8",
+        "role": "分割线",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      }
+    ],
+    "font_family": {
+      "value": "PingFang SC, Microsoft YaHei, Arial Regular（--td-font-family）；PingFang SC, Microsoft YaHei, Arial Medium（--td-font-family-medium）",
+      "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+      "note": "QQ 官方品牌站未公开界面字体栈；此处取腾讯 TDesign 官方 token（QQ 系通用组件库）"
+    },
+    "type_scale": [
+      {
+        "token": "display-large",
+        "size": "64px",
+        "weight": "600",
+        "line_height": "72px",
+        "usage": "超大展示标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "display-medium",
+        "size": "48px",
+        "weight": "600",
+        "line_height": "56px",
+        "usage": "展示标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "headline-large",
+        "size": "36px",
+        "weight": "600",
+        "line_height": "44px",
+        "usage": "大标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "headline-medium",
+        "size": "28px",
+        "weight": "600",
+        "line_height": "36px",
+        "usage": "中标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "headline-small",
+        "size": "24px",
+        "weight": "600",
+        "line_height": "32px",
+        "usage": "小标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "title-extraLarge",
+        "size": "20px",
+        "weight": "600",
+        "line_height": "28px",
+        "usage": "超大标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "title-large",
+        "size": "18px",
+        "weight": "600",
+        "line_height": "26px",
+        "usage": "大标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "title-medium",
+        "size": "16px",
+        "weight": "600",
+        "line_height": "24px",
+        "usage": "中标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "title-small",
+        "size": "14px",
+        "weight": "600",
+        "line_height": "22px",
+        "usage": "小标题",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "body-large",
+        "size": "16px",
+        "weight": "400",
+        "line_height": "24px",
+        "usage": "大正文",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "body-medium",
+        "size": "14px",
+        "weight": "400",
+        "line_height": "22px",
+        "usage": "正文",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "body-small",
+        "size": "12px",
+        "weight": "400",
+        "line_height": "20px",
+        "usage": "小正文",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "mark-medium",
+        "size": "14px",
+        "weight": "600",
+        "line_height": "22px",
+        "usage": "强调标记",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      },
+      {
+        "token": "link-medium",
+        "size": "14px",
+        "weight": "400",
+        "line_height": "22px",
+        "usage": "链接",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+        "verified": true
+      }
+    ],
+    "radius": [
+      {
+        "token": "small",
+        "value": "2px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      },
+      {
+        "token": "default",
+        "value": "3px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      },
+      {
+        "token": "medium",
+        "value": "6px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      },
+      {
+        "token": "large",
+        "value": "9px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      },
+      {
+        "token": "extraLarge",
+        "value": "12px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      },
+      {
+        "token": "round",
+        "value": "999px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      },
+      {
+        "token": "circle",
+        "value": "50%",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+        "verified": true
+      }
+    ],
+    "spacing": [
+      {
+        "token": "size-1",
+        "value": "2px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-2",
+        "value": "4px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-3",
+        "value": "6px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-4",
+        "value": "8px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-5",
+        "value": "12px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-6",
+        "value": "16px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-7",
+        "value": "20px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-8",
+        "value": "24px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-9",
+        "value": "28px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-10",
+        "value": "32px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      },
+      {
+        "token": "size-13",
+        "value": "48px",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+        "verified": true
+      }
+    ],
+    "elevation": [
+      {
+        "token": "shadow-1",
+        "value": "0 1px 10px rgba(0,0,0,5%), 0 4px 5px rgba(0,0,0,8%), 0 2px 4px -1px rgba(0,0,0,12%)",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "token": "shadow-2",
+        "value": "0 3px 14px 2px rgba(0,0,0,5%), 0 8px 10px 1px rgba(0,0,0,6%), 0 5px 5px -3px rgba(0,0,0,10%)",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "token": "shadow-3",
+        "value": "0 6px 30px 5px rgba(0,0,0,5%), 0 16px 24px 2px rgba(0,0,0,4%), 0 8px 10px -5px rgba(0,0,0,8%)",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      },
+      {
+        "token": "inset-top",
+        "value": "inset 0 .5px 0 #dcdcdc",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+        "verified": true
+      }
+    ],
+    "sources": [
+      "https://qq.design/brand/BrandDesign/Color/",
+      "https://qzonestyle.gtimg.cn/qzone/qzact/act/external/qdesign/Brand/BrandDesign/Color/Color_1_1.png",
+      "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less",
+      "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less",
+      "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_radius.less",
+      "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less",
+      "https://tdesign.tencent.com/source"
+    ],
+    "notes": "品牌色板（QQ蓝/黄/红/黑/灰1/灰2）取自 qq.design 官方品牌颜色页色板图，逐值读取 RGB→HEX。界面级 token（中性色、状态色、字阶、圆角、间距、阴影）取自腾讯官方 TDesign 仓库 tdesign-common 的 _light/_font/_radius/_size.less，作为 QQ 系通用组件库 token；QQ 客户端自身未公开独立 token 文件。"
+  },
+  "kuaishou": {
+    "name_zh": "快手",
+    "tagline": "高饱和橙红点燃的社区感界面",
+    "primary": {
+      "hex": "#FF4906",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json",
+      "verified": true,
+      "note": "simple-icons 官方数据条目标注 source/guidelines 均为快手官方素材库 kuaishou.com/official/material-lib；官方素材库页面本身仅提供图片下载，未以文本给出 hex"
+    },
+    "palette": [
+      {
+        "name": "brand-orange",
+        "hex": "#FF4906",
+        "role": "品牌主色（官方素材库 Logo 取色）",
+        "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json",
+        "verified": true
+      },
+      {
+        "name": "brand-orange-issue",
+        "hex": "#FF4906",
+        "role": "同值，issue 引用官方素材库",
+        "source": "https://github.com/simple-icons/simple-icons/issues/6684",
+        "verified": true
+      },
+      {
+        "name": "kwai-token-layer",
+        "hex": null,
+        "role": "KwaiDesign 统一 Design Token 层（未公开色值）",
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false
+      },
+      {
+        "name": "kwai-theme-platform",
+        "hex": null,
+        "role": "主题配置平台 token（未公开色值）",
+        "source": "http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b",
+        "verified": false
+      },
+      {
+        "name": "logo-pure-graphic",
+        "hex": null,
+        "role": "官方纯图形 Logo 素材（图片，需取色）",
+        "source": "https://www.kuaishou.com/official/material-lib",
+        "verified": false
+      },
+      {
+        "name": "logo-wordmark",
+        "hex": null,
+        "role": "官方 Logo+文字版素材（图片，需取色）",
+        "source": "https://www.kuaishou.com/official/material-lib",
+        "verified": false
+      },
+      {
+        "name": "logo-vertical",
+        "hex": null,
+        "role": "官方竖版 Logo 素材（图片，需取色）",
+        "source": "https://www.kuaishou.com/official/material-lib",
+        "verified": false
+      },
+      {
+        "name": "logo-slogan",
+        "hex": null,
+        "role": "官方 Logo+slogan 组合素材",
+        "source": "https://www.kuaishou.com/official/material-lib",
+        "verified": false
+      },
+      {
+        "name": "logo-en",
+        "hex": null,
+        "role": "官方英文版 Logo 素材",
+        "source": "https://www.kuaishou.com/official/material-lib",
+        "verified": false
+      },
+      {
+        "name": "neutral",
+        "hex": null,
+        "role": "中性色未公开",
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false
+      },
+      {
+        "name": "state-success",
+        "hex": null,
+        "role": "成功色未公开",
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false
+      },
+      {
+        "name": "state-error",
+        "hex": null,
+        "role": "错误色未公开",
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://juejin.cn/post/7595157651619037210",
+      "note": "需人工复核：KwaiDesign 官方文章说明存在字体 token 层，但未公开具体字体族"
+    },
+    "type_scale": [
+      {
+        "token": "H1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "H4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "body",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "caption",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "label",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "display",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "radius": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "button",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "input",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "tag",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "avatar",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "xs",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "sm",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "md",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "lg",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xl",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "xxl",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "card",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "dropdown",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "modal",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      },
+      {
+        "token": "toast",
+        "value": null,
+        "source": "https://juejin.cn/post/7595157651619037210",
+        "verified": false,
+        "note": "需人工复核"
+      }
+    ],
+    "sources": [
+      "https://www.kuaishou.com/official/material-lib",
+      "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json",
+      "https://github.com/simple-icons/simple-icons/issues/6684",
+      "https://juejin.cn/post/7595157651619037210",
+      "http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b"
+    ],
+    "notes": "快手官方素材库仅提供 Logo 图片下载，未以文本公开色值；主色 #FF4906 由 simple-icons 数据条目给出并标注官方素材库为来源。KwaiDesign（@kwai-design/web-schemes）为快手官方企业级设计系统，官方文章确认存在全量 Token 层，但仓库与 token 数值未公开，其余项需人工复核。"
+  }
+}

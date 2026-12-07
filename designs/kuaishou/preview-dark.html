@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快手 · 深色预览</title>
+<style>
+:root{
+--bg:#000000;--surface:#141414;--text:#FFFFFF;--text2:rgba(255,255,255,0.72);--text3:rgba(255,255,255,0.48);
+--line:rgba(255,255,255,0.12);--fill:rgba(255,255,255,0.10);--fill-hover:rgba(255,255,255,0.16);--fill-active:rgba(255,255,255,0.24);
+--primary:#FF4906;--primary-hover:#FF6A2E;--primary-active:#E04000;
+--on-primary:#FFFFFF;--primary-tint:rgba(255,73,6,0.18);--input-bg:rgba(255,255,255,0.10);
+--elev-1:none;--elev-2:none}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:22px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:32px;padding:0 16px;border-radius:16px;border:0;
+  font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.card{background:var(--surface);border-radius:8px;border:0;}
+.card .ph{height:120px;background:var(--fill);border-radius:8px 8px 0 0}
+.card .bd{padding:8px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 8px 8px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:40px;border-radius:20px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 16px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:44px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:8px 8px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:48px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 8px 8px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:11px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>快手 设计系统预览</h1>
+  <div class="sub">橙红点燃的沉浸式全屏短视频界面</div>
+  <div class="sub">当前：<strong>深色</strong> · 切换到 <a href="preview.html" style="color:var(--primary)">浅色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#FF4906"></div><div class="meta"><div class="nm">brand-orange</div><div class="hx">#FF4906</div><div class="rl">品牌主色 / 关注 / 点赞激活（已核实）</div></div></div>
+<div class="sw"><div class="chip" style="background:#E04000"></div><div class="meta"><div class="nm">orange-press</div><div class="hx">#E04000</div><div class="rl">主按钮按下态（推导值，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFEDE6"></div><div class="meta"><div class="nm">orange-tint</div><div class="hx">#FFEDE6</div><div class="rl">浅色页面选中背景（推导值，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">text-on-video</div><div class="hx">#FFFFFF</div><div class="rl">视频上的全部文字（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,255,255,0.72)"></div><div class="meta"><div class="nm">text-on-video-dim</div><div class="hx">rgba(255,255,255,0.72)</div><div class="rl">视频上次要文字（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.60)"></div><div class="meta"><div class="nm">scrim-bottom</div><div class="hx">rgba(0,0,0,0.60)</div><div class="rl">底部渐变遮罩终点（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.40)"></div><div class="meta"><div class="nm">scrim-top</div><div class="hx">rgba(0,0,0,0.40)</div><div class="rl">顶部渐变遮罩终点（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.36)"></div><div class="meta"><div class="nm">bubble-bg</div><div class="hx">rgba(0,0,0,0.36)</div><div class="rl">评论气泡底色（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#000000"></div><div class="meta"><div class="nm">immersive-bg</div><div class="hx">#000000</div><div class="rl">沉浸式视频画布（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">bg-page</div><div class="hx">#FFFFFF</div><div class="rl">浅色页面背景（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F5F5F5"></div><div class="meta"><div class="nm">bg-subtle</div><div class="hx">#F5F5F5</div><div class="rl">浅色次级背景（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#1A1A1A</div><div class="rl">浅色页面正文（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#666666"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#666666</div><div class="rl">浅色页面次要文字（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#999999"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#999999</div><div class="rl">浅色页面三级文字（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#EDEDED"></div><div class="meta"><div class="nm">line</div><div class="hx">#EDEDED</div><div class="rl">浅色页面分割线（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">state-success</div><div class="hx">需人工复核</div><div class="rl">成功态（官方未公开）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">state-error</div><div class="hx">需人工复核</div><div class="rl">错误态（官方未公开）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">live-badge</div><div class="hx">需人工复核</div><div class="rl">直播中标识（官方未公开）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">logo-pure-graphic</div><div class="hx">需人工复核</div><div class="rl">官方纯图形 Logo 素材（需取色）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">kwai-token</div><div class="hx">需人工复核</div><div class="rl">KwaiDesign Token 层（未公开）</div></div></div>
+    </div>
+    <div class="note">色值来自：品牌主色 #FF4906 来自 simple-icons 官方数据条目（source 指向快手官方素材库），已核实但建议人工以 Logo PNG 实际取色复核；官方素材库页面本次实际抓取（HTTP 200），只提供 Logo 与产品图 PNG 下载，未以文本给出 hex。中性色、浮层色、状态色、圆角、阴影、字阶、间距全部为推导推荐值，官方未公开；预览页 light 对应浅色页面（个人主页等非沉浸场景），dark 对应沉浸式视频页暗底。</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">nickname</div><div class="sp">16px / 600 / 22px</div><div class="sm" style="font-size:16px;font-weight:600;line-height:22px">设计系统 Design System 视频底部文案区的作者昵称（推荐值，官方未公开）</div></div>
+<div class="ty"><div class="tk">desc</div><div class="sp">14px / 400 / 20px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:20px">设计系统 Design System 视频描述正文，最多两行后省略（推荐值）</div></div>
+<div class="ty"><div class="tk">topic</div><div class="sp">14px / 400 / 20px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:20px">设计系统 Design System 话题标签 #话题# 文字，白色半透明（推荐值）</div></div>
+<div class="ty"><div class="tk">count</div><div class="sp">12px / 500 / 16px</div><div class="sm" style="font-size:12px;font-weight:500;line-height:16px">设计系统 Design System 互动列图标下方的点赞 / 评论 / 收藏 / 转发计数，使用 digits 字体栈（推荐值）</div></div>
+<div class="ty"><div class="tk">tab</div><div class="sp">16px / 500 / 44px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:44px">设计系统 Design System 顶部 tab 切换「关注 / 发现 / 同城」（推荐值）</div></div>
+<div class="ty"><div class="tk">music</div><div class="sp">13px / 400 / 18px</div><div class="sm" style="font-size:13px;font-weight:400;line-height:18px">设计系统 Design System 底部音乐滚动信息条（推荐值）</div></div>
+<div class="ty"><div class="tk">comment</div><div class="sp">14px / 400 / 20px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:20px">设计系统 Design System 评论列表正文（推荐值）</div></div>
+<div class="ty"><div class="tk">h2</div><div class="sp">18px / 600 / 24px</div><div class="sm" style="font-size:18px;font-weight:600;line-height:24px">设计系统 Design System 个人主页昵称、搜索页区块标题（推荐值）</div></div>
+<div class="ty"><div class="tk">h1</div><div class="sp">22px / 600 / 28px</div><div class="sm" style="font-size:22px;font-weight:600;line-height:28px">设计系统 Design System 个人主页大标题、设置页标题（推荐值）</div></div>
+<div class="ty"><div class="tk">display</div><div class="sp">28px / 600 / 34px</div><div class="sm" style="font-size:28px;font-weight:600;line-height:34px">设计系统 Design System 粉丝数 / 获赞数大号读数（推荐值，使用 digits 字体栈）</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">+ 关注</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">已关注</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">展开全文</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">街头美食探店</div><div class="tx">描述 14px 最多两行，话题标签用半透明白 rgba(255,255,255,0.72)。</div></div><div class="ft"><div class="av"></div><span>12.4万 播放</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">乡村集市纪录</div><div class="tx">互动列竖排圆形图标，位置固定不随视频切换而改变。</div></div><div class="ft"><div class="av"></div><span>3.6万 点赞</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">手工木作日常</div><div class="tx">橙红 #FF4906 只在关注与点赞激活时出现，面积必须小。</div></div><div class="ft"><div class="av"></div><span>8.9万 播放</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索视频、用户或话题">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">推荐</span>
+<span class="tag">美食</span>
+<span class="tag">三农</span>
+<span class="tag">手工</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:8px">
+      <div class="nav"><span class="l">‹</span><span class="t">快手</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>关注</div>
+<div class="tab"><div class="ic"></div>发现</div>
+<div class="tab"><div class="ic"></div>同城</div>
+<div class="tab"><div class="ic"></div>我</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为深色版：仅替换表面色与文本色，结构、间距、组件与浅色版完全一致。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 快手 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钉钉 · 深色预览</title>
+<style>
+:root{
+--bg:#111112;--surface:#18191A;--text:#FFFFFF;--text2:rgba(255,255,255,0.502);--text3:rgba(255,255,255,0.4);
+--line:rgba(255,255,255,0.0588);--fill:rgba(255,255,255,0.0392);--fill-hover:rgba(255,255,255,0.0588);--fill-active:rgba(255,255,255,0.0902);
+--primary:#578DE8;--primary-hover:#2E74EB;--primary-active:#7BA5ED;
+--on-primary:#FFFFFF;--primary-tint:#011840;--input-bg:#29292A;
+--elev-1:0px 1px 4px rgba(0,0,0,0.4);--elev-2:0px 12px 32px rgba(0,0,0,0.48)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC", "PingFangSC-Regular", "Microsoft YaHei", sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:24px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:36px;padding:0 16px;border-radius:8px;border:0;
+  font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:12px;border:1px solid var(--line);}
+.card .ph{height:120px;background:var(--fill);border-radius:12px 12px 0 0}
+.card .bd{padding:16px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 16px 16px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:36px;border-radius:8px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 12px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:60px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:12px 12px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:40px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 12px 12px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:12px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>钉钉 设计系统预览</h1>
+  <div class="sub">蓝白留白里以列表优先的 B 端效率界面</div>
+  <div class="sub">当前：<strong>深色</strong> · 切换到 <a href="preview.html" style="color:var(--primary)">浅色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#007FFF"></div><div class="meta"><div class="nm">brand-blue</div><div class="hx">#007FFF</div><div class="rl">品牌标准蓝（官网）</div></div></div>
+<div class="sw"><div class="chip" style="background:#005FFF"></div><div class="meta"><div class="nm">theme-primary</div><div class="hx">#005FFF</div><div class="rl">客户端主题主色</div></div></div>
+<div class="sw"><div class="chip" style="background:#1F70FF"></div><div class="meta"><div class="nm">theme-hover</div><div class="hx">#1F70FF</div><div class="rl">主题悬停色</div></div></div>
+<div class="sw"><div class="chip" style="background:#0052DB"></div><div class="meta"><div class="nm">theme-press</div><div class="hx">#0052DB</div><div class="rl">主题按下色</div></div></div>
+<div class="sw"><div class="chip" style="background:#639EFE"></div><div class="meta"><div class="nm">theme-light</div><div class="hx">#639EFE</div><div class="rl">浅主题色</div></div></div>
+<div class="sw"><div class="chip" style="background:#E6EFFF"></div><div class="meta"><div class="nm">theme-bg</div><div class="hx">#E6EFFF</div><div class="rl">主题背景色</div></div></div>
+<div class="sw"><div class="chip" style="background:#181C1F"></div><div class="meta"><div class="nm">level1</div><div class="hx">#181C1F</div><div class="rl">一级文字与图标</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(24,28,31,0.6)"></div><div class="meta"><div class="nm">level2</div><div class="hx">rgba(24,28,31,0.6)</div><div class="rl">二级文字与图标</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(24,28,31,0.4)"></div><div class="meta"><div class="nm">level3</div><div class="hx">rgba(24,28,31,0.4)</div><div class="rl">三级文字与图标</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(24,28,31,0.2)"></div><div class="meta"><div class="nm">level4</div><div class="hx">rgba(24,28,31,0.2)</div><div class="rl">禁用文字与图标</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2F2F6"></div><div class="meta"><div class="nm">bg-page</div><div class="hx">#F2F2F6</div><div class="rl">页面背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">bg-surface</div><div class="hx">#FFFFFF</div><div class="rl">容器表面</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(24,28,31,0.102)"></div><div class="meta"><div class="nm">line-light</div><div class="hx">rgba(24,28,31,0.102)</div><div class="rl">弱分割线</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(24,28,31,0.2)"></div><div class="meta"><div class="nm">line-hard</div><div class="hx">rgba(24,28,31,0.2)</div><div class="rl">强分割线与描边</div></div></div>
+<div class="sw"><div class="chip" style="background:#00BB55"></div><div class="meta"><div class="nm">success</div><div class="hx">#00BB55</div><div class="rl">成功主色</div></div></div>
+<div class="sw"><div class="chip" style="background:#FD9100"></div><div class="meta"><div class="nm">warning</div><div class="hx">#FD9100</div><div class="rl">警示主色</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2510C"></div><div class="meta"><div class="nm">danger</div><div class="hx">#F2510C</div><div class="rl">危险主色</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(241,242,243,1)"></div><div class="meta"><div class="nm">chat-bg</div><div class="hx">rgba(241,242,243,1)</div><div class="rl">IM 会话区背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#C9E7FF"></div><div class="meta"><div class="nm">msg-self</div><div class="hx">#C9E7FF</div><div class="rl">自己消息气泡</div></div></div>
+<div class="sw"><div class="chip" style="background:#4D4D4D"></div><div class="meta"><div class="nm">tooltip-bg</div><div class="hx">#4D4D4D</div><div class="rl">Tooltip 与气泡背景</div></div></div>
+    </div>
+    <div class="note">色值来自：色值来自三份官方一手来源：① 钉钉官网 https://www.dingtalk.com/ 内联 CSS 实测（品牌蓝 #007FFF / #007FFF7A、墨色 #181C1F、副标题 #4C5157、三级 #6E7286、聚焦环 rgba(20,101,255,0.45)）；② 钉钉官方客户端主题 token 文件 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css （完整 light / dark / white 三套主题的 500+ 条 CSS 变量，含主题色 #005FFF 及其状态档、#181C1F 透明度灰阶、状态色三档、IM 会话列表色、圆角八档、投影三档、字号行高 token）；③ 官方 JSON 卡片规范（仅引用 token 语义，遵守其「协议不固定色值」约束）。深色版全部为官方 dark 主题一手值，非推导。</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">common_hypertitle</div><div class="sp">64px / 需人工复核 / 1.2</div><div class="sm" style="font-size:64px;font-weight:需人工复核;line-height:1.2">设计系统 Design System PC 端超大标题（--common_hypertitle_text_style__font-size，data-dingtalk-platform=&quot;pc&quot; 覆盖为 64px；默认 28px）</div></div>
+<div class="ty"><div class="tk">common_supertitle</div><div class="sp">44px / 需人工复核 / 1.2</div><div class="sm" style="font-size:44px;font-weight:需人工复核;line-height:1.2">设计系统 Design System PC 端特大标题（--common_supertitle_text_style__font-size；默认 28px）</div></div>
+<div class="ty"><div class="tk">common_largetitle</div><div class="sp">32px / 需人工复核 / 1.2</div><div class="sm" style="font-size:32px;font-weight:需人工复核;line-height:1.2">设计系统 Design System PC 端大标题（--common_largetitle_text_style__font-size；默认 24px）</div></div>
+<div class="ty"><div class="tk">common_h1</div><div class="sp">24px / 需人工复核 / 1.4</div><div class="sm" style="font-size:24px;font-weight:需人工复核;line-height:1.4">设计系统 Design System PC 端一级标题（--common_h1_text_style__font-size；默认 20px）</div></div>
+<div class="ty"><div class="tk">common_h2</div><div class="sp">20px / 需人工复核 / 1.4</div><div class="sm" style="font-size:20px;font-weight:需人工复核;line-height:1.4">设计系统 Design System PC 端二级标题（--common_h2_text_style__font-size；默认 18px）</div></div>
+<div class="ty"><div class="tk">common_h3</div><div class="sp">18px / 需人工复核 / 1.4</div><div class="sm" style="font-size:18px;font-weight:需人工复核;line-height:1.4">设计系统 Design System 三级标题（--common_h3_text_style__font-size，PC 与默认一致）</div></div>
+<div class="ty"><div class="tk">common_h4</div><div class="sp">16px / 需人工复核 / 1.5</div><div class="sm" style="font-size:16px;font-weight:需人工复核;line-height:1.5">设计系统 Design System 四级标题 / 副标题（--common_h4_text_style__font-size）</div></div>
+<div class="ty"><div class="tk">common_h5</div><div class="sp">15px / 需人工复核 / 1.5</div><div class="sm" style="font-size:15px;font-weight:需人工复核;line-height:1.5">设计系统 Design System 五级标题（--common_h5_text_style__font-size）</div></div>
+<div class="ty"><div class="tk">common_body</div><div class="sp">14px / 需人工复核 / 1.5</div><div class="sm" style="font-size:14px;font-weight:需人工复核;line-height:1.5">设计系统 Design System PC 端正文（--common_body_text_style__font-size；移动端默认 17px）</div></div>
+<div class="ty"><div class="tk">common_paragraph</div><div class="sp">14px / 需人工复核 / 1.6</div><div class="sm" style="font-size:14px;font-weight:需人工复核;line-height:1.6">设计系统 Design System PC 端段落（--common_paragraph_text_style__font-size，行高比 body 松一档；移动端 17px）</div></div>
+<div class="ty"><div class="tk">common_action</div><div class="sp">14px / 需人工复核 / 1.5</div><div class="sm" style="font-size:14px;font-weight:需人工复核;line-height:1.5">设计系统 Design System 操作文字：按钮、链接（--common_action_text_style__font-size）</div></div>
+<div class="ty"><div class="tk">common_description</div><div class="sp">12px / 需人工复核 / 1.5</div><div class="sm" style="font-size:12px;font-weight:需人工复核;line-height:1.5">设计系统 Design System PC 端辅助说明（--common_description_text_style__font-size；移动端默认 14px）</div></div>
+<div class="ty"><div class="tk">common_footnote</div><div class="sp">12px / 需人工复核 / 1.5</div><div class="sm" style="font-size:12px;font-weight:需人工复核;line-height:1.5">设计系统 Design System 脚注：来源、备注、图片说明、状态标签（--common_footnote_text_style__font-size）</div></div>
+<div class="ty"><div class="tk">common_tiny</div><div class="sp">10px / 需人工复核 / 1.6</div><div class="sm" style="font-size:10px;font-weight:需人工复核;line-height:1.6">设计系统 Design System 小号提示：空间受限场景的轻提示（--common_tiny_text_style__font-size）</div></div>
+<div class="ty"><div class="tk">common_subhead</div><div class="sp">15px / 需人工复核 / 1.5</div><div class="sm" style="font-size:15px;font-weight:需人工复核;line-height:1.5">设计系统 Design System 副标题（--common_subhead_text_style__font-size）</div></div>
+<div class="ty"><div class="tk">web-subtitle</div><div class="sp">18px / 400 / 26px</div><div class="sm" style="font-size:18px;font-weight:400;line-height:26px">设计系统 Design System 官网副标题（.subTitle 实测：font-size:18px font-weight:400 line-height:26px color:#4c5157）</div></div>
+<div class="ty"><div class="tk">web-notice</div><div class="sp">14px / 500 / 24px</div><div class="sm" style="font-size:14px;font-weight:500;line-height:24px">设计系统 Design System 官网公告条文字（实测：font-size:14px font-weight:500 line-height:24px color:#181c1f）</div></div>
+<div class="ty"><div class="tk">web-org</div><div class="sp">14px / 400 / 16px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:16px">设计系统 Design System 官网组织数说明（实测：font-size:14px line-height:16px color:#6e7286）</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">同意</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">转交</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">查看详情</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">待我审批</div><div class="tx">文字层级用 #181C1F 的 100% / 60% / 40% / 20% 透明度。</div></div><div class="ft"><div class="av"></div><span>12 条待办</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">考勤打卡</div><div class="tx">卡片默认不设背景，局部区域用 #F2F2F6 建立层次。</div></div><div class="ft"><div class="av"></div><span>09:02 已打卡</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">组织架构</div><div class="tx">列表优先：hover 12% / press 16% 透明度叠加。</div></div><div class="ft"><div class="av"></div><span>128 人</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索联系人、审批或文档">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">全部</span>
+<span class="tag">待办</span>
+<span class="tag">已办</span>
+<span class="tag">抄送</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:12px">
+      <div class="nav"><span class="l">‹</span><span class="t">钉钉</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>消息</div>
+<div class="tab"><div class="ic"></div>工作台</div>
+<div class="tab"><div class="ic"></div>通讯录</div>
+<div class="tab"><div class="ic"></div>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为深色版：仅替换表面色与文本色，结构、间距、组件与浅色版完全一致。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 钉钉 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

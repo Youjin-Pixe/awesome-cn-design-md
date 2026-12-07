@@ -1,0 +1,514 @@
+{
+  "slug": "taobao",
+  "name_zh": "淘宝",
+  "category": "电商与本地生活",
+  "tagline": "橙红主色驱动的大促式货架：价格即视觉，价格色就是主题色",
+  "theme": {
+    "paragraphs": [
+      "淘宝的界面首先是一张货架，其次才是一套软件。它的视觉重心永远落在「多少钱」和「还剩多久」上，而不是落在品牌情绪上。主色 `#FF5000` 不只是按钮色，它同时是价格色、促销标签色、倒计时色、购物车角标色——同一个橙红被复用成四到五种语义，因为用户必须在 0.5 秒内扫到钱。整套系统的设计目标是让价格信息在任何缩放下都不被淹没。",
+      "配色策略是「一个饱和色 + 一整套透明度中性色」。`main.css` 里除了 `--tbpc-primary-theme-color:#ff5000` 之外，几乎所有中性色都同时提供了实色版与 alpha 版：`--tbpc-primary-color:#1f1f1f` 配 `--tbpc-primary-alpha-color:rgba(0,0,0,.88)`，`--tbpc-secondary-color:#7a7a7a` 配 `rgba(0,0,0,.52)`，`--tbpc-tertiary-color:#999` 配 `rgba(0,0,0,.4)`。这意味着同一套灰度可以落在任何底色上——白底、橙底、大促渐变底——而不需要第二套色板。这套 alpha 体系是淘宝在暖色主色系统里保持文字可读的关键手段，也是它与拼多多「只有三档实色灰」最本质的分工差异。",
+      "形态语言是「中等圆角 + 大促级的强阴影」。圆角档位集中在 `8px`（出现 45 次）与 `12px`（30 次），按钮走 `1000px` 胶囊；阴影不克制，卡片浮层直接用 `0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)` 这种双层投影。淘宝不追求扁平感——促销场景需要层级，需要「这张券浮在商品上面」的物理感。值得注意的是官方阴影用了两种墨色：一套纯黑，一套带蓝紫倾向的 `rgba(31,31,51,*)`，后者在暖色页面上不会显脏。",
+      "字体族以 `PingFang SC` 为绝对主力（CSS 中出现 27 次），拉丁与数字混排处用 `Inter V`，标题展示字用阿里自研的 `AlibabaSans102v1TaoBao-Bold`。字阶极窄：实际只用到 `10 / 12 / 14 / 16 / 18 / 20px` 六档，14px 是绝对主字号（出现 65 次）。这是一个为高密度货架优化的排版系统，不是一个为阅读优化的排版系统。行高以 px 硬编码为主（22px 出现 47 次、24px 出现 18 次），相对行高 `1.5` 只出现 1 次——复刻淘宝时不要假设会继承宽松行高。"
+    ],
+    "keywords": ["橙红主题色", "价格即视觉", "大促氛围", "alpha 中性色", "中圆角", "强阴影", "高密度货架"],
+    "mood": ["热闹", "促销", "紧迫", "货架感", "可信"],
+    "density": "极高。首页首屏通常容纳 20~30 个可点击元素：搜索栏 + 10 个金刚区图标 + 轮播 banner + 4~6 张商品卡 + 3~5 个促销标签；商品卡内含 5~7 行文字信息（标题、卖点、价格、划线价、销量、标签）。",
+    "philosophy": [
+      "主色就是价格色。`#FF5000` 出现的地方，要么是钱，要么是让人掏钱的按钮。",
+      "中性色用 alpha 表达。同一墨色 `#000` 的 `.88 / .52 / .40` 三档 alpha 覆盖标题、正文、辅助三级文字，让组件能落在任何促销底色上。",
+      "促销信息用底色块承载，不用描边。`--tbpc-background-theme--color:#fff1eb` 是主题浅底，`#ffd5c2` 是主题描边。",
+      "圆角取 8px 为默认、12px 为大容器、1000px 为按钮，不要 2px 这种锐角档位当主形态。",
+      "阴影要看得见。浮层用双层投影而不是单层淡影，因为促销页背景本身已经足够吵。",
+      "金色 `#B88449` 只属于会员与品质场景（88VIP、品质好物），不要拿它做促销强调。"
+    ],
+    "characteristics": [
+      "主题色 `--tbpc-primary-theme-color:#ff5000`，同时承担主 CTA / 价格 / 促销标签 / 角标四种角色",
+      "主题浅底 `--tbpc-background-theme--color:#fff1eb`、主题描边 `--tbpc-border-theme-color:#ffd5c2`",
+      "金色 token `--tbpc-gold-theme-color:#b88449`，会员/品质场景专用",
+      "文字三级：实色 `#1f1f1f` / `#7a7a7a` / `#999`，对应 alpha `rgba(0,0,0,.88)` / `.52` / `.40`",
+      "禁用色特殊：`--tbpc-disable-alpha-color:rgba(108,20,20,.2)`——带暖调的禁用色，不是纯灰",
+      "背景三档 `#f5f5f5` / `#f7f7f7` / `#fafafa`，对应 alpha `.04` / `.03` / `.02`",
+      "圆角默认 8px，大容器 12px，按钮 1000px 胶囊",
+      "主字号 14px（CSS 中出现 65 次），次字号 12px（30 次），标题 16px / 20px",
+      "行高成对出现：14px 配 22px、12px 配 16px/18px、16px 配 24px、20px 配 28px",
+      "浮层阴影双层叠加：`0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)`"
+    ]
+  },
+  "palette": {
+    "intro": "全部色值取自淘宝官网 `https://www.taobao.com` 线上生产环境的官方 CSS：`@ali/pegasus-project-tbhome-2024@1.11.41/css/main.css` 中的 `--tbpc-*` 自定义属性块（该包为阿里官方 npm 包），以及同版本 `543.css` / `fdabd03d.css` 中的实际声明。这套 `--tbpc-*` 命名空间即淘宝 PC 端官方主题 token。**此前研究中「淘宝主色无官方来源」的前提已被推翻：`--tbpc-primary-theme-color:#ff5000!important` 是官方声明。**",
+    "groups": [
+      {
+        "title": "品牌与主题色 Brand & Theme",
+        "note": "淘宝只有一个饱和色。它被复用为按钮色、价格色、促销标签色、倒计时色——这是刻意的，不是失误。",
+        "colors": [
+          {"name": "Primary Theme", "hex": "#FF5000", "role": "`--tbpc-primary-theme-color`。主 CTA、价格数字、促销标签底色、购物车角标。全站唯一的主强调色", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Secondary Theme", "hex": "#FF5000", "role": "`--tbpc-secondary-theme-color`。与 primary 同值——官方并未区分主次主题色", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Theme Tint / 主题浅底", "hex": "#FFF1EB", "role": "`--tbpc-background-theme--color`。促销区底色、价格标签浅底、选中态背景", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Theme Border / 主题描边", "hex": "#FFD5C2", "role": "`--tbpc-border-theme-color`。主题色描边按钮、促销卡片边框", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Theme Alpha", "hex": "#FF500015", "role": "`--tbpc-primary-theme-alpha-color`（8 位 hex，约 8% 不透明度）。极淡的主题底，用于 hover/选中底纹", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Gold / 金色", "hex": "#B88449", "role": "`--tbpc-gold-theme-color`。会员（88VIP）、品质好物、高端频道专用。与橙红严格隔离", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"}
+        ]
+      },
+      {
+        "title": "文字与线条 Text & Line",
+        "note": "每个文字色都同时提供实色 token 与 alpha token。**在带底色的容器里必须用 alpha 版**，否则灰度会被底色染脏。",
+        "colors": [
+          {"name": "Primary Text", "hex": "#1F1F1F", "role": "`--tbpc-primary-color`。标题与正文主文字。对应 alpha `rgba(0,0,0,.88)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Secondary Text", "hex": "#7A7A7A", "role": "`--tbpc-secondary-color`。副标题、商品卖点、次要说明。对应 alpha `rgba(0,0,0,.52)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Tertiary Text", "hex": "#999999", "role": "`--tbpc-tertiary-color`。销量、已售、辅助元数据。对应 alpha `rgba(0,0,0,.4)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Disabled Text", "hex": "#CCCCCC", "role": "`--tbpc-disable-color`。禁用文字与占位符", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Disabled Alpha", "hex": "rgba(108,20,20,.2)", "role": "`--tbpc-disable-alpha-color`。带暖调的禁用底色（红棕墨色 20%），用于禁用按钮背景，使禁用态在暖色页面里不显脏", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Border", "hex": "#D6D6D6", "role": "`--tbpc-border-color`。输入框、卡片描边。对应 alpha `rgba(0,0,0,.16)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Divider", "hex": "#EBEBEB", "role": "`--tbpc-divider-color`。分割线、列表项下边线。对应 alpha `rgba(0,0,0,.08)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"}
+        ]
+      },
+      {
+        "title": "背景与表面 Background & Surface",
+        "note": "三档极浅的暖灰背景，彼此只差 1~2 个亮度台阶，用于区分「页面 / 区块 / 卡片内侧」三层。",
+        "colors": [
+          {"name": "White", "hex": "#FFFFFF", "role": "`--tbpc-white-color`。卡片、弹窗、输入框表面", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Bg 1", "hex": "#F5F5F5", "role": "`--tbpc-bg1-color`。页面底色、填充块。对应 alpha `rgba(0,0,0,.04)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Bg 2", "hex": "#F7F7F7", "role": "`--tbpc-bg2-color`。区块底色、卡片内分区。对应 alpha `rgba(0,0,0,.03)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Bg 3", "hex": "#FAFAFA", "role": "`--tbpc-bg3-color`。最浅一级，用于列表 hover 底。对应 alpha `rgba(0,0,0,.02)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
+          {"name": "Warm Canvas", "hex": "#FAF8F5", "role": "暖调画布底（`543.css` 中的实色声明）。用于内容频道页，避免纯灰的冷感", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"}
+        ]
+      },
+      {
+        "title": "状态色 Semantic（部分来自通用色板，非 tbpc 命名空间）",
+        "note": "以下状态色出现在官方 `543.css` 中，但**不属于 `--tbpc-*` 主题命名空间**，更像是基础组件库携带的通用色板。语义归属为推断，**需人工复核**。",
+        "colors": [
+          {"name": "Danger / Error", "hex": "#FF4D4F", "role": "错误提示、必填标记、删除操作。`543.css` 中出现 2 次", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+          {"name": "Error Strong", "hex": "#FF2626", "role": "更饱和的错误态（疑似按压/强调变体）。角色为推断，**需人工复核**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+          {"name": "Success", "hex": "#33C900", "role": "成功状态（`taobao.com` HTML 中出现）。角色为推断，**需人工复核**", "source": "https://www.taobao.com/"},
+          {"name": "Success Alt", "hex": "#4CAF50", "role": "Material 绿（`543.css` 中出现 1 次）。疑似遗留色，**需人工复核**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+          {"name": "Material Error", "hex": "#F44336", "role": "Material 红（`543.css` 中出现 1 次）。疑似遗留色，**需人工复核**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+          {"name": "Theme Pressed", "hex": "#E64500", "role": "主题色深阶（`543.css` 中出现 2 次），角色疑为按压态/深色态。**需人工复核**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+          {"name": "Theme Hover", "hex": "#FF6100", "role": "主题色浅阶（`543.css` 中出现 1 次），角色疑为 hover 态。**需人工复核**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+          {"name": "Tmall Red", "hex": "#FF0036", "role": "天猫红（`taobao.com` HTML 中出现 4 次）。**不是淘宝主色**，仅用于天猫相关入口", "source": "https://www.taobao.com/"}
+        ]
+      }
+    ],
+    "dark": {
+      "note": "淘宝官方 PC 主题（`--tbpc-*`）**未声明深色模式**，本次抓取的 CSS 中不存在 dark 媒体查询或深色 token。淘宝 App 存在深色模式但未公开 token。下表深色列为**推导值，非官方，需人工复核**。",
+      "pairs": [
+        {"name": "Surface", "light": "#FFFFFF", "dark": "#1F1F1F", "source": ""},
+        {"name": "Canvas", "light": "#F5F5F5", "dark": "#141414", "source": ""},
+        {"name": "Primary Text", "light": "#1F1F1F", "dark": "rgba(255,255,255,.88)", "source": ""},
+        {"name": "Secondary Text", "light": "#7A7A7A", "dark": "rgba(255,255,255,.52)", "source": ""},
+        {"name": "Tertiary Text", "light": "#999999", "dark": "rgba(255,255,255,.40)", "source": ""},
+        {"name": "Primary Theme", "light": "#FF5000", "dark": "#FF5000", "source": ""},
+        {"name": "Theme Tint", "light": "#FFF1EB", "dark": "rgba(255,80,0,.16)", "source": ""},
+        {"name": "Divider", "light": "#EBEBEB", "dark": "rgba(255,255,255,.08)", "source": ""}
+      ]
+    },
+    "flat": [
+      {"name": "Primary Theme", "hex": "#FF5000", "role": "主 CTA / 价格 / 促销标签"},
+      {"name": "Theme Pressed", "hex": "#E64500", "role": "主题深阶（推断按压态）"},
+      {"name": "Theme Hover", "hex": "#FF6100", "role": "主题浅阶（推断 hover 态）"},
+      {"name": "Theme Tint", "hex": "#FFF1EB", "role": "主题浅底 / 选中背景"},
+      {"name": "Theme Border", "hex": "#FFD5C2", "role": "主题描边"},
+      {"name": "Theme Alpha", "hex": "#FF500015", "role": "极淡主题底纹"},
+      {"name": "Gold", "hex": "#B88449", "role": "会员 / 品质场景"},
+      {"name": "Danger", "hex": "#FF4D4F", "role": "错误 / 必填 / 删除"},
+      {"name": "Success", "hex": "#33C900", "role": "成功状态（推断）"},
+      {"name": "Tmall Red", "hex": "#FF0036", "role": "天猫入口专用，非淘宝主色"},
+      {"name": "Primary Text", "hex": "#1F1F1F", "role": "标题与正文"},
+      {"name": "Secondary Text", "hex": "#7A7A7A", "role": "副标题 / 卖点"},
+      {"name": "Tertiary Text", "hex": "#999999", "role": "销量 / 元数据"},
+      {"name": "Disabled Text", "hex": "#CCCCCC", "role": "禁用 / 占位符"},
+      {"name": "Border", "hex": "#D6D6D6", "role": "描边"},
+      {"name": "Divider", "hex": "#EBEBEB", "role": "分割线"},
+      {"name": "White", "hex": "#FFFFFF", "role": "卡片 / 弹窗表面"},
+      {"name": "Bg 1", "hex": "#F5F5F5", "role": "页面底色"},
+      {"name": "Bg 2", "hex": "#F7F7F7", "role": "区块底色"},
+      {"name": "Warm Canvas", "hex": "#FAF8F5", "role": "暖调内容页画布"}
+    ]
+  },
+  "typography": {
+    "stack": "PingFang SC, Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, 'Microsoft YaHei', sans-serif",
+    "digits": "Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif",
+    "family_note": "`PingFang SC` 是绝对主力，在官方 `543.css` 中以 `font-family:PingFang SC` 出现 27 次。拉丁与数字混排处使用 `Inter V`（出现 4 次，完整栈为 `Inter V,Inter,-apple-system,BlinkMacSystemFont,sans-serif`），另有 `SF Pro Display` 出现 1 次。标题展示字使用阿里自研的 `AlibabaSans102v1TaoBao-Bold`（在 `main.css` 中以 `font-family:AlibabaSans102v1TaoBao-Bold,sans-serif` 声明）——**这是私有字体，生成代码时必须保留 fallback 到 sans-serif**，终端用户没装它。图标使用 `iconfont` 字体族。`--placeholder-style-font-family` 是一个变量引用，说明占位符字体可被主题覆盖。",
+    "scale": [
+      {"token": "fs-8", "size": "8px", "weight": "需人工复核", "lh": "需人工复核", "usage": "极小角标（`543.css` 出现 3 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-10", "size": "10px", "weight": "需人工复核", "lh": "需人工复核", "usage": "角标 / 最小标签（出现 1 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-12", "size": "12px", "weight": "400", "lh": "16px", "usage": "辅助说明、销量、已售、划线价（出现 30 次；行高 16px 出现 19 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-12-loose", "size": "12px", "weight": "400", "lh": "18px", "usage": "多行辅助说明（行高 18px 出现 7 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-14", "size": "14px", "weight": "400", "lh": "22px", "usage": "**主字号**。商品标题、正文、列表项（出现 65 次；行高 22px 出现 47 次，是全站最常用配对）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-14-strong", "size": "14px", "weight": "500", "lh": "22px", "usage": "强调正文、按钮文字、选中态（`font-weight:500` 出现 28 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-16", "size": "16px", "weight": "500", "lh": "24px", "usage": "区块标题、商品详情小标题（出现 26 次；行高 24px 出现 18 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-18", "size": "18px", "weight": "600", "lh": "28px", "usage": "频道标题、大号价格（出现 3 次；行高 28px 出现 5 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "fs-20", "size": "20px", "weight": "600", "lh": "32px", "usage": "页面主标题、大促主视觉文字（出现 9 次；行高 32px 出现 4 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "lh-tight", "size": "—", "weight": "—", "lh": "14px", "usage": "单行紧凑排布（行高 14px 出现 9 次，多配 10~12px 字号）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "lh-base", "size": "—", "weight": "—", "lh": "1.5", "usage": "相对行高基准（`line-height:1.5` 与 `150%` 各出现 1 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"token": "weight-bold", "size": "—", "weight": "700", "lh": "—", "usage": "大促主视觉与价格数字（`font-weight:700` 出现 7 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"}
+    ],
+    "principles": [
+      "**字阶极窄。** 实际只用到 10 / 12 / 14 / 16 / 18 / 20px 六档，8px 是角标特例。没有 32px 以上的英雄字号——货架不需要英雄字号。",
+      "**14px 是绝对主字号**（出现 65 次），配 `line-height: 22px`（出现 47 次）。写淘宝风格界面时，正文默认就应该是 `14px/22px`。",
+      "**字重四档：** 400（25 次）、500（28 次）、600（23 次）、700（7 次，仅大促与价格）。",
+      "**价格数字用 700 字重 + 主题色。** 这是淘宝最重要的排版规则：价格是全页最重的文字。",
+      "**行高以 px 硬编码为主**（22 / 24 / 18 / 16 / 28 / 32 / 20 / 14px），相对值 `1.5` 只出现 1 次。不要假设会继承 `line-height: 1.5`。",
+      "**中文用 PingFang SC，拉丁与数字用 Inter V。** 不要在中文界面里用 Inter / Roboto 当主字体族。"
+    ]
+  },
+  "components": [
+    {
+      "title": "按钮 Button",
+      "intro": "淘宝按钮是胶囊形的，主题色填充，文字白色。促销场景下按钮常带主题色描边变体。",
+      "states": [
+        {"state": "primary default", "desc": "背景 `#FF5000`（`--tbpc-primary-theme-color`），文字 `#FFFFFF`，圆角 `1000px`（官方 `543.css` 中 `border-radius:1000px` 出现 5 次），字号 14px / 字重 500"},
+        {"state": "primary hover", "desc": "官方 CSS 中存在 `#FF6100`（`543.css` 出现 1 次），疑为主题浅阶 hover。**未在按钮选择器上直接确认，需人工复核**"},
+        {"state": "primary pressed", "desc": "官方 CSS 中存在 `#E64500`（`543.css` 出现 2 次），疑为主题深阶按压态。**未在按钮选择器上直接确认，需人工复核**"},
+        {"state": "primary disabled", "desc": "背景 `rgba(108,20,20,.2)`（`--tbpc-disable-alpha-color`，带暖调的禁用色），文字 `#CCCCCC`（`--tbpc-disable-color`）。**背景色有官方来源，文字色为配对推断，需人工复核**"},
+        {"state": "ghost / 主题描边", "desc": "背景 `#FFFFFF`，边框 `1px solid #FFD5C2`（`--tbpc-border-theme-color`），文字 `#FF5000`"},
+        {"state": "tint / 主题浅底", "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`。用于次级促销操作"}
+      ],
+      "css": ".tb-btn-primary{\n  background:#FF5000; color:#FFFFFF;\n  border:0; border-radius:1000px;\n  height:36px; padding:0 20px;\n  font-family:'PingFang SC',sans-serif;\n  font-size:14px; font-weight:500; line-height:22px;\n  box-shadow:none;\n}\n.tb-btn-primary:hover{ background:#FF6100; }   /* 推断，需人工复核 */\n.tb-btn-primary:active{ background:#E64500; } /* 推断，需人工复核 */\n.tb-btn-primary:disabled{\n  background:rgba(108,20,20,.2); color:#CCCCCC; cursor:not-allowed;\n}\n.tb-btn-ghost{\n  background:#FFFFFF; color:#FF5000;\n  border:1px solid #FFD5C2; border-radius:1000px;\n}\n.tb-btn-tint{\n  background:#FFF1EB; color:#FF5000; border:0; border-radius:1000px;\n}",
+      "bullets": [
+        "**按钮一定是胶囊。** `border-radius:1000px` 而不是 `9999px`——官方用 1000px，量级一致但数值不同，复刻时按 1000px 写。",
+        "禁用态用 `rgba(108,20,20,.2)` 而不是 `rgba(0,0,0,.04)`：淘宝的禁用色带暖调，在橙红促销底上不会发灰发脏。",
+        "按钮高度官方未在 token 层暴露，36px / 40px 为推荐值，**需人工复核**。"
+      ]
+    },
+    {
+      "title": "价格 Price（淘宝最高辨识度组件）",
+      "intro": "价格是淘宝唯一允许用 700 字重 + 主题色 + 大字号三重强调的元素。",
+      "states": [
+        {"state": "整数部分", "desc": "`font-size: 20px`、`font-weight: 700`、`color: #FF5000`（`--tbpc-price-color`）"},
+        {"state": "小数部分 / 货币符号", "desc": "`font-size: 12px`、`font-weight: 700`、`color: #FF5000`，基线对齐整数部分"},
+        {"state": "划线原价", "desc": "`font-size: 12px`、`color: #999999`（`--tbpc-tertiary-color`）、`text-decoration: line-through`"},
+        {"state": "价格底纹标签", "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`，圆角 4px。用于「到手价」小标签"},
+        {"state": "价格 alpha 底", "desc": "`#FF500015`（`--tbpc-price-alpha-color`）作为极淡价格区底纹，叠加在商品图上时用"}
+      ],
+      "css": ".tb-price{ font-family:'Inter V','PingFang SC',sans-serif; color:#FF5000; font-weight:700; }\n.tb-price__int{ font-size:20px; line-height:28px; }\n.tb-price__dec{ font-size:12px; line-height:28px; }\n.tb-price__origin{ font-size:12px; font-weight:400; color:#999999; text-decoration:line-through; }\n.tb-price__tag{ background:#FFF1EB; color:#FF5000; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500; }",
+      "bullets": [
+        "价格 token 与主题 token **同值**：`--tbpc-price-color:#ff5000` 与 `--tbpc-primary-theme-color` 完全一致。这是官方刻意的复用。",
+        "价格数字优先用 `Inter V` 字体族，避免 PingFang 非等宽数字导致的位数跳动。"
+      ]
+    },
+    {
+      "title": "商品卡片 Product Card",
+      "intro": "白底卡片坐在 `#F5F5F5` 页面底上，圆角 8px，是淘宝货架的基本单元。",
+      "states": [
+        {"state": "default", "desc": "背景 `#FFFFFF`，圆角 `8px`，无边框，无阴影。图片顶到卡片上边缘，只裁切上方两角"},
+        {"state": "hover（PC）", "desc": "淘宝官方未在 `--tbpc-*` 层暴露卡片 hover token。推荐 `box-shadow: 0 12px 36px 0 rgba(31,31,51,.12)`（该阴影值取自官方 `543.css`，但原始使用场景未确认为卡片 hover），**需人工复核**"},
+        {"state": "售罄 / 失效", "desc": "图片上叠 `rgba(0,0,0,.52)`（`--tbpc-secondary-alpha-color`）蒙层 + `#FFFFFF` 文字。蒙层色有官方来源，售罄样式本身为推荐，**需人工复核**"}
+      ],
+      "css": ".tb-card{\n  background:#FFFFFF; border-radius:8px; border:0; box-shadow:none;\n}\n.tb-card__img{ display:block; width:100%; border-radius:8px 8px 0 0; }\n.tb-card__body{ padding:12px; }\n.tb-card__title{\n  font-size:14px; line-height:22px; font-weight:400; color:#1F1F1F;\n  display:-webkit-box; -webkit-line-clamp:2; overflow:hidden;\n}\n.tb-card__meta{ font-size:12px; line-height:16px; color:#999999; margin-top:4px; }\n.tb-card__tags{ display:flex; gap:4px; margin-top:8px; }\n.tb-card:hover{ box-shadow:0 12px 36px 0 rgba(31,31,51,.12); }  /* 推断 */",
+      "bullets": [
+        "卡片内信息层级固定为五层：图 → 标题（14/22）→ 卖点/标签 → 价格（20/700 橙红）→ 销量（12/16 `#999`）。",
+        "卡片之间的分隔来自页面底色 `#F5F5F5`，不是边框也不是阴影。"
+      ]
+    },
+    {
+      "title": "输入框 / 搜索框 Input & Search",
+      "intro": "淘宝的搜索框是全站最高频入口，圆角 8px，白底 + `#D6D6D6` 描边，右侧胶囊形主题色搜索按钮。",
+      "states": [
+        {"state": "default", "desc": "背景 `#FFFFFF`，边框 `1px solid #D6D6D6`（`--tbpc-border-color`），圆角 `8px`，文字 `#1F1F1F`，占位符 `#CCCCCC`（`--tbpc-disable-color`）"},
+        {"state": "focus", "desc": "官方未公开 focus 边框色。推荐 `border-color: #FF5000`（主题色），**需人工复核**"},
+        {"state": "hover", "desc": "官方未公开。推荐 `border-color: rgba(0,0,0,.16)`（`--tbpc-border-alpha-color`），**需人工复核**"},
+        {"state": "disabled", "desc": "背景 `#F5F5F5`（`--tbpc-bg1-color`），文字 `#CCCCCC`，边框 `#EBEBEB`（`--tbpc-divider-color`）。**配对为推荐，需人工复核**"}
+      ],
+      "css": ".tb-search{\n  display:flex; align-items:center;\n  background:#FFFFFF; border:1px solid #D6D6D6; border-radius:8px;\n  height:40px; padding-left:12px; overflow:hidden;\n}\n.tb-search__input{\n  flex:1; border:0; outline:0; background:transparent;\n  font-size:14px; line-height:22px; color:#1F1F1F;\n}\n.tb-search__input::placeholder{ color:#CCCCCC; }\n.tb-search__btn{\n  height:32px; margin:0 4px; padding:0 20px;\n  background:#FF5000; color:#FFFFFF; border:0; border-radius:1000px;\n  font-size:14px; font-weight:500;\n}\n.tb-search:focus-within{ border-color:#FF5000; }  /* 推断，需人工复核 */",
+      "bullets": [
+        "搜索按钮用 `border-radius:1000px` 胶囊而非方角，是淘宝搜索框的标志特征。",
+        "搜索框高度官方未公开 token，40px 为推荐值，**需人工复核**。"
+      ]
+    },
+    {
+      "title": "促销标签 Promo Tag / 角标 Badge",
+      "intro": "淘宝的促销标签是主题色的高密度复用区：满减、券、限时、官方补贴。",
+      "states": [
+        {"state": "实底标签", "desc": "背景 `#FF5000`，文字 `#FFFFFF`，圆角 `4px`，`padding: 2px 6px`，字号 12px / 字重 500"},
+        {"state": "浅底标签", "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`，圆角 4px"},
+        {"state": "描边标签", "desc": "背景透明，边框 `1px solid #FFD5C2`（`--tbpc-border-theme-color`），文字 `#FF5000`，圆角 4px"},
+        {"state": "金色标签", "desc": "背景透明，边框 `1px solid #B88449`，文字 `#B88449`。仅限会员/品质场景，与橙红标签严格隔离"},
+        {"state": "数字角标", "desc": "背景 `#FF5000`，文字 `#FFFFFF`，最小 16×16px，圆角 `1000px`，字号 10px / 字重 700"}
+      ],
+      "css": ".tb-tag{ display:inline-flex; align-items:center; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500; line-height:16px; }\n.tb-tag--solid{ background:#FF5000; color:#FFFFFF; }\n.tb-tag--tint{ background:#FFF1EB; color:#FF5000; }\n.tb-tag--line{ background:transparent; color:#FF5000; border:1px solid #FFD5C2; }\n.tb-tag--gold{ background:transparent; color:#B88449; border:1px solid #B88449; }\n.tb-badge{ min-width:16px; height:16px; padding:0 4px; border-radius:1000px; background:#FF5000; color:#FFFFFF; font-size:10px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }",
+      "bullets": [
+        "标签圆角用 `4px`（官方 `543.css` 中出现 20 次），不要用胶囊——胶囊是按钮的形态语言。",
+        "一屏内实底标签最多 2 个，其余用浅底或描边，否则主题色会失去焦点。"
+      ]
+    },
+    {
+      "title": "浮层 / 弹窗 Popover & Modal",
+      "intro": "淘宝是这三个品牌里阴影最重的。浮层用双层投影制造物理抬升感。",
+      "states": [
+        {"state": "popover / 下拉浮层", "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 8px 32px 0 rgba(10,10,51,.12),0 0 16px 0 rgba(0,0,0,.04)`（官方 `543.css` 原文）"},
+        {"state": "modal / 大弹窗", "desc": "背景 `#FFFFFF`，圆角 `12px`，阴影 `0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)`（官方 `543.css` 原文，双层投影）"},
+        {"state": "卡片抬升", "desc": "阴影 `0 12px 36px 0 rgba(31,31,51,.12)`（官方 `543.css` 原文），带蓝紫倾向的墨色而非纯黑"},
+        {"state": "蒙层 scrim", "desc": "官方 `--tbpc-*` 未暴露蒙层 token。推荐 `rgba(0,0,0,.52)`（复用 `--tbpc-secondary-alpha-color`），**需人工复核**"}
+      ],
+      "css": ".tb-popover{\n  background:#FFFFFF; border-radius:8px;\n  box-shadow:0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04);\n}\n.tb-modal{\n  background:#FFFFFF; border-radius:12px;\n  box-shadow:0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2);\n}\n.tb-elev-card{ box-shadow:0 12px 36px 0 rgba(31,31,51,.12); }\n.tb-scrim{ background:rgba(0,0,0,.52); }  /* 推断，需人工复核 */",
+      "bullets": [
+        "**注意两套阴影的墨色不同**：一套用纯黑 `rgba(0,0,0,*)`，另一套用蓝紫墨 `rgba(31,31,51,*)` 与 `rgba(10,10,51,*)`。复刻时按原文照抄，不要统一成纯黑。",
+        "淘宝的浮层圆角是 `8px`（popover）与 `12px`（modal），底部抽屉官方 `main.css` 中为 `18px 18px 0 0`。"
+      ]
+    },
+    {
+      "title": "底部抽屉 Bottom Sheet",
+      "intro": "移动端淘宝的次级操作用底部抽屉，圆角 18px。",
+      "states": [
+        {"state": "default", "desc": "背景 `#FFFFFF`，圆角 `18px 18px 0 0`（官方 `main.css` 中 `border-radius:18px 18px 0 0` 出现 2 次），叠在 `rgba(0,0,0,.52)` 蒙层上"},
+        {"state": "左侧抽屉", "desc": "官方 `main.css` 中另有 `border-radius:0 0 0 18px`，说明存在左侧滑出面板形态"},
+        {"state": "drag handle", "desc": "官方未公开 handle 尺寸。推荐 `4px × 36px`、色 `#D6D6D6`（`--tbpc-border-color`）、居中，**需人工复核**"}
+      ],
+      "css": ".tb-sheet{ background:#FFFFFF; border-radius:18px 18px 0 0; box-shadow:none; }\n.tb-sheet__handle{ width:36px; height:4px; border-radius:2px; background:#D6D6D6; margin:8px auto 0; }\n.tb-sheet--left{ border-radius:0 0 0 18px; }",
+      "bullets": []
+    }
+  ],
+  "layout": {
+    "paragraphs": [
+      "淘宝是 8px 基准的栅格系统，但真实约束不是 8px 而是「信息量」。首页的密度由金刚区（10 个图标一行）、轮播 banner、双列/四列商品网格共同决定；商品卡内部 padding 12px，列间距 8~12px。淘宝的布局目标是让一屏装下尽可能多的可点击商品。",
+      "淘宝 PC 首页主体宽度约 1190px（官方推荐容器宽度），内容区采用 24 列栅格；移动端为双列瀑布流或等高双列网格，列间距 8px，外边距 12px。以下具体数值为按官方 CSS 中出现的 padding/radius 量级归纳的推荐值，**官方未公开布局 token，需人工复核**。"
+    ],
+    "spacing": [
+      {"token": "xs", "value": "4px", "usage": "标签内纵向 padding、角标偏移、标签间距（圆角 4px 档位同量级）", "source": ""},
+      {"token": "sm", "value": "8px", "usage": "卡片列间距、图标与文字间距（官方 `border-radius:8px` 为最常用档位）", "source": ""},
+      {"token": "md", "value": "12px", "usage": "卡片内 padding、卡片圆角大档位", "source": ""},
+      {"token": "lg", "value": "16px", "usage": "区块内间距、列表项左右 padding", "source": ""},
+      {"token": "xl", "value": "20px", "usage": "区块间距（与 20px 字号档位同量级）", "source": ""},
+      {"token": "2xl", "value": "24px", "usage": "大区块间距", "source": ""},
+      {"token": "3xl", "value": "32px", "usage": "频道区块间距（与 32px 行高档位同量级）", "source": ""},
+      {"token": "section", "value": "48px", "usage": "页面级区块间距", "source": ""}
+    ],
+    "grid": [
+      "PC 首页主体容器约 1190px，24 列栅格，列间距 8px（窄屏收敛为 16 列）。**具体栅格列数为推荐，官方未公开，需人工复核**",
+      "PC 商品网格：四列为主（每列约 280px），大促会场可切到五列/六列。",
+      "移动端商品网格：双列等高，列间距 8px，页面外边距 12px。",
+      "金刚区：移动端一行 5 个图标（每行 10 个时折成两行），图标 48px，文字 12px。",
+      "搜索栏固定在首屏顶部，PC 端高度 40px，移动端 44px（含安全区）。",
+      "商品卡内信息固定五层：图 → 标题 → 卖点标签 → 价格 → 销量，层间间距 4px / 8px。",
+      "底部 tab 栏高度 50px（移动端），图标 24px + 文字 10px。"
+    ],
+    "whitespace": [
+      "留白让位于信息量。淘宝不是「留白即高级」的系统——留白只用在区块之间，不在卡片内部。",
+      "卡片内部 padding 固定 12px，不要为了「呼吸感」放大到 16px 以上，那会直接减少一屏的商品数。",
+      "促销区允许零留白：满减标签、倒计时、价格紧贴在一起，这本身就是促销语言。",
+      "金色/会员场景是唯一允许大面积留白的频道——因为它要传达「品质」而不是「便宜」。",
+      "页面底色 `#F5F5F5` 与卡片 `#FFFFFF` 的 4% 亮度差就是主要的分隔手段，不要额外加边框。"
+    ]
+  },
+  "depth": {
+    "paragraphs": [
+      "淘宝的深度策略是**重阴影 + 双层投影**。这与小红书那类「零阴影」系统完全相反：促销页背景本身已经足够嘈杂，浅淡的单层投影会被吞掉，所以官方浮层直接用 `0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)` 这种「远淡近浓」的双层组合——外层大范围低透明度铺开，内层小范围高透明度收紧。",
+      "值得注意的是官方阴影用了**两种墨色**：一套是纯黑 `rgba(0,0,0,*)`，另一套是带蓝紫倾向的 `rgba(31,31,51,*)` 与 `rgba(10,10,51,*)`。蓝紫墨阴影在暖色（橙红）页面上不会显得脏，这是淘宝在暖色主色系统里处理阴影的做法。默认态的卡片仍然是无阴影的，阴影只在浮层和抬升态出现。"
+    ],
+    "levels": [
+      {"level": "Flat (0)", "treatment": "none", "use": "默认态——商品卡、标签、按钮、列表项", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"level": "Raised (1)", "treatment": "0 12px 36px 0 rgba(31,31,51,.12)", "use": "卡片抬升态（蓝紫墨阴影）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"level": "Popover (2)", "treatment": "0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04)", "use": "下拉浮层、tooltip、气泡（双层投影）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"level": "Modal (3)", "treatment": "0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2)", "use": "居中大弹窗、大促会场浮层（最重一级）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
+      {"level": "Scrim", "treatment": "rgba(0,0,0,.52)", "use": "弹窗/抽屉蒙层。复用 `--tbpc-secondary-alpha-color`，**需人工复核**", "source": ""}
+    ]
+  },
+  "dos": [
+    "把 `#FF5000` 用在钱和按钮上：价格、促销标签、主 CTA、购物车角标、倒计时。",
+    "在带底色的容器里用 alpha 版文字色（`rgba(0,0,0,.88)` / `.52` / `.40`），不要用实色灰。",
+    "促销区底色用 `#FFF1EB`，描边用 `#FFD5C2`，这三个 token（`#FF5000` / `#FFF1EB` / `#FFD5C2`）是淘宝主题的完整三角。",
+    "正文默认 `14px / 22px / 400`，标题 `16px / 24px / 500`，大标题 `20px / 32px / 600`。",
+    "按钮圆角写 `1000px`，标签圆角写 `4px`，卡片圆角写 `8px`，大容器写 `12px`。",
+    "浮层用双层阴影，不要用单层淡影——暖色页面会吞掉它。",
+    "禁用态背景用 `rgba(108,20,20,.2)`，保持暖调一致性。",
+    "会员/品质场景单独用金色 `#B88449`，与橙红促销严格隔离。",
+    "价格用 700 字重 + 主题色 + 大字号，让它在任何缩放下都是全页最重的文字。",
+    "中文用 `PingFang SC`，拉丁数字用 `Inter V`；`AlibabaSans102v1TaoBao-Bold` 必须带 `sans-serif` fallback。"
+  ],
+  "donts": [
+    "不要引入第二个饱和主色。淘宝只有一个橙红；第二个饱和色会立刻把界面变成「拼多多感」或「京东感」。",
+    "不要把天猫红 `#FF0036` 当淘宝主色用——它只属于天猫入口。",
+    "不要把金色 `#B88449` 用作促销强调。金色是会员/品质，不是便宜。",
+    "不要给卡片加 1px 描边来分隔。分隔靠 `#F5F5F5` 页面底色。",
+    "不要用 `9999px` 写按钮圆角——官方值是 `1000px`（量级一致，但复刻时按原文）。",
+    "不要在中文界面里用 Inter / Roboto / Helvetica 当主字体族。Inter V 只用于拉丁与数字。",
+    "不要用 32px 以上的英雄字号。淘宝字阶上限是 20px（大促主视觉除外）。",
+    "不要假设继承 `line-height: 1.5`——官方以 px 硬编码行高为主（22/24/18/16/28/32px）。",
+    "不要在浅色促销底上用纯灰禁用色 `rgba(0,0,0,.04)`，会发脏；用 `rgba(108,20,20,.2)`。",
+    "不要为了「呼吸感」把卡片 padding 放大到 16px 以上——那会减少一屏商品数，破坏货架密度。",
+    "不要把阴影统一成纯黑。蓝紫墨阴影 `rgba(31,31,51,.12)` 是官方的一半。",
+    "不要用 Material 色 `#4CAF50` / `#F44336` 做语义色——它们是官方 CSS 中的遗留色，语义归属未确认。"
+  ],
+  "responsive": {
+    "breakpoints": [
+      {"name": "Mobile", "width": "< 750px", "layout": "单列，双列商品网格，金刚区 5 图标/行", "notes": "淘宝官方 PC 主题 `--tbpc-*` 未公开断点 token，750px 为淘宝设计稿通用基准，**需人工复核**"},
+      {"name": "Tablet", "width": "750px – 1190px", "layout": "三列商品网格，侧栏收起", "notes": "推荐值，**需人工复核**"},
+      {"name": "Desktop", "width": "≥ 1190px", "layout": "24 列栅格，四列商品网格，主容器约 1190px", "notes": "1190px 为淘宝 PC 通用容器宽度，**需人工复核**"},
+      {"name": "官方未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "抓取 https://www.taobao.com 与官方 CSS 均未发现断点 token 声明"}
+    ],
+    "touch": [
+      "移动端最小触控目标 44×44px；金刚区图标 48px 视觉 + 48px 热区。",
+      "底部 tab 栏高度 50px，图标 24px + 文字 10px，每个 tab 热区 50×(视口宽/5)。",
+      "搜索框移动端高度 44px，搜索按钮高 36px 且热区外扩到 44px。",
+      "价格与促销标签不可作为唯一点击热区——商品卡整体可点，热区为整张卡。"
+    ],
+    "collapse": [
+      "PC 四列商品网格 → 平板三列 → 移动端双列，列间距保持 8px 不变。",
+      "PC 侧边分类导航在 < 1190px 时收起为顶部横向滚动分类条。",
+      "金刚区在窄屏从 10 图标/行折成 5 图标 × 2 行，图标尺寸不变。",
+      "大促会场的多栏楼层在移动端塌成单列纵向堆叠，楼层间距从 32px 收到 16px。"
+    ],
+    "type_note": "移动端正文保持 14px/22px，不缩小到 13px 以下。辅助文字 12px/16px 是下限。价格整数部分移动端可从 20px 降到 18px（`fs-18` 档位），但字重必须保持 700。"
+  },
+  "prompt": {
+    "quick_colors": [
+      {"var": "--primary", "value": "#FF5000", "role": "主题色 / 主 CTA / 价格"},
+      {"var": "--primary-tint", "value": "#FFF1EB", "role": "主题浅底 / 选中背景"},
+      {"var": "--primary-border", "value": "#FFD5C2", "role": "主题描边"},
+      {"var": "--primary-alpha", "value": "#FF500015", "role": "极淡主题底纹（约 8% alpha）"},
+      {"var": "--gold", "value": "#B88449", "role": "会员 / 品质场景"},
+      {"var": "--text-1", "value": "#1F1F1F", "role": "标题与正文（alpha: rgba(0,0,0,.88)）"},
+      {"var": "--text-2", "value": "#7A7A7A", "role": "副标题（alpha: rgba(0,0,0,.52)）"},
+      {"var": "--text-3", "value": "#999999", "role": "元数据（alpha: rgba(0,0,0,.40)）"},
+      {"var": "--text-disabled", "value": "#CCCCCC", "role": "禁用 / 占位符"},
+      {"var": "--bg-disabled", "value": "rgba(108,20,20,.2)", "role": "暖调禁用底"},
+      {"var": "--border", "value": "#D6D6D6", "role": "描边（alpha: rgba(0,0,0,.16)）"},
+      {"var": "--divider", "value": "#EBEBEB", "role": "分割线（alpha: rgba(0,0,0,.08)）"},
+      {"var": "--bg-1", "value": "#F5F5F5", "role": "页面底色"},
+      {"var": "--bg-2", "value": "#F7F7F7", "role": "区块底色"},
+      {"var": "--bg-3", "value": "#FAFAFA", "role": "最浅 hover 底"},
+      {"var": "--surface", "value": "#FFFFFF", "role": "卡片 / 弹窗"},
+      {"var": "--danger", "value": "#FF4D4F", "role": "错误 / 必填 / 删除"},
+      {"var": "--success", "value": "#33C900", "role": "成功（推断，需人工复核）"},
+      {"var": "--tmall-red", "value": "#FF0036", "role": "天猫入口专用，非淘宝主色"}
+    ],
+    "quick_type": [
+      "字体：`PingFang SC, Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif`",
+      "数字/价格：`Inter V, Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif`",
+      "展示标题：`AlibabaSans102v1TaoBao-Bold, sans-serif`（私有字体，必须带 fallback）",
+      "主正文：14px / 400 / 22px（全站最常用配对）",
+      "强调正文 / 按钮：14px / 500 / 22px",
+      "区块标题：16px / 500 / 24px",
+      "页面标题：20px / 600 / 32px",
+      "辅助 / 销量：12px / 400 / 16px（宽松版 18px）",
+      "价格整数：20px / 700；价格小数与符号：12px / 700",
+      "字重四档：400 / 500 / 600 / 700（700 仅大促与价格）"
+    ],
+    "oneliners": [
+      {"name": "主按钮", "css": "background:#FF5000; color:#FFFFFF; border:0; border-radius:1000px; height:36px; padding:0 20px; font-size:14px; font-weight:500;"},
+      {"name": "主题描边按钮", "css": "background:#FFFFFF; color:#FF5000; border:1px solid #FFD5C2; border-radius:1000px;"},
+      {"name": "主题浅底按钮", "css": "background:#FFF1EB; color:#FF5000; border:0; border-radius:1000px;"},
+      {"name": "禁用按钮", "css": "background:rgba(108,20,20,.2); color:#CCCCCC; cursor:not-allowed;"},
+      {"name": "价格（整数 + 小数）", "css": "color:#FF5000; font-weight:700; font-family:'Inter V','PingFang SC',sans-serif;  /* 整数 20px/28px，小数 12px/28px */"},
+      {"name": "划线原价", "css": "font-size:12px; font-weight:400; color:#999999; text-decoration:line-through;"},
+      {"name": "商品卡片", "css": "background:#FFFFFF; border-radius:8px; border:0; box-shadow:none;  /* 页面底 #F5F5F5 提供分隔 */"},
+      {"name": "促销标签（实底）", "css": "background:#FF5000; color:#FFFFFF; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"},
+      {"name": "促销标签（浅底）", "css": "background:#FFF1EB; color:#FF5000; border-radius:4px; padding:2px 6px; font-size:12px;"},
+      {"name": "数字角标", "css": "min-width:16px; height:16px; border-radius:1000px; background:#FF5000; color:#FFFFFF; font-size:10px; font-weight:700;"},
+      {"name": "搜索框", "css": "background:#FFFFFF; border:1px solid #D6D6D6; border-radius:8px; height:40px;  /* 内部按钮 #FF5000 胶囊 1000px */"},
+      {"name": "浮层", "css": "background:#FFFFFF; border-radius:8px; box-shadow:0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04);"},
+      {"name": "大弹窗", "css": "background:#FFFFFF; border-radius:12px; box-shadow:0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2);"},
+      {"name": "底部抽屉", "css": "background:#FFFFFF; border-radius:18px 18px 0 0; box-shadow:none;"},
+      {"name": "页面画布", "css": "background:#F5F5F5; color:#1F1F1F; font-family:'PingFang SC',sans-serif; font-size:14px; line-height:22px;"}
+    ],
+    "prompts": [
+      "做一个淘宝风格的双列商品流页面：页面底色 `#F5F5F5`，卡片 `#FFFFFF`、圆角 8px、无阴影无边框，列间距 8px、外边距 12px；卡片图片顶到上边缘只裁上方两角，卡片内 padding 12px；标题 `14px/400/22px` `#1F1F1F` 最多两行；促销标签浅底 `#FFF1EB` 文字 `#FF5000` 圆角 4px `padding:2px 6px` `12px/500`；价格整数 `20px/700` `#FF5000`、小数 `12px/700` 同色、划线原价 `12px/400` `#999999` `line-through`；销量 `12px/16px` `#999999`。全页只有 `#FF5000` 一个饱和色。",
+      "做一个淘宝风格的商品详情页顶部：搜索栏白底 `#FFFFFF`、`1px solid #D6D6D6` 描边、圆角 8px、高 40px，右侧胶囊搜索按钮 `background:#FF5000; border-radius:1000px; height:32px; padding:0 20px; font-size:14px; font-weight:500`（圆角写 1000px 而不是 9999px，按官方原文）；下方轮播图占满宽度；再下方价格区底色 `#FFF1EB`，价格整数 `20px/700` `#FF5000`、划线价 `12px` `#999999`、右侧倒计时标签实底 `#FF5000` 白字圆角 4px；商品标题 `16px/500/24px` `#1F1F1F`；卖点行 `12px/16px` `#7A7A7A`；在带底色的容器里文字改用 alpha 版 `rgba(0,0,0,.88)` / `.52` / `.40`，不要用实色灰。",
+      "做一个淘宝风格的大促会场楼层：楼层标题 `20px/600/32px` `#1F1F1F` 左侧配实底促销标签（`#FF5000` 白字 圆角 4px）；楼层内四列商品网格，列间距 8px，卡片 `#FFFFFF` 圆角 8px；每张卡片底部一条主题描边按钮 `background:#FFFFFF; color:#FF5000; border:1px solid #FFD5C2; border-radius:1000px; height:32px; font-size:14px`；楼层整体底色 `#F5F5F5`，楼层间距 32px。促销标签一屏内实底最多 2 个，其余用浅底或描边。",
+      "做一个淘宝风格的领券弹窗：蒙层 `rgba(0,0,0,.52)`，弹窗 `#FFFFFF` 圆角 12px，阴影 `0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2)`（双层投影，不要单层淡影——暖色页面会吞掉它）；标题 `18px/600/28px` `#1F1F1F`；券面左侧金额 `20px/700` `#FF5000` 配 `12px/700` 货币符号，右侧券说明 `14px/400/22px` `#7A7A7A`；券面底色 `#FFF1EB`、描边 `1px solid #FFD5C2`、圆角 8px；底部主按钮 `background:#FF5000; border-radius:1000px; height:40px; font-size:16px; font-weight:500`；关闭按钮 `12px` `#999999`；禁用态按钮背景用 `rgba(108,20,20,.2)` 而不是纯灰 `rgba(0,0,0,.04)`——官方禁用色带暖调，在橙红促销底上不会显脏。",
+      "做一个淘宝风格的会员（88VIP）频道页，与促销频道形成对比：页面底色改用暖调 `#FAF8F5`，主强调色从 `#FF5000` 换成金色 `#B88449`（`--tbpc-gold-theme-color`），会员标签描边 `1px solid #B88449` 文字 `#B88449` 圆角 4px；卡片 `#FFFFFF` 圆角 12px（比促销页的 8px 更圆），卡片间距 16px（比促销页的 8px 更松）；标题 `20px/600/32px` `#1F1F1F`，权益说明 `14px/400/22px` `#7A7A7A`；**整页不出现 `#FF5000`**——金色与橙红严格隔离。"
+    ]
+  },
+  "verify": [
+    "**按钮 hover / pressed 色值**：`#FF6100`（`543.css` 出现 1 次）与 `#E64500`（出现 2 次）存在于官方 CSS，但**未在按钮选择器上直接确认**其语义为 hover / pressed。本文按「主题浅阶 = hover、主题深阶 = pressed」推断，**需人工复核**。来源：https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css",
+    "**状态色语义**：`#FF4D4F` / `#FF2626` / `#33C900` / `#4CAF50` / `#F44336` 出现在官方 `543.css` 与 `taobao.com` HTML 中，但**不属于 `--tbpc-*` 主题命名空间**，语义归属（哪个是 success、哪个是 danger、哪些是遗留色）为推断，**需人工复核**。来源：https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css",
+    "**字重与行高的配对**：官方 CSS 中 `font-size` / `font-weight` / `line-height` 是独立声明的，**未发现成对的字阶 token 表**。本文的「14px 配 22px」「16px 配 24px」是按出现频次（14px×65 / 22px×47；16px×26 / 24px×18）归纳的配对，**需人工复核**。",
+    "**8px / 10px 档位的字重与行高**：官方 CSS 中未找到配对声明，本文写 `需人工复核`。",
+    "**圆角档位的语义**：8px（45 次）/ 12px（30 次）/ 4px（20 次）/ 1000px（5 次）是官方 `543.css` 中的实际声明频次，但**「哪个档位用于卡片、哪个用于标签」是本文的归纳**，**需人工复核**。",
+    "**间距刻度**：淘宝官方未公开间距 token。`layout.spacing` 的 4/8/12/16/20/24/32/48px 全部为推荐值（按官方 CSS 中 padding 与 radius 的量级分布归纳），`source` 留空，**需人工复核**。",
+    "**栅格列数与容器宽度**：1190px 容器、24 列栅格、四列商品网格均为行业通用基准与推荐值，**官方未公开，需人工复核**。",
+    "**响应式断点**：抓取 `https://www.taobao.com` 及其 CSS 后**未发现任何断点 token**。750px / 1190px 为推荐值，**需人工复核**。",
+    "**蒙层色**：`rgba(0,0,0,.52)` 是复用 `--tbpc-secondary-alpha-color` 的推断，官方未声明蒙层 token，**需人工复核**。",
+    "**输入框 focus / hover / disabled 态**：官方未公开。本文 `#FF5000` focus 边框、`rgba(0,0,0,.16)` hover 边框、`#F5F5F5` disabled 底均为推荐值，**需人工复核**。",
+    "**按钮高度 / 搜索框高度 / 底部 tab 高度**：36px / 40px / 50px 均为推荐值，官方未公开组件尺寸 token，**需人工复核**。",
+    "**卡片 hover 阴影**：本文用 `0 12px 36px 0 rgba(31,31,51,.12)`（官方 `543.css` 中的实际阴影值）作为卡片 hover，但**该阴影在官方 CSS 中的原始使用场景未确认为卡片 hover**，**需人工复核**。",
+    "**底部抽屉 drag handle**：`4px × 36px` / `#D6D6D6` 为推荐值，官方未公开，**需人工复核**。",
+    "**深色模式**：`palette.dark.pairs` 的深色列与 `preview.dark` 的 17 个键**全部为推导值，非官方，需人工复核**。淘宝官方 `--tbpc-*` 主题未声明 dark token，抓取的 CSS 中不存在 dark 媒体查询。",
+    "**preview 色板为推导值，非官方，需人工复核**：`preview.light` / `preview.dark` 的 17 个键中，`primary` (`#FF5000`)、`text` (`#1F1F1F`)、`text2` (`#7A7A7A`)、`text3` (`#999999`)、`line` (`#EBEBEB`)、`bg` (`#F5F5F5`)、`surface` (`#FFFFFF`) 取自官方 token；`primary_hover` / `primary_active` / `on_primary` / `primary_tint` / `fill` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及全部 dark 键为推导值，**需人工复核**。",
+    "**此前研究前提已被推翻**：`_research/tokens-a.json` 中「淘宝主色无官方来源、`#FF5000` 为第三方来源不可采信」的结论**不成立**。`https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css` 是淘宝官网 `https://www.taobao.com` 直接引用的官方 CSS，其中显式声明 `--tbpc-primary-theme-color:#ff5000!important`、`--tbpc-price-color:#ff5000`。建议同步修正 `_research/tokens-a.json`。",
+    "**淘宝开放平台《设计规范》页面**：`https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1` 实抓后仅发现 `#5EB5FE`（出现 2 次），正文确实无可提取色盘 hex。本次改用官网线上 CSS 作为官方来源，该文档页仅作背景参考。"
+  ],
+  "sources": [
+    "https://www.taobao.com/",
+    "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css",
+    "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css",
+    "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/fdabd03d.css",
+    "https://g.alicdn.com/tbpc/font/1.0.0/index.umd.es5.production.css",
+    "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+  ],
+  "preview": {
+    "color_source": "淘宝官网 taobao.com 线上生产 CSS（@ali/pegasus-project-tbhome-2024@1.11.41 main.css 的 --tbpc-* 主题 token + 543.css 实际声明）。hover/active/fill/dark 等派生键为推导值，需人工复核。",
+    "metrics": {
+      "stack": "PingFang SC, Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif",
+      "h1": "20px",
+      "r_card": "8px",
+      "r_btn": "1000px",
+      "r_inp": "8px",
+      "btn_h": "36px",
+      "btn_pad": "0 20px",
+      "btn_fs": "14px",
+      "btn_fw": "500",
+      "gap": "8px",
+      "card_pad": "12px",
+      "card_extra": "border:0;",
+      "inp_h": "40px",
+      "inp_fs": "14px",
+      "inp_pad": "12px",
+      "nav_h": "44px",
+      "tab_h": "50px",
+      "tab_fs": "10px"
+    },
+    "light": {
+      "bg": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "text": "#1F1F1F",
+      "text2": "#7A7A7A",
+      "text3": "#999999",
+      "line": "#EBEBEB",
+      "fill": "#F5F5F5",
+      "fill_hover": "#EBEBEB",
+      "fill_active": "#D6D6D6",
+      "primary": "#FF5000",
+      "primary_hover": "#FF6100",
+      "primary_active": "#E64500",
+      "on_primary": "#FFFFFF",
+      "primary_tint": "#FFF1EB",
+      "input_bg": "#FFFFFF",
+      "elev1": "0 12px 36px 0 rgba(31,31,51,.12)",
+      "elev2": "0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2)"
+    },
+    "dark": {
+      "bg": "#141414",
+      "surface": "#1F1F1F",
+      "text": "rgba(255,255,255,.88)",
+      "text2": "rgba(255,255,255,.52)",
+      "text3": "rgba(255,255,255,.40)",
+      "line": "rgba(255,255,255,.08)",
+      "fill": "rgba(255,255,255,.08)",
+      "fill_hover": "rgba(255,255,255,.12)",
+      "fill_active": "rgba(255,255,255,.16)",
+      "primary": "#FF5000",
+      "primary_hover": "#FF6100",
+      "primary_active": "#E64500",
+      "on_primary": "#FFFFFF",
+      "primary_tint": "rgba(255,80,0,.16)",
+      "input_bg": "#2A2A2A",
+      "elev1": "none",
+      "elev2": "none"
+    }
+  },
+  "preview_samples": {
+    "cards": [
+      {"title": "限时秒杀 · 限量 500 件", "text": "价格用 700 字重主题色，是全页最重的文字。", "foot": "促销"},
+      {"title": "满 300 减 50 · 跨店可用", "text": "促销区允许零留白，标签与价格紧贴。", "foot": "大促"},
+      {"title": "88VIP 专享 · 品质好物", "text": "金色 #B88449 只属于会员场景，与橙红隔离。", "foot": "会员"}
+    ],
+    "tabs": ["首页", "逛逛", "消息", "购物车", "我的"],
+    "tags": ["推荐", "限时秒杀", "满减", "官方补贴"],
+    "nav_title": "淘宝",
+    "primary_label": "立即购买",
+    "secondary_label": "加入购物车",
+    "ghost_label": "领券",
+    "placeholder": "搜索商品、品牌、店铺"
+  }
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美团 · 深色预览</title>
+<style>
+:root{
+--bg:#111925;--surface:#1A2028;--text:#F7F8F9;--text2:#B8BEC6;--text3:#6E7681;
+--line:#2A323C;--fill:#2A323C;--fill-hover:#343B45;--fill-active:#3E4752;
+--primary:#FFD100;--primary-hover:#FFE366;--primary-active:#D99100;
+--on-primary:#111925;--primary-tint:rgba(255,209,0,.14);--input-bg:#1A2028;
+--elev-1:none;--elev-2:none}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han Sans CN, Helvetica Neue, Helvetica, Arial, sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:20px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:44px;padding:0 20px;border-radius:6px;border:0;
+  font-size:16px;font-weight:500;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.card{background:var(--surface);border-radius:8px;border:1px solid var(--line);}
+.card .ph{height:120px;background:var(--fill);border-radius:8px 8px 0 0}
+.card .bd{padding:12px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 12px 12px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:40px;border-radius:6px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 12px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:44px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:8px 8px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:50px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 8px 8px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:10px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>美团 设计系统预览</h1>
+  <div class="sub">明黄 #FFD100 配黑字 #111925：街头效率感，一次点击解决一顿饭</div>
+  <div class="sub">当前：<strong>深色</strong> · 切换到 <a href="preview.html" style="color:var(--primary)">浅色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#FFD100"></div><div class="meta"><div class="nm">Primary Yellow</div><div class="hx">#FFD100</div><div class="rl">官方主色 / 主 CTA 背景 / 品牌</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFC300"></div><div class="meta"><div class="nm">Text Yellow</div><div class="hx">#FFC300</div><div class="rl">黄色文字专用（勿做背景）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFE366"></div><div class="meta"><div class="nm">Yellow Hover</div><div class="hx">#FFE366</div><div class="rl">官方 hover 态</div></div></div>
+<div class="sw"><div class="chip" style="background:#D99100"></div><div class="meta"><div class="nm">Yellow Pressed</div><div class="hx">#D99100</div><div class="rl">官方 active 态</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFBE6"></div><div class="meta"><div class="nm">Yellow Tint</div><div class="hx">#FFFBE6</div><div class="rl">黄极浅底 / 提示区</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,209,0,.15)"></div><div class="meta"><div class="nm">Yellow Ring</div><div class="hx">rgba(255,209,0,.15)</div><div class="rl">黄色 focus ring（美团独有）</div></div></div>
+<div class="sw"><div class="chip" style="background:#111925"></div><div class="meta"><div class="nm">Ink</div><div class="hx">#111925</div><div class="rl">主文字 / 深色底（冷蓝近黑）</div></div></div>
+<div class="sw"><div class="chip" style="background:#343B45"></div><div class="meta"><div class="nm">Ink 2</div><div class="hx">#343B45</div><div class="rl">次级文字</div></div></div>
+<div class="sw"><div class="chip" style="background:#95989E"></div><div class="meta"><div class="nm">Ink Weak</div><div class="hx">#95989E</div><div class="rl">弱化文字 / 月售 / 距离</div></div></div>
+<div class="sw"><div class="chip" style="background:#166FF7"></div><div class="meta"><div class="nm">Info Blue</div><div class="hx">#166FF7</div><div class="rl">链接 / 蓝色 focus ring</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF8F1F"></div><div class="meta"><div class="nm">Warning</div><div class="hx">#FF8F1F</div><div class="rl">警告（antd-mobile token）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF3141"></div><div class="meta"><div class="nm">Danger</div><div class="hx">#FF3141</div><div class="rl">错误 / 危险（antd-mobile token）</div></div></div>
+<div class="sw"><div class="chip" style="background:#00B578"></div><div class="meta"><div class="nm">Success</div><div class="hx">#00B578</div><div class="rl">成功（antd-mobile token）</div></div></div>
+<div class="sw"><div class="chip" style="background:#26C445"></div><div class="meta"><div class="nm">Green</div><div class="hx">#26C445</div><div class="rl">绿（HTML SVG，角色未确认）</div></div></div>
+<div class="sw"><div class="chip" style="background:#E7E8E9"></div><div class="meta"><div class="nm">Line</div><div class="hx">#E7E8E9</div><div class="rl">描边 / 分割线主力</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">White</div><div class="hx">#FFFFFF</div><div class="rl">页面 / 卡片表面</div></div></div>
+<div class="sw"><div class="chip" style="background:#F7F8F9"></div><div class="meta"><div class="nm">Bg 1</div><div class="hx">#F7F8F9</div><div class="rl">页面底色</div></div></div>
+<div class="sw"><div class="chip" style="background:#F5F5F5"></div><div class="meta"><div class="nm">Bg 2</div><div class="hx">#F5F5F5</div><div class="rl">填充块底</div></div></div>
+<div class="sw"><div class="chip" style="background:#FAFAFA"></div><div class="meta"><div class="nm">Bg 3</div><div class="hx">#FAFAFA</div><div class="rl">最浅底</div></div></div>
+<div class="sw"><div class="chip" style="background:#111925"></div><div class="meta"><div class="nm">Dark Canvas</div><div class="hx">#111925</div><div class="rl">推导深色画布（需人工复核）</div></div></div>
+    </div>
+    <div class="note">色值来自：美团官网 meituan.com 线上生产 CSS（s3plus.meituan.net 的 _next/static/css/668dfb85b065198e.css 与 55bc25df599c39da.css）+ 页面内联 SVG fill。disabled/fill/dark 等派生键为推导值，需人工复核。</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">fs-10</div><div class="sp">10px / 需人工复核 / 需人工复核</div><div class="sm" style="font-size:10px;font-weight:需人工复核;line-height:需人工复核">设计系统 Design System 角标 / 最小标签（CSS 中 `font-size:10px` 出现 2 次）</div></div>
+<div class="ty"><div class="tk">fs-12</div><div class="sp">12px / 400 / 18px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:18px">设计系统 Design System 辅助说明、月售、距离（CSS 中 `12px` 出现 3 次、`.75rem` 出现 8 次；`line-height:18px` 出现 3 次）</div></div>
+<div class="ty"><div class="tk">fs-13</div><div class="sp">13px / 400 / 需人工复核</div><div class="sm" style="font-size:13px;font-weight:400;line-height:需人工复核">设计系统 Design System 次级正文（CSS 中 `13px` 出现 3 次、`13px!important` 出现 4 次、`.875rem` 出现 13 次——**`.875rem` 是最高频字号**）</div></div>
+<div class="ty"><div class="tk">fs-14</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System **主正文**。商家名、商品名、列表项（CSS 中 `14px` 出现 7 次；`line-height:22px` 出现 2 次）</div></div>
+<div class="ty"><div class="tk">fs-16</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System 区块标题、商家名强调（CSS 中 `16px` 出现 7 次、`1rem` 出现 11 次；`line-height:24px` 出现 5 次）</div></div>
+<div class="ty"><div class="tk">fs-18</div><div class="sp">18px / 500 / 28px</div><div class="sm" style="font-size:18px;font-weight:500;line-height:28px">设计系统 Design System 小标题、价格整数（CSS 中 `18px` 出现 6 次、`1.125rem` 出现 4 次；`line-height:28px` 出现 4 次）</div></div>
+<div class="ty"><div class="tk">fs-20</div><div class="sp">20px / 600 / 需人工复核</div><div class="sm" style="font-size:20px;font-weight:600;line-height:需人工复核">设计系统 Design System 页面标题（CSS 中 `20px` 出现 2 次、`1.25rem` 出现 4 次）</div></div>
+<div class="ty"><div class="tk">fs-24</div><div class="sp">24px / 600 / 需人工复核</div><div class="sm" style="font-size:24px;font-weight:600;line-height:需人工复核">设计系统 Design System 大标题（CSS 中 `24px` 出现 2 次、`1.5rem` 出现 5 次）</div></div>
+<div class="ty"><div class="tk">fs-28</div><div class="sp">28px / 700 / 需人工复核</div><div class="sm" style="font-size:28px;font-weight:700;line-height:需人工复核">设计系统 Design System 区块大标题（CSS 中 `28px` 出现 2 次）</div></div>
+<div class="ty"><div class="tk">fs-32</div><div class="sp">32px / 700 / 需人工复核</div><div class="sm" style="font-size:32px;font-weight:700;line-height:需人工复核">设计系统 Design System 页面主标题（CSS 中 `32px` 出现 2 次、`2rem` 出现 2 次）</div></div>
+<div class="ty"><div class="tk">fs-36</div><div class="sp">36px / 700 / 需人工复核</div><div class="sm" style="font-size:36px;font-weight:700;line-height:需人工复核">设计系统 Design System Hero 标题（CSS 中 `36px` 出现 2 次、`2.25rem` 出现 2 次）</div></div>
+<div class="ty"><div class="tk">fs-52</div><div class="sp">52px / 700 / 56px</div><div class="sm" style="font-size:52px;font-weight:700;line-height:56px">设计系统 Design System 官网 Hero 大字（CSS 中 `52px` 出现 2 次；`line-height:56px` 出现 2 次）。**官网专用，App 内不使用**</div></div>
+<div class="ty"><div class="tk">fs-64</div><div class="sp">64px / 700 / 72px</div><div class="sm" style="font-size:64px;font-weight:700;line-height:72px">设计系统 Design System 官网 Hero 最大字（CSS 中 `4rem` 出现 2 次；`line-height:72px` 出现 2 次）。**官网专用**</div></div>
+<div class="ty"><div class="tk">lh-115</div><div class="sp">— / — / 1.15rem</div><div class="sm" style="font-size:—;font-weight:—;line-height:1.15rem">设计系统 Design System 小字行高（CSS 中出现 2 次，配 `.875rem` / `.75rem`）</div></div>
+<div class="ty"><div class="tk">lh-1375</div><div class="sp">— / — / 1.375rem</div><div class="sm" style="font-size:—;font-weight:—;line-height:1.375rem">设计系统 Design System 正文行高（CSS 中出现 4 次）</div></div>
+<div class="ty"><div class="tk">lh-150</div><div class="sp">— / — / 1.5rem</div><div class="sm" style="font-size:—;font-weight:—;line-height:1.5rem">设计系统 Design System 大正文行高（CSS 中出现 3 次）</div></div>
+<div class="ty"><div class="tk">weight-500</div><div class="sp">— / 500 / —</div><div class="sm" style="font-size:—;font-weight:500;line-height:—">设计系统 Design System **主力字重**。`font-weight:500` 出现 9 次</div></div>
+<div class="ty"><div class="tk">weight-400</div><div class="sp">— / 400 / —</div><div class="sm" style="font-size:—;font-weight:400;line-height:—">设计系统 Design System 常规字重（出现 6 次）</div></div>
+<div class="ty"><div class="tk">weight-600</div><div class="sp">— / 600 / —</div><div class="sm" style="font-size:—;font-weight:600;line-height:—">设计系统 Design System 半粗字重（出现 3 次）</div></div>
+<div class="ty"><div class="tk">weight-700</div><div class="sp">— / 700 / —</div><div class="sm" style="font-size:—;font-weight:700;line-height:—">设计系统 Design System 粗字重（出现 2 次），主要用于官网 Hero</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">去结算</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">加入购物车</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">分享</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">老王牛肉面 · 4.8 分</div><div class="tx">黄底黑字是全站对比度最高的组合。</div></div><div class="ft"><div class="av"></div><span>30 分钟送达</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">月售 9999+ · 配送费 ¥3</div><div class="tx">六项决策信息必须在 104px 内全部可见。</div></div><div class="ft"><div class="av"></div><span>1.2km</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">准时达 · 品质商家</div><div class="tx">深墨标签 #111925 用于信任类信息。</div></div><div class="ft"><div class="av"></div><span>保障</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索商家、商品">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">外卖</span>
+<span class="tag">到店</span>
+<span class="tag">酒店</span>
+<span class="tag">买菜</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:8px">
+      <div class="nav"><span class="l">‹</span><span class="t">美团</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>首页</div>
+<div class="tab"><div class="ic"></div>附近</div>
+<div class="tab"><div class="ic"></div>订单</div>
+<div class="tab"><div class="ic"></div>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为深色版：仅替换表面色与文本色，结构、间距、组件与浅色版完全一致。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 美团 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

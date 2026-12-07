@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞书 · 深色预览</title>
+<style>
+:root{
+--bg:#1A1A1A;--surface:#1A1A1A;--text:#E8E9EB;--text2:#A0A4AA;--text3:#73787E;
+--line:rgba(255,255,255,0.12);--fill:rgba(255,255,255,0.04);--fill-hover:rgba(255,255,255,0.08);--fill-active:rgba(255,255,255,0.12);
+--primary:#4C83FF;--primary-hover:#6E9BFF;--primary-active:#3370FF;
+--on-primary:#FFFFFF;--primary-tint:rgba(76,131,255,0.16);--input-bg:#1A1A1A;
+--elev-1:0 1px 2px -2px rgba(0,0,0,0.32);--elev-2:0 3px 6px -6px rgba(0,0,0,0.40)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:24px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:28px;padding:0 12px;border-radius:6px;border:0;
+  font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:8px;border:1px solid var(--line);}
+.card .ph{height:120px;background:var(--fill);border-radius:8px 8px 0 0}
+.card .bd{padding:12px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 12px 12px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:32px;border-radius:6px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 12px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:48px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:8px 8px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:48px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 8px 8px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:12px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>飞书 设计系统预览</h1>
+  <div class="sub">蓝白秩序里为文档与协作留白的效率界面</div>
+  <div class="sub">当前：<strong>深色</strong> · 切换到 <a href="preview.html" style="color:var(--primary)">浅色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#1456F0"></div><div class="meta"><div class="nm">brand-blue</div><div class="hx">#1456F0</div><div class="rl">主品牌色：链接/按钮/菜单选中文字（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1C4CBA"></div><div class="meta"><div class="nm">link-blue</div><div class="hx">#1C4CBA</div><div class="rl">消息卡片超链接色（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#3370FF"></div><div class="meta"><div class="nm">blue-600</div><div class="hx">#3370FF</div><div class="rl">blue 家族 -600（第三方，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1F2329"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#1F2329</div><div class="rl">N900 一级标题与正文（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#2B2F36"></div><div class="meta"><div class="nm">icon-primary</div><div class="hx">#2B2F36</div><div class="rl">N800 一级图标（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#646A73"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#646A73</div><div class="rl">N600 二级标题与二级正文（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#8F959E"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#8F959E</div><div class="rl">N500 提示文字与三级图标（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#BBBFC4"></div><div class="meta"><div class="nm">disabled</div><div class="hx">#BBBFC4</div><div class="rl">N400 禁用态与控件描边（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">bg-white</div><div class="hx">#FFFFFF</div><div class="rl">N00 页面与卡片背景（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(31,35,41,0.15)"></div><div class="meta"><div class="nm">divider</div><div class="hx">rgba(31,35,41,0.15)</div><div class="rl">N900 15% 分割线（官方规则）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(31,35,41,0.08)"></div><div class="meta"><div class="nm">hover-fill</div><div class="hx">rgba(31,35,41,0.08)</div><div class="rl">N900 8% hover 背景（官方规则）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(31,35,41,0.12)"></div><div class="meta"><div class="nm">press-fill</div><div class="hx">rgba(31,35,41,0.12)</div><div class="rl">N900 12% press 背景（官方规则）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(20,86,240,0.08)"></div><div class="meta"><div class="nm">selected-fill</div><div class="hx">rgba(20,86,240,0.08)</div><div class="rl">品牌蓝 8% 选中背景（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1F2327"></div><div class="meta"><div class="nm">shadow-base</div><div class="hx">#1F2327</div><div class="rl">投影色值（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#34C724"></div><div class="meta"><div class="nm">state-green</div><div class="hx">#34C724</div><div class="rl">完成/成功（语义官方，hex 需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F54A45"></div><div class="meta"><div class="nm">state-red</div><div class="hx">#F54A45</div><div class="rl">错误/异常（语义官方，hex 需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">state-orange</div><div class="hx">需人工复核</div><div class="rl">警告/警示（语义官方，未给 hex）</div></div></div>
+<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">N300 card-border</div><div class="hx">需人工复核</div><div class="rl">卡片描边（官方仅给代号）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">dark-bg</div><div class="hx">#1A1A1A</div><div class="rl">深色模式 bg-white（官方枚举）</div></div></div>
+<div class="sw"><div class="chip" style="background:#E8E9EB"></div><div class="meta"><div class="nm">dark-text</div><div class="hx">#E8E9EB</div><div class="rl">深色正文（推导值，需人工复核）</div></div></div>
+    </div>
+    <div class="note">色值来自：飞书官方设计语言页（style / font / 消息卡片规范）经 open.larkenterprise.com 同源镜像域实际抓取到正文：品牌色 #1456F0、灰阶 #1F2329/#646A73/#8F959E/#BBBFC4/#2B2F36、圆角 4/6/8/10px、投影 S1~S5（色值 #1F2327）、字重 400/500/600、消息卡片 16/14/12px 与 #1C4CBA、间距 12/16px、分割线 N900 15% / hover 8% / press 12% 均为官方一手数据。N300 描边 #DEE0E3、状态色 hex、列表行高、输入框高度为推荐值；深色版为推导值（仅 bg-white 深色 #1A1A1A 为官方枚举）。</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">card-title</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System 消息卡片标题：官方明文「标题文本为 16px Medium」</div></div>
+<div class="ty"><div class="tk">card-body</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 消息卡片普通文本：官方明文「普通文本字号均为 14px」；也用于列表与常规正文</div></div>
+<div class="ty"><div class="tk">card-note</div><div class="sp">12px / 400 / 18px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:18px">设计系统 Design System 消息卡片文本列表 / 备注：官方明文「字号 12px，颜色 #646A73」</div></div>
+<div class="ty"><div class="tk">heading-0</div><div class="sp">30px / 600 / 38px</div><div class="sm" style="font-size:30px;font-weight:600;line-height:38px">设计系统 Design System 卡片文本尺寸枚举 heading-0 特大标题（官方 plain-text 组件枚举）</div></div>
+<div class="ty"><div class="tk">heading-1</div><div class="sp">24px / 600 / 32px</div><div class="sm" style="font-size:24px;font-weight:600;line-height:32px">设计系统 Design System 一级标题（官方 plain-text 组件枚举 heading-1）</div></div>
+<div class="ty"><div class="tk">heading-2</div><div class="sp">20px / 500 / 28px</div><div class="sm" style="font-size:20px;font-weight:500;line-height:28px">设计系统 Design System 二级标题（官方 plain-text 组件枚举 heading-2）</div></div>
+<div class="ty"><div class="tk">heading-3</div><div class="sp">18px / 500 / 26px</div><div class="sm" style="font-size:18px;font-weight:500;line-height:26px">设计系统 Design System 三级标题（官方 plain-text 组件枚举 heading-3）</div></div>
+<div class="ty"><div class="tk">heading-4</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System 四级标题（官方 plain-text 组件枚举 heading-4，与 heading 同为 16px）</div></div>
+<div class="ty"><div class="tk">x-small</div><div class="sp">10px / 400 / 14px</div><div class="sm" style="font-size:10px;font-weight:400;line-height:14px">设计系统 Design System 卡片文本尺寸枚举 x-small：仅用于标签角标等极小辅助信息（官方枚举）</div></div>
+<div class="ty"><div class="tk">doc-body</div><div class="sp">16px / 400 / 28px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:28px">设计系统 Design System 云文档正文：推荐值，官方未在设计语言页给出文档正文行高，需人工复核</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">发送</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">存为模板</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">查看详情</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">文档协作</div><div class="tx">标题 16px Medium，正文 14px #1F2329，备注 12px #646A73。</div></div><div class="ft"><div class="av"></div><span>12 分钟前</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">多维表格</div><div class="tx">卡片间距带投影 16px、不带投影 12px，投影参数取官方 S1。</div></div><div class="ft"><div class="av"></div><span>3 人协作</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">消息卡片</div><div class="tx">标题与内容间距 12px，组件之间 16px——官方硬性数值。</div></div><div class="ft"><div class="av"></div><span>已读 12</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索消息、文档或联系人">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">全部</span>
+<span class="tag">未读</span>
+<span class="tag">@我</span>
+<span class="tag">文档</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:8px">
+      <div class="nav"><span class="l">‹</span><span class="t">飞书</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>消息</div>
+<div class="tab"><div class="ic"></div>文档</div>
+<div class="tab"><div class="ic"></div>日历</div>
+<div class="tab"><div class="ic"></div>工作台</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为深色版：仅替换表面色与文本色，结构、间距、组件与浅色版完全一致。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 飞书 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

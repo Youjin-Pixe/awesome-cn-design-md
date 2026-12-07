@@ -1,0 +1,10 @@
+# 调研证据原文快照（体积大，不随发行分发；tokens-*.json 保留作审计记录）
+_research/official-html/
+
+# 构建期临时产物
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+*.log
+.venv/

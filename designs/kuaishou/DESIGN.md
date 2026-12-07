@@ -1,0 +1,561 @@
+# 快手 DESIGN.md
+
+> 橙红点燃的沉浸式全屏短视频界面
+
+> 目录：`designs/kuaishou/` · 分类：内容与社区
+
+## 1. Visual Theme & Atmosphere
+
+快手的气质由「沉浸式全屏」和「橙红强调」两条线共同定义。短视频消费场景下，视频画面必须占满整个视口——所有 UI 元素（右侧互动按钮列、底部文案区、顶部导航）都以半透明浮层形式压在视频之上，而不是把视频缩进一个卡片。因此快手的界面底色不是白色或灰色，而是视频本身；UI 层的「背景」是一层自下而上的黑色渐变遮罩，用来保证白色文字在任意画面上可读。这与微博的「灰底白卡」是两种完全相反的层级策略。
+
+品牌主色 #FF4906 来自官方素材库（simple-icons 数据条目标注 source 指向 kuaishou.com/official/material-lib，本次实际抓取该页确认其为官方素材库并提供纯图形 Logo 下载）。它是一支高饱和橙红，色相偏红、饱和度接近满值，在短视频流里的用法是「点火」：关注按钮、点赞激活态、直播入口、进度条、发布按钮。它不铺背景、不做装饰——因为视频画面已经是全屏最高饱和的信息源，UI 强调色必须小面积、高对比、位置固定。
+
+形态语言围绕「浮层 + 圆 + 竖排」三个特征。右侧互动列是竖排的圆形头像 + 圆形图标按钮（点赞、评论、收藏、转发、更多），这是短视频产品最典型的形态签名；底部文案区是左对齐的昵称 + 描述 + 话题标签；顶部是半透明的 tab 切换（关注 / 发现 / 同城）。所有浮层元素在视频暂停或被遮挡时保持位置不变，用户的手指肌肉记忆不被打断。
+
+层级机制是「视频 > 渐变遮罩 > 白色文字 > 橙红强调」四级。视频在最底层且不可被任何 UI 遮挡；渐变遮罩（底部自下而上、顶部自上而下）负责给文字造出可读底；白色文字承担全部信息；橙红 #FF4906 只在需要用户「按下去」或「当前已激活」的位置出现。深色不是快手的「模式」，而是快手的默认状态——短视频产品天然运行在暗底上，因此不存在「深色模式推导」问题，它的浅色场景只出现在个人主页、搜索页、设置页这类非沉浸式页面。
+
+**关键词：** 沉浸式全屏 / 橙红点火 / 浮层压视频 / 竖排圆形互动列 / 渐变遮罩 / 暗底默认 / 短视频
+
+**情绪：** 热烈 / 直接 / 沉浸 / 社区感 / 不克制
+
+**信息密度：** 低 UI 密度、高内容密度：全屏视频占 100% 视口，UI 浮层仅三层（顶部 tab 约 44px、右侧互动列 5~6 个 48px 圆形按钮、底部文案区约 120px）；但内容本身是高信息量——一条视频同时承载画面、昵称、描述、话题标签、音乐信息与 5~6 个互动计数。
+
+**设计哲学：**
+
+- 视频是画布不是内容：UI 永远浮在视频之上，绝不把视频装进卡片。
+- 强调色只点火不铺底：#FF4906 的面积必须小，因为视频已经是全屏最高饱和的信息源。
+- 暗底是默认状态不是模式：短视频产品天然运行在暗底上，浅色只出现在非沉浸页面。
+- 浮层位置固定不变：切换视频时互动列与文案区的位置不动，保护手指肌肉记忆。
+- 文字靠渐变遮罩可读，不靠半透明底板：遮罩是自下而上的黑色渐变。
+- 互动列是竖排圆：圆形头像 + 圆形图标按钮构成短视频产品的形态签名。
+
+**Key Characteristics:**
+
+- 品牌主色 #FF4906（simple-icons 数据条目，source 指向官方素材库）：关注按钮、点赞激活、直播入口、发布按钮、进度条。
+- 视频画面占满 100% 视口，UI 以半透明浮层叠加，不设卡片容器。
+- 底部自下而上的黑色渐变遮罩（约 rgba(0,0,0,0) → rgba(0,0,0,0.6)）保证白色文字可读。
+- 右侧互动列竖排：头像 48px 圆形 + 图标按钮 48px 圆形，间距 16px。
+- 底部文案区左对齐：昵称 16px / 600 白色、描述 14px 白色、话题标签 14px 白色半透明。
+- 顶部 tab 切换「关注 / 发现 / 同城」半透明浮层，选中态白色加粗 + 下划线。
+- 双列瀑布流（发现页）使用 2 列、间距 8px、圆角 8px（推荐值，官方未公开）。
+- 个人主页为浅色场景：白底 #FFFFFF、头像圆形 80px、关注 / 粉丝 / 获赞三段计数。
+- 官方素材库提供纯图形 Logo、Logo+文字版、竖版、slogan 组合、英文版五类素材（本次实际抓取确认）。
+- 官方未公开任何 UI token（圆角、阴影、字阶、间距、中性色、状态色），全部需人工复核。
+
+## 2. Color Palette & Roles
+
+快手的品牌主色 #FF4906 是本次四个品牌中唯一在研究数据里标记为「已核实」的：simple-icons 官方数据条目给出 hex 且 source 指向快手官方素材库。本次实际抓取了 https://www.kuaishou.com/official/material-lib （HTTP 200）：确认该页为官方素材库，提供「快手Logo照片」「Logo素材包」「官方产品图」三类素材，其中 Logo 素材包包含纯图形无文字、Logo+文字版、竖版、logo+slogan 组合、英文版五类 PNG 下载；页面正文以文字说明使用规范（可按现有比例调整大小、不可截取部分内容），**但未以文本形式给出任何 hex 色值**。因此 #FF4906 仍是「经第三方数据条目转述的官方素材取色」，可视为已核实但需人工以 Logo PNG 实际取色复核。除主色外，快手**未公开任何中性色、状态色、圆角、阴影、字阶或间距 token**——官方企业级设计系统 KwaiDesign 的 token 层按官方文章说明存在但仓库与数值未公开。
+
+### 品牌色
+
+#FF4906 为 simple-icons 数据条目给出，source 指向快手官方素材库；官方素材库页面本身只提供 PNG 下载，未以文本给出 hex。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| brand-orange | `#FF4906` | 品牌主色：关注按钮、点赞激活态、直播入口、发布按钮、进度条——全站唯一强调色 | [来源](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json) |
+| brand-orange-issue | `#FF4906` | 同值：simple-icons issue #6684 声明「color:#FF4906，from official materials too」，并引用官方免责声明 | [来源](https://github.com/simple-icons/simple-icons/issues/6684) |
+| logo-pure-graphic | `需人工复核` | 官方纯图形无文字 Logo 素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
+| logo-wordmark | `需人工复核` | 官方 Logo+文字版素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
+| logo-vertical | `需人工复核` | 官方竖版 Logo 素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
+| logo-slogan | `需人工复核` | 官方 logo+slogan 组合素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
+| logo-en | `需人工复核` | 官方英文版 Logo 素材（JPEG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
+
+### 沉浸式浮层（推导值）
+
+官方未公开任何浮层色值。以下为按短视频沉浸式惯例推导的推荐值，需人工复核。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| scrim-bottom | `rgba(0,0,0,0.60)` | 底部渐变遮罩终点：自下而上由透明过渡到此值，保证底部白色文字可读 | — |
+| scrim-top | `rgba(0,0,0,0.40)` | 顶部渐变遮罩终点：自上而下由透明过渡到此值，保证顶部 tab 文字可读 | — |
+| text-on-video | `#FFFFFF` | 视频上的全部文字：昵称、描述、话题标签、互动计数 | — |
+| text-on-video-dim | `rgba(255,255,255,0.72)` | 视频上的次要文字：话题标签、音乐信息、未激活图标 | — |
+| icon-inactive | `rgba(255,255,255,0.90)` | 右侧互动列未激活图标（白色高不透明度） | — |
+| bubble-bg | `rgba(0,0,0,0.36)` | 评论气泡与浮层小容器底色（半透明黑） | — |
+
+### 浅色场景（个人主页 / 搜索 / 设置）
+
+快手的浅色只出现在非沉浸页面。官方未公开任何值，以下为推导推荐值，需人工复核。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| bg-page | `#FFFFFF` | 个人主页与设置页背景 | — |
+| bg-subtle | `#F5F5F5` | 次级背景：搜索历史区、分组标题底 | — |
+| text-primary | `#1A1A1A` | 浅色页面正文与昵称 | — |
+| text-secondary | `#666666` | 浅色页面次要文字：简介、获赞数说明 | — |
+| text-tertiary | `#999999` | 浅色页面三级文字：时间戳、占位符 | — |
+| line | `#EDEDED` | 浅色页面分割线 | — |
+
+### 状态色与未公开 token
+
+官方完全未公开。KwaiDesign 官方文章确认存在统一 Design Token 层与主题配置平台，但仓库与数值未公开。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| state-success | `需人工复核` | 成功态：发布成功、关注成功提示（官方未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
+| state-error | `需人工复核` | 错误态：上传失败、网络异常（官方未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
+| live-badge | `需人工复核` | 直播中标识色：可能复用品牌橙红，官方未公开 | — |
+| kwai-token-layer | `需人工复核` | KwaiDesign 统一 Design Token 层（官方文章确认存在，色值未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
+| kwai-theme-platform | `需人工复核` | 主题配置平台 token（官方文章确认存在，色值未公开） | [来源](http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b) |
+| neutral | `需人工复核` | 中性色体系（官方未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
+
+### 深色模式（Dark Mode）
+
+快手不需要「深色模式推导」——短视频沉浸式场景的默认底色就是视频画面加黑色渐变遮罩，本身就是暗底。官方未公开任何深色 token。以下为沉浸式浮层与浅色页面对应的暗底值，均为推导值，非官方，需人工复核。
+
+| 语义名 | 浅色 | 深色 | 来源 |
+|---|---|---|---|
+| immersive-bg | `#FFFFFF（个人主页等浅色页面）` | `#000000（沉浸式视频页视频画布）` | — |
+| scrim-bottom | `rgba(0,0,0,0.60)` | `rgba(0,0,0,0.60)` | — |
+| text-primary | `#1A1A1A` | `#FFFFFF` | — |
+| text-secondary | `#666666` | `rgba(255,255,255,0.72)` | — |
+| text-tertiary | `#999999` | `rgba(255,255,255,0.48)` | — |
+| line | `#EDEDED` | `rgba(255,255,255,0.12)` | — |
+| brand-orange | `#FF4906` | `#FF4906` | [来源](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json) |
+
+## 3. Typography Rules
+
+### 字体族
+
+```css
+font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+```
+
+数字专用字体族：
+
+```css
+font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+```
+
+快手官方未公开任何字体栈声明。KwaiDesign 官方文章说明存在字体 token 层，但未公开具体字体族与字号数值；本次实际抓取 https://www.kuaishou.com/official/material-lib （HTTP 200）确认该页只有 Logo 素材与使用规范说明，不含任何排版信息。因此本表 stack 与字阶均为按短视频产品惯例整理的推荐值，需人工复核。数字专用栈优先 DIN Alternate，用于点赞数、评论数、播放量、时长等高频读数，保证竖排互动列上的数字等宽不跳动。
+
+### 字阶表
+
+| Token | 字号 | 字重 | 行高 | 使用场景 | 来源 |
+|---|---|---|---|---|---|
+| nickname | 16px | 600 | 22px | 视频底部文案区的作者昵称（推荐值，官方未公开） | — |
+| desc | 14px | 400 | 20px | 视频描述正文，最多两行后省略（推荐值） | — |
+| topic | 14px | 400 | 20px | 话题标签 #话题# 文字，白色半透明（推荐值） | — |
+| count | 12px | 500 | 16px | 互动列图标下方的点赞 / 评论 / 收藏 / 转发计数，使用 digits 字体栈（推荐值） | — |
+| tab | 16px | 500 | 44px | 顶部 tab 切换「关注 / 发现 / 同城」（推荐值） | — |
+| music | 13px | 400 | 18px | 底部音乐滚动信息条（推荐值） | — |
+| comment | 14px | 400 | 20px | 评论列表正文（推荐值） | — |
+| h2 | 18px | 600 | 24px | 个人主页昵称、搜索页区块标题（推荐值） | — |
+| h1 | 22px | 600 | 28px | 个人主页大标题、设置页标题（推荐值） | — |
+| display | 28px | 600 | 34px | 粉丝数 / 获赞数大号读数（推荐值，使用 digits 字体栈） | — |
+
+### 排版原则
+
+- 视频上的文字一律白色，靠渐变遮罩而非半透明底板保证可读。
+- 昵称加粗（600）与描述（400）形成一级对比，描述最多两行后省略。
+- 互动计数走 digits 字体栈，保证竖排互动列上数字等宽不跳动。
+- 顶部 tab 文字 16px / 500，选中态加粗并加白色下划线，不用颜色区分。
+- 话题标签与描述同字号，靠半透明（rgba(255,255,255,0.72)）区分层级。
+- 浅色页面（个人主页 / 设置）字号整体上浮一档：正文 14px、昵称 18px。
+
+## 4. Component Stylings
+
+### 关注按钮 Follow Button
+
+品牌主色 #FF4906 的第一用武之地：视频页与个人主页的「+ 关注」。
+
+| 状态 | 表现 |
+|---|---|
+| default（未关注） | 背景 #FF4906，文字 #FFFFFF 14px / 600；视频页为胶囊形，个人主页为圆角矩形（推荐值，官方未公开尺寸） |
+| hover | 官方未公开，需人工复核（推荐：背景提亮至 #FF6A2E） |
+| active / pressed | 官方未公开，需人工复核（推荐：背景压暗至 #E04000） |
+| following（已关注） | 官方未公开，需人工复核（推荐：透明底 + 1px rgba(255,255,255,0.6) 描边 + 白色文字，文案「已关注」） |
+| disabled | 官方未公开，需人工复核 |
+
+```css
+.follow-btn{
+  height:32px;padding:0 16px;border:0;border-radius:16px;
+  background:#FF4906;color:#FFFFFF;
+  font-size:14px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.follow-btn.is-following{
+  background:transparent;color:#FFFFFF;
+  border:1px solid rgba(255,255,255,0.6);
+}
+```
+
+- 按钮高度 32px、圆角 16px 为推荐值，官方未公开任何按钮 token，需人工复核。
+- 视频页的已关注态必须用描边而不是灰色实底——视频画面背景不可控，灰底会在某些画面上消失。
+- 品牌橙红面积必须小：一个视频页最多出现一次 #FF4906 实心按钮。
+
+### 右侧互动列 Action Column
+
+短视频产品的形态签名：竖排的圆形头像 + 圆形图标按钮，位置固定不随视频切换而改变。
+
+| 状态 | 表现 |
+|---|---|
+| default | 图标 48px 圆形容器，图标白色 rgba(255,255,255,0.90)，下方计数 12px / 500 白色（推荐值，官方未公开） |
+| liked（点赞激活） | 图标填充切换为品牌橙红 #FF4906 并播放缩放动画（推荐值，官方未公开动画参数） |
+| collected（收藏激活） | 官方未公开，需人工复核（推荐：图标填充 #FF4906） |
+| hover / pressed | 官方未公开，需人工复核（推荐：pressed 时图标容器加 rgba(0,0,0,0.36) 圆形底） |
+| avatar | 作者头像 48px 圆形，下方带 20px 圆形「+」关注角标（推荐值） |
+
+```css
+.action-col{
+  position:absolute;right:12px;bottom:120px;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.action-col .avatar{width:48px;height:48px;border-radius:24px;border:2px solid #FFFFFF}
+.action-col .ico{
+  width:48px;height:48px;border-radius:24px;
+  color:rgba(255,255,255,0.90);
+  display:flex;align-items:center;justify-content:center;
+}
+.action-col .ico.is-on{color:#FF4906}
+.action-col .cnt{font-size:12px;font-weight:500;color:#FFFFFF;line-height:16px;margin-top:2px}
+```
+
+- 互动列固定在右侧、距右边缘 12px、距底 120px，切换视频时位置不变。
+- 激活态用品牌橙红填充图标，不用蓝色或绿色——橙红是快手唯一的强调色。
+- 计数走 digits 字体栈，1.2万 / 3.6万 这类缩写要固定宽度避免抖动。
+- 头像下方 20px 圆形「+」角标是关注入口，点击后角标消失。
+
+### 底部文案区 Caption Area
+
+左对齐的昵称 + 描述 + 话题标签 + 音乐条，压在底部渐变遮罩之上。
+
+| 状态 | 表现 |
+|---|---|
+| default | 昵称 16px / 600 #FFFFFF；描述 14px / 400 #FFFFFF 最多两行；话题标签 14px rgba(255,255,255,0.72)（推荐值） |
+| expanded（展开全文） | 官方未公开，需人工复核（推荐：描述区高度由 2 行展开到全部，展开按钮「展开」12px rgba(255,255,255,0.72)） |
+| music-bar | 音乐信息 13px #FFFFFF 左侧带 16px 音符图标，文字横向滚动（推荐值） |
+| scrim | 底部渐变遮罩由 rgba(0,0,0,0) 过渡到 rgba(0,0,0,0.6)，高度约 160px（推荐值） |
+
+```css
+.caption{
+  position:absolute;left:16px;right:80px;bottom:24px;
+  color:#FFFFFF;
+}
+.caption .nick{font-size:16px;font-weight:600;line-height:22px}
+.caption .desc{
+  font-size:14px;line-height:20px;margin-top:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.caption .topic{font-size:14px;line-height:20px;color:rgba(255,255,255,0.72);margin-top:4px}
+.caption .music{font-size:13px;line-height:18px;margin-top:8px;display:flex;align-items:center;gap:6px}
+.scrim-bottom{
+  position:absolute;left:0;right:0;bottom:0;height:160px;
+  background:linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0));
+  pointer-events:none;
+}
+```
+
+- 文案区右侧留 80px 给互动列，避免文字与图标重叠。
+- 遮罩必须 pointer-events:none，否则会拦截视频的手势。
+- 描述用 -webkit-line-clamp:2 限制两行，展开态取消限制。
+
+### 顶部 Tab 切换 Top Tabs
+
+半透明浮层的 tab 栏：关注 / 发现 / 同城。选中态靠字重与下划线，不靠颜色。
+
+| 状态 | 表现 |
+|---|---|
+| default | 文字 16px / 500 rgba(255,255,255,0.72)，行高 44px（推荐值，官方未公开） |
+| selected | 文字 16px / 600 #FFFFFF，下方 2px 白色下划线，宽度 24px 居中（推荐值） |
+| scrim | 顶部渐变遮罩由 rgba(0,0,0,0.4) 过渡到 rgba(0,0,0,0)，高度约 88px（推荐值） |
+| search-entry | 右侧放大镜图标 24px，白色（推荐值） |
+
+```css
+.top-tabs{
+  position:absolute;top:0;left:0;right:0;height:44px;
+  display:flex;justify-content:center;align-items:center;gap:24px;
+}
+.top-tabs .tab{font-size:16px;font-weight:500;color:rgba(255,255,255,0.72);position:relative}
+.top-tabs .tab.on{font-weight:600;color:#FFFFFF}
+.top-tabs .tab.on::after{
+  content:"";position:absolute;left:50%;bottom:-6px;
+  width:24px;height:2px;margin-left:-12px;background:#FFFFFF;border-radius:1px;
+}
+.scrim-top{
+  position:absolute;left:0;right:0;top:0;height:88px;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0));
+  pointer-events:none;
+}
+```
+
+- 选中态用字重（500 → 600）+ 白色下划线，不用品牌橙红——避免顶部与底部强调色打架。
+- tab 间距 24px，三个 tab 居中排列。
+- 顶部遮罩同样需要 pointer-events:none。
+
+### 双列瀑布流卡片 Grid Card
+
+发现页的非沉浸态：2 列瀑布流，视频封面 + 标题 + 作者 + 播放量。
+
+| 状态 | 表现 |
+|---|---|
+| default | 封面圆角 8px，标题 14px / 400 #1A1A1A 最多两行，作者 12px #666666，播放量 12px #666666（推荐值，官方未公开） |
+| hover | 官方未公开，需人工复核 |
+| pressed | 官方未公开，需人工复核（推荐：封面加 rgba(0,0,0,0.12) 遮罩） |
+| live-badge | 封面左上角直播中角标，色值官方未公开，需人工复核 |
+
+```css
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+.grid .cell{background:#FFFFFF;border-radius:8px;overflow:hidden}
+.grid .cover{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.grid .ti{font-size:14px;line-height:20px;color:#1A1A1A;padding:8px 8px 0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid .meta{display:flex;align-items:center;gap:6px;padding:6px 8px 8px;font-size:12px;color:#666666}
+```
+
+- 2 列、间距 8px、圆角 8px 为推荐值，官方未公开。
+- 封面统一 aspect-ratio:9/16，避免瀑布流高度抖动。
+- 播放量数字走 digits 字体栈。
+
+### 评论抽屉 Comment Sheet
+
+从底部升起的半屏评论面板，保留上方视频可见。
+
+| 状态 | 表现 |
+|---|---|
+| collapsed | 官方未公开，需人工复核（推荐：仅露出输入框一条 56px） |
+| half | 高度约 60% 视口，展示评论列表；顶部带 36×4px 拖拽把手（推荐值） |
+| expanded | 高度约 90% 视口（推荐值） |
+| input | 底部输入框 40px 高，圆角 20px，底色 rgba(0,0,0,0.06)，占位符 #999999（推荐值） |
+
+```css
+.comment-sheet{
+  position:absolute;left:0;right:0;bottom:0;height:60%;
+  background:#FFFFFF;border-radius:12px 12px 0 0;
+  display:flex;flex-direction:column;
+}
+.comment-sheet .handle{width:36px;height:4px;border-radius:2px;background:#EDEDED;margin:8px auto}
+.comment-sheet .item{display:flex;gap:10px;padding:12px 16px}
+.comment-sheet .item .tx{font-size:14px;line-height:20px;color:#1A1A1A}
+.comment-sheet .item .mt{font-size:12px;color:#999999;margin-top:4px}
+.comment-sheet .inp{margin:8px 16px 16px;height:40px;border-radius:20px;background:rgba(0,0,0,0.06);padding:0 16px;font-size:14px}
+```
+
+- 评论抽屉是浅色场景，与沉浸式视频页形成明暗对比。
+- 评论项：头像 32px 圆形 + 昵称 12px #666666 + 正文 14px #1A1A1A + 时间 12px #999999。
+- 只有上边两角带 12px 圆角，下边贴屏幕底边。
+
+## 5. Layout Principles
+
+快手的沉浸式布局是「全屏画布 + 浮层栈」：视频占满 100% 视口且不滚动；UI 浮层自上而下为顶部 tab（top:0，高 44px）、右侧互动列（right:12px，bottom:120px）、底部文案区（left:16px，right:80px，bottom:24px）。三组浮层位置固定，切换视频时只换视频源，浮层不动——这是短视频产品保护手指肌肉记忆的关键。上下各有一层渐变遮罩（顶部 88px 自上而下、底部 160px 自下而上），保证白色文字在任意画面上可读。
+
+非沉浸态（发现页 / 个人主页 / 搜索 / 设置）回到常规布局：发现页是 2 列瀑布流（间距 8px，圆角 8px，封面 9:16），个人主页是白底 + 80px 圆形头像 + 关注/粉丝/获赞三段计数 + 作品网格。这两种布局的切换本身就是快手的层级语言：沉浸 = 暗底浮层，非沉浸 = 白底卡片。
+
+### 间距刻度
+
+| Token | 值 | 用途 | 来源 |
+|---|---|---|---|
+| edge | `12px` | 浮层距屏幕左右边缘的安全距离（互动列右侧、搜索图标）（推荐值，官方未公开） | — |
+| caption-left | `16px` | 底部文案区左侧内边距（推荐值） | — |
+| caption-right | `80px` | 底部文案区右侧留白，给互动列让位（推荐值） | — |
+| caption-bottom | `24px` | 底部文案区距屏幕底边（推荐值） | — |
+| action-gap | `16px` | 互动列图标之间的间距（推荐值） | — |
+| action-size | `48px` | 互动列图标与头像的直径（推荐值） | — |
+| tab-gap | `24px` | 顶部 tab 之间的间距（推荐值） | — |
+| grid-gap | `8px` | 发现页双列瀑布流列间距与外边距（推荐值） | — |
+| scrim-top | `88px` | 顶部渐变遮罩高度（推荐值） | — |
+| scrim-bottom | `160px` | 底部渐变遮罩高度（推荐值） | — |
+
+### 栅格与容器
+
+- 沉浸式视频页：视频占满 100% 视口，不设 max-width、不设内边距、不滚动。
+- 浮层栈三组固定位置：顶部 tab（top:0）、右侧互动列（right:12px, bottom:120px）、底部文案区（left:16px, right:80px, bottom:24px）。
+- 发现页双列瀑布流：grid-template-columns:1fr 1fr，gap 8px，padding 8px，封面 aspect-ratio 9/16。
+- 个人主页：头像 80px 圆形居中或左对齐，下方三段计数等宽排列，再下方作品网格（推荐值）。
+- 评论抽屉三档高度：收起 56px、半屏 60% 视口、全屏 90% 视口。
+- 所有浮层在视频切换时位置不变，只换视频源。
+- 上下渐变遮罩高度固定：顶部 88px、底部 160px，均为 pointer-events:none。
+
+### 留白哲学
+
+- 留白由视频提供：UI 浮层越少，画面越完整——这是沉浸式的核心。
+- 文案区右侧留 80px 空白给互动列，避免文字与图标重叠。
+- 上下遮罩的渐变过渡本身就是留白：透明端不留任何痕迹，只在文字所在端加黑。
+- 非沉浸页（发现 / 主页）的留白回到常规 8px 栅格，与沉浸页形成节奏对比。
+- 不使用装饰性留白：短视频产品每一帧都要有内容。
+
+## 6. Depth & Elevation
+
+快手的深度体系与微博、高德完全不同：它不用投影，而用「渐变遮罩 + 透明度」建立层级。视频画布是 Level 0（无任何修饰）；上下渐变遮罩是 Level 1（只负责给文字造可读底，不遮挡画面）；白色文字与图标是 Level 2；品牌橙红 #FF4906 的激活态是 Level 3——它是唯一带颜色的元素，因此天然成为视觉焦点。评论抽屉、分享面板这类浅色浮层是另一条轨道：用 12px 上圆角与白色底与视频画布分离。
+
+这种「不用投影」的策略是短视频产品的必然选择：视频画面本身充满高饱和与高对比，任何 box-shadow 落在视频上都会被画面噪声淹没；而渐变遮罩是唯一能在任意画面上稳定保证文字可读的方案。官方未公开任何阴影 token，本文档的阴影值均为推荐值，需人工复核。
+
+| 层级 | 处理 | 用途 | 来源 |
+|---|---|---|---|
+| Level 0 视频画布 | `全屏视频，background:#000000` | 沉浸式视频页的最底层，承载全部内容 | — |
+| Level 1 渐变遮罩 | `顶部 linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0)) 高 88px；底部 linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0)) 高 160px` | 给白色文字造可读底，不遮挡画面（推荐值，官方未公开） | — |
+| Level 2 白色文字与图标 | `color:#FFFFFF；次要文字 rgba(255,255,255,0.72)；未激活图标 rgba(255,255,255,0.90)` | 昵称、描述、话题标签、互动图标与计数（推荐值） | — |
+| Level 3 品牌橙红激活态 | `color:#FF4906 或 background:#FF4906` | 关注按钮、点赞激活、收藏激活、进度条——唯一带颜色的元素 | [来源](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json) |
+| Level 4 半透明浮层容器 | `background:rgba(0,0,0,0.36)` | 评论气泡、浮层小容器、pressed 态图标底（推荐值） | — |
+| Level 5 浅色抽屉 | `background:#FFFFFF; border-radius:12px 12px 0 0` | 评论抽屉、分享面板——与视频画布形成明暗对比（推荐值） | — |
+
+## 7. Do's and Don'ts
+
+### Do
+
+- ✅ 视频占满 100% 视口，所有 UI 以半透明浮层叠加，绝不把视频装进卡片。
+- ✅ 品牌橙红 #FF4906 只用于「按下去」与「当前已激活」：关注按钮、点赞激活、直播入口、发布按钮、进度条。
+- ✅ 视频上的文字一律白色，靠上下渐变遮罩保证可读，不用半透明底板。
+- ✅ 互动列固定在右侧（right:12px, bottom:120px），切换视频时位置不变。
+- ✅ 文案区右侧留 80px 给互动列，描述用 -webkit-line-clamp:2 限制两行。
+- ✅ 顶部 tab 选中态用字重（500→600）+ 白色下划线，不用品牌橙红。
+- ✅ 互动计数走 digits 字体栈，保证竖排数字等宽不跳动。
+- ✅ 发现页双列瀑布流：2 列、间距 8px、圆角 8px、封面 aspect-ratio 9/16。
+- ✅ 遮罩层必须加 pointer-events:none，否则会拦截视频手势。
+- ✅ 已关注态在视频页用透明底 + 白色描边，不用灰色实底（视频背景不可控）。
+- ✅ 一个视频页最多出现一次 #FF4906 实心按钮，避免橙红失去点火语义。
+- ✅ 非沉浸页（个人主页 / 设置）回到白底卡片，与沉浸页形成明暗节奏对比。
+
+### Don't
+
+- ❌ 不要把视频放进带圆角和内边距的卡片里——快手的视频是画布不是内容。
+- ❌ 不要给沉浸式浮层加 box-shadow，投影会被视频画面的噪声完全淹没。
+- ❌ 不要把品牌橙红铺成大面积背景或用于装饰性渐变；它的面积必须小。
+- ❌ 不要在视频上直接放无遮罩的白色文字，亮画面上会完全不可读。
+- ❌ 不要让互动列的位置随视频切换而变化，那会打断手指肌肉记忆。
+- ❌ 不要让文案区与互动列重叠——文案区右侧必须留 80px。
+- ❌ 不要在顶部 tab 用品牌橙红标记选中态，顶部与底部的强调色会互相打架。
+- ❌ 不要在视频页用灰色实底表示「已关注」，灰底在暗画面上会消失。
+- ❌ 不要给遮罩层加 pointer-events，遮罩必须完全不拦截手势。
+- ❌ 不要让瀑布流封面高度不固定，必须统一 aspect-ratio 9/16 避免抖动。
+- ❌ 不要在同一屏出现两个以上 #FF4906 实心按钮。
+- ❌ 不要在沉浸式页面使用浅色背景，浅色只属于个人主页、搜索与设置页。
+
+## 8. Responsive Behavior
+
+### 断点
+
+| 名称 | 宽度 | 布局 | 备注 |
+|---|---|---|---|
+| 未公开（官方） | 需人工复核 | 需人工复核 | 快手官方素材库（本次实际抓取）只提供 Logo 与产品图素材，未公开任何 UI 断点；KwaiDesign 官方文章确认存在 Token 层但仓库与数值未公开。来源 https://www.kuaishou.com/official/material-lib |
+| Mobile（主场景） | < 768px | 全屏视频 + 三组浮层（顶部 tab / 右侧互动列 / 底部文案区） | 推导值，非官方，需人工复核；短视频消费以移动端竖屏为主 |
+| Tablet | 768px ~ 1024px | 视频区居中 9:16，左右两侧留黑边；互动列仍在视频区右侧 | 推导值，非官方，需人工复核 |
+| Desktop Web | ≥ 1024px | 视频区居中固定 9:16 宽高比，右侧展开评论面板为独立列 | 推导值，非官方，需人工复核 |
+
+### 触控目标
+
+- 互动列图标与头像直径不小于 48px（推荐值，官方未公开），彼此间距 ≥16px 避免误触。
+- 关注按钮高度不小于 32px，宽度不小于 64px。
+- 评论抽屉拖拽把手区域高度不小于 32px。
+- 视频画布支持上下滑动切换、单击暂停、双击点赞，UI 浮层不得拦截这些手势。
+- 顶部 tab 的点击热区不小于 44px 高、64px 宽。
+
+### 折叠策略
+
+- Tablet / Desktop 下视频区固定 9:16 居中，互动列与文案区仍相对视频区定位而非屏幕定位。
+- Desktop 下评论抽屉从底部半屏改为右侧独立列（推导值，需人工复核）。
+- 发现页双列瀑布流在 Tablet 下扩展为 3 列，间距保持 8px（推导值）。
+- 个人主页的作品网格在窄屏下保持 3 列，在 Desktop 下扩展为 4~5 列。
+
+### 移动端字号
+
+官方未公开任何字号。推荐移动端：昵称 16px / 600、描述 14px、话题 14px、互动计数 12px / 500、顶部 tab 16px；个人主页昵称 18px、粉丝数等大号读数 28px。以上均为推荐值，非官方，需人工复核。
+
+## 9. Agent Prompt Guide
+
+### 速查色值表
+
+```css
+--primary: #FF4906;   /* 品牌主色 / 关注 / 点赞激活（已核实） */
+--primary-press: #E04000;   /* 主按钮按下态（推导值） */
+--primary-hover: #FF6A2E;   /* 主按钮 hover（推导值） */
+--on-primary: #FFFFFF;   /* 主色上的文字 */
+--immersive-bg: #000000;   /* 沉浸式视频画布（推导值） */
+--scrim-top: linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0));   /* 顶部渐变遮罩（推导值） */
+--scrim-bottom: linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0));   /* 底部渐变遮罩（推导值） */
+--text-on-video: #FFFFFF;   /* 视频上的文字（推导值） */
+--text-on-video-dim: rgba(255,255,255,0.72);   /* 视频上次要文字（推导值） */
+--bubble-bg: rgba(0,0,0,0.36);   /* 半透明浮层底（推导值） */
+--bg-page: #FFFFFF;   /* 浅色页面背景（推导值） */
+--text-1: #1A1A1A;   /* 浅色页面正文（推导值） */
+--text-2: #666666;   /* 浅色页面次要文字（推导值） */
+--text-3: #999999;   /* 浅色页面三级文字（推导值） */
+--line: #EDEDED;   /* 浅色页面分割线（推导值） */
+--elev-1: none;   /* 沉浸式浮层不加阴影 */
+```
+
+### 速查字阶
+
+- nickname / 16px / 600 / 22px —— 视频页作者昵称（推荐值）
+- desc / 14px / 400 / 20px —— 视频描述，最多两行（推荐值）
+- topic / 14px / 400 / 20px —— 话题标签，半透明白（推荐值）
+- count / 12px / 500 / 16px —— 互动计数，digits 栈（推荐值）
+- tab / 16px / 500 / 44px —— 顶部 tab（推荐值）
+- music / 13px / 400 / 18px —— 音乐信息条（推荐值）
+- comment / 14px / 400 / 20px —— 评论正文（推荐值）
+- h2 / 18px / 600 / 24px —— 个人主页昵称（推荐值）
+- display / 28px / 600 / 34px —— 粉丝数大号读数（推荐值）
+
+### 组件一行式
+
+```css
+/* 视频画布 */
+position:fixed;inset:0;width:100%;height:100%;background:#000000;object-fit:cover
+/* 顶部遮罩 */
+position:absolute;top:0;left:0;right:0;height:88px;background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0));pointer-events:none
+/* 底部遮罩 */
+position:absolute;bottom:0;left:0;right:0;height:160px;background:linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0));pointer-events:none
+/* 关注按钮 */
+height:32px;padding:0 16px;border:0;border-radius:16px;background:#FF4906;color:#FFFFFF;font-size:14px;font-weight:600
+/* 已关注按钮 */
+height:32px;padding:0 16px;border-radius:16px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.6);font-size:14px
+/* 互动列 */
+position:absolute;right:12px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:16px
+/* 互动图标 */
+width:48px;height:48px;border-radius:24px;color:rgba(255,255,255,0.90);display:flex;align-items:center;justify-content:center
+/* 点赞激活 */
+color:#FF4906
+/* 互动计数 */
+font-size:12px;font-weight:500;color:#FFFFFF;line-height:16px;margin-top:2px
+/* 底部文案区 */
+position:absolute;left:16px;right:80px;bottom:24px;color:#FFFFFF
+/* 昵称 */
+font-size:16px;font-weight:600;line-height:22px;color:#FFFFFF
+/* 描述 */
+font-size:14px;line-height:20px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+/* 话题标签 */
+font-size:14px;line-height:20px;color:rgba(255,255,255,0.72);margin-top:4px
+/* 顶部 tab */
+font-size:16px;font-weight:500;color:rgba(255,255,255,0.72);line-height:44px
+/* 瀑布流 */
+display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px
+/* 评论抽屉 */
+position:absolute;left:0;right:0;bottom:0;height:60%;background:#FFFFFF;border-radius:12px 12px 0 0
+```
+
+### 可直接复制的 Prompt
+
+1. 做一个快手风格的沉浸式短视频页：视频用 position:fixed;inset:0 占满 100% 视口，object-fit:cover，底色 #000000。顶部加 88px 渐变遮罩 linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0))，底部加 160px 渐变遮罩 linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0))，两层遮罩都必须加 pointer-events:none。底部文案区 position:absolute;left:16px;right:80px;bottom:24px，昵称 16px / 600 #FFFFFF，描述 14px 用 -webkit-line-clamp:2 限制两行，话题标签 14px rgba(255,255,255,0.72)。
+2. 实现快手的右侧互动列：position:absolute;right:12px;bottom:120px，flex 竖排居中，间距 16px。第一个是 48px 圆形头像带 2px #FFFFFF 描边，下方带 20px 圆形「+」关注角标；其后是 4~5 个 48px 圆形图标按钮，图标色 rgba(255,255,255,0.90)，每个图标下方 12px / 500 白色计数并使用数字专用字体栈。点赞与收藏的激活态把图标色换成品牌橙红 #FF4906，不加任何阴影。
+3. 做快手的关注按钮：未关注态背景 #FF4906、文字 #FFFFFF、14px / 600、高 32px、左右内边距 16px、圆角 16px（全圆角）。已关注态必须改成透明底 + 1px rgba(255,255,255,0.6) 白色描边 + 白色文字，绝对不要用灰色实底——视频画面背景不可控，灰底在暗画面上会直接消失。整个视频页最多出现一次 #FF4906 实心按钮。
+4. 做快手的顶部 tab：三个 tab「关注 / 发现 / 同城」水平居中、间距 24px、行高 44px。未选中 16px / 500 rgba(255,255,255,0.72)；选中态字重提到 600、颜色 #FFFFFF，并在文字下方 6px 处加一条 24×2px 的白色下划线（left:50%;margin-left:-12px）。选中态不要用品牌橙红，顶部与底部的强调色会互相打架。tab 上方压着 88px 的顶部渐变遮罩。
+5. 做快手的发现页双列瀑布流与评论抽屉：瀑布流用 grid-template-columns:1fr 1fr、gap 8px、padding 8px，封面统一 aspect-ratio:9/16、object-fit:cover、圆角 8px，标题 14px / 400 #1A1A1A 用 -webkit-line-clamp:2 限制两行，作者与播放量 12px #666666。评论抽屉从底部升起、高度 60% 视口、白底 #FFFFFF、上边两角 12px 圆角、带 36×4px 居中拖拽把手，底部输入框高 40px、圆角 20px、底色 rgba(0,0,0,0.06)。
+
+### 需人工复核项
+
+- 品牌主色 #FF4906 —— simple-icons 官方数据条目给出 hex 且 source 指向快手官方素材库，研究数据标记为「已核实」。本次实际抓取 https://www.kuaishou.com/official/material-lib （HTTP 200）：确认该页为官方素材库，提供「快手Logo照片」「Logo素材包」「官方产品图」三类素材，Logo 素材包含纯图形无文字、Logo+文字版、竖版、logo+slogan 组合、英文版五类 PNG/JPEG 下载；页面正文以文字说明使用规范（可按现有比例调整大小、不可截取部分内容、需标明图片来源为 kuaishou.com），**但未以文本形式给出任何 hex 色值**。因此 #FF4906 为「经第三方数据条目转述的官方素材取色」，建议人工下载 pure-logo-1-min.png 实际取色复核。来源：https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json
+- 品牌主色 #FF4906 的 issue 佐证 —— simple-icons issue #6684 原文「color:#FF4906, from official materials too」，并引用官方免责声明 https://www.kuaishou.com/official/material-lib 。**第三方来源（GitHub issue），非官方文档，需人工复核**。来源：https://github.com/simple-icons/simple-icons/issues/6684
+- 官方 Logo 素材的具体色值 —— 官方素材库提供的五类 Logo 素材（pure-logo-1/2/3/4-min.png、word-logo-1/2/3-min.png、w-v-logo-1/2/3.png、slogan-logo-1/2.png、e-logo-1/2/3-min.jpeg）均为图片，本次未做像素取色，hex 需人工复核。来源：https://www.kuaishou.com/official/material-lib
+- 全部中性色（#1A1A1A / #666666 / #999999 / #EDEDED / #F5F5F5 / #FFFFFF）—— 官方完全未公开，KwaiDesign 官方文章确认存在统一 Design Token 层与主题配置平台，但仓库与数值未公开。本文档全部为推导推荐值，需人工复核。来源：https://juejin.cn/post/7595157651619037210
+- 全部沉浸式浮层色（rgba(0,0,0,0.6) 底部遮罩 / rgba(0,0,0,0.4) 顶部遮罩 / rgba(255,255,255,0.72) 次要文字 / rgba(255,255,255,0.90) 未激活图标 / rgba(0,0,0,0.36) 气泡底）—— 官方完全未公开，本文档为推导推荐值，需人工复核。
+- 全部状态色（成功 / 错误 / 直播中标识）—— 官方完全未公开，本文档在 palette 中写「需人工复核」。已尝试来源：https://juejin.cn/post/7595157651619037210
+- 全部圆角 token（关注按钮 16px / 瀑布流卡片 8px / 评论抽屉 12px / 头像 24px）—— 官方完全未公开，本文档为推荐值，需人工复核。
+- 全部阴影 token —— 官方完全未公开。本文档的策略是沉浸式浮层不加阴影（加阴影会被视频画面噪声淹没），浅色页面阴影亦未给值，需人工复核。
+- 全部字阶（16/14/13/12/18/22/28px）与字重（600/500/400）—— 官方完全未公开；KwaiDesign 官方文章说明存在字体 token 层但未公开具体字体族与字号。本文档为推荐值，需人工复核。来源：https://juejin.cn/post/7595157651619037210
+- 字体栈 —— 官方未公开任何 font-family 声明；本次抓取官方素材库页面不含任何排版信息。本文档 stack 为推荐值，需人工复核。
+- 全部间距 token（12px 边缘 / 16px 文案区左侧 / 80px 文案区右侧 / 24px 底部 / 16px 互动列间距 / 24px tab 间距 / 8px 瀑布流间距 / 48px 图标直径 / 88px 顶部遮罩 / 160px 底部遮罩）—— 官方完全未公开，本文档为推荐值，需人工复核。
+- 响应式断点（<768px / 768~1024px / ≥1024px）—— 官方完全未公开，本文档为推导值，非官方，需人工复核。
+- 按钮 hover / pressed / disabled / 已关注态的具体表现 —— 官方完全未公开，本文档 states 中标注「官方未公开，需人工复核」。
+- 点赞激活动画参数、收藏激活色、直播角标色 —— 官方完全未公开，需人工复核。
+- 深色值 —— 快手不需要深色模式推导：沉浸式场景的默认底色就是视频画面加黑色渐变遮罩，本身即暗底。本文档 dark 组的 #000000 / rgba(255,255,255,0.48) / rgba(255,255,255,0.12) 为推导值，非官方，需人工复核。
+- KwaiDesign（@kwai-design/web-schemes）与主题配置平台的具体 token —— 官方文章确认存在全量 Token 层与主题配置平台，但仓库与 token 数值未公开，需人工复核。来源：https://juejin.cn/post/7595157651619037210 与 http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b
+- 官方素材库使用规范 —— 本次实际抓取到的官方文字约束：「您可以对图片素材按照现有比例规范调整大小，但不可截取部分内容进行设计展示，需保证视觉完整性」与「请在使用图片时标明图片来源为快手网站(kuaishou.com)」。这两条是官方一手数据，可直接作为设计约束使用。来源：https://www.kuaishou.com/official/material-lib
+
+### 来源
+
+- https://www.kuaishou.com/official/material-lib
+- https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json
+- https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/kuaishou.svg
+- https://github.com/simple-icons/simple-icons/issues/6684
+- https://juejin.cn/post/7595157651619037210
+- http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b

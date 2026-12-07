@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QQ · 浅色预览</title>
+<style>
+:root{
+--bg:#EEEEEE;--surface:#FFFFFF;--text:rgba(0,0,0,90%);--text2:rgba(0,0,0,60%);--text3:rgba(0,0,0,40%);
+--line:#E8E8E8;--fill:#F3F3F3;--fill-hover:#F3F3F3;--fill-active:#E8E8E8;
+--primary:#0052D9;--primary-hover:#366EF4;--primary-active:#003CAB;
+--on-primary:#FFFFFF;--primary-tint:#F2F3FF;--input-bg:#FFFFFF;
+--elev-1:0 1px 10px rgba(0,0,0,5%), 0 4px 5px rgba(0,0,0,8%), 0 2px 4px -1px rgba(0,0,0,12%);--elev-2:0 3px 14px 2px rgba(0,0,0,5%), 0 8px 10px 1px rgba(0,0,0,6%), 0 5px 5px -3px rgba(0,0,0,10%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:PingFang SC, Microsoft YaHei, Arial Regular;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:24px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:9px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:32px;padding:0 16px;border-radius:3px;border:0;
+  font-size:14px;font-weight:400;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:9px;border:1px solid var(--line);}
+.card .ph{height:120px;background:var(--fill);border-radius:9px 9px 0 0}
+.card .bd{padding:16px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 16px 16px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:32px;border-radius:3px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 12px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:48px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:9px 9px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:40px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 9px 9px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:14px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>QQ 设计系统预览</h1>
+  <div class="sub">天蓝主色配圆润胶囊的年轻化社交界面</div>
+  <div class="sub">当前：<strong>浅色</strong> · 切换到 <a href="preview-dark.html" style="color:var(--primary)">深色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#1EBAFC"></div><div class="meta"><div class="nm">QQ蓝</div><div class="hx">#1EBAFC</div><div class="rl">品牌主色（官方色板图）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F9AE08"></div><div class="meta"><div class="nm">QQ黄</div><div class="hx">#F9AE08</div><div class="rl">标志色1</div></div></div>
+<div class="sw"><div class="chip" style="background:#EA1C26"></div><div class="meta"><div class="nm">QQ红</div><div class="hx">#EA1C26</div><div class="rl">标志色2</div></div></div>
+<div class="sw"><div class="chip" style="background:#000000"></div><div class="meta"><div class="nm">QQ黑</div><div class="hx">#000000</div><div class="rl">标志色3</div></div></div>
+<div class="sw"><div class="chip" style="background:#ADADAD"></div><div class="meta"><div class="nm">QQ灰1</div><div class="hx">#ADADAD</div><div class="rl">辅色1</div></div></div>
+<div class="sw"><div class="chip" style="background:#D6D6D6"></div><div class="meta"><div class="nm">QQ灰2</div><div class="hx">#D6D6D6</div><div class="rl">辅色2</div></div></div>
+<div class="sw"><div class="chip" style="background:#0052D9"></div><div class="meta"><div class="nm">td-brand</div><div class="hx">#0052D9</div><div class="rl">TDesign 品牌可操作色</div></div></div>
+<div class="sw"><div class="chip" style="background:#366EF4"></div><div class="meta"><div class="nm">td-brand-hover</div><div class="hx">#366EF4</div><div class="rl">TDesign 品牌 hover</div></div></div>
+<div class="sw"><div class="chip" style="background:#003CAB"></div><div class="meta"><div class="nm">td-brand-active</div><div class="hx">#003CAB</div><div class="rl">TDesign 品牌 active</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2F3FF"></div><div class="meta"><div class="nm">td-brand-light</div><div class="hx">#F2F3FF</div><div class="rl">TDesign 浅色选中态</div></div></div>
+<div class="sw"><div class="chip" style="background:#D54941"></div><div class="meta"><div class="nm">td-error</div><div class="hx">#D54941</div><div class="rl">错误色</div></div></div>
+<div class="sw"><div class="chip" style="background:#E37318"></div><div class="meta"><div class="nm">td-warning</div><div class="hx">#E37318</div><div class="rl">告警色</div></div></div>
+<div class="sw"><div class="chip" style="background:#2BA471"></div><div class="meta"><div class="nm">td-success</div><div class="hx">#2BA471</div><div class="rl">成功色</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,90%)"></div><div class="meta"><div class="nm">td-text-1</div><div class="hx">rgba(0,0,0,90%)</div><div class="rl">主要文字</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,60%)"></div><div class="meta"><div class="nm">td-text-2</div><div class="hx">rgba(0,0,0,60%)</div><div class="rl">次要文字</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,40%)"></div><div class="meta"><div class="nm">td-text-3</div><div class="hx">rgba(0,0,0,40%)</div><div class="rl">占位符文字</div></div></div>
+<div class="sw"><div class="chip" style="background:#EEEEEE"></div><div class="meta"><div class="nm">td-bg-page</div><div class="hx">#EEEEEE</div><div class="rl">页面背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">td-bg-container</div><div class="hx">#FFFFFF</div><div class="rl">容器背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#E8E8E8"></div><div class="meta"><div class="nm">td-border-1</div><div class="hx">#E8E8E8</div><div class="rl">分割线</div></div></div>
+<div class="sw"><div class="chip" style="background:#DDDDDD"></div><div class="meta"><div class="nm">td-border-2</div><div class="hx">#DDDDDD</div><div class="rl">边框</div></div></div>
+    </div>
+    <div class="note">色值来自：品牌资产色（QQ蓝 #1EBAFC / QQ黄 #F9AE08 / QQ红 #EA1C26 / QQ黑 #000000 / QQ灰1 #ADADAD / QQ灰2 #D6D6D6）取自 qq.design 官方品牌颜色规范页的色板图，本次用 read_image 工具实际查看 2402×2168 原始 PNG 并逐值读取图上标注的 RGB 转 HEX。界面级 token（中性色、状态色、字阶、圆角、间距、阴影）全部取自腾讯 TDesign 官方仓库 tdesign-common 的 _light / _dark / _font / _radius / _size 五个 less 文件，本次全部实际抓取（均 HTTP 200）。**TDesign 是腾讯通用设计系统，不等同于 QQ 客户端实测。** 深色版全部为官方 _dark.less 一手值，非推导。</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">display-large</div><div class="sp">64px / 600 / 72px</div><div class="sm" style="font-size:64px;font-weight:600;line-height:72px">设计系统 Design System 超大展示标题（--td-font-display-large）</div></div>
+<div class="ty"><div class="tk">display-medium</div><div class="sp">48px / 600 / 56px</div><div class="sm" style="font-size:48px;font-weight:600;line-height:56px">设计系统 Design System 展示标题（--td-font-display-medium）</div></div>
+<div class="ty"><div class="tk">headline-large</div><div class="sp">36px / 600 / 44px</div><div class="sm" style="font-size:36px;font-weight:600;line-height:44px">设计系统 Design System 大标题（--td-font-headline-large）</div></div>
+<div class="ty"><div class="tk">headline-medium</div><div class="sp">28px / 600 / 36px</div><div class="sm" style="font-size:28px;font-weight:600;line-height:36px">设计系统 Design System 中标题（--td-font-headline-medium）</div></div>
+<div class="ty"><div class="tk">headline-small</div><div class="sp">24px / 600 / 32px</div><div class="sm" style="font-size:24px;font-weight:600;line-height:32px">设计系统 Design System 小标题（--td-font-headline-small）</div></div>
+<div class="ty"><div class="tk">title-extraLarge</div><div class="sp">20px / 600 / 28px</div><div class="sm" style="font-size:20px;font-weight:600;line-height:28px">设计系统 Design System 超大标题（--td-font-title-extraLarge）</div></div>
+<div class="ty"><div class="tk">title-large</div><div class="sp">18px / 600 / 26px</div><div class="sm" style="font-size:18px;font-weight:600;line-height:26px">设计系统 Design System 大标题（--td-font-title-large）</div></div>
+<div class="ty"><div class="tk">title-medium</div><div class="sp">16px / 600 / 24px</div><div class="sm" style="font-size:16px;font-weight:600;line-height:24px">设计系统 Design System 中标题（--td-font-title-medium）：卡片标题、会话名称</div></div>
+<div class="ty"><div class="tk">title-small</div><div class="sp">14px / 600 / 22px</div><div class="sm" style="font-size:14px;font-weight:600;line-height:22px">设计系统 Design System 小标题（--td-font-title-small）：列表项标题、Tab 文字</div></div>
+<div class="ty"><div class="tk">body-large</div><div class="sp">16px / 400 / 24px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:24px">设计系统 Design System 大正文（--td-font-body-large）</div></div>
+<div class="ty"><div class="tk">body-medium</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 正文基准（--td-font-body-medium）：消息内容、列表摘要、按钮文字</div></div>
+<div class="ty"><div class="tk">body-small</div><div class="sp">12px / 400 / 20px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:20px">设计系统 Design System 小正文（--td-font-body-small）：时间戳、辅助说明</div></div>
+<div class="ty"><div class="tk">mark-small</div><div class="sp">12px / 600 / 20px</div><div class="sm" style="font-size:12px;font-weight:600;line-height:20px">设计系统 Design System 小号强调标记（--td-font-mark-small）</div></div>
+<div class="ty"><div class="tk">mark-medium</div><div class="sp">14px / 600 / 22px</div><div class="sm" style="font-size:14px;font-weight:600;line-height:22px">设计系统 Design System 强调标记（--td-font-mark-medium）：未读数、关键词高亮</div></div>
+<div class="ty"><div class="tk">link-small</div><div class="sp">12px / 400 / 20px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:20px">设计系统 Design System 小链接（--td-font-link-small）</div></div>
+<div class="ty"><div class="tk">link-medium</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 链接（--td-font-link-medium）</div></div>
+<div class="ty"><div class="tk">link-large</div><div class="sp">16px / 400 / 24px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:24px">设计系统 Design System 大链接（--td-font-link-large）</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">发送</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">取消</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">查看详情</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">好友动态</div><div class="tx">品牌蓝 #1EBAFC 做主色，界面 token 用 TDesign 的 #0052D9。</div></div><div class="ft"><div class="av"></div><span>12 条新动态</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">群聊</div><div class="tx">圆润气质来自 999px 胶囊与 50% 圆形头像。</div></div><div class="ft"><div class="av"></div><span>128 人</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">我的收藏</div><div class="tx">文字用黑色加 90% / 60% / 40% 透明度，不用灰阶 hex。</div></div><div class="ft"><div class="av"></div><span>36 项</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索好友、群聊或聊天记录">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">全部</span>
+<span class="tag">好友</span>
+<span class="tag">群聊</span>
+<span class="tag">公众号</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:9px">
+      <div class="nav"><span class="l">‹</span><span class="t">QQ</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>消息</div>
+<div class="tab"><div class="ic"></div>联系人</div>
+<div class="tab"><div class="ic"></div>动态</div>
+<div class="tab"><div class="ic"></div>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为浅色版：结构与深色版完全一致，仅替换表面色与文本色。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 QQ 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

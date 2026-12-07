@@ -1,0 +1,1406 @@
+{
+  "alipay": {
+    "name_zh": "支付宝",
+    "tagline": "克制可信的金融蓝，理性而稳重",
+    "primary": {
+      "hex": "#1677FF",
+      "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less",
+      "verified": true
+    },
+    "palette": [
+      {
+        "name": "primary",
+        "hex": "#1677FF",
+        "role": "品牌主色/主操作",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "success",
+        "hex": "#00B578",
+        "role": "成功状态",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "warning",
+        "hex": "#FF8F1F",
+        "role": "警告状态",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "danger",
+        "hex": "#FF3141",
+        "role": "错误/危险状态",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "yellow",
+        "hex": "#FF9F18",
+        "role": "辅助强调-黄",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "orange",
+        "hex": "#FF6430",
+        "role": "辅助强调-橙",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "wathet",
+        "hex": "#E7F1FF",
+        "role": "主色浅底/选中背景",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "text",
+        "hex": "#333333",
+        "role": "正文主文字",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#666666",
+        "role": "次级文字",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "weak",
+        "hex": "#999999",
+        "role": "弱化文字",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "light",
+        "hex": "#CCCCCC",
+        "role": "占位/禁用文字",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "border",
+        "hex": "#EEEEEE",
+        "role": "边框/分割线",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "background",
+        "hex": "#FFFFFF",
+        "role": "页面/容器背景",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "box",
+        "hex": "#F5F5F5",
+        "role": "填充块背景",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "name": "black",
+        "hex": "#000000",
+        "role": "深色实底文字",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      }
+    ],
+    "font_family": {
+      "value": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif",
+      "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+    },
+    "type_scale": [
+      {
+        "token": "font-size-1",
+        "size": "9px",
+        "weight": null,
+        "line_height": null,
+        "usage": "极小辅助文字",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-2",
+        "size": "10px",
+        "weight": null,
+        "line_height": null,
+        "usage": "极小标签",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-3",
+        "size": "11px",
+        "weight": null,
+        "line_height": null,
+        "usage": "角标/标签",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-4",
+        "size": "12px",
+        "weight": null,
+        "line_height": null,
+        "usage": "辅助说明",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-5",
+        "size": "13px",
+        "weight": null,
+        "line_height": null,
+        "usage": "次级正文",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-6",
+        "size": "14px",
+        "weight": null,
+        "line_height": null,
+        "usage": "常规正文",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-7",
+        "size": "15px",
+        "weight": null,
+        "line_height": null,
+        "usage": "强调正文",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-8",
+        "size": "16px",
+        "weight": null,
+        "line_height": null,
+        "usage": "标题/大正文",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-9",
+        "size": "17px",
+        "weight": null,
+        "line_height": null,
+        "usage": "小标题",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "font-size-10",
+        "size": "18px",
+        "weight": null,
+        "line_height": null,
+        "usage": "标题",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      }
+    ],
+    "radius": [
+      {
+        "token": "radius-s",
+        "value": "4px",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "radius-m",
+        "value": "8px",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      },
+      {
+        "token": "radius-l",
+        "value": "12px",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
+      }
+    ],
+    "spacing": [],
+    "elevation": [],
+    "sources": [
+      "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less",
+      "https://colorarchive.org/brands/alipay/"
+    ],
+    "notes": "主色/状态色/中性色/字阶/圆角来自 Ant Design Mobile 官方仓库 theme-default.less（Ant 系，支付宝/蚂蚁体系同源 token）。字重与行高该文件未定义，记为 null；间距与阴影 Ant Design Mobile 未暴露全局 token，需人工复核。第三方 ColorArchive 页面仅用于交叉印证主色 #1677FF。"
+  },
+  "taobao": {
+    "name_zh": "淘宝",
+    "tagline": "高饱和橙红驱动的大促式电商视觉",
+    "primary": {
+      "hex": null,
+      "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1",
+      "verified": false
+    },
+    "palette": [
+      {
+        "name": "color-1",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-2",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-3",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-4",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-5",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-6",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-7",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-8",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-9",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "name": "color-10",
+        "hex": null,
+        "role": "官方色盘仅以图片形式给出，未提供可核实 hex",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+    },
+    "type_scale": [
+      {
+        "token": "type-1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-5",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-6",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-7",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      },
+      {
+        "token": "type-8",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+      }
+    ],
+    "radius": [],
+    "spacing": [],
+    "elevation": [],
+    "sources": [
+      "https://developer.alibaba.com/docs/doc.htm?treeId=624&articleId=118323&docType=1"
+    ],
+    "notes": "淘宝开放平台《设计规范》色盘/文字规范以图片与外链形式发布，页面正文未给出可提取的 hex、字阶、圆角数值；主色、字体、字阶、圆角、间距、阴影均记为 null，需人工复核（建议人工下载官方设计工具包/色盘图片取色）。第三方站点提及 #FF5000，但非官方来源，未采信。"
+  },
+  "pinduoduo": {
+    "name_zh": "拼多多",
+    "tagline": "高饱和红配白，促销感极强的拼团电商",
+    "primary": {
+      "hex": "#FC475D",
+      "source": "https://www.color5.com/color-system/brand-color/50718.html",
+      "verified": false
+    },
+    "palette": [
+      {
+        "name": "primary",
+        "hex": "#FC475D",
+        "role": "品牌主色",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "primary-dark",
+        "hex": "#B53343",
+        "role": "主色深阶/按压态（第三方派生）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "primary-light",
+        "hex": "#FD94A1",
+        "role": "主色浅阶/背景（第三方派生）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "neutral-bg",
+        "hex": "#F5F5F5",
+        "role": "中性背景（第三方派生）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "页面背景",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "black",
+        "hex": "#000000",
+        "role": "正文文字",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "success",
+        "hex": null,
+        "role": "成功状态",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "warning",
+        "hex": null,
+        "role": "警告状态",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "error",
+        "hex": null,
+        "role": "错误状态",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "name": "info",
+        "hex": null,
+        "role": "信息状态",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://www.color5.com/color-system/brand-color/50718.html"
+    },
+    "type_scale": [
+      {
+        "token": "type-1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-5",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-6",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-7",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      },
+      {
+        "token": "type-8",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://www.color5.com/color-system/brand-color/50718.html"
+      }
+    ],
+    "radius": [],
+    "spacing": [],
+    "elevation": [],
+    "sources": [
+      "https://www.color5.com/color-system/brand-color/50718.html"
+    ],
+    "notes": "拼多多未公开官方设计规范站点或开源 token 仓库；主色 #FC475D 及派生色来自第三方色彩归档站 color5.com，verified=false，需人工复核（建议以官方 App/官网 CSS 实测或官方 VI 手册为准）。字体、字阶、圆角、间距、阴影均无来源，记为 null。"
+  },
+  "jingdong": {
+    "name_zh": "京东",
+    "tagline": "京东红主导、价格与履约信息高对比",
+    "primary": {
+      "hex": "#FA2C19",
+      "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
+      "verified": true
+    },
+    "palette": [
+      {
+        "name": "primary",
+        "hex": "#FA2C19",
+        "role": "品牌主色",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "primary-end",
+        "hex": "#FA6419",
+        "role": "主色渐变终点",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "help",
+        "hex": "#F5F5F5",
+        "role": "辅助/填充背景",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "title",
+        "hex": "#1A1A1A",
+        "role": "标题文字",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "title-2",
+        "hex": "#666666",
+        "role": "副标题文字",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "text",
+        "hex": "#808080",
+        "role": "次要内容文字",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "disable",
+        "hex": "#CCCCCC",
+        "role": "禁用文字",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "容器背景",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "black",
+        "hex": "#000000",
+        "role": "纯黑文字",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "required",
+        "hex": "#FA2C19",
+        "role": "必填/错误标记",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "info",
+        "hex": "#496AF2",
+        "role": "信息态按钮渐变端色",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "success",
+        "hex": "#26BF26",
+        "role": "成功态按钮渐变起始色",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "warning",
+        "hex": "#FF9E0D",
+        "role": "警告态按钮渐变起始色",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "danger",
+        "hex": "#FA2C19",
+        "role": "危险态按钮",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "dark-background",
+        "hex": "#131313",
+        "role": "深色模式背景",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "dark-background-4",
+        "hex": "#323233",
+        "role": "深色模式容器",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
+    ],
+    "font_family": {
+      "value": "PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, sans-serif",
+      "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+    },
+    "type_scale": [
+      {
+        "token": "font-size-0",
+        "size": "10px",
+        "weight": null,
+        "line_height": null,
+        "usage": "极小标签/tabbar 文字",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-1",
+        "size": "12px",
+        "weight": null,
+        "line_height": null,
+        "usage": "辅助说明",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-2",
+        "size": "14px",
+        "weight": null,
+        "line_height": null,
+        "usage": "常规正文（base）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-3",
+        "size": "16px",
+        "weight": null,
+        "line_height": null,
+        "usage": "大正文（large）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-4",
+        "size": "18px",
+        "weight": null,
+        "line_height": null,
+        "usage": "标题",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "line-height-base",
+        "size": null,
+        "weight": null,
+        "line_height": "1.5",
+        "usage": "全局基础行高",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-title",
+        "size": "14px",
+        "weight": null,
+        "line_height": "20px",
+        "usage": "单元格标题",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-large-title",
+        "size": "16px",
+        "weight": null,
+        "line_height": null,
+        "usage": "大号单元格标题",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "price-big",
+        "size": "24px",
+        "weight": null,
+        "line_height": null,
+        "usage": "大号价格整数部分",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "price-medium",
+        "size": "16px",
+        "weight": null,
+        "line_height": null,
+        "usage": "中号价格整数部分",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
+    ],
+    "radius": [
+      {
+        "token": "button",
+        "value": "25px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell",
+        "value": "6px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "inputnumber",
+        "value": "4px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "toast",
+        "value": "12px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "popup",
+        "value": "20px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "searchbar-input",
+        "value": "16px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "space-gap",
+        "value": "8px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-padding",
+        "value": "13px 16px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-large-padding",
+        "value": "15px 16px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "searchbar-padding",
+        "value": "9px 16px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "grid-item-content-padding",
+        "value": "16px 8px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "cell",
+        "value": "0px 1px 7px 0px rgba(237, 238, 241, 1)",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "navbar",
+        "value": "0px 1px 7px 0px rgba(237, 238, 241, 1)",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "menu-bar",
+        "value": "0 2px 12px rgba(89, 89, 89, 0.12)",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "searchbar-input",
+        "value": "0 0 8px 0 rgba(0, 0, 0, 0.04)",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
+    ],
+    "sources": [
+      "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+    ],
+    "notes": "全部 token 取自京东官方开源组件库 NutUI（jd-opensource/nutui v4）src/packages/styles/variables.scss，为官方默认主题（京东 APP 10.0 主题）。字重仅暴露 font-weight-bold=400（官方文件原文），其余字重未定义。"
+  },
+  "meituan": {
+    "name_zh": "美团",
+    "tagline": "高可见度明黄配黑，街头感与效率感并存",
+    "primary": {
+      "hex": "#FFC300",
+      "source": "https://colorarchive.org/brands/meituan/",
+      "verified": false
+    },
+    "palette": [
+      {
+        "name": "primary",
+        "hex": "#FFC300",
+        "role": "品牌主色（黄）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "black",
+        "hex": "#000000",
+        "role": "主文字/深色底",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "页面背景",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "success",
+        "hex": null,
+        "role": "成功状态",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "warning",
+        "hex": null,
+        "role": "警告状态",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "error",
+        "hex": null,
+        "role": "错误状态",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "info",
+        "hex": null,
+        "role": "信息状态",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "neutral-1",
+        "hex": null,
+        "role": "中性色阶",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "neutral-2",
+        "hex": null,
+        "role": "中性色阶",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "name": "neutral-3",
+        "hex": null,
+        "role": "中性色阶",
+        "source": "https://colorarchive.org/brands/meituan/"
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://colorarchive.org/brands/meituan/"
+    },
+    "type_scale": [
+      {
+        "token": "type-1",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-2",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-3",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-4",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-5",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-6",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-7",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      },
+      {
+        "token": "type-8",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "需人工复核（官方未公开字阶）",
+        "source": "https://colorarchive.org/brands/meituan/"
+      }
+    ],
+    "radius": [],
+    "spacing": [],
+    "elevation": [],
+    "sources": [
+      "https://colorarchive.org/brands/meituan/"
+    ],
+    "notes": "美团未公开可抓取的官方设计 token 仓库；主色 #FFC300 来自第三方 ColorArchive，verified=false，需人工复核。辅助色/中性色/状态色/字体/字阶/圆角/间距/阴影无来源，记为 null。已知美团内部有 design token 体系（见学术论文《Design and Implementation of the Meituan Design System Tool Based on Design Token》），但未公开 token 数值。"
+  },
+  "bilibili": {
+    "name_zh": "哔哩哔哩",
+    "tagline": "青蓝主色配粉橙点缀的活泼二次元社区",
+    "primary": {
+      "hex": "#00AEEC",
+      "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili",
+      "verified": false
+    },
+    "palette": [
+      {
+        "name": "primary",
+        "hex": "#00AEEC",
+        "role": "主色/主操作",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "secondary",
+        "hex": "#FF6699",
+        "role": "辅助色/徽标与次级 CTA",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "tertiary",
+        "hex": "#FFA500",
+        "role": "第三色/活动促销",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "surface",
+        "hex": "#F1F2F3",
+        "role": "页面表面",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "surface-bright",
+        "hex": "#F6F7F8",
+        "role": "高亮表面",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "surface-container-high",
+        "hex": "#C9CCD0",
+        "role": "高层容器",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "on-surface",
+        "hex": "#18191C",
+        "role": "主文字",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "on-surface-variant",
+        "hex": "#61666D",
+        "role": "次级文字",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "outline",
+        "hex": "#797F87",
+        "role": "描边",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "outline-variant",
+        "hex": "#9499A0",
+        "role": "弱描边",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "primary-container",
+        "hex": "#E0F7FF",
+        "role": "主色容器底",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "on-primary-container",
+        "hex": "#004D6D",
+        "role": "主色容器文字",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "secondary-container",
+        "hex": "#FFE0ED",
+        "role": "辅助色容器底",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "tertiary-container",
+        "hex": "#FFE4CC",
+        "role": "第三色容器底",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "error",
+        "hex": "#D32F2F",
+        "role": "错误状态",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "name": "error-container",
+        "hex": "#FFEBEE",
+        "role": "错误容器底",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      }
+    ],
+    "font_family": {
+      "value": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial, HarmonyOS_Medium, sans-serif",
+      "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+    },
+    "type_scale": [
+      {
+        "token": "display",
+        "size": "56px",
+        "weight": "700",
+        "line_height": "64px",
+        "usage": "首屏大标题",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "headline-lg",
+        "size": "36px",
+        "weight": "600",
+        "line_height": "44px",
+        "usage": "大标题",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "headline-md",
+        "size": "28px",
+        "weight": "600",
+        "line_height": "36px",
+        "usage": "中标题",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "title-lg",
+        "size": "20px",
+        "weight": "600",
+        "line_height": "28px",
+        "usage": "小标题",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "body-lg",
+        "size": "18px",
+        "weight": "400",
+        "line_height": "28px",
+        "usage": "大正文",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "body-md",
+        "size": "16px",
+        "weight": "400",
+        "line_height": "24px",
+        "usage": "常规正文",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "label-md",
+        "size": "14px",
+        "weight": "500",
+        "line_height": "20px",
+        "usage": "按钮/标签",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "label-sm",
+        "size": "12px",
+        "weight": "500",
+        "line_height": "16px",
+        "usage": "元数据/时间戳",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      }
+    ],
+    "radius": [
+      {
+        "token": "default",
+        "value": "4px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "lg",
+        "value": "8px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "xl",
+        "value": "12px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      }
+    ],
+    "spacing": [
+      {
+        "token": "xs",
+        "value": "4px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "sm",
+        "value": "8px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "md",
+        "value": "16px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "lg",
+        "value": "24px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "xl",
+        "value": "32px",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      }
+    ],
+    "elevation": [
+      {
+        "token": "sm",
+        "value": "0 1px 3px rgba(0, 0, 0, 0.08)",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "md",
+        "value": "0 2px 8px rgba(0, 0, 0, 0.08)",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      },
+      {
+        "token": "lg",
+        "value": "0 3px 8px rgba(0, 0, 0, 0.15)",
+        "source": "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+      }
+    ],
+    "sources": [
+      "https://www.sokosumi.com/tools/design-md/analysis/bilibili"
+    ],
+    "notes": "哔哩哔哩未公开官方 design token 仓库；以上数值来自第三方对 bilibili.com 线上页面的实测归档（Sokosumi DESIGN.md，标注 AI 生成内容），verified=false，需人工复核。品牌传统主色常被称作 #FB7299（粉），该来源实测线上 primary 为 #00AEEC，两者并存，建议人工确认口径。"
+  },
+  "zhihu": {
+    "name_zh": "知乎",
+    "tagline": "近乎隐形的中性界面，只留一个可交互的蓝",
+    "primary": {
+      "hex": "#1772F6",
+      "source": "https://oh-my-design.kr/design-systems/zhihu",
+      "verified": false
+    },
+    "palette": [
+      {
+        "name": "brand",
+        "hex": "#1772F6",
+        "role": "品牌主色/主操作",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "brand-alt",
+        "hex": "#18AFFF",
+        "role": "品牌备选浅蓝",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "accent-purple",
+        "hex": "#5A4DF8",
+        "role": "强调紫",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "foreground",
+        "hex": "#191B1F",
+        "role": "主文字",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#373A40",
+        "role": "次级文字",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "text-muted",
+        "hex": "#8491A5",
+        "role": "弱化文字/次级控件",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "text-placeholder",
+        "hex": "#81858F",
+        "role": "占位文字",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "canvas",
+        "hex": "#FFFFFF",
+        "role": "阅读容器背景",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "page",
+        "hex": "#F4F6F9",
+        "role": "页面底色",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "surface",
+        "hex": "#FBFCFC",
+        "role": "专栏表面",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "surface-alt",
+        "hex": "#F8F8FA",
+        "role": "备选表面",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "neutral-mid",
+        "hex": "#646464",
+        "role": "中性中灰",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "neutral-line",
+        "hex": "#D3D3D3",
+        "role": "中性分割线",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "success",
+        "hex": "#11A668",
+        "role": "成功状态",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "commerce",
+        "hex": "#FF7D55",
+        "role": "商业化/广告位",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "vip",
+        "hex": "#CE994F",
+        "role": "会员 VIP 品牌色",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "vip-frame",
+        "hex": "#F2BA6B",
+        "role": "VIP 描边",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "svip",
+        "hex": "#142457",
+        "role": "SVIP 品牌色",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "name": "blue-light",
+        "hex": "#80C1FF",
+        "role": "浅蓝",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      }
+    ],
+    "font_family": {
+      "value": null,
+      "source": "https://oh-my-design.kr/design-systems/zhihu"
+    },
+    "type_scale": [
+      {
+        "token": "lead",
+        "size": "18px",
+        "weight": null,
+        "line_height": null,
+        "usage": "专栏导语",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "body",
+        "size": "16px",
+        "weight": null,
+        "line_height": null,
+        "usage": "专栏/文章正文",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "base",
+        "size": "15px",
+        "weight": null,
+        "line_height": null,
+        "usage": "首页信息流正文",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "control",
+        "size": "14px",
+        "weight": "400",
+        "line_height": null,
+        "usage": "按钮与次级标签",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "caption",
+        "size": "12px",
+        "weight": null,
+        "line_height": null,
+        "usage": "元数据/计数",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "micro",
+        "size": "11px",
+        "weight": null,
+        "line_height": null,
+        "usage": "最小可见字号",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "line-height",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "官方未公开行高 token",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "weight-bold",
+        "size": null,
+        "weight": null,
+        "line_height": null,
+        "usage": "官方未公开字重 token",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      }
+    ],
+    "radius": [
+      {
+        "token": "sm",
+        "value": "3px",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "md",
+        "value": "6px",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "pill",
+        "value": "20px",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      },
+      {
+        "token": "circle",
+        "value": "9999px",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      }
+    ],
+    "spacing": [],
+    "elevation": [
+      {
+        "token": "focus-ring",
+        "value": "rgb(255,255,255) 0 0 0 2px, oklch(0.581758 0.21381 259.318 / 0.3) 0 0 0 4px",
+        "source": "https://oh-my-design.kr/design-systems/zhihu"
+      }
+    ],
+    "sources": [
+      "https://oh-my-design.kr/design-systems/zhihu"
+    ],
+    "notes": "知乎未公开官方 design token 仓库；以上来自第三方对 zhihu.com / zhuanlan.zhihu.com 的 getComputedStyle 实测归档（oh-my-design.kr），verified=false，需人工复核。知乎未发布 font-family token（使用系统字体栈），也未发布阴影/间距 token；hover/pressed 使用 oklch()/color(srgb) 表达，未转 hex。"
+  }
+}

@@ -1,0 +1,594 @@
+# 拼多多 DESIGN.md
+
+> 正红 #E02E24 + 0.02rem 极小圆角：把促销密度做到物理极限
+
+> 目录：`designs/pinduoduo/` · 分类：电商与本地生活
+
+## 1. Visual Theme & Atmosphere
+
+拼多多的界面是一张被压到极限的促销海报。它不追求「好看」，追求「便宜」被立刻相信。首页一屏之内可以塞进搜索栏、二十四个分类词条、六到八个入口图标、限时秒杀倒计时、补贴多人团、多多果园入口和一组滚动商品流——所有元素都在争夺同一个注意力预算，而系统用正红 `#E02E24` 作为唯一的裁决者：谁红谁重要。
+
+配色策略是「正红 + 纯白 + 极少灰」。官方 CSS 中 `#E02E24` 出现 25 次、`#FFFFFF` 与 `#FCFCFC` 合计 24 次，而灰阶只有 `#151516`（13 次）、`#9C9C9C`（12 次）、`#444444`（HTML 中 45 次）三档。没有任何第二个饱和色参与主流程——唯一的例外是 `#25B513` 绿（HTML 中 16 次）与一组金色渐变 `linear-gradient(135deg,#e9c68c,#f8e2bd 50%,#eaca93)`，后者专属于「黑卡/省钱月卡」这类付费身份体系。绿色只用于保障类信息（正品保障、极速退款、可提现），金色只用于付费身份——两者都有严格的语义边界，绝不与正红混用。这套「一主色 + 两限定色」的分工是拼多多与淘宝「单色 + alpha 中性色」策略的根本差异。
+
+形态语言是**极小圆角**。官方 CSS 中 `border-radius:.02rem` 出现 14 次，是全站最常用的圆角值——在 100px 基准下等于 2px。这与小红书、淘宝的胶囊/中圆角完全相反：拼多多的圆角小到几乎看不见，因为圆角会带来「精致感」，而拼多多要的是「量大管饱」的货架感。按钮与卡片几乎都是直角或 2px 微圆角，唯一的例外是数字角标用 `.09rem` 或 `50%`——它要读成圆点而不是方块。
+
+排版是 rem 驱动的全屏缩放体系。`html{font-size:128px}` / `110.4px` / `109.87px` 说明官方按设备宽度动态设置根字号，字号写成 `.12rem`（12px 等效，出现 17 次）、`.14rem`（11 次）、`.11rem`（7 次）。字重以 700 为主（15 次）——这是三个品牌里最「重」的排版，因为要在极小字号下保持可读。行高多为 1（13 次）与 1.2，压得极紧。字体栈是完整的跨平台链 `PingFang SC, Helvetica, STHeiti STXihei, Microsoft YaHei, Microsoft JhengHei, Arial`，另有一个内嵌的 `pingfangsc-regular` @font-face 别名——它不能单独引用。
+
+**关键词：** 正红主导 / 极小圆角 / 促销密度 / rem 全屏缩放 / 重字重 / 纯白货架 / 限时紧迫
+
+**情绪：** 便宜 / 热闹 / 紧迫 / 直给 / 管饱
+
+**信息密度：** 三个品牌中最高。首页首屏可容纳 40~60 个可点击元素：搜索栏 + 24 个横向分类词 + 6~8 个金刚区图标 + 限时秒杀倒计时条 + 3~4 个入口卡 + 2~3 张商品卡。商品卡内含 4~6 行信息（标题、标签、价格、已拼件数、按钮）。
+
+**设计哲学：**
+
+- 正红只有一个：`#E02E24`。价格、按钮、倒计时、角标、已拼人数全部用它，不做语义区分。
+- 圆角小到 2px。`border-radius:.02rem` 是默认值——不要给拼多多加圆角感，那会立刻变成淘宝或小红书。
+- 字重要重。700 出现 15 次、400 出现 9 次、500 出现 8 次、600 出现 5 次——700 是主力，不是强调。
+- 字号用 rem 写，不写 px。根字号由 `html{font-size:...}` 按设备宽度动态设定，写死 px 会破坏官方缩放。
+- 行高压到 1 或 1.2。`line-height:1` 出现 13 次——文字要挤在一起，才有「信息量大」的感觉。
+- 金色渐变是身份色，不是促销色。它只给省钱月卡/黑卡这类付费权益用，绝不与正红混用。
+
+**Key Characteristics:**
+
+- 正红 `#E02E24`（CSS 中 25 次），同时承担价格 / 按钮 / 倒计时 / 角标 / 已拼人数
+- 正红深阶 `#C51E14`（1 次）与 `#DA2E24`（1 次），疑似按压态与中间态
+- 促销渐变 `linear-gradient(90deg,#ef4961 0,#ff634a)`，唯一的红色渐变
+- 灰阶只有三档：`#151516`（主文字）、`#58595B` / `#444444`（次级）、`#9C9C9C`（弱化）
+- 默认圆角 `.02rem`（约 2px，出现 14 次），大档位 `.04rem`（4px）/ `.08rem`（8px）
+- 表面 `#FFFFFF` / `#FCFCFC`（9 次），填充 `#F4F4F4` / `#F8F8F8` / `#FAFAFA` / `#EDEDED`
+- 绿色 `#25B513`（HTML 中 16 次），用于成功/保障/可提现类信息
+- 金色身份渐变 `linear-gradient(135deg,#e9c68c,#f8e2bd 50%,#eaca93)` + 金色文字 `#683B03` / `#7E4500` / `#572600`
+- 根字号动态：`html{font-size:128px}` / `110.4px` / `109.8666666667px`
+- 字重 700 为主力（15 次），`line-height:1` 出现 13 次
+
+## 2. Color Palette & Roles
+
+全部色值取自拼多多官方移动端站点 `https://mobile.yangkeduo.com/` 线上生产环境的官方 CSS：`https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css`（`pddpic.com` 为拼多多官方静态资源域），以及该页面 HTML 中的内联样式。**此前研究中「拼多多主色 `#FC475D` 来自第三方 color5.com、非官方」的结论已被推翻：官方 CSS 中 `#E02E24` 出现 25 次，是拼多多真正的官方主色。**
+
+### 品牌与促销色 Brand & Promo
+
+拼多多只有一个饱和红。它不做语义区分——价格是红的、按钮是红的、倒计时是红的、已拼人数也是红的。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| Primary Red | `#E02E24` | **官方主色**。价格数字、主 CTA、倒计时底、角标、已拼人数。CSS 中出现 25 次，HTML 中 24 次 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Red Dark | `#C51E14` | 正红深阶（CSS 中 `background-color:#c51e14`）。角色疑为按压态/深色底，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Red Mid | `#DA2E24` | 正红中间阶（CSS 中 `background-color:#da2e24`）。角色疑为 hover 态，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Red Light | `#FF6969` | 正红浅阶（CSS 中 `background-color:#ff6969!important`，带 `!important` 说明是覆盖式声明）。角色疑为禁用/浅底，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Promo Gradient | `linear-gradient(90deg,#EF4961 0,#FF634A)` | 促销渐变（CSS 中 `background:linear-gradient(90deg,#ef4961 0,#ff634a)`）。用于大促按钮与横幅 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Red Tint | `#FDF0F0` | 正红极浅底（CSS 中 `background-color:#fdf0f0`）。用于价格区浅底、选中态背景 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Red Tint Text | `#EDBBB8` | 浅红文字（CSS 中 `color:#edbbb8`）。用于弱化促销文字 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+### 文字与线条 Text & Line
+
+拼多多的灰阶比淘宝、小红书都少——只有三档实色，没有 alpha 体系。这让它的文字在彩色底上不如淘宝灵活，但换来了更快的渲染与更硬朗的对比。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| Grey 200 / 主文字 | `#151516` | `var(--color_grey_200,#151516)`。标题与正文主文字。CSS 中出现 13 次。**不是纯黑**，是带极轻微冷调的近黑 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Grey 450 / 次文字 | `#58595B` | `var(--color_grey_450_2,#58595b)`。次级文字、商品卖点。CSS 中出现 4 次 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Grey Mid | `#444444` | 次级文字（HTML 中出现 45 次，是 HTML 层最常用的灰）。CSS 中未直接出现 | [来源](https://mobile.yangkeduo.com/) |
+| Grey 弱化 | `#9C9C9C` | 弱化文字、已拼件数、划线原价。CSS 中出现 12 次 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Grey 深弱化 | `#777777` | 次弱化文字（CSS 中 `color:#777` 出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Grey 辅助 | `#666666` | 辅助文字（CSS 中 `color:#666` 出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Grey 禁用 | `#333333` | 深灰（CSS 中 `color:#333` 出现 2 次）。角色为推断，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Line 1 | `#E0E0E0` | 描边与分割线（CSS 中出现 3 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Line 2 | `#EDEDED` | 分割线（CSS 中出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Line 3 | `#E8E8E8` | 分割线（CSS 中出现 2 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+### 背景与表面 Background & Surface
+
+白与极浅灰交替。`#FCFCFC` 出现 9 次，是拼多多特有的「不是纯白的白」——用它做卡片底，可以在纯白页面上形成极轻的分区。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| White | `#FFFFFF` | 页面与卡片表面（CSS 中 `background-color:#fff` 出现 19 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Off White | `#FCFCFC` | 卡片/区块底（CSS 中出现 9 次）。拼多多特有的近白，用于在纯白页上分区 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Fill 1 | `#FAFAFA` | 最浅填充（CSS 中出现 3 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Fill 2 | `#F8F8F8` | 填充（CSS 中出现 3 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Fill 3 | `#F4F4F4` | 填充块（CSS 中出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Fill 4 | `#EDEDED` | 较深填充（CSS 中出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+### 状态与身份色 Semantic & Identity
+
+绿色是拼多多唯一的非红饱和色。金色渐变是付费身份体系（省钱月卡/黑卡）的专属语言。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| Green | `#25B513` | 成功/保障/可提现类信息（HTML 中出现 16 次）。CSS 中未直接出现 | [来源](https://mobile.yangkeduo.com/) |
+| Gold Gradient | `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)` | 金色身份渐变（CSS 原文）。省钱月卡/黑卡等付费权益卡面底 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Gold Text Dark | `#683B03` | 金色卡面上的深色文字（CSS 中 `color:#683b03`） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Gold Text Mid | `#7E4500` | 金色卡面上的中色文字（CSS 中 `color:#7e4500`） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Gold Text Deep | `#572600` | 金色卡面上的最深文字（CSS 中 `color:#572600`） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Gold Light | `#FCDFB2` | 金色浅文字（CSS 中 `color:#fcdfb2`） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Gold Tint | `#FFE6C8` | 金色浅底（CSS 中 `background:#ffe6c8`） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Warning / 纯黄 | `#FFFF00` | CSS 中 `background:#ff0` 出现 1 次。角色不明，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+### 深色模式（Dark Mode）
+
+拼多多官方 CSS（`index_645613707ea76085d1b9.css`）**未声明深色模式**，抓取内容中不存在 dark 媒体查询或深色 token。下表深色列为**推导值，非官方，需人工复核**。
+
+| 语义名 | 浅色 | 深色 | 来源 |
+|---|---|---|---|
+| Surface | `#FFFFFF` | `#151516` | — |
+| Off White | `#FCFCFC` | `#1C1C1E` | — |
+| Primary Text | `#151516` | `#FCFCFC` | — |
+| Secondary Text | `#58595B` | `#9C9C9C` | — |
+| Weak Text | `#9C9C9C` | `#666666` | — |
+| Primary Red | `#E02E24` | `#E02E24` | — |
+| Red Tint | `#FDF0F0` | `rgba(224,46,36,.16)` | — |
+| Divider | `#EDEDED` | `#2A2A2C` | — |
+| Green | `#25B513` | `#25B513` | — |
+
+## 3. Typography Rules
+
+### 字体族
+
+```css
+font-family: PingFang SC, Helvetica, STHeiti STXihei, Microsoft YaHei, Microsoft JhengHei, Arial, sans-serif;
+```
+
+数字专用字体族：
+
+```css
+font-family: PingFang SC, Helvetica, Arial, sans-serif;
+```
+
+官方 CSS 中声明了三套字体栈：`PingFang SC,Helvetica,STHeiti STXihei,Microsoft YaHei,Microsoft JhengHei,Arial`（3 次，完整跨平台栈）、`pingfangsc-regular,stheiti stxihei,microsoft yahei,microsoft jhenghei,miui`（6 次，通过 @font-face 别名 `pingfangsc-regular` 引入）、以及 `PingFangSC-Regular` / `SFPro-Regular` / `group` / `icomoon` 四个 @font-face 别名。**`pingfangsc-regular` 是内嵌字体包，不是系统字体**——终端用户没有它会回退到 `stheiti stxihei` / `microsoft yahei`。`group` 与 `icomoon` 是图标字体。官方未声明数字专用字体族。
+
+### 字阶表
+
+| Token | 字号 | 字重 | 行高 | 使用场景 | 来源 |
+|---|---|---|---|---|---|
+| fs-08 | .08rem | 需人工复核 | 需人工复核 | 极小角标（CSS 中 `font-size:.08rem` 出现 1 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-10 | .10rem | 需人工复核 | 需人工复核 | 角标 / 最小标签（出现 5 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-11 | .11rem | 需人工复核 | .11rem | 小辅助文字、tab 文字（出现 7 次；`line-height:.11rem` 出现 2 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-12 | .12rem | 400 | .12rem | **辅助文字主力**。已拼件数、标签、划线价（`font-size:.12rem` 出现 17 次，是全站最高频；`line-height:.12rem` 出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-13 | .13rem | 400 | .14rem | 次级正文、商品卖点（出现 7 次；`line-height:.14rem` 出现 8 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-14 | .14rem | 500 | .16rem | **主正文**。商品标题、列表项（`font-size:.14rem` 出现 11 次；`line-height:.16rem` 出现 6 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-15 | .15rem | 500 | .15rem | 强调正文（出现 5 次；`line-height:.15rem` 出现 3 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-16 | .16rem | 600 | .18rem | 区块标题、价格整数（出现 4 次；`line-height:.18rem` 出现 4 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-17 | .17rem | 700 | .21rem | 大标题、大价格（出现 6 次；`line-height:.21rem` 出现 2 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| fs-big | 1.5em | 700 | 1 | 相对放大（CSS 中 `font-size:2em` 与 `1.5em` 各 1 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| lh-1 | — | — | 1 | **主力行高**。`line-height:1` 出现 13 次——文字压到最紧 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| lh-12 | — | — | 1.2 | 次要行高（`line-height:1.2` 出现 2 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| weight-700 | — | 700 | — | **主力字重**。`font-weight:700` 出现 15 次——价格、标题、按钮 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| weight-400 | — | 400 | — | 常规字重（出现 9 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| weight-500 | — | 500 | — | 中等字重（出现 8 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| weight-600 | — | 600 | — | 半粗字重（出现 5 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+### 排版原则
+
+- **字号用 rem 写，不写 px。** 官方根字号由 `html{font-size:128px}` / `110.4px` / `109.8666666667px` 动态设定（按设备宽度），写死 px 会破坏官方缩放体系。
+- **`.12rem` 是最高频字号**（17 次），`.14rem` 是主正文（11 次）。拼多多的正文比淘宝的 14px 基准更小。
+- **700 是主力字重**（15 次），不是强调字重。这在三个品牌里是最重的——小字号必须靠重字重保持可读。
+- **行高压到 1**（13 次）。文字要挤，才有「信息量大」的观感。不要给拼多多加 1.5 的宽松行高。
+- **行高用 rem 配对**：`.14rem` 配 `.16rem`、`.13rem` 配 `.14rem`、`.16rem` 配 `.18rem`、`.17rem` 配 `.21rem`。
+- **字体栈要完整跨平台**：`PingFang SC, Helvetica, STHeiti STXihei, Microsoft YaHei, Microsoft JhengHei, Arial`。`pingfangsc-regular` 是内嵌别名，单独引用会静默回退。
+
+## 4. Component Stylings
+
+### 按钮 Button
+
+拼多多按钮是**近乎直角的正红块**。圆角只有 `.02rem`（约 2px），是三个品牌里最锐利的。
+
+| 状态 | 表现 |
+|---|---|
+| primary default | 背景 `#E02E24`，文字 `#FFFFFF`，圆角 `.02rem`（约 2px），字号 `.14rem`，字重 700 |
+| primary hover | 官方 CSS 中存在 `#DA2E24`（`background-color:#da2e24`，1 次），疑为 hover 态。**未在按钮选择器上确认，需人工复核** |
+| primary pressed | 官方 CSS 中存在 `#C51E14`（`background-color:#c51e14`，1 次），疑为按压态。**未在按钮选择器上确认，需人工复核** |
+| primary disabled | 官方 CSS 中存在 `#FF6969`（`background-color:#ff6969!important`，1 次），疑为禁用/浅底态。**未在按钮选择器上确认，需人工复核** |
+| promo gradient | 背景 `linear-gradient(90deg,#EF4961 0,#FF634A)`（官方 CSS 原文）。用于大促主 CTA、限时秒杀入口 |
+| secondary | 背景 `#F4F4F4`，文字 `#151516`，圆角 `.02rem`。官方未声明次级按钮 token，此为按官方填充色推导，**需人工复核** |
+
+```css
+.pdd-btn-primary{
+  background:#E02E24; color:#FFFFFF;
+  border:0; border-radius:.02rem;
+  height:.4rem; padding:0 .16rem;
+  font-family:'PingFang SC',Helvetica,'Microsoft YaHei',Arial,sans-serif;
+  font-size:.14rem; font-weight:700; line-height:1;
+}
+.pdd-btn-primary:hover{ background:#DA2E24; }   /* 推断，需人工复核 */
+.pdd-btn-primary:active{ background:#C51E14; } /* 推断，需人工复核 */
+.pdd-btn-primary:disabled{ background:#FF6969; color:#FFFFFF; cursor:not-allowed; }  /* 推断 */
+.pdd-btn-promo{
+  background:linear-gradient(90deg,#EF4961 0,#FF634A);
+  color:#FFFFFF; border:0; border-radius:.02rem;
+  font-size:.14rem; font-weight:700;
+}
+.pdd-btn-secondary{
+  background:#F4F4F4; color:#151516; border:0; border-radius:.02rem;
+}
+```
+
+- **圆角只有 2px。** 不要给拼多多按钮加胶囊圆角——那会立刻变成淘宝。
+- 按钮高度与 padding 官方未在 token 层暴露，`.4rem` / `0 .16rem` 为推荐值，**需人工复核**。
+
+### 价格 Price（拼多多最高辨识度组件）
+
+价格是拼多多全页唯一允许最大字号 + 700 字重 + 正红三重强调的元素。
+
+| 状态 | 表现 |
+|---|---|
+| 整数部分 | `font-size: .17rem`（出现 6 次）、`font-weight: 700`、`color: #E02E24` |
+| 小数部分 / 货币符号 | `font-size: .11rem`、`font-weight: 700`、`color: #E02E24`，基线对齐整数部分 |
+| 划线原价 | `font-size: .12rem`、`color: #9C9C9C`、`text-decoration: line-through` |
+| 已拼件数 | `font-size: .12rem`、`color: #9C9C9C`。如「已拼 10.2 万件」——这是拼多多特有的信任信号 |
+| 价格浅底 | 背景 `#FDF0F0`（官方 CSS `background-color:#fdf0f0`），文字 `#E02E24`，圆角 `.02rem` |
+
+```css
+.pdd-price{ color:#E02E24; font-weight:700; font-family:'PingFang SC',Helvetica,Arial,sans-serif; }
+.pdd-price__int{ font-size:.17rem; line-height:.21rem; }
+.pdd-price__dec{ font-size:.11rem; line-height:.21rem; }
+.pdd-price__origin{ font-size:.12rem; font-weight:400; color:#9C9C9C; text-decoration:line-through; }
+.pdd-price__sold{ font-size:.12rem; font-weight:400; color:#9C9C9C; }
+.pdd-price__tag{ background:#FDF0F0; color:#E02E24; border-radius:.02rem; padding:.02rem .04rem; font-size:.11rem; font-weight:700; }
+```
+
+- 「已拼 N 件」是拼多多独有的价格旁注组件，用 `#9C9C9C` 弱化——它是社会证明，不是价格。
+- 价格数字不用单独的数字字体，直接用 `PingFang SC` 的 700 字重。
+
+### 商品卡片 Product Card
+
+白底、2px 圆角、无阴影。拼多多卡片靠 1px 分割线而不是圆角或阴影来区分。
+
+| 状态 | 表现 |
+|---|---|
+| default | 背景 `#FFFFFF`（或 `#FCFCFC` 做分区），圆角 `.02rem`（约 2px），无阴影；图片顶到卡片上边缘 |
+| bordered（列表态） | 边框 `1px solid #E0E0E0`（官方 CSS 中 `#E0E0E0` 出现 3 次）。拼多多列表卡常用 1px 描边而非阴影来分隔 |
+| hover | 官方未公开卡片 hover token。推荐保持无变化（移动端为主），**需人工复核** |
+| 售罄 | 图片上叠 `rgba(0,0,0,.5)` 蒙层 + `#FFFFFF` 文字。蒙层色官方未声明，为推荐值，**需人工复核** |
+
+```css
+.pdd-card{
+  background:#FFFFFF; border-radius:.02rem; box-shadow:none;
+}
+.pdd-card--bordered{ border:1px solid #E0E0E0; }
+.pdd-card__img{ display:block; width:100%; border-radius:.02rem .02rem 0 0; }
+.pdd-card__body{ padding:.08rem; }
+.pdd-card__title{
+  font-size:.14rem; line-height:.16rem; font-weight:500; color:#151516;
+  display:-webkit-box; -webkit-line-clamp:2; overflow:hidden;
+}
+.pdd-card__tags{ display:flex; gap:.02rem; margin-top:.04rem; }
+.pdd-card__sold{ font-size:.12rem; color:#9C9C9C; margin-top:.04rem; }
+```
+
+- 卡片内 padding 用 `.08rem`（官方 CSS 中 `padding:0 .08rem` 出现 3 次）。
+- **不要给拼多多卡片加阴影。** 官方 CSS 中 `box-shadow` 只有 3 条声明，且都不是卡片阴影（一条是 `0 0 0 2px #fff` 描边式、两条是极淡的 `rgba(0,0,0,.05)` / `rgba(0,0,0,.1)`）。
+
+### 搜索框 Search
+
+拼多多搜索框是全站第一入口，白底 + 极小圆角 + 右侧正红「搜索」按钮。
+
+| 状态 | 表现 |
+|---|---|
+| default | 背景 `#FFFFFF`（或 `#FCFCFC`），边框 `1px solid #E0E0E0`，圆角 `.02rem`，文字 `#151516`，占位符 `#9C9C9C` |
+| focus | 官方未公开 focus 边框色。推荐 `border-color: #E02E24`，**需人工复核** |
+| with 按钮 | 右侧正红按钮 `background:#E02E24; color:#FFFFFF; border-radius:.02rem; font-size:.14rem; font-weight:700` |
+| disabled | 官方未公开。推荐背景 `#F4F4F4`、文字 `#9C9C9C`，**需人工复核** |
+
+```css
+.pdd-search{
+  display:flex; align-items:center;
+  background:#FFFFFF; border:1px solid #E0E0E0; border-radius:.02rem;
+  height:.4rem; padding-left:.08rem; overflow:hidden;
+}
+.pdd-search__input{
+  flex:1; border:0; outline:0; background:transparent;
+  font-size:.14rem; line-height:.16rem; color:#151516;
+}
+.pdd-search__input::placeholder{ color:#9C9C9C; }
+.pdd-search__btn{
+  height:.32rem; padding:0 .12rem;
+  background:#E02E24; color:#FFFFFF; border:0; border-radius:.02rem;
+  font-size:.14rem; font-weight:700; line-height:1;
+}
+.pdd-search:focus-within{ border-color:#E02E24; }  /* 推断，需人工复核 */
+```
+
+- 搜索框高度官方未公开 token，`.4rem` 为推荐值，**需人工复核**。
+- 搜索按钮的圆角与输入框一致（都是 `.02rem`），不做胶囊——这是拼多多与淘宝最直观的差异。
+
+### 促销标签 / 角标 Promo Tag & Badge
+
+拼多多的促销标签是纯红实底 + 2px 圆角 + 700 字重，密度极高。
+
+| 状态 | 表现 |
+|---|---|
+| 实底标签 | 背景 `#E02E24`，文字 `#FFFFFF`，圆角 `.02rem`，`padding: .02rem .04rem`，字号 `.11rem` / 字重 700 |
+| 浅底标签 | 背景 `#FDF0F0`（官方 `background-color:#fdf0f0`），文字 `#E02E24`，圆角 `.02rem` |
+| 渐变标签 | 背景 `linear-gradient(90deg,#EF4961 0,#FF634A)`，文字 `#FFFFFF`。用于「限时秒杀」「百亿补贴」这类重量级标签 |
+| 金色标签 | 背景 `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)`，文字 `#683B03`。仅限省钱月卡/黑卡等付费身份 |
+| 绿色标签 | 背景 `#25B513`，文字 `#FFFFFF`。用于「正品保障」「极速退款」这类保障类标签 |
+| 数字角标 | 背景 `#E02E24`，文字 `#FFFFFF`，圆角 `.09rem` 或 `50%`（官方 CSS 中 `border-radius:.09rem` 出现 2 次、`50%` 出现 14 次），字号 `.1rem` / 字重 700 |
+
+```css
+.pdd-tag{ display:inline-flex; align-items:center; border-radius:.02rem; padding:.02rem .04rem; font-size:.11rem; font-weight:700; line-height:1; }
+.pdd-tag--solid{ background:#E02E24; color:#FFFFFF; }
+.pdd-tag--tint{ background:#FDF0F0; color:#E02E24; }
+.pdd-tag--gradient{ background:linear-gradient(90deg,#EF4961 0,#FF634A); color:#FFFFFF; }
+.pdd-tag--gold{ background:linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93); color:#683B03; }
+.pdd-tag--green{ background:#25B513; color:#FFFFFF; }
+.pdd-badge{ min-width:.16rem; height:.16rem; padding:0 .04rem; border-radius:.09rem; background:#E02E24; color:#FFFFFF; font-size:.1rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+```
+
+- **角标是唯一允许圆角大于 2px 的促销元素**（`.09rem` 或 `50%`）——因为它要读成「圆点」而不是「方块」。
+- 一屏内实底红标签可以出现多个——拼多多不遵循「一屏一个强调色」的克制原则。但**金色标签与红色标签绝不能同屏**。
+
+### 限时秒杀倒计时 Countdown
+
+拼多多标志性的紧迫感组件：正红底 + 白字数字块。
+
+| 状态 | 表现 |
+|---|---|
+| 数字块 | 背景 `#E02E24`，文字 `#FFFFFF`，圆角 `.02rem`，`min-width: .16rem`，字号 `.12rem` / 字重 700，`line-height: 1` |
+| 分隔冒号 | 文字 `#E02E24`，字号 `.12rem` / 字重 700 |
+| 标题文字 | 文字 `#151516`，字号 `.14rem` / 字重 700 |
+| 整条底色 | 推荐 `#FDF0F0`（官方红色极浅底）。官方未声明倒计时条底色，**需人工复核** |
+
+```css
+.pdd-countdown{ display:inline-flex; align-items:center; gap:.02rem; }
+.pdd-countdown__digit{
+  min-width:.16rem; height:.16rem; padding:0 .02rem;
+  background:#E02E24; color:#FFFFFF; border-radius:.02rem;
+  font-size:.12rem; font-weight:700; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.pdd-countdown__sep{ color:#E02E24; font-size:.12rem; font-weight:700; }
+.pdd-countdown__label{ color:#151516; font-size:.14rem; font-weight:700; }
+```
+
+- 倒计时数字块是拼多多最有效的紧迫感工具——正红实底 + 白字 + 700 字重。
+- 数字块圆角保持 `.02rem`（2px），不要做成圆形。
+
+### 金色身份卡 Identity Card（省钱月卡 / 黑卡）
+
+拼多多唯一使用金色渐变的组件。它是付费身份，不是促销。
+
+| 状态 | 表现 |
+|---|---|
+| 卡面 | 背景 `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)`（官方 CSS 原文），圆角 `.04rem` |
+| 标题文字 | 文字 `#683B03`（官方 `color:#683b03`），字号 `.16rem` / 字重 700 |
+| 副标题文字 | 文字 `#7E4500`（官方 `color:#7e4500`）或 `#572600`（官方 `color:#572600`），字号 `.12rem` |
+| 浅色文字 | 文字 `#FCDFB2`（官方 `color:#fcdfb2`），用于卡面上的弱化文字 |
+| 浅底变体 | 背景 `#FFE6C8`（官方 `background:#ffe6c8`），文字 `#683B03` |
+
+```css
+.pdd-identity-card{
+  background:linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93);
+  border-radius:.04rem; padding:.12rem;
+}
+.pdd-identity-card__title{ color:#683B03; font-size:.16rem; font-weight:700; line-height:.18rem; }
+.pdd-identity-card__sub{ color:#7E4500; font-size:.12rem; line-height:.12rem; }
+.pdd-identity-card__weak{ color:#FCDFB2; font-size:.11rem; }
+.pdd-identity-card--light{ background:#FFE6C8; }
+```
+
+- **金色卡面上绝不出现 `#E02E24`。** 身份与促销是两套语言。
+- 金色文字有四档深浅（`#683B03` / `#7E4500` / `#572600` / `#FCDFB2`），按信息层级选。
+
+## 5. Layout Principles
+
+拼多多的布局是 rem 驱动的全屏缩放体系。官方 CSS 中 `html{font-size:128px}` / `110.4px` / `109.8666666667px` 三档根字号说明系统按设备宽度动态重算所有尺寸——这意味着写拼多多风格界面时，**所有间距、圆角、字号都应该用 rem**，唯一的例外是那几个已经被换算成 px 的大屏适配值（`106.67px` / `104.8px` / `128px` / `96px`）。
+
+首页的信息架构是「横向分类词条条 → 金刚区图标 → 限时秒杀条 → 入口卡片 → 商品流」五段式。分类词条横向可滚动，一屏可见 5~7 个（HTML 中共 24 个分类）。商品流是双列等高网格。官方未公开布局 token，以下间距为按官方 CSS 中 padding 声明量级归纳的推荐值，**需人工复核**。
+
+### 间距刻度
+
+| Token | 值 | 用途 | 来源 |
+|---|---|---|---|
+| 2xs | `.02rem` | 标签内 padding、标签间距、圆角默认档位（官方 `border-radius:.02rem` 出现 14 次，`padding:0 .02rem` 出现 3 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| xs | `.04rem` | 卡片内小间距、圆角次档位（`border-radius:.04rem` 出现 5 次，`padding:0 .04rem` 出现 1 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| sm | `.06rem` | 中等内间距（`padding:0 .06rem` 出现 3 次，`border-radius:.06rem` 出现 3 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| md | `.08rem` | 卡片内 padding、列表项左右 padding（`padding:0 .08rem` 出现 3 次，`border-radius:.08rem` 出现 5 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| lg | `.10rem` | 卡片内纵向 padding（`padding:.1rem .1rem .1rem .18rem` 等出现） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| xl | `.12rem` | 区块内间距、按钮横向 padding（`padding:0 .12rem` 出现 1 次，`padding:.1rem .13rem .1rem .06rem` 出现 1 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| 2xl | `.16rem` | 大区块间距、圆角大档位（`border-radius:.16rem` 出现 1 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| section | `.49rem` | 区块级间距（官方 `padding:0 0 .49rem` 出现 1 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+### 栅格与容器
+
+- 商品流：双列等高网格，列间距 `.04rem`~`.06rem`，页面外边距 `.08rem`。**具体数值为推荐，官方未公开栅格 token，需人工复核**
+- 分类词条条：横向可滚动，官方 HTML 中共 24 个分类词（推荐/食品/百货/医药/母婴/女装/鞋包/内衣/电器/车品/水果/男装/美妆/运动/家纺/家装/电脑/家具/手机/饰品/海淘/玩乐/特殊食品）。
+- 金刚区：6~8 个入口图标（限时秒杀 / 充值中心 / 补贴多人团 / 多多果园 / 其他），图标约 `.44rem`，文字 `.11rem`。
+- 底部 tab 栏：5 个 tab（首页 / 直播 / 分类 / 聊天 / 个人中心），高度约 `.5rem`，图标 `.24rem`，文字 `.11rem`。
+- 搜索栏固定在首屏顶部，高度约 `.4rem`。
+- 商品卡内信息固定四层：图 → 标题（.14rem）→ 标签 → 价格（.17rem/700 红）+ 已拼件数（.12rem 灰）。
+- 所有尺寸用 rem，因为官方根字号是动态的。
+
+### 留白哲学
+
+- **留白是敌人。** 拼多多是三个品牌里留白最少的——留白意味着少展示一个商品。
+- 卡片内 padding 控制在 `.08rem`，不要再大。
+- 促销标签之间允许零间距甚至重叠（角标压在图片上）。
+- 唯一允许留白的地方是金色身份卡——因为它要传达「尊享」而不是「便宜」。
+- 页面底色 `#FFFFFF` 与卡片 `#FCFCFC` 的 1% 亮度差就是全部分隔手段，不要加边框也不要加阴影。
+
+## 6. Depth & Elevation
+
+拼多多几乎**没有深度系统**。官方 CSS 中 `box-shadow` 只有 3 条声明：`0 0 0 2px #fff`（描边式，用来在图片上做出白色描边效果）、`0 0 .05rem 0 rgba(0,0,0,.05)`、`0 0 4px 0 rgba(0,0,0,.1)`（两条极淡的小范围投影）。没有大范围投影，没有浮层层级 token。
+
+层级完全靠 **1px 分割线**（`#E0E0E0` / `#EDEDED` / `#E8E8E8` 三档）与 **近白底色差**（`#FFFFFF` vs `#FCFCFC` vs `#F4F4F4`）来建立。这是拼多多与淘宝最根本的差异：淘宝用重阴影制造促销浮起感，拼多多用零阴影 + 高密度制造「量大」感。
+
+| 层级 | 处理 | 用途 | 来源 |
+|---|---|---|---|
+| Flat (0) | `none` | 默认——商品卡、标签、按钮、列表项。拼多多的默认态就是平的 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Hairline | `border: 1px solid #E0E0E0` | 列表卡描边、输入框边框。替代阴影的主要分隔手段 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Divider | `border-bottom: 1px solid #EDEDED` | 列表项分割（`#EDEDED` 出现 4 次，`#E8E8E8` 出现 2 次） | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Subtle (1) | `0 0 .05rem 0 rgba(0,0,0,.05)` | 极轻投影。官方 CSS 中的实际声明，原始使用场景未确认，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| Soft (2) | `0 0 4px 0 rgba(0,0,0,.1)` | 轻投影。官方 CSS 中的实际声明，原始使用场景未确认，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+| White Ring | `0 0 0 2px #fff` | 图片上的白色描边环。官方 CSS 中的实际声明，用于让头像/图标在彩色底上分离 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
+
+## 7. Do's and Don'ts
+
+### Do
+
+- ✅ 正红 `#E02E24` 用在价格、按钮、倒计时、角标、已拼人数——一个红色承担全部促销语义。
+- ✅ 圆角默认写 `.02rem`（约 2px）。角标例外，用 `.09rem` 或 `50%`。
+- ✅ 所有尺寸用 rem 写，因为官方根字号是动态的（`html{font-size:128px}` / `110.4px` / `109.87px`）。
+- ✅ 字重用 700 作为主力，价格与标题必须 700。
+- ✅ 行高用 `1` 或 `.14rem` / `.16rem` 这种与字号同量级的 rem 值，不要用 1.5。
+- ✅ 主文字用 `#151516`（近黑，非纯黑），次级用 `#58595B` 或 `#444444`，弱化用 `#9C9C9C`。
+- ✅ 用 `#FCFCFC` 做卡片底、`#FFFFFF` 做页面底，这 1% 的亮度差就是分区手段。
+- ✅ 金色渐变 `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)` 只给付费身份卡用，文字配 `#683B03`。
+- ✅ 绿色 `#25B513` 只用于保障类信息（正品保障、极速退款、可提现）。
+- ✅ 「已拼 N 件」用 `#9C9C9C` 弱化放在价格旁——它是社会证明，不是价格。
+
+### Don't
+
+- ❌ 不要用 `#FC475D`（第三方 color5.com 的值）作为拼多多主色。官方主色是 `#E02E24`。
+- ❌ 不要加胶囊圆角按钮。拼多多按钮圆角是 `.02rem`，胶囊化会立刻变成淘宝。
+- ❌ 不要给卡片加大范围阴影。官方只有 3 条 box-shadow 声明，全是小范围极淡投影。
+- ❌ 不要用 px 写死字号与间距。官方是 rem 缩放体系，写死 px 会破坏设备适配。
+- ❌ 不要用 `line-height: 1.5`。官方主力行高是 `1`（13 次），文字要挤。
+- ❌ 不要把金色渐变用在促销场景。金色是付费身份语言，与正红混用会让身份卡失去尊享感。
+- ❌ 不要用 `#000000` 做主文字。官方用 `#151516`。
+- ❌ 不要在中文界面里用 Roboto / Inter。官方字体栈是 `PingFang SC, Helvetica, STHeiti STXihei, Microsoft YaHei, Microsoft JhengHei, Arial`。
+- ❌ 不要单独引用 `pingfangsc-regular` 字体族——它是内嵌 @font-face 别名，脱离 fallback 链会静默回退。
+- ❌ 不要遵循「一屏一个强调色」的克制原则。拼多多允许多个红标签同屏（但金色与红色不同屏）。
+- ❌ 不要给商品卡加圆角 8px 或 12px。拼多多卡片圆角是 2px。
+- ❌ 不要用第二个饱和色（紫/蓝/橙）参与主流程。拼多多只有正红 + 绿 + 金三色，且绿与金都有严格语义边界。
+
+## 8. Responsive Behavior
+
+### 断点
+
+| 名称 | 宽度 | 布局 | 备注 |
+|---|---|---|---|
+| 官方未公开 | 需人工复核 | 需人工复核 | 拼多多官方 CSS（index_645613707ea76085d1b9.css）中**未发现断点 token 或媒体查询断点**。官方采用 rem 全屏缩放（html{font-size:128px/110.4px/109.87px}）而非断点布局 |
+| rem 缩放机制 | 按设备宽度动态设定根字号 | html{font-size:128px}（大屏）/ 110.4px（中屏）/ 109.8666666667px（小屏） | 这是官方实际的响应式机制，替代了断点。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css |
+| Mobile | 移动端为主（站点为 mobile.yangkeduo.com） | 单列，双列商品网格，24 分类横向滚动 | 官方站点本身就是移动端站点 |
+| PC 适配 | 需人工复核 | 需人工复核 | 官方 CSS 中存在 `font-size:26.6666666667vw` 等 vw 声明，说明有 vw 兜底方案，但具体 PC 布局未确认 |
+
+### 触控目标
+
+- 移动端最小触控目标 44×44px（rem 体系下约 `.44rem`，但官方未公开，**需人工复核**）。
+- 底部 tab 栏 5 个 tab，每个热区为 50×(视口宽/5)，高度约 `.5rem`。
+- 分类词条横向滚动，单个词热区高度不小于 `.32rem`。
+- 商品卡整体可点，热区为整张卡（不要只让价格可点）。
+
+### 折叠策略
+
+- 官方采用 rem 缩放而非断点折叠——所有元素按根字号等比缩放，不存在「折叠」概念。
+- 分类词条条始终横向可滚动，不折行（官方 HTML 中 24 个分类词）。
+- 商品流始终双列，不随宽度变单列（这是 rem 缩放的直接结果）。
+- PC 访问 mobile.yangkeduo.com 时由 `font-size:26.6666666667vw` 等 vw 声明做兜底，具体表现**需人工复核**。
+
+### 移动端字号
+
+字号全部用 rem 写，根字号由 `html{font-size:...}` 动态设定（官方三档：128px / 110.4px / 109.8666666667px）。不要在任何位置写死 px 字号。最小字号档位是 `.08rem`，但实际使用应不低于 `.1rem`。
+
+## 9. Agent Prompt Guide
+
+### 速查色值表
+
+```css
+--primary: #E02E24;   /* 官方主色 / 价格 / 按钮 / 倒计时 */
+--primary-dark: #C51E14;   /* 正红深阶（推断按压态） */
+--primary-mid: #DA2E24;   /* 正红中间阶（推断 hover） */
+--primary-light: #FF6969;   /* 正红浅阶（推断禁用） */
+--primary-tint: #FDF0F0;   /* 正红极浅底 */
+--promo-gradient: linear-gradient(90deg,#EF4961 0,#FF634A);   /* 大促渐变 */
+--success: #25B513;   /* 成功 / 保障 / 可提现 */
+--gold-gradient: linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93);   /* 付费身份卡面 */
+--gold-text: #683B03;   /* 金色卡面深色文字 */
+--text-1: #151516;   /* 主文字（近黑，非纯黑） */
+--text-2: #58595B;   /* 次级文字 */
+--text-2b: #444444;   /* 次级文字（HTML 层最常用） */
+--text-3: #9C9C9C;   /* 弱化 / 已拼件数 / 划线价 */
+--border: #E0E0E0;   /* 描边 */
+--divider: #EDEDED;   /* 分割线 */
+--surface: #FFFFFF;   /* 页面 / 卡片表面 */
+--surface-off: #FCFCFC;   /* 近白分区底 */
+--fill: #F4F4F4;   /* 填充块 */
+--radius: .02rem;   /* 默认圆角（约 2px） */
+```
+
+### 速查字阶
+
+- 字体：`PingFang SC, Helvetica, STHeiti STXihei, Microsoft YaHei, Microsoft JhengHei, Arial, sans-serif`
+- 内嵌字体别名：`pingfangsc-regular`（@font-face，勿单独引用）
+- **所有字号与间距用 rem**；根字号由 `html{font-size:128px/110.4px/109.87px}` 动态设定
+- 辅助文字：`.12rem` / 400 / `.12rem`（最高频，17 次）
+- 次级正文：`.13rem` / 400 / `.14rem`
+- 主正文：`.14rem` / 500 / `.16rem`
+- 区块标题：`.16rem` / 600 / `.18rem`
+- 大标题 / 价格整数：`.17rem` / 700 / `.21rem`
+- 角标：`.10rem` / 700；极小角标：`.08rem`
+- 字重四档：400（9 次）/ 500（8 次）/ 600（5 次）/ 700（15 次，**主力**）
+- 行高主力：`1`（13 次）；次要 `1.2`（2 次）
+
+### 组件一行式
+
+```css
+/* 主按钮 */
+background:#E02E24; color:#FFFFFF; border:0; border-radius:.02rem; height:.4rem; padding:0 .16rem; font-size:.14rem; font-weight:700; line-height:1;
+/* 大促渐变按钮 */
+background:linear-gradient(90deg,#EF4961 0,#FF634A); color:#FFFFFF; border:0; border-radius:.02rem; font-size:.14rem; font-weight:700;
+/* 次级按钮 */
+background:#F4F4F4; color:#151516; border:0; border-radius:.02rem; font-size:.14rem; font-weight:500;
+/* 价格（整数 + 小数） */
+color:#E02E24; font-weight:700;  /* 整数 .17rem/.21rem，小数 .11rem/.21rem */
+/* 已拼件数 */
+font-size:.12rem; font-weight:400; color:#9C9C9C;
+/* 划线原价 */
+font-size:.12rem; font-weight:400; color:#9C9C9C; text-decoration:line-through;
+/* 商品卡片 */
+background:#FFFFFF; border-radius:.02rem; box-shadow:none;  /* 分隔靠 #FCFCFC 底色差或 1px #E0E0E0 描边 */
+/* 促销标签（实底） */
+background:#E02E24; color:#FFFFFF; border-radius:.02rem; padding:.02rem .04rem; font-size:.11rem; font-weight:700; line-height:1;
+/* 促销标签（浅底） */
+background:#FDF0F0; color:#E02E24; border-radius:.02rem; padding:.02rem .04rem; font-size:.11rem; font-weight:700;
+/* 数字角标 */
+min-width:.16rem; height:.16rem; border-radius:.09rem; background:#E02E24; color:#FFFFFF; font-size:.1rem; font-weight:700;
+/* 倒计时数字块 */
+min-width:.16rem; height:.16rem; background:#E02E24; color:#FFFFFF; border-radius:.02rem; font-size:.12rem; font-weight:700; line-height:1;
+/* 搜索框 */
+background:#FFFFFF; border:1px solid #E0E0E0; border-radius:.02rem; height:.4rem;  /* 右侧按钮 #E02E24 圆角 .02rem */
+/* 金色身份卡 */
+background:linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93); border-radius:.04rem; padding:.12rem; color:#683B03;
+/* 分割线 */
+border-bottom:1px solid #EDEDED;
+/* 页面画布 */
+background:#FFFFFF; color:#151516; font-family:'PingFang SC',Helvetica,'Microsoft YaHei',Arial,sans-serif; font-size:.14rem; line-height:.16rem;
+```
+
+### 可直接复制的 Prompt
+
+1. 做一个拼多多风格的双列商品流页面：页面底 `#FFFFFF`，卡片 `#FCFCFC`、圆角 `.02rem`（约 2px）、**无阴影无描边**，列间距 `.04rem`、外边距 `.08rem`；卡片图片顶到上边缘只裁上方两角，卡片内 padding `.08rem`；标题 `.14rem/500/.16rem` `#151516` 最多两行；促销标签实底 `#E02E24` 白字 圆角 `.02rem` `padding:.02rem .04rem` `.11rem/700`；价格整数 `.17rem/700` `#E02E24`、小数 `.11rem/700` 同色、划线价 `.12rem` `#9C9C9C` `line-through`；「已拼 10.2 万件」`.12rem` `#9C9C9C`。所有尺寸用 rem，不要写 px。
+2. 做一个拼多多风格的限时秒杀楼层：楼层标题 `.16rem/700/.18rem` `#151516`；右侧倒计时由正红数字块组成——每个数字块 `min-width:.16rem; height:.16rem; background:#E02E24; color:#FFFFFF; border-radius:.02rem; font-size:.12rem; font-weight:700; line-height:1`（数字块圆角保持 2px，不要做成圆形），块间分隔冒号 `#E02E24` `.12rem/700`；整条底色 `#FDF0F0`；下方四张秒杀商品卡 `#FFFFFF` 圆角 `.02rem`，卡内价格 `.17rem/700` `#E02E24`，进度条底 `#F4F4F4`、填充 `#E02E24`。所有尺寸写 rem，不要写 px——官方根字号是动态的。
+3. 做一个拼多多风格的首页首屏：顶部搜索栏 `#FFFFFF`、`1px solid #E0E0E0`、圆角 `.02rem`、高 `.4rem`，右侧搜索按钮 `background:#E02E24; color:#FFFFFF; border-radius:.02rem; font-size:.14rem; font-weight:700`；下方横向可滚动的分类词条条（推荐 / 食品 / 百货 / 医药 / 母婴 / 女装 / 鞋包 / 内衣 / 电器 / 车品…），每词 `.14rem` `#151516`，激活词 `#E02E24`；再下方金刚区 6 个入口图标（限时秒杀 / 充值中心 / 补贴多人团 / 多多果园 / 其他），图标 `.44rem`、文字 `.11rem` `#58595B`；底部 tab 栏 5 个（首页 / 直播 / 分类 / 聊天 / 个人中心）高 `.5rem`，图标 `.24rem`、文字 `.11rem`，激活项 `#E02E24`。
+4. 做一个拼多多风格的省钱月卡身份页：整页底色 `#FCFCFC`；身份卡背景 `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)`、圆角 `.04rem`、padding `.12rem`；卡面标题 `.16rem/700/.18rem` `#683B03`，副标题 `.12rem` `#7E4500`，弱化文字 `.11rem` `#FCDFB2`（金色文字有四档深浅，按信息层级选）；卡面下方权益列表 `#FFFFFF` 圆角 `.02rem`，每项 `.14rem/500` `#151516` 配 `.12rem` `#9C9C9C` 说明；底部开通按钮 `background:linear-gradient(90deg,#EF4961 0,#FF634A); color:#FFFFFF; border-radius:.02rem; height:.4rem; font-size:.14rem; font-weight:700`。**整页不出现 `#E02E24`**——金色身份与正红促销严格隔离，这是拼多多唯一允许大留白的频道，因为它要传达「尊享」而不是「便宜」。
+5. 做一个拼多多风格的拼团详情页：顶部商品图占满宽度；下方标题 `.16rem/700/.18rem` `#151516`；价格行：整数 `.17rem/700` `#E02E24`、小数 `.11rem/700` `#E02E24`、划线原价 `.12rem` `#9C9C9C` `line-through`、「已拼 10.2 万件」`.12rem` `#9C9C9C`；保障标签行用绿色 `#25B513` 实底白字（正品保障 / 极速退款）圆角 `.02rem` `.11rem/700`；底部固定操作栏 `#FFFFFF` 上边线 `1px solid #EDEDED`，左侧两个图标按钮（客服 / 收藏）`.11rem` `#58595B`，右侧「单独购买」次级按钮 `background:#F4F4F4; color:#151516; border-radius:.02rem` 与「发起拼团」主按钮 `background:#E02E24; color:#FFFFFF; border-radius:.02rem`，两者高 `.4rem`、字号 `.14rem`、字重 700。
+
+### 需人工复核项
+
+- **按钮 hover / pressed / disabled 色值**：`#DA2E24`（1 次）、`#C51E14`（1 次）、`#FF6969`（1 次）存在于官方 CSS，但**未在按钮选择器上确认**其语义。本文按「中间阶 = hover、深阶 = pressed、浅阶 = disabled」推断，**需人工复核**。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css
+- **`#FF6969` 带 `!important`**：官方声明为 `background-color:#ff6969!important`，说明它是覆盖式声明（可能是无障碍/高对比模式或活动态覆盖）。语义未确认，**需人工复核**。
+- **字重与行高的配对**：官方 CSS 中 `font-size` / `font-weight` / `line-height` 是独立声明，**未发现成对字阶 token 表**。本文的「.14rem 配 .16rem」等配对是按出现频次归纳，**需人工复核**。
+- **`.08rem` / `.10rem` 档位的字重与行高**：官方 CSS 中未找到配对声明，本文写 `需人工复核`。
+- **`#333333` 的角色**：官方 CSS 中 `color:#333` 出现 2 次，本文归为「深灰/禁用」，**语义为推断，需人工复核**。
+- **`#FFFF00` 的角色**：官方 CSS 中 `background:#ff0` 出现 1 次，纯黄在拼多多体系里无明确归属，**需人工复核**。
+- **圆角档位的语义**：`.02rem`（14 次）/ `.04rem`（5 次）/ `.08rem`（5 次）/ `50%`（14 次）/ `.09rem`（2 次）是官方实际声明频次，但**「哪个用于卡片、哪个用于角标」是本文的归纳**，**需人工复核**。
+- **间距刻度**：`layout.spacing` 的 rem 值中，`.02rem` / `.04rem` / `.06rem` / `.08rem` / `.10rem` / `.12rem` / `.16rem` / `.49rem` 均有官方 CSS 中的实际声明支撑（来源列已填），但**「哪个档位用于哪个场景」是本文的归纳**，**需人工复核**。
+- **栅格列数与组件尺寸**：双列网格、列间距 `.04rem`、外边距 `.08rem`、搜索框高 `.4rem`、tab 栏高 `.5rem`、图标 `.44rem` / `.24rem` 均为推荐值，**官方未公开，需人工复核**。
+- **响应式断点**：官方 CSS 中**未发现任何断点 token 或媒体查询断点**。官方采用 rem 缩放（`html{font-size:128px}` / `110.4px` / `109.8666666667px`）替代断点。`responsive.breakpoints` 中的宽度列为 `需人工复核`。
+- **触控目标尺寸**：44×44px 下限为行业通用基准，官方未公开，**需人工复核**。
+- **输入框 focus / disabled 态**：官方未公开。`border-color:#E02E24` focus 与 `#F4F4F4` disabled 底为推荐值，**需人工复核**。
+- **卡片 hover 态**：官方未公开卡片 hover token。本文推荐「保持无变化」，**需人工复核**。
+- **蒙层色**：`rgba(0,0,0,.5)` 售罄蒙层为推荐值，官方未声明，**需人工复核**。
+- **倒计时条底色**：`#FDF0F0` 为推荐值（官方红色极浅底），官方未声明倒计时条底色，**需人工复核**。
+- **阴影的使用场景**：官方 CSS 中 3 条 `box-shadow` 声明（`0 0 0 2px #fff` / `0 0 .05rem 0 rgba(0,0,0,.05)` / `0 0 4px 0 rgba(0,0,0,.1)`）的**原始使用场景未确认**，本文在 `depth.levels` 中按「描边环 / 极轻 / 轻」归类，**需人工复核**。
+- **深色模式**：`palette.dark.pairs` 的深色列与 `preview.dark` 的 17 个键**全部为推导值，非官方，需人工复核**。官方 CSS 中不存在 dark 媒体查询或深色 token。
+- **preview 色板为推导值，非官方，需人工复核**：`preview.light` / `preview.dark` 的 17 个键中，`primary` (`#E02E24`)、`text` (`#151516`)、`text2` (`#58595B`)、`text3` (`#9C9C9C`)、`line` (`#E0E0E0`)、`bg` (`#FFFFFF`)、`surface` (`#FCFCFC`) 取自官方 CSS；`primary_hover` / `primary_active` / `on_primary` / `primary_tint` / `fill` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及全部 dark 键为推导值，**需人工复核**。
+- **此前研究前提已被推翻**：`_research/tokens-a.json` 中「拼多多主色 `#FC475D` 来自第三方 color5.com、非官方」的结论**不成立**。拼多多官方 CSS `https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css`（`pddpic.com` 为拼多多官方静态资源域，由 `https://mobile.yangkeduo.com/` 直接引用）中 `#E02E24` 出现 25 次，是真正的官方主色。`#FC475D` 未在官方 CSS 中出现。建议同步修正 `_research/tokens-a.json`。
+- **拼多多开放平台**：`https://open.pinduoduo.com/` 实抓后仅返回 1610 字节的壳页面（JS 渲染），HTML 中只有 `#000000` 一个 hex，无可提取 token。本次改用官方移动端站点 CSS 作为官方来源。
+
+### 来源
+
+- https://mobile.yangkeduo.com/
+- https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css
+- https://open.pinduoduo.com/

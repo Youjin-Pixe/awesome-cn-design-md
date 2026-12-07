@@ -1,0 +1,20 @@
+# 统一换行符：仓库内一律 LF，保证跨平台重新生成结果逐字节一致。
+# 不加这条，Windows 上 git 会把 LF 转成 CRLF，导致 CI 的
+# 「从 spec 重新生成并比对」在 ubuntu runner 上必然失败。
+* text=auto eol=lf
+
+# 二进制资源不做任何转换
+*.gif  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.ico  binary
+
+# 明确标记为文本
+*.md   text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf

@@ -1,0 +1,63 @@
+name: 新增品牌
+description: 提交一个新品牌的设计系统
+title: "[Brand] 品牌名"
+labels: ["new-brand"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提 PR 前请先跑通 `python scripts/check.py --strict`，并逐条确认
+        [CONTRIBUTING.md 的 PR 检查项](../blob/main/CONTRIBUTING.md#pr-检查项)。
+
+  - type: input
+    id: brand
+    attributes:
+      label: 品牌名
+    validations:
+      required: true
+
+  - type: input
+    id: slug
+    attributes:
+      label: 目录名
+      placeholder: designs/<slug>/
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: 官方来源 URL 清单
+      description: 每个 hex / 字号 / 圆角 / 阴影对应的来源。
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: verify
+    attributes:
+      label: 需人工复核项
+      description: 官方未公开的数值。写「无」也可以。
+      render: markdown
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: PR 检查项
+      options:
+        - label: "三个文件齐全：DESIGN.md / preview.html / preview-dark.html"
+          required: true
+        - label: "`python scripts/check.py --strict` 通过"
+          required: true
+        - label: 九章标题齐全、顺序正确、逐字未改
+          required: true
+        - label: 无未完成标记残留（TODO / TBD / FIXME / Lorem ipsum）
+          required: true
+        - label: 每个数值要么有来源 URL，要么在第 9 章「需人工复核项」里被点名
+          required: true
+        - label: 未收录任何品牌字标、logo、图形标识
+          required: true
+        - label: 已通过「丢给编码 agent 自测」
+          required: true

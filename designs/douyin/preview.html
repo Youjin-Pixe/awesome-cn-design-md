@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抖音 · 浅色预览</title>
+<style>
+:root{
+--bg:#161823;--surface:#252632;--text:rgba(255,255,255,0.75);--text2:rgba(255,255,255,0.6);--text3:rgba(255,255,255,0.34);
+--line:rgba(255,255,255,0.08);--fill:#292B35;--fill-hover:#2E2F3B;--fill-active:#33343F;
+--primary:#FE2C55;--primary-hover:#D21B46;--primary-active:#D21B46;
+--on-primary:#FFFFFF;--primary-tint:rgba(254,44,85,0.14);--input-bg:#20212C;
+--elev-1:none;--elev-2:none}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:24px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:38px;padding:0 20px;border-radius:12px;border:0;
+  font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:12px;border:1px solid var(--line);}
+.card .ph{height:120px;background:var(--fill);border-radius:12px 12px 0 0}
+.card .bd{padding:16px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 16px 16px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:38px;border-radius:12px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 14px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:48px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:12px 12px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:56px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 12px 12px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:10px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>抖音 设计系统预览</h1>
+  <div class="sub">暗色优先的沉浸式短视频：近黑画布、单一品红强调、文字只用白色 alpha 分级</div>
+  <div class="sub">当前：<strong>浅色</strong> · 切换到 <a href="preview-dark.html" style="color:var(--primary)">深色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#FE2C55"></div><div class="meta"><div class="nm">Primary</div><div class="hx">#FE2C55</div><div class="rl">抖音红 / 唯一主色</div></div></div>
+<div class="sw"><div class="chip" style="background:#D21B46"></div><div class="meta"><div class="nm">Primary Hover</div><div class="hx">#D21B46</div><div class="rl">主色 hover 档</div></div></div>
+<div class="sw"><div class="chip" style="background:#25F4EE"></div><div class="meta"><div class="nm">Cyan (logo)</div><div class="hx">#25F4EE</div><div class="rl">标识青侧色（非 UI token）</div></div></div>
+<div class="sw"><div class="chip" style="background:#00F3E9"></div><div class="meta"><div class="nm">Cyan (observed)</div><div class="hx">#00F3E9</div><div class="rl">实测观察到的强调色</div></div></div>
+<div class="sw"><div class="chip" style="background:#161823"></div><div class="meta"><div class="nm">Canvas</div><div class="hx">#161823</div><div class="rl">画布 / 页面底色</div></div></div>
+<div class="sw"><div class="chip" style="background:#252632"></div><div class="meta"><div class="nm">Surface</div><div class="hx">#252632</div><div class="rl">面板 / 卡片</div></div></div>
+<div class="sw"><div class="chip" style="background:#33343F"></div><div class="meta"><div class="nm">Surface Raised</div><div class="hx">#33343F</div><div class="rl">Toast / 浮起层</div></div></div>
+<div class="sw"><div class="chip" style="background:#292B35"></div><div class="meta"><div class="nm">Surface Secondary</div><div class="hx">#292B35</div><div class="rl">评论区背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#20212C"></div><div class="meta"><div class="nm">Surface Deep</div><div class="hx">#20212C</div><div class="rl">小控件背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#2E2F3B"></div><div class="meta"><div class="nm">Surface Hover</div><div class="hx">#2E2F3B</div><div class="rl">hover 背景</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,255,255,0.9)"></div><div class="meta"><div class="nm">Text .9</div><div class="hx">rgba(255,255,255,0.9)</div><div class="rl">昵称 / 名称</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,255,255,0.75)"></div><div class="meta"><div class="nm">Text .75</div><div class="hx">rgba(255,255,255,0.75)</div><div class="rl">正文</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,255,255,0.6)"></div><div class="meta"><div class="nm">Text .6</div><div class="hx">rgba(255,255,255,0.6)</div><div class="rl">次要文字</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,255,255,0.34)"></div><div class="meta"><div class="nm">Text .34</div><div class="hx">rgba(255,255,255,0.34)</div><div class="rl">三级 / 元数据</div></div></div>
+<div class="sw"><div class="chip" style="background:#F9F9F9"></div><div class="meta"><div class="nm">Foreground</div><div class="hx">#F9F9F9</div><div class="rl">渲染近白</div></div></div>
+<div class="sw"><div class="chip" style="background:#F9F9FA"></div><div class="meta"><div class="nm">Light Canvas</div><div class="hx">#F9F9FA</div><div class="rl">用户中心浅色画布</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">On Brand</div><div class="hx">#FFFFFF</div><div class="rl">主色上的文字</div></div></div>
+    </div>
+    <div class="note">色值来自：douyin.com 生产环境 `getComputedStyle` 实测（424 个自定义属性）+ 抖音开放平台视觉规范</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">Lead</div><div class="sp">24px / 500 / 1.3</div><div class="sm" style="font-size:24px;font-weight:500;line-height:1.3">设计系统 Design System 区块引导标题（实测 14 处）</div></div>
+<div class="ty"><div class="tk">Base</div><div class="sp">16px / 400 / 1.5</div><div class="sm" style="font-size:16px;font-weight:400;line-height:1.5">设计系统 Design System 绝对主力阅读字号——实测 1266 处，占页面文字 63%</div></div>
+<div class="ty"><div class="tk">Base Strong</div><div class="sp">16px / 500 / 1.5</div><div class="sm" style="font-size:16px;font-weight:500;line-height:1.5">设计系统 Design System 名称、强调标签</div></div>
+<div class="ty"><div class="tk">Secondary</div><div class="sp">14px / 400 / 1.5</div><div class="sm" style="font-size:14px;font-weight:400;line-height:1.5">设计系统 Design System 次要文字与控件标签（实测 490 处）</div></div>
+<div class="ty"><div class="tk">Dense</div><div class="sp">13px / 400 / 1.45</div><div class="sm" style="font-size:13px;font-weight:400;line-height:1.45">设计系统 Design System 密集元数据（实测 138 处）</div></div>
+<div class="ty"><div class="tk">Caption</div><div class="sp">12px / 400 / 1.4</div><div class="sm" style="font-size:12px;font-weight:400;line-height:1.4">设计系统 Design System 说明文字与计数（实测 58 处）</div></div>
+<div class="ty"><div class="tk">Micro</div><div class="sp">10px / 400 / 1.3</div><div class="sm" style="font-size:10px;font-weight:400;line-height:1.3">设计系统 Design System 最小档（实测 11 处），角标、极小提示</div></div>
+<div class="ty"><div class="tk">Sign-in Label</div><div class="sp">15px / 500 / 1.4</div><div class="sm" style="font-size:15px;font-weight:500;line-height:1.4">设计系统 Design System 登录按钮文字（实测于控件）</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">关注</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">稍后再看</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">分享</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">推荐视频</div><div class="tx">面板 #252632 压在画布 #161823 上，只差一档色阶。</div></div><div class="ft"><div class="av"></div><span>视频卡片</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">直播礼物</div><div class="tx">礼物面板复用主背景族，不发明新色。</div></div><div class="ft"><div class="av"></div><span>gift-*</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">PK 对战</div><div class="tx">pk-color-bg-0 = #252632，文字 rgba(255,255,255,.34)。</div></div><div class="ft"><div class="av"></div><span>pk-*</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索你感兴趣的内容">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">推荐</span>
+<span class="tag">关注</span>
+<span class="tag">直播</span>
+<span class="tag">热榜</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:12px">
+      <div class="nav"><span class="l">‹</span><span class="t">抖音</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>首页</div>
+<div class="tab"><div class="ic"></div>朋友</div>
+<div class="tab"><div class="ic"></div>消息</div>
+<div class="tab"><div class="ic"></div>我</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为浅色版：结构与深色版完全一致，仅替换表面色与文本色。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 抖音 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

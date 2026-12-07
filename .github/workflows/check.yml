@@ -1,0 +1,69 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  structure:
+    name: 结构校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 校验九章 + 三文件 + 占位残留 + hex + Collection 一致
+        run: python scripts/check.py --strict
+
+      - name: 校验 preview HTML 结构（标签配平 / CSS 括号 / 板块齐全）
+        run: python _build/htmlcheck.py .
+
+      - name: 校验 spec JSON 合法
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for p in sorted(pathlib.Path("_build/specs").glob("*.json")):
+              try:
+                  json.loads(p.read_text(encoding="utf-8"))
+              except Exception as e:
+                  bad.append(f"{p}: {e}")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print("spec JSON OK")
+          PY
+
+  regenerate:
+    name: 重新生成一致性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 从 spec 重新生成 designs/ 并比对
+        run: |
+          python _build/gen.py
+          python _build/fill_collection.py --check
+          if ! git diff --quiet; then
+            echo "::error::designs/ 与 _build/specs/ 不一致，请本地跑 python _build/gen.py 后提交"
+            git diff --stat
+            exit 1
+          fi
+          echo "生成结果与仓库一致"
+
+      - name: 重新生成 before-after.gif 并比对
+        run: |
+          python -c "import PIL" 2>/dev/null || pip install --quiet Pillow
+          python _build/make_gif.py
+          if ! git diff --quiet docs/assets/before-after.gif; then
+            echo "::error::before-after.gif 与 make_gif.py 不一致"
+            exit 1
+          fi

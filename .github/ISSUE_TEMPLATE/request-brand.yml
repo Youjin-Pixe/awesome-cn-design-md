@@ -1,0 +1,51 @@
+name: Request a DESIGN.md
+description: 申请收录一个中文产品的设计系统
+title: "[Request] 品牌名"
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢申请！收录标准见 [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md#收录标准)：
+        **必须有可核实的官方来源**（官方开源 token 仓库 / 官方设计规范 / 官网生产 CSS 三者之一）。
+
+  - type: input
+    id: brand
+    attributes:
+      label: 品牌名
+      placeholder: 例：快手
+    validations:
+      required: true
+
+  - type: input
+    id: slug
+    attributes:
+      label: 建议的目录名（拼音全小写，多词用连字符）
+      placeholder: 例：kuaishou
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: 官方来源 URL
+      description: 官方开源组件库 / 官方设计规范 / 品牌官网。至少填一个。
+      placeholder: https://github.com/org/repo/blob/main/path/to/variables.less
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: 你为什么需要它
+      description: 说明这个品牌的设计语言有什么辨识度，和已收录的品牌怎么区分。
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认该品牌没有收录在仓库里
+          required: true

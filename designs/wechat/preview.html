@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微信 · 浅色预览</title>
+<style>
+:root{
+--bg:#EDEDED;--surface:#FFFFFF;--text:rgba(0,0,0,0.9);--text2:rgba(0,0,0,0.55);--text3:rgba(0,0,0,0.3);
+--line:rgba(0,0,0,0.1);--fill:rgba(0,0,0,0.05);--fill-hover:rgba(0,0,0,0.08);--fill-active:rgba(0,0,0,0.15);
+--primary:#07C160;--primary-hover:#059A4C;--primary-active:#06AE56;
+--on-primary:#FFFFFF;--primary-tint:rgba(7,193,96,0.1);--input-bg:#FFFFFF;
+--elev-1:none;--elev-2:0 6px 30px 0 rgba(0,0,0,0.1)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:22px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:48px;padding:12px 24px;border-radius:8px;border:0;
+  font-size:17px;font-weight:500;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:8px;border:1px solid var(--line);}
+.card .ph{height:120px;background:var(--fill);border-radius:8px 8px 0 0}
+.card .bd{padding:16px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 16px 16px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:36px;border-radius:6px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:17px;font-family:inherit;
+  padding:0 12px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:56px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:8px 8px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:60px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 8px 8px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:10px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>微信 设计系统预览</h1>
+  <div class="sub">绿意、克制、工具化的国民 IM：白底、细线、8px 圆角、17px 正文</div>
+  <div class="sub">当前：<strong>浅色</strong> · 切换到 <a href="preview-dark.html" style="color:var(--primary)">深色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#07C160"></div><div class="meta"><div class="nm">Brand</div><div class="hx">#07C160</div><div class="rl">主色 / 主按钮 / 当前 tab</div></div></div>
+<div class="sw"><div class="chip" style="background:#06AE56"></div><div class="meta"><div class="nm">Brand Active</div><div class="hx">#06AE56</div><div class="rl">主按钮按压态</div></div></div>
+<div class="sw"><div class="chip" style="background:#B4ECCE"></div><div class="meta"><div class="nm">Brand Tint</div><div class="hx">#B4ECCE</div><div class="rl">绿色浅底</div></div></div>
+<div class="sw"><div class="chip" style="background:#576B95"></div><div class="meta"><div class="nm">Link</div><div class="hx">#576B95</div><div class="rl">正文链接 / 对话框按钮</div></div></div>
+<div class="sw"><div class="chip" style="background:#FA5151"></div><div class="meta"><div class="nm">Red</div><div class="hx">#FA5151</div><div class="rl">错误 / 删除 / warn</div></div></div>
+<div class="sw"><div class="chip" style="background:#FA9D3B"></div><div class="meta"><div class="nm">Orange</div><div class="hx">#FA9D3B</div><div class="rl">提醒标签</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFC300"></div><div class="meta"><div class="nm">Yellow</div><div class="hx">#FFC300</div><div class="rl">星标 / 警示</div></div></div>
+<div class="sw"><div class="chip" style="background:#95EC69"></div><div class="meta"><div class="nm">LightGreen</div><div class="hx">#95EC69</div><div class="rl">聊天气泡绿</div></div></div>
+<div class="sw"><div class="chip" style="background:#10AEFF"></div><div class="meta"><div class="nm">Blue</div><div class="hx">#10AEFF</div><div class="rl">信息标签</div></div></div>
+<div class="sw"><div class="chip" style="background:#EDEDED"></div><div class="meta"><div class="nm">BG-0</div><div class="hx">#EDEDED</div><div class="rl">页面底色</div></div></div>
+<div class="sw"><div class="chip" style="background:#F7F7F7"></div><div class="meta"><div class="nm">BG-1</div><div class="hx">#F7F7F7</div><div class="rl">分组底色</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">BG-2</div><div class="hx">#FFFFFF</div><div class="rl">卡片 / 单元格</div></div></div>
+<div class="sw"><div class="chip" style="background:#ECECEC"></div><div class="meta"><div class="nm">BG-ACTIVE</div><div class="hx">#ECECEC</div><div class="rl">按压态背景</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.9)"></div><div class="meta"><div class="nm">FG-0</div><div class="hx">rgba(0,0,0,0.9)</div><div class="rl">标题文字</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.55)"></div><div class="meta"><div class="nm">FG-1</div><div class="hx">rgba(0,0,0,0.55)</div><div class="rl">描述文字</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.3)"></div><div class="meta"><div class="nm">FG-2</div><div class="hx">rgba(0,0,0,0.3)</div><div class="rl">提示 / 占位符</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.1)"></div><div class="meta"><div class="nm">SEPARATOR</div><div class="hx">rgba(0,0,0,0.1)</div><div class="rl">分割线</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(0,0,0,0.05)"></div><div class="meta"><div class="nm">FG-5</div><div class="hx">rgba(0,0,0,0.05)</div><div class="rl">次按钮底 / 禁用底</div></div></div>
+    </div>
+    <div class="note">色值来自：Tencent/weui `src/style/base/theme/vars/light.less` 与 `dark.less`（MIT）</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">Dialog Title (Android)</div><div class="sp">22px / 500 / 1.4</div><div class="sm" style="font-size:22px;font-weight:500;line-height:1.4">设计系统 Design System Android 皮肤对话框标题</div></div>
+<div class="ty"><div class="tk">H1 (article)</div><div class="sp">22px / 500 / 1.4</div><div class="sm" style="font-size:22px;font-weight:500;line-height:1.4">设计系统 Design System 文章页大标题（居中）</div></div>
+<div class="ty"><div class="tk">H2 (article)</div><div class="sp">20px / 500 / 1.4</div><div class="sm" style="font-size:20px;font-weight:500;line-height:1.4">设计系统 Design System 文章页二级标题</div></div>
+<div class="ty"><div class="tk">Body / Cell Title</div><div class="sp">17px / 400 / 1.4</div><div class="sm" style="font-size:17px;font-weight:400;line-height:1.4">设计系统 Design System 全局正文与单元格标题基准字号；按钮文字、导航项、对话框标题与正文、搜索框输入</div></div>
+<div class="ty"><div class="tk">Panel Header</div><div class="sp">15px / 500 / 1.4</div><div class="sm" style="font-size:15px;font-weight:500;line-height:1.4">设计系统 Design System 面板标题（`weui-panel__hd`）</div></div>
+<div class="ty"><div class="tk">Cell Tips / Mini Btn</div><div class="sp">14px / 400 / 1.4</div><div class="sm" style="font-size:14px;font-weight:400;line-height:1.4">设计系统 Design System 单元格辅助说明文字、小号按钮文字（`@weuiBtnMiniFontSize`）</div></div>
+<div class="ty"><div class="tk">Article Body</div><div class="sp">17px / 400 / 1.6</div><div class="sm" style="font-size:17px;font-weight:400;line-height:1.6">设计系统 Design System 长文正文（`weui-article`，行高放宽到 1.6）</div></div>
+<div class="ty"><div class="tk">Tabbar Label</div><div class="sp">10px / 400 / 1.4</div><div class="sm" style="font-size:10px;font-weight:400;line-height:1.4">设计系统 Design System 底部标签栏文字</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">立即支付</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">稍后再说</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">查看详情</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">微信支付</div><div class="tx">卡片底色 #FFFFFF，压在 #EDEDED 页面上完成分层，无阴影。</div></div><div class="ft"><div class="av"></div><span>面板</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">服务通知</div><div class="tx">正文 17px / 描述 14px rgba(0,0,0,0.55)。</div></div><div class="ft"><div class="av"></div><span>单元格</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">朋友圈</div><div class="tx">发丝线 rgba(0,0,0,0.1) + scaleY(0.5)。</div></div><div class="ft"><div class="av"></div><span>列表</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">全部</span>
+<span class="tag">未读</span>
+<span class="tag">群聊</span>
+<span class="tag">公众号</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:8px">
+      <div class="nav"><span class="l">‹</span><span class="t">微信</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>微信</div>
+<div class="tab"><div class="ic"></div>通讯录</div>
+<div class="tab"><div class="ic"></div>发现</div>
+<div class="tab"><div class="ic"></div>我</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为浅色版：结构与深色版完全一致，仅替换表面色与文本色。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 微信 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

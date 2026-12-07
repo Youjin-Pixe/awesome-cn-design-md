@@ -1,0 +1,499 @@
+{
+  "slug": "weibo",
+  "name_zh": "微博",
+  "category": "内容与社区",
+  "tagline": "灰底白卡之上只留一抹橙的导视型信息流",
+  "theme": {
+    "paragraphs": [
+      "微博的界面骨架是「灰底 + 白卡 + 细分割线」三层：页面底色铺一层中性灰，信息流每一条博文落在白色容器里，容器之间靠 1px 分割线和 10px／15px／20px 三种栅格单元块切分。橙色 #FF8200 只出现在「搜索提交」「登录胶囊」「当前选中导航」「关注按钮」这类必须被按下去的位置，其余全部让给灰阶。这是一种导视型配色——颜色不是装饰，而是路标：看到橙，就知道这里可以点。",
+      "形态语言偏保守。官方视觉规范给出的栅格体系是 30px 模数：两栏版 560-20-380、通栏版 940，顶部导航高度仅 25px，属于典型的「把纵向空间全部让给内容」的高密度信息流取向。字号体系也压在 12px／14px 两级——正文与链接 12px，标题 14px 加粗——这套 2011 年的官方建议至今仍是微博 Web 端信息流最鲜明的性格：字小、行密、一屏能塞下一整屏讨论。",
+      "层级机制几乎不靠阴影。官方视觉规范全文没有给出任何投影 token，卡片与卡片之间的区分完全由「灰底 vs 白容器」的色差、1px 分割线、以及模块间距共同完成；唯一提到投影的地方是个人主页页卡 icon「高度限定 20px，含投影应在 22×22px 以内」，说明投影只被允许出现在极小的图标级元素上，大面积容器一律不投影。这种「平面化、轻薄化」的取向，官方在 Logo 规范里也明确写了：应避免过重的渐变质感、水晶和发光。",
+      "色彩纪律被写进了官方禁止事项：应用内色彩「尽量控制在三种色彩以内，避免应用界面颜色杂乱而使主题不明确」；图标「无需添加任何装饰性效果，如高光、圆角等」；并且明确禁止漂浮层、漂浮图标等干扰型交互效果。翻译成设计语言就是：微博的克制不是审美偏好，而是产品约束——它要同时承载热搜、转发链、话题广场、超话、直播入口，视觉噪音必须让位给信息量。"
+    ],
+    "keywords": ["高信息密度", "灰底白卡", "橙色导视", "30px 模数栅格", "平面无阴影", "12/14px 双级字阶", "分割线分层"],
+    "mood": ["克制", "喧闹中的秩序", "工具感", "克制的高饱和", "老实"],
+    "density": "极高：桌面端 1080px 视口一屏可容纳 6~8 条博文卡片，每条卡片含头像、昵称、时间、正文 2~4 行、话题标签与 4 个操作图标；官方建议正文 12px、标题 14px，顶部导航仅 25px 高。",
+    "philosophy": [
+      "颜色是路标不是装饰：橙色只给「可按下的主操作」，其余位置一律灰阶。",
+      "把纵向空间全部让给内容：顶部导航压到 25px，页面用通栏 940px 铺满。",
+      "用色差与分割线分层，不用阴影分层：白卡落在灰底上就是最深的层级。",
+      "栅格以 30px 为模数变化，10/15/20px 三个单元块是所有间距的最小公约数。",
+      "图标不加高光、不加圆角、不加渐变，平面化是官方明文要求。",
+      "同一页面色彩控制在三种以内，视觉噪音必须让位给信息量。"
+    ],
+    "characteristics": [
+      "品牌橙 #FF8200（第三方实测，需人工复核）只用于搜索提交、登录胶囊、选中导航与关注按钮。",
+      "页面灰底 #F2F2F2（第三方实测，需人工复核）配白色容器 #FFFFFF，靠色差而非阴影分层。",
+      "正文与链接 12px、标题 14px 加粗——官方 2011 版平台应用设计规范的字阶建议。",
+      "顶部导航高度 25px，官方视觉规范 B3.1 明文给定。",
+      "栅格三单元块：绿 10px、红 15px、紫 20px；30px 为模数单位。",
+      "两栏版 560-20-380、通栏版 940，均为官方视觉规范给定值。",
+      "个人主页页卡 icon 高度限定 20px，含投影不超过 22×22px——投影只允许出现在图标级元素。",
+      "应用内图标尺寸仅两档：80×80（应用详情页）与 16×16（浮动层预览），16px 图标必须重新设计而非缩小。",
+      "微博发布器 490×215px（无图）／490×350px（含图），好友选择器 425×435px，提示框 370px／120px 两档。",
+      "中性灰阶 #333333／#666666／#999999（第三方实测，需人工复核）承担全部文字层级。"
+    ]
+  },
+  "palette": {
+    "intro": "微博官方公开的设计规范有两份：2014 版《应用设计规范》（栅格、导航高度、icon 尺寸、布局分栏）与 2011 版《平台应用设计规范》（字号、字体族、组件尺寸、禁止事项）。两份文档都以文字和配图给出尺寸，**完全没有公开任何 hex 色值、圆角 token 或阴影 token**——官方色彩章节只写了「色彩应根据应用主题来确定」与「尽量控制在三种色彩以内」。因此本表中的全部色值均来自第三方对 weibo.com 的 getComputedStyle 实测（Greasy Fork 微博皮肤脚本）与第三方设计系统整理站（oh-my-design.kr），**第三方来源，非官方，需人工复核**。所有官方可查的尺寸项（25px 顶导、10/15/20px 栅格、560-20-380、940、30px 模数、20px icon、12/14px 字号）均已标注官方来源 URL。",
+    "groups": [
+      {
+        "title": "品牌与功能色",
+        "note": "官方未公开任何品牌色 hex；以下均为第三方对 weibo.com 的实测值，第三方来源，非官方，需人工复核。",
+        "colors": [
+          {"name": "brand-orange", "hex": "#FF8200", "role": "品牌橙：搜索提交按钮、登录胶囊、当前选中导航、加关注按钮——全站唯一的强调色", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "wordmark-ink", "hex": "#231916", "role": "新浪字标暖黑：顶部导航中的新浪微博字标文字与 Logo 主体色", "source": "https://oh-my-design.kr/ko/design-systems/weibo"},
+          {"name": "link-blue", "hex": "#0C73C2", "role": "链接蓝：正文中的可点击链接、话题 #标签# 文字", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "hot-rank-red", "hex": "需人工复核", "role": "热搜榜序号与「爆」「沸」标签的强调红：承担榜单热度语义，官方未公开色值", "source": ""}
+        ]
+      },
+      {
+        "title": "文字与线条",
+        "note": "灰阶承担全部文字层级。官方 2011 版规范仅要求「文字与背景颜色不要过于接近，要有明显区分」，未给具体值。",
+        "colors": [
+          {"name": "text-primary", "hex": "#333333", "role": "正文主色：博文正文、昵称、评论内容", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "text-secondary", "hex": "#666666", "role": "次要文字：转发数/评论数/点赞数、来源设备、时间戳", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "text-tertiary", "hex": "#999999", "role": "三级文字：未选中导航项、占位符、失效态文案", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "border", "hex": "#D9D9D9", "role": "分割线与卡片描边：信息流条目分隔、模块边框", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "divider-hairline", "hex": "需人工复核", "role": "移动端 0.5px 细分割线色：官方未公开，第三方实测未覆盖", "source": ""}
+        ]
+      },
+      {
+        "title": "背景与表面",
+        "note": "微博的层级完全由「灰底 vs 白容器」两个背景色承担，官方视觉规范未提供阴影 token。",
+        "colors": [
+          {"name": "bg-page", "hex": "#F2F2F2", "role": "页面灰底：全站最底层背景，承载所有白卡", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "bg-container", "hex": "#FFFFFF", "role": "白色容器：博文卡片、右侧模块、对话框、发布器", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+          {"name": "bg-topbar", "hex": "需人工复核", "role": "顶部导航条底色：官方仅给高度 25px，未给色值", "source": ""},
+          {"name": "bg-hover-fill", "hex": "需人工复核", "role": "列表项 hover / 按下态填充色：官方未公开，第三方实测未覆盖", "source": ""}
+        ]
+      },
+      {
+        "title": "官方可查的尺寸型 token（非色值）",
+        "note": "以下四项来自微博官方设计规范，是本次抓取中唯一能确认为官方一手数据的 token。",
+        "colors": [
+          {"name": "grid-unit-green", "hex": "需人工复核", "role": "栅格单元块「绿色 = 10px」：视觉规范 B1 定义的最小间距单位，官方未公开该单元块的填充色值", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+          {"name": "grid-unit-red", "hex": "需人工复核", "role": "栅格单元块「红色 = 15px」：模块内间距单位，官方未公开填充色值", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+          {"name": "grid-unit-purple", "hex": "需人工复核", "role": "栅格单元块「紫色 = 20px」：模块间间距单位，官方未公开填充色值", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+          {"name": "topbar-height", "hex": "需人工复核", "role": "顶部导航高度 25px（尺寸 token，非色值）：官方 B3.1 明文给定", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"}
+        ]
+      }
+    ],
+    "dark": {
+      "note": "微博官方未公开任何深色模式 token，客户端是否存在完整深色主题亦无官方文档可查。以下深色值为按主色推导的合理值，非官方，需人工复核。",
+      "pairs": [
+        {"name": "bg-page", "light": "#F2F2F2", "dark": "#121212", "source": ""},
+        {"name": "bg-container", "light": "#FFFFFF", "dark": "#1C1C1E", "source": ""},
+        {"name": "text-primary", "light": "#333333", "dark": "#E8E8E8", "source": ""},
+        {"name": "text-secondary", "light": "#666666", "dark": "#A0A0A0", "source": ""},
+        {"name": "text-tertiary", "light": "#999999", "dark": "#6E6E6E", "source": ""},
+        {"name": "border", "light": "#D9D9D9", "dark": "#2E2E30", "source": ""},
+        {"name": "brand-orange", "light": "#FF8200", "dark": "#FF8C1A", "source": ""},
+        {"name": "link-blue", "light": "#0C73C2", "dark": "#4DA3E0", "source": ""}
+      ]
+    },
+    "flat": [
+      {"name": "brand-orange", "hex": "#FF8200", "role": "品牌橙 / 主操作 / 选中态（第三方实测）"},
+      {"name": "wordmark-ink", "hex": "#231916", "role": "新浪字标暖黑"},
+      {"name": "link-blue", "hex": "#0C73C2", "role": "链接与话题标签蓝"},
+      {"name": "text-primary", "hex": "#333333", "role": "正文主色"},
+      {"name": "text-secondary", "hex": "#666666", "role": "次要文字 / 计数"},
+      {"name": "text-tertiary", "hex": "#999999", "role": "三级文字 / 占位符"},
+      {"name": "border", "hex": "#D9D9D9", "role": "分割线 / 描边"},
+      {"name": "bg-page", "hex": "#F2F2F2", "role": "页面灰底"},
+      {"name": "bg-container", "hex": "#FFFFFF", "role": "白色卡片容器"},
+      {"name": "orange-press", "hex": "#E67300", "role": "主按钮按下态（由主色推导，需人工复核）"},
+      {"name": "orange-tint", "hex": "#FFF3E6", "role": "主色浅底 / 选中背景（推导值，需人工复核）"},
+      {"name": "fill-subtle", "hex": "#F7F7F7", "role": "次级按钮与 hover 填充（推导值，需人工复核）"},
+      {"name": "fill-hover", "hex": "#EDEDED", "role": "列表项 hover 填充（推导值，需人工复核）"},
+      {"name": "hot-rank-red", "hex": "需人工复核", "role": "热搜榜单强调红（官方未公开）"},
+      {"name": "verified-badge", "hex": "需人工复核", "role": "认证标识色（官方未公开）"},
+      {"name": "divider-hairline", "hex": "需人工复核", "role": "0.5px 细分割线（官方未公开）"},
+      {"name": "bg-topbar", "hex": "需人工复核", "role": "顶导底色（官方仅给 25px 高度）"},
+      {"name": "dark-bg", "hex": "#121212", "role": "深色模式页面底（推导值，需人工复核）"},
+      {"name": "dark-surface", "hex": "#1C1C1E", "role": "深色模式卡片容器（推导值，需人工复核）"},
+      {"name": "dark-text", "hex": "#E8E8E8", "role": "深色模式正文（推导值，需人工复核）"}
+    ]
+  },
+  "typography": {
+    "stack": "\"Helvetica Neue\", Helvetica, Arial, Tahoma, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"微软雅黑\", \"WenQuanYi Micro Hei\", sans-serif",
+    "digits": "Arial, Tahoma, \"Helvetica Neue\", sans-serif",
+    "family_note": "微博官方 2011 版《平台应用设计规范》给出的字体建议是：中文使用宋体、新宋体、黑体、微软雅黑，英文使用 Arial、Tahoma，并明确要求「应用内尽量控制在三种以内的字体样式」。这是目前唯一可查的官方字体声明，且已是 2011 年的历史版本——现行微博 Web 端与客户端的实际 font-family 栈未在任何官方文档中公开，本表 stack 为按官方建议与现代中文渲染惯例整理的推荐值，需人工复核。数字专用栈优先 Arial / Tahoma，用于转发数、评论数、点赞数与热搜阅读量，保证数字等宽对齐不跳动。",
+    "scale": [
+      {"token": "body", "size": "12px", "weight": "400", "lh": "1.6", "usage": "博文正文、评论正文、链接文字——官方 2011 版规范建议值", "source": "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "title", "size": "14px", "weight": "700", "lh": "1.5", "usage": "模块标题、昵称、对话框标题——官方建议「标题部分使用 14 号字（加粗）」", "source": "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "nav", "size": "12px", "weight": "400", "lh": "25px", "usage": "顶部导航项文字，行高锁死为官方给定的 25px 顶导高度", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "caption", "size": "12px", "weight": "400", "lh": "1.4", "usage": "时间戳、来源设备、转发链摘要", "source": ""},
+      {"token": "tag", "size": "12px", "weight": "400", "lh": "1.4", "usage": "话题 #标签# 与超话标签文字，与正文同字号靠颜色区分", "source": ""},
+      {"token": "count", "size": "12px", "weight": "400", "lh": "1", "usage": "转发 / 评论 / 点赞计数数字，使用 digits 字体栈", "source": ""},
+      {"token": "h3", "size": "16px", "weight": "700", "lh": "1.4", "usage": "个人主页昵称、右侧模块主标题（推荐值，官方未公开）", "source": ""},
+      {"token": "h2", "size": "18px", "weight": "700", "lh": "1.4", "usage": "话题页 / 超话页主标题（推荐值，官方未公开）", "source": ""},
+      {"token": "h1", "size": "22px", "weight": "700", "lh": "1.3", "usage": "登录页、品牌页大标题（推荐值，官方未公开）", "source": ""},
+      {"token": "display", "size": "28px", "weight": "700", "lh": "1.2", "usage": "热搜榜 Top3 序号与运营位大数字（推荐值，官方未公开）", "source": ""}
+    ],
+    "principles": [
+      "正文与链接统一 12px，标题统一 14px 加粗——两级字阶就是微博信息流的全部节奏。",
+      "同一屏内字号层级不超过 4 级，靠颜色（#333333 / #666666 / #999999）而不是靠字号拉开信息主次。",
+      "数字（转发数、评论数、阅读量）一律走 Arial / Tahoma 字体栈，保证等宽不跳动。",
+      "行高取 1.5~1.6 倍，正文行距比浏览器默认略松，用于抵消 12px 小字的拥挤感。",
+      "中文优先无衬线（微软雅黑 / PingFang SC），仅在官方历史建议的宋体场景保留衬线回退。",
+      "应用内字体样式控制在三种以内（官方明文要求），禁止为单个模块引入新字体。"
+    ]
+  },
+  "components": [
+    {
+      "title": "加关注按钮 Follow Button",
+      "intro": "微博最具代表性的单点交互，官方视觉规范 B5.1 专门为其单独出图；官方 2011 版规范要求按钮文字「要清晰描述其动作或功能，如『加关注』」。",
+      "states": [
+        {"state": "default（未关注）", "desc": "橙底 #FF8200 白字，文字「+ 关注」；圆角与高度官方未公开，需人工复核"},
+        {"state": "hover", "desc": "官方未公开，需人工复核"},
+        {"state": "active / pressed", "desc": "官方未公开，需人工复核"},
+        {"state": "following（已关注）", "desc": "文案切换为「已关注」并置灰为 #999999 文字 + 描边态；官方未给具体色值，需人工复核"},
+        {"state": "disabled", "desc": "官方未公开，需人工复核"}
+      ],
+      "css": ".follow-btn{\n  display:inline-flex;align-items:center;justify-content:center;\n  height:28px;padding:0 12px;\n  background:#FF8200;color:#FFFFFF;\n  border:1px solid #FF8200;\n  font-size:12px;font-weight:700;line-height:1;\n  cursor:pointer;\n}\n.follow-btn.is-following{\n  background:#FFFFFF;color:#999999;border-color:#D9D9D9;\n}",
+      "bullets": [
+        "按钮文案必须描述动作本身（加关注 / 已关注 / 互相关注），禁止使用「确定」这类无信息量文案——官方 2011 版规范原文要求。",
+        "应用内必须使用新浪微博统一按钮样式，第三方应用不得自定义按钮皮肤（官方规范 A5 / B5）。",
+        "高度 28px 为推荐值，官方未公开按钮高度 token，需人工复核。"
+      ]
+    },
+    {
+      "title": "博文卡片 Feed Card",
+      "intro": "信息流的最小单元：白色容器落在 #F2F2F2 灰底上，靠 1px #D9D9D9 分割线与 10/15/20px 栅格单元切分。",
+      "states": [
+        {"state": "default", "desc": "白底 #FFFFFF，描边 #D9D9D9 1px，内边距取 15px 栅格单元"},
+        {"state": "hover", "desc": "官方未公开，需人工复核（推荐：背景不变，操作图标由 #999999 提亮到 #666666）"},
+        {"state": "expanded（展开全文）", "desc": "正文区高度随内容增长，展开按钮使用 link-blue #0C73C2 文字按钮"}
+      ],
+      "css": ".feed-card{\n  background:#FFFFFF;\n  border-bottom:1px solid #D9D9D9;\n  padding:15px 20px;\n}\n.feed-card .meta{font-size:12px;color:#999999;line-height:1.4}\n.feed-card .body{font-size:12px;color:#333333;line-height:1.6;margin-top:10px}\n.feed-card .topic{color:#0C73C2}",
+      "bullets": [
+        "卡片之间不投影，层级完全由 #F2F2F2 灰底与 #FFFFFF 容器的色差承担。",
+        "官方明确要求禁止漂浮层、漂浮图标等干扰型交互效果，因此卡片上不得出现浮动操作条。",
+        "内边距取官方栅格单元 15px（模块内）与 20px（模块间），不使用 8/12/16 这类常见 Web 间距。"
+      ]
+    },
+    {
+      "title": "顶部导航条 Top Navigation",
+      "intro": "官方视觉规范 B3.1 唯一给出精确高度的组件：顶部导航居中，高度 25px。",
+      "states": [
+        {"state": "default", "desc": "导航项文字 12px #666666；条高锁定 25px（官方给定）"},
+        {"state": "selected", "desc": "当前页导航项使用品牌橙 #FF8200（第三方实测，需人工复核）"},
+        {"state": "hover", "desc": "官方未公开，需人工复核"}
+      ],
+      "css": ".topbar{\n  height:25px;line-height:25px;\n  display:flex;justify-content:center;align-items:center;\n  background:#FFFFFF;border-bottom:1px solid #D9D9D9;\n  font-size:12px;color:#666666;\n}\n.topbar .item.on{color:#FF8200}",
+      "bullets": [
+        "25px 高度是官方一手数据，不要为了「更好看」改成 44px / 48px——那会破坏微博的密度性格。",
+        "第三方应用应直接调用微博简版顶导，不得自行重写（官方规范 A3.2）。",
+        "顶导底色官方未公开，本例使用 #FFFFFF 为推荐值，需人工复核。"
+      ]
+    },
+    {
+      "title": "对话框与弹层 Dialog & Popover",
+      "intro": "官方交互规范 A5.3 与视觉规范 B7 给出了完整的结构与尺寸约束：对话框必须含标题、X 按钮、内容和命令；标题和内容左对齐，关闭和命令右对齐。",
+      "states": [
+        {"state": "信息类对话框", "desc": "内容区为文本，文本左侧必须有类型图标（删除 / 确认 / 警告使用不同图标做类型区分）——官方明文要求"},
+        {"state": "任务类对话框", "desc": "内容区为对象选择或表单填写，命令区必须含有关闭对话框的操作"},
+        {"state": "模态对话框", "desc": "强制压黑背景（官方 B7.1 单独出图），压黑色值官方未公开，需人工复核"},
+        {"state": "不带命令弹层", "desc": "自动消失，文案不是用户必须看到的；带命令弹层用于任务类行为"}
+      ],
+      "css": ".dialog{\n  background:#FFFFFF;\n  border:1px solid #D9D9D9;\n  /* 圆角与阴影官方未公开，需人工复核 */\n}\n.dialog .hd{display:flex;justify-content:space-between;align-items:center;\n  padding:15px 20px;font-size:14px;font-weight:700;color:#333333;text-align:left}\n.dialog .bd{padding:0 20px 15px;font-size:12px;color:#666666;text-align:left}\n.dialog .ft{display:flex;justify-content:flex-end;gap:10px;padding:10px 20px 15px}\n.popover{position:absolute;background:#FFFFFF;border:1px solid #D9D9D9}",
+      "bullets": [
+        "对话框高度不允许太高以至超出用户屏幕之外（官方明文要求）。",
+        "命令区必须含有关闭对话框的操作——不可只提供「确定」。",
+        "弹层必须出现在操作对象附近，而不是屏幕居中。",
+        "圆角与阴影 token 官方完全未公开，本例留空，需人工复核。"
+      ]
+    },
+    {
+      "title": "提示框 Toast / Alert",
+      "intro": "官方 2011 版规范给出两档固定宽度：370px（弹出式，醒目但有干扰）与 120px（轻型提示，几秒后自动消失）。",
+      "states": [
+        {"state": "第一类 370px", "desc": "弹出式提示，尺寸较大；适用于需要明确操作结果、或父级操作已是弹出层时直接替换原操作层"},
+        {"state": "第二类 120px", "desc": "轻型提示，操作成功/失败后浮出，几秒后自动消失；应置于需要反馈效果的操作按钮旁边"},
+        {"state": "success / fail 语义色", "desc": "官方未公开成功/失败色值，需人工复核"}
+      ],
+      "css": ".toast-lg{width:370px;background:#FFFFFF;border:1px solid #D9D9D9;\n  padding:15px 20px;font-size:12px;color:#333333}\n.toast-sm{width:120px;background:#FFFFFF;border:1px solid #D9D9D9;\n  padding:10px;text-align:center;font-size:12px;color:#333333}",
+      "bullets": [
+        "370px 与 120px 是官方给定的固定宽度，不要用 300px / 200px 这类随意值。",
+        "120px 轻型提示的文案不是用户必须看到的，因此不得承载关键信息。",
+        "官方未公开 Toast 背景色与阴影，本例使用白色容器 + 描边为推荐值，需人工复核。"
+      ]
+    },
+    {
+      "title": "微博发布器 Publisher",
+      "intro": "官方 2011 版规范给定精确尺寸：宽度 490px，高度 215px（无图片）或 350px（含图片）。第三方应用必须直接调用官方发布器，元素不允许修改。",
+      "states": [
+        {"state": "无图态", "desc": "490×215px"},
+        {"state": "含图态", "desc": "490×350px"},
+        {"state": "发布按钮禁用态", "desc": "官方未公开，需人工复核"}
+      ],
+      "css": ".publisher{width:490px;height:215px;background:#FFFFFF;border:1px solid #D9D9D9}\n.publisher.has-image{height:350px}",
+      "bullets": [
+        "第三方产品中需要分享微博的地方必须调用微博发布器，该发布器中的元素不允许修改（官方规范 A5.2）。",
+        "490×215 / 490×350 是官方一手尺寸数据。",
+        "好友选择器同理固定为 425×435px。"
+      ]
+    },
+    {
+      "title": "应用图标 App Icon",
+      "intro": "官方 2011 版规范给出两档图标尺寸，并明确禁止装饰性效果。",
+      "states": [
+        {"state": "80×80", "desc": "用于应用详情页面；微博会在提供的图标上加统一边框形成最终图标"},
+        {"state": "16×16", "desc": "用于应用浮动层预览；必须重新设计，不能由大尺寸图标缩小获得（官方明文要求）"},
+        {"state": "效果约束", "desc": "无需添加任何装饰性效果，如高光、圆角等（官方明文要求）"}
+      ],
+      "css": ".app-icon{width:80px;height:80px;/* 无圆角、无高光、无渐变：官方明文禁止装饰性效果 */}\n.app-icon-sm{width:16px;height:16px}",
+      "bullets": [
+        "图标设计中请避免使用任何与新浪相关的图案（官方明文要求）。",
+        "16×16 必须重新绘制，禁止直接缩放 80×80。",
+        "个人主页页卡 icon 高度限定 20px，含投影应在 22×22px 以内（官方 B6.1）。"
+      ]
+    }
+  ],
+  "layout": {
+    "paragraphs": [
+      "微博的布局是一套 30px 模数栅格：官方视觉规范用绿 10px、红 15px、紫 20px 三种单元块定义所有间距，再以 30px 为模数单位做整体变化（例如 720/260 这样的两栏）。内容区官方给出四种版式：三栏版（左导航 / 中主内容 / 右推荐帮助）、两栏版-左窄右宽、两栏版-左宽右窄、通栏版。内嵌微博个人主页的应用内容区则收敛为两种：560-20-380 的两栏与 940 的通栏。",
+      "框架是强制五段式：官方交互规范 A3.1 要求第三方产品严格包含「微博顶导、页头、内容、底导、微博页尾」五部分，其中顶导和页尾直接调用微博接口，页头、内容、底导由开发者按框架原则自行设计。页头有两档：标准页头用于一级页面，窄版页头用于二级页面——官方明文规定「产品页面不可以只使用窄版页头，产品的一级页面也不可以使用窄版页头」。"
+    ],
+    "spacing": [
+      {"token": "grid-10", "value": "10px", "usage": "栅格绿色单元块：版块之间的横向距离、紧凑元素间距", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "grid-15", "value": "15px", "usage": "栅格红色单元块：模块内部内边距、卡片内元素间距", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "grid-20", "value": "20px", "usage": "栅格紫色单元块：模块之间的间距、卡片左右内边距", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "module-30", "value": "30px", "usage": "模数单位：在栅格基础上做整体变化（如 720/260 两栏）", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "block-pad-25", "value": "25px", "usage": "应用内每个版块的横向距离（2011 版平台应用规范栅格）", "source": "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "block-gap-10", "value": "10px", "usage": "应用内版块之间的横向距离（2011 版平台应用规范栅格）", "source": "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "topbar-h", "value": "25px", "usage": "顶部导航条高度（官方 B3.1）", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"token": "app-w", "value": "760px", "usage": "第三方应用画布宽度；高度 600px—2000px（2011 版规范）", "source": "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"}
+    ],
+    "grid": [
+      "两栏版固定为 560-20-380：主内容 560px、中缝 20px、侧栏 380px（官方 B6.2）。",
+      "通栏版固定为 940px（官方 B6.2）。",
+      "三栏版结构为左导航 / 中主内容 / 右推荐与帮助，次要内容一律放右栏。",
+      "若上述分栏不满足需求，以 30px 为模数单位变化，例如 720/260。",
+      "第三方应用画布宽度 760px、高度 600px—2000px（2011 版规范）。",
+      "2011 版应用内栅格：版块横向距离 25px、版块之间横向距离 10px。",
+      "一级页面必须用标准页头，二级页面用窄版页头；禁止全站只用窄版页头。"
+    ],
+    "whitespace": [
+      "纵向留白压缩到极限：顶导 25px，模块间距最大 20px，把屏幕高度全部让给信息流。",
+      "横向留白由栅格单元决定（10/15/20px），不使用 8px 栅格或 4px 基线这类通用 Web 习惯。",
+      "白卡与灰底之间不留阴影，靠 #F2F2F2 与 #FFFFFF 的色差本身就是「留白」。",
+      "模块之间的呼吸感来自 20px 紫色单元块，而不是放大字号或加宽行高。",
+      "官方明确禁止漂浮层与漂浮图标——留白必须靠栅格实现，不能靠浮动元素制造。"
+    ]
+  },
+  "depth": {
+    "paragraphs": [
+      "微博几乎不使用投影来建立层级。官方《应用设计规范》全文没有给出任何阴影 token，卡片与卡片的区分由三种手段完成：灰底 #F2F2F2 与白容器 #FFFFFF 的色差、1px #D9D9D9 分割线、以及 10/15/20px 栅格间距。官方在 Logo 规范 B8.4 中更是直接写明「建议的设计风格为：轻薄化、平面化。应避免使用过重的渐变质感、水晶和发光」。",
+      "唯一被官方提及的投影出现在个人主页页卡 icon：「Icon 限定高度 20px，高度含投影应在 22×22px 以内」。这条数据反过来说明投影被严格限制在图标级元素，投影带来的额外尺寸开销不得超过 2px。模态对话框的「强制压黑背景」是官方给出的第二种深度手段——用遮罩而非投影表达层级，压黑色值官方未公开。"
+    ],
+    "levels": [
+      {"level": "Level 0 页面底", "treatment": "background:#F2F2F2", "use": "全站最底层灰底，承载所有白卡（第三方实测，需人工复核）", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+      {"level": "Level 1 容器", "treatment": "background:#FFFFFF; border-bottom:1px solid #D9D9D9", "use": "博文卡片、右侧模块、发布器、对话框——不投影", "source": "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"},
+      {"level": "Level 2 弹层", "treatment": "background:#FFFFFF; border:1px solid #D9D9D9", "use": "操作对象附近的弹层、提示框（370px / 120px 两档）", "source": "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"level": "Level 3 模态", "treatment": "强制压黑背景遮罩（色值官方未公开，需人工复核）", "use": "模态对话框，官方 B7.1 单独出图定义", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"level": "图标投影（唯一例外）", "treatment": "含投影总尺寸不得超过 22×22px（icon 本体 20px）", "use": "个人主页页卡 icon，仅此一处允许投影", "source": "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"}
+    ]
+  },
+  "dos": [
+    "把品牌橙 #FF8200 严格限制在「可按下的主操作」上：搜索提交、登录胶囊、当前选中导航、加关注按钮。",
+    "用 #F2F2F2 灰底 + #FFFFFF 白卡 + 1px #D9D9D9 分割线三层结构建立层级，不要加阴影。",
+    "间距一律取官方栅格单元 10px / 15px / 20px，模块整体变化以 30px 为模数。",
+    "正文与链接统一 12px，标题统一 14px 加粗——这是官方 2011 版规范给定值。",
+    "顶部导航条高度锁定 25px，不要为了视觉舒适改成 44px / 48px。",
+    "两栏布局用 560-20-380，通栏用 940，都是官方一手数据。",
+    "对话框必须包含标题、X 按钮、内容和命令四部分，标题与内容左对齐、关闭与命令右对齐。",
+    "信息类对话框的文本左侧必须放类型图标，删除 / 确认 / 警告使用不同图标做区分。",
+    "提示框只用官方两档宽度：370px（弹出式）与 120px（轻型自动消失）。",
+    "16×16 的小图标必须重新设计，不能由 80×80 大图标缩小获得。",
+    "应用内字体样式控制在三种以内，色彩控制在三种以内（官方明文要求）。",
+    "图标保持平面化：不加高光、不加圆角、不加渐变、不加水晶与发光效果。"
+  ],
+  "donts": [
+    "不要给博文卡片加投影——官方全文无阴影 token，投影会立刻破坏微博的平面化性格。",
+    "不要把橙色铺成大色块背景或用于装饰性渐变；它是路标，不是主题色。",
+    "不要出现漂浮层、漂浮图标等干扰型交互效果（官方禁止事项第 5 条）。",
+    "不要让页面颜色超过三种，避免界面颜色杂乱而使主题不明确（官方明文要求）。",
+    "不要在一级页面使用窄版页头，也不要全站只使用窄版页头（官方明文要求）。",
+    "不要让对话框高度超出用户屏幕（官方明文要求）。",
+    "不要在命令区只放「确定」——必须包含关闭对话框的操作。",
+    "不要用 8px / 12px / 16px 这类通用 Web 间距替代官方 10 / 15 / 20px 栅格单元。",
+    "不要给图标添加高光、圆角、水晶、发光等装饰性效果（官方明文要求）。",
+    "不要在图标中使用任何与新浪相关的图案（官方明文要求）。",
+    "不要自定义第三方应用内的按钮皮肤——必须使用新浪微博统一按钮样式。",
+    "不要引入自动播放声音、自动弹出窗口、自动加关注等未经用户同意的自动功能（官方禁止事项）。"
+  ],
+  "responsive": {
+    "breakpoints": [
+      {"name": "未公开（官方）", "width": "需人工复核", "layout": "需人工复核", "notes": "微博官方两份设计规范（2011 / 2014）均只定义桌面 Web 端布局，未给出任何响应式断点；来源 https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83"},
+      {"name": "Desktop 通栏", "width": "≥ 980px", "layout": "940px 通栏版（官方给定宽度）", "notes": "官方 B6.2 给定；本行为按官方宽度推出的最小可用视口"},
+      {"name": "Desktop 两栏", "width": "≥ 960px", "layout": "560-20-380 两栏版（官方给定）", "notes": "官方 B6.2 给定；侧栏 380px 在窄于 960px 时应折叠"},
+      {"name": "Tablet（推导）", "width": "600px ~ 960px", "layout": "侧栏折叠，仅保留 560px 主内容列并居中", "notes": "推导值，非官方，需人工复核"},
+      {"name": "Mobile（推导）", "width": "< 600px", "layout": "单列流式，顶导收缩为图标导航，模块间距由 20px 降至 15px", "notes": "推导值，非官方，需人工复核"}
+    ],
+    "touch": [
+      "桌面端官方顶导高度仅 25px，触屏端必须放大触控热区到至少 40px（推荐值，官方未公开移动端规范）。",
+      "转发 / 评论 / 点赞三个操作图标的触控热区不小于 44×44px，热区可以大于图标本体。",
+      "加关注按钮在触屏端高度不低于 36px，文字仍为 12px 加粗。",
+      "弹层必须出现在操作对象附近（官方要求），触屏端同样不得改为屏幕居中。",
+      "官方明确禁止漂浮图标，因此触屏端不得用悬浮 FAB 承载二级操作。"
+    ],
+    "collapse": [
+      "两栏 560-20-380 在窄于 960px 时折叠右侧 380px 侧栏，主内容列保持 560px 并居中。",
+      "通栏 940px 在窄于 980px 时转为流式宽度，左右各保留 20px 安全边距。",
+      "三栏版优先折叠右侧「推荐 / 帮助」栏，其次折叠左侧导航为抽屉。",
+      "窄版页头（官方用于二级页面）在窄屏下作为默认页头形态，一级页面仍保留标准页头。"
+    ],
+    "type_note": "官方只给出桌面端 12px 正文 / 14px 标题两级。移动端建议在 375px 宽度下把正文提到 14px、标题提到 16px，以满足最小可读字号；这是推荐值，非官方，需人工复核。"
+  },
+  "prompt": {
+    "quick_colors": [
+      {"var": "--primary", "value": "#FF8200", "role": "品牌橙 / 主操作（第三方实测，需人工复核）"},
+      {"var": "--primary-press", "value": "#E67300", "role": "主按钮按下态（推导值）"},
+      {"var": "--primary-tint", "value": "#FFF3E6", "role": "主色浅底 / 选中背景（推导值）"},
+      {"var": "--on-primary", "value": "#FFFFFF", "role": "主色上的文字"},
+      {"var": "--link", "value": "#0C73C2", "role": "链接与话题标签蓝"},
+      {"var": "--wordmark", "value": "#231916", "role": "新浪字标暖黑"},
+      {"var": "--bg-page", "value": "#F2F2F2", "role": "页面灰底"},
+      {"var": "--bg-container", "value": "#FFFFFF", "role": "白色卡片容器"},
+      {"var": "--text-1", "value": "#333333", "role": "正文主色"},
+      {"var": "--text-2", "value": "#666666", "role": "次要文字"},
+      {"var": "--text-3", "value": "#999999", "role": "三级文字 / 占位符"},
+      {"var": "--line", "value": "#D9D9D9", "role": "分割线 / 描边"},
+      {"var": "--fill", "value": "#F7F7F7", "role": "次级填充（推导值）"},
+      {"var": "--fill-hover", "value": "#EDEDED", "role": "hover 填充（推导值）"},
+      {"var": "--elev-1", "value": "none", "role": "卡片阴影：官方无阴影 token"}
+    ],
+    "quick_type": [
+      "body / 12px / 400 / 1.6 —— 博文正文、评论、链接（官方建议）",
+      "title / 14px / 700 / 1.5 —— 模块标题、昵称、对话框标题（官方建议加粗）",
+      "nav / 12px / 400 / 25px —— 顶导文字，行高锁 25px",
+      "caption / 12px / 400 / 1.4 —— 时间戳、来源、计数",
+      "h3 / 16px / 700 / 1.4 —— 个人主页昵称（推荐值）",
+      "h2 / 18px / 700 / 1.4 —— 话题页主标题（推荐值）",
+      "h1 / 22px / 700 / 1.3 —— 登录页大标题（推荐值）",
+      "display / 28px / 700 / 1.2 —— 热搜榜大数字（推荐值）"
+    ],
+    "oneliners": [
+      {"name": "页面底", "css": "background:#F2F2F2;color:#333333;font-size:12px;line-height:1.6"},
+      {"name": "博文卡片", "css": "background:#FFFFFF;border-bottom:1px solid #D9D9D9;padding:15px 20px"},
+      {"name": "加关注按钮", "css": "height:28px;padding:0 12px;background:#FF8200;color:#FFFFFF;border:1px solid #FF8200;font-size:12px;font-weight:700"},
+      {"name": "已关注按钮", "css": "height:28px;padding:0 12px;background:#FFFFFF;color:#999999;border:1px solid #D9D9D9;font-size:12px;font-weight:700"},
+      {"name": "顶部导航条", "css": "height:25px;line-height:25px;background:#FFFFFF;border-bottom:1px solid #D9D9D9;font-size:12px;color:#666666"},
+      {"name": "选中导航项", "css": "color:#FF8200"},
+      {"name": "话题标签", "css": "color:#0C73C2;font-size:12px"},
+      {"name": "次要文字", "css": "color:#666666;font-size:12px;line-height:1.4"},
+      {"name": "370px 提示框", "css": "width:370px;background:#FFFFFF;border:1px solid #D9D9D9;padding:15px 20px;font-size:12px"},
+      {"name": "120px 轻提示", "css": "width:120px;background:#FFFFFF;border:1px solid #D9D9D9;padding:10px;text-align:center;font-size:12px"},
+      {"name": "发布器", "css": "width:490px;height:215px;background:#FFFFFF;border:1px solid #D9D9D9"}
+    ],
+    "prompts": [
+      "做一个微博风格的信息流页面：页面底色 #F2F2F2，每条博文是白色卡片 #FFFFFF，卡片之间用 1px #D9D9D9 分割线而不是阴影分隔，卡片内边距 15px 20px。正文 12px #333333 行高 1.6，昵称 14px 加粗 #333333，时间戳与来源 12px #999999，话题标签用 #0C73C2。顶部导航条高度必须正好 25px，导航文字 12px #666666，当前选中项用 #FF8200。全页不得出现任何 box-shadow。",
+      "实现微博的加关注按钮：默认态橙底 #FF8200 白字 12px 加粗，高度 28px，左右内边距 12px，文案为「+ 关注」；已关注态切换为白底 #FFFFFF、#999999 文字、1px #D9D9D9 描边，文案为「已关注」。按钮文案必须描述动作本身，禁止使用「确定」。橙色的使用范围仅限此按钮，不得扩展到卡片背景或装饰图形。",
+      "搭建微博的两栏布局：主内容列 560px、中缝 20px、右侧栏 380px，总宽 940px 通栏或 560-20-380 两栏，这是官方栅格。间距一律取 10px / 15px / 20px 三个栅格单元，模块整体变化以 30px 为模数，不要用 8px / 12px / 16px 这类通用间距。右侧栏放推荐与帮助等次要内容，模块之间用 20px 紫色单元块隔开。",
+      "做一个微博对话框：白色容器 #FFFFFF 加 1px #D9D9D9 描边，不加阴影。结构必须包含标题、X 按钮、内容和命令四部分，标题与内容左对齐、关闭与命令右对齐。标题 14px 加粗 #333333，内容 12px #666666。信息类对话框的文本左侧必须放类型图标，删除、确认、警告用三个不同图标区分。命令区必须同时提供关闭操作，不能只有「确定」一个按钮。",
+      "做微博风格的提示框：只有两档宽度，370px 用于需要明确操作结果的弹出式提示，120px 用于几秒后自动消失的轻型提示（放在触发按钮旁边）。两者都是白底 #FFFFFF 加 1px #D9D9D9 描边，文字 12px #333333。120px 轻提示不得承载关键信息，因为官方明确「此提示文案不是用户必须看到的」。全页颜色控制在三种以内，图标不加高光、圆角和渐变。"
+    ]
+  },
+  "verify": [
+    "品牌橙 #FF8200 —— 来自第三方对 weibo.com 的 getComputedStyle 实测（Greasy Fork 微博皮肤脚本），**第三方来源，非官方，需人工复核**。已尝试抓取官方来源 https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83 （HTTP 200，实际抓到全文）：官方视觉规范 B 节仅给出栅格单元、25px 顶导、20px icon 等尺寸，色彩章节完全未公开任何 hex。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+    "字标暖黑 #231916 —— 来自第三方设计系统整理站 oh-my-design.kr，**第三方来源，非官方，需人工复核**。官方 Logo 规范 B8.3 只给出「背景明度 B70~B100 / B0~B60」两套配图，未给文字色值。来源：https://oh-my-design.kr/ko/design-systems/weibo",
+    "灰阶 #333333 / #666666 / #999999 与分割线 #D9D9D9、页面底 #F2F2F2、容器白 #FFFFFF、链接蓝 #0C73C2 —— 全部来自同一份第三方实测脚本，**第三方来源，非官方，需人工复核**。官方 2011 版规范只要求「文字与背景颜色不要过于接近，要有明显区分」，未给数值。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+    "全部圆角 token（卡片 / 按钮 / 输入框 / 对话框 / 标签 / 头像）—— 官方两份设计规范（2011 版、2014 版）均未公开任何圆角数值，第三方实测亦未覆盖，本文档一律留空并标注需人工复核。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "全部阴影 token（卡片 / 下拉 / 模态 / Toast）—— 官方规范全文无阴影章节，唯一相关表述是个人主页页卡 icon「含投影应在 22×22px 以内」，未给阴影参数。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "字重与行高 —— 官方 2011 版规范只给「正文 12 号字、标题 14 号字（加粗）」，未给行高与除 bold 外的字重。本文档中 400 / 700 字重与 1.4~1.6 行高为推荐值，需人工复核。来源：https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "字体栈 —— 官方 2011 版建议「中文宋体、新宋体、黑体、微软雅黑；英文 Arial、Tahoma」，为 15 年前的历史版本；现行微博 Web 端与客户端实际 font-family 未公开。本文档 stack 为推荐值，需人工复核。来源：https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "按钮高度 28px、输入框高度、组件内边距 —— 官方未公开任何按钮 / 输入框高度 token（官方只给了加关注按钮的配图），本文档 28px 为推荐值，需人工复核。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "热搜榜单强调红、认证标识色、顶导底色、0.5px 细分割线色、hover/pressed 填充色 —— 官方完全未公开，第三方实测亦未覆盖，本文档在 palette 中写「需人工复核」。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "深色模式全部色值 —— **深色模式为推导值，非官方，需人工复核**。微博官方未公开任何深色模式 token；本文档 dark 组的 #121212 / #1C1C1E / #E8E8E8 / #A0A0A0 / #6E6E6E / #2E2E30 / #FF8C1A / #4DA3E0 均为按主色与浅色值推导。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "响应式断点 —— 官方两份规范均只定义桌面 Web 布局，未给任何断点；本文档 Tablet 600~960px 与 Mobile <600px 为推导值，需人工复核。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "移动端字号 —— 官方只给桌面 12px / 14px；本文档建议移动端正文 14px、标题 16px 为推荐值，需人工复核。",
+    "官方 2014 版《应用设计规范》的视觉规范配图（栅格图、对话框尺寸图、页头图）为图片形式，未能提取到其中的数值；本文档引用的 10/15/20px 单元块、25px 顶导、20px icon、560-20-380、940、30px 模数均来自该页面正文文字描述。来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "官方色彩参考图 http://www.sinaimg.cn/blog/developer/wiki/sjgf4_3.png （2011 版规范「几种应用类型的色彩参考值」）为图片，未能从中提取可用的 hex；该图可能包含官方推荐色值，需人工读取核对。来源：https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "第三方实测脚本的采集时间与微博现行版本是否一致未知；微博 Web 端改版频繁，实测值可能已过期，需人工复核。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code"
+  ],
+  "sources": [
+    "https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83",
+    "https://open.weibo.com/darwin/wiki/index.php?title=%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83&diff=6426&oldid=6341",
+    "https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code",
+    "https://oh-my-design.kr/ko/design-systems/weibo",
+    "https://www.sinaimg.cn/blog/developer/wiki/sjgf4_3.png"
+  ],
+  "preview": {
+    "color_source": "官方《应用设计规范》与《平台应用设计规范》仅公开尺寸（25px 顶导 / 10·15·20px 栅格 / 560-20-380 / 940 / 12·14px 字号），未公开任何 hex；本页色值全部来自第三方对 weibo.com 的实测（Greasy Fork 微博皮肤脚本）与第三方整理站 oh-my-design.kr，第三方来源，非官方，需人工复核。深色版为推导值。",
+    "metrics": {
+      "stack": "\"Helvetica Neue\", Helvetica, Arial, Tahoma, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "h1": "22px",
+      "r_card": "0px",
+      "r_btn": "2px",
+      "r_inp": "2px",
+      "btn_h": "28px",
+      "btn_pad": "0 12px",
+      "btn_fs": "12px",
+      "btn_fw": "700",
+      "gap": "20px",
+      "card_pad": "15px",
+      "card_extra": "border-bottom:1px solid var(--line);",
+      "inp_h": "28px",
+      "inp_fs": "12px",
+      "inp_pad": "10px",
+      "nav_h": "25px",
+      "tab_h": "44px",
+      "tab_fs": "11px"
+    },
+    "light": {
+      "bg": "#F2F2F2",
+      "surface": "#FFFFFF",
+      "text": "#333333",
+      "text2": "#666666",
+      "text3": "#999999",
+      "line": "#D9D9D9",
+      "fill": "#F7F7F7",
+      "fill_hover": "#EDEDED",
+      "fill_active": "#E2E2E2",
+      "primary": "#FF8200",
+      "primary_hover": "#F07A00",
+      "primary_active": "#E67300",
+      "on_primary": "#FFFFFF",
+      "primary_tint": "#FFF3E6",
+      "input_bg": "#FFFFFF",
+      "elev1": "none",
+      "elev2": "none"
+    },
+    "dark": {
+      "bg": "#121212",
+      "surface": "#1C1C1E",
+      "text": "#E8E8E8",
+      "text2": "#A0A0A0",
+      "text3": "#6E6E6E",
+      "line": "#2E2E30",
+      "fill": "#262628",
+      "fill_hover": "#2E2E31",
+      "fill_active": "#38383B",
+      "primary": "#FF8C1A",
+      "primary_hover": "#FFA040",
+      "primary_active": "#E67300",
+      "on_primary": "#1A1A1A",
+      "primary_tint": "#3A2A14",
+      "input_bg": "#1C1C1E",
+      "elev1": "none",
+      "elev2": "none"
+    }
+  },
+  "preview_samples": {
+    "cards": [
+      {"title": "转发 1.2 万", "text": "正文 12px，行高 1.6，话题标签用链接蓝 #0C73C2 标注。", "foot": "3 分钟前 · 来自 微博网页版"},
+      {"title": "热搜第一", "text": "卡片之间靠 #F2F2F2 灰底与 1px #D9D9D9 分割线分层，不加阴影。", "foot": "阅读 4.8 亿"},
+      {"title": "已关注", "text": "橙色 #FF8200 只留给可按下的主操作，其余全部让给灰阶。", "foot": "互相关注"}
+    ],
+    "tabs": ["首页", "视频", "发现", "消息", "我"],
+    "tags": ["推荐", "热门", "关注", "实时"],
+    "nav_title": "微博",
+    "primary_label": "+ 关注",
+    "secondary_label": "已关注",
+    "ghost_label": "展开全文",
+    "placeholder": "搜索微博"
+  }
+}

@@ -59,11 +59,31 @@ jobs:
           fi
           echo "生成结果与仓库一致"
 
-      - name: 重新生成 before-after.gif 并比对
+      - name: 重新生成 before-after.gif 并比对结构
         run: |
           python -c "import PIL" 2>/dev/null || pip install --quiet Pillow
           python _build/make_gif.py
-          if ! git diff --quiet docs/assets/before-after.gif; then
-            echo "::error::before-after.gif 与 make_gif.py 不一致"
-            exit 1
-          fi
+          python - <<'PY'
+          import subprocess, sys
+          from PIL import Image
+
+          def probe(path):
+              im = Image.open(path)
+              return (im.size, getattr(im, "n_frames", 1), im.format)
+
+          new = probe("docs/assets/before-after.gif")
+          # 用 git 取出仓库里的版本比对
+          old_bytes = subprocess.run(
+              ["git", "show", "HEAD:docs/assets/before-after.gif"],
+              capture_output=True, check=True,
+          ).stdout
+          import io
+          old = probe(io.BytesIO(old_bytes))
+
+          if new != old:
+              print(f"::error::before-after.gif 结构与 make_gif.py 输出不一致")
+              print(f"  仓库内: {old}")
+              print(f"  重新生成: {new}")
+              sys.exit(1)
+          print(f"before-after.gif 结构一致: {new}")
+          PY

@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 *.log
 .venv/
+
+# 渲染校验截图（可由 _build/render_check.py 重新生成）
+_build/shots/

@@ -23,6 +23,12 @@ jobs:
       - name: 校验 preview HTML 结构（标签配平 / CSS 括号 / 板块齐全）
         run: python _build/htmlcheck.py .
 
+      - name: 真实浏览器渲染校验（计算样式 / 可见性 / 裁切 / 溢出 / 对比度）
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+          python _build/render_check.py
+
       - name: 校验 spec JSON 合法
         run: |
           python - <<'PY'

@@ -8,12 +8,12 @@
 :root{
 --bg:#FFFFFF;--surface:#FFFFFF;--text:#1F2329;--text2:#646A73;--text3:#8F959E;
 --line:rgba(31,35,41,0.15);--fill:rgba(31,35,41,0.04);--fill-hover:rgba(31,35,41,0.08);--fill-active:rgba(31,35,41,0.12);
---primary:#1456F0;--primary-hover:#2E6BF5;--primary-active:#0E46D0;
---on-primary:#FFFFFF;--primary-tint:rgba(51,112,255,0.08);--input-bg:#FFFFFF;
+--primary:#1456F0;--primary-hover:#336DF4;--primary-active:#0442D2;
+--on-primary:#FFFFFF;--primary-tint:rgba(20,86,240,0.08);--input-bg:#FFFFFF;
 --elev-1:0 1px 2px -2px rgba(31,35,39,0.02);--elev-2:0 3px 6px -6px rgba(31,35,39,0.05)}
 
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;background:var(--bg);color:var(--text);
+body{font-family:LarkHackSafariFont, LarkEmojiFont, LarkChineseQuote, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Tahoma, "PingFang SC", "Microsoft Yahei", Arial, "Hiragino Sans GB", sans-serif;background:var(--bg);color:var(--text);
   -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
 .wrap{max-width:960px;margin:0 auto}
 h1{font-size:24px;font-weight:600;line-height:1.25}
@@ -39,7 +39,7 @@ h1{font-size:24px;font-weight:600;line-height:1.25}
 .ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
 .ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{height:28px;padding:0 12px;border-radius:6px;border:0;
+.btn{height:32px;padding:0 12px;border-radius:6px;border:0;
   font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center}
 .btn-primary{background:var(--primary);color:var(--on-primary)}
@@ -99,43 +99,68 @@ h1{font-size:24px;font-weight:600;line-height:1.25}
   <div class="sec">
     <h2>Color Palette · 色板</h2>
     <div class="swatches">
-<div class="sw"><div class="chip" style="background:#1456F0"></div><div class="meta"><div class="nm">brand-blue</div><div class="hx">#1456F0</div><div class="rl">主品牌色：链接/按钮/菜单选中文字（官方）</div></div></div>
-<div class="sw"><div class="chip" style="background:#1C4CBA"></div><div class="meta"><div class="nm">link-blue</div><div class="hx">#1C4CBA</div><div class="rl">消息卡片超链接色（官方）</div></div></div>
-<div class="sw"><div class="chip" style="background:#3370FF"></div><div class="meta"><div class="nm">blue-600</div><div class="hx">#3370FF</div><div class="rl">blue 家族 -600（第三方，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1456F0"></div><div class="meta"><div class="nm">brand-blue</div><div class="hx">#1456F0</div><div class="rl">主品牌色 / B600 / 功能色 Info（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1C4CBA"></div><div class="meta"><div class="nm">link-blue</div><div class="hx">#1C4CBA</div><div class="rl">消息卡片超链接色 / B700（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#336DF4"></div><div class="meta"><div class="nm">blue-500</div><div class="hx">#336DF4</div><div class="rl">blue 家族 -500 档（官方枚举）</div></div></div>
+<div class="sw"><div class="chip" style="background:#32A645"></div><div class="meta"><div class="nm">func-success</div><div class="hx">#32A645</div><div class="rl">功能色 Success 文字态（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#ED6D0C"></div><div class="meta"><div class="nm">func-warning</div><div class="hx">#ED6D0C</div><div class="rl">功能色 Warning 文字态（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F54A45"></div><div class="meta"><div class="nm">func-error</div><div class="hx">#F54A45</div><div class="rl">功能色 Error（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#3370FF"></div><div class="meta"><div class="nm">func-info-gadget</div><div class="hx">#3370FF</div><div class="rl">小程序功能色 Info_B500（官方，与品牌色并存）</div></div></div>
 <div class="sw"><div class="chip" style="background:#1F2329"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#1F2329</div><div class="rl">N900 一级标题与正文（官方）</div></div></div>
 <div class="sw"><div class="chip" style="background:#2B2F36"></div><div class="meta"><div class="nm">icon-primary</div><div class="hx">#2B2F36</div><div class="rl">N800 一级图标（官方）</div></div></div>
-<div class="sw"><div class="chip" style="background:#646A73"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#646A73</div><div class="rl">N600 二级标题与二级正文（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#646A73"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#646A73</div><div class="rl">N600 二级文字（官方）</div></div></div>
 <div class="sw"><div class="chip" style="background:#8F959E"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#8F959E</div><div class="rl">N500 提示文字与三级图标（官方）</div></div></div>
 <div class="sw"><div class="chip" style="background:#BBBFC4"></div><div class="meta"><div class="nm">disabled</div><div class="hx">#BBBFC4</div><div class="rl">N400 禁用态与控件描边（官方）</div></div></div>
+<div class="sw"><div class="chip" style="background:#D0D3D6"></div><div class="meta"><div class="nm">control-border</div><div class="hx">#D0D3D6</div><div class="rl">N350 Border 1 可交互控件描边（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#DEE0E3"></div><div class="meta"><div class="nm">card-border</div><div class="hx">#DEE0E3</div><div class="rl">N300 Border 2 卡片描边（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#EFF0F1"></div><div class="meta"><div class="nm">bg-1</div><div class="hx">#EFF0F1</div><div class="rl">N200 Background 1 / Disable Fill（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2F3F5"></div><div class="meta"><div class="nm">bg-2</div><div class="hx">#F2F3F5</div><div class="rl">N100 Background 2（官方色彩页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F5F6F7"></div><div class="meta"><div class="nm">bg-3</div><div class="hx">#F5F6F7</div><div class="rl">N50 Background 3（官方色彩页）</div></div></div>
 <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">bg-white</div><div class="hx">#FFFFFF</div><div class="rl">N00 页面与卡片背景（官方）</div></div></div>
 <div class="sw"><div class="chip" style="background:rgba(31,35,41,0.15)"></div><div class="meta"><div class="nm">divider</div><div class="hx">rgba(31,35,41,0.15)</div><div class="rl">N900 15% 分割线（官方规则）</div></div></div>
 <div class="sw"><div class="chip" style="background:rgba(31,35,41,0.08)"></div><div class="meta"><div class="nm">hover-fill</div><div class="hx">rgba(31,35,41,0.08)</div><div class="rl">N900 8% hover 背景（官方规则）</div></div></div>
-<div class="sw"><div class="chip" style="background:rgba(31,35,41,0.12)"></div><div class="meta"><div class="nm">press-fill</div><div class="hx">rgba(31,35,41,0.12)</div><div class="rl">N900 12% press 背景（官方规则）</div></div></div>
-<div class="sw"><div class="chip" style="background:rgba(20,86,240,0.08)"></div><div class="meta"><div class="nm">selected-fill</div><div class="hx">rgba(20,86,240,0.08)</div><div class="rl">品牌蓝 8% 选中背景（官方）</div></div></div>
-<div class="sw"><div class="chip" style="background:#1F2327"></div><div class="meta"><div class="nm">shadow-base</div><div class="hx">#1F2327</div><div class="rl">投影色值（官方）</div></div></div>
-<div class="sw"><div class="chip" style="background:#34C724"></div><div class="meta"><div class="nm">state-green</div><div class="hx">#34C724</div><div class="rl">完成/成功（语义官方，hex 需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:#F54A45"></div><div class="meta"><div class="nm">state-red</div><div class="hx">#F54A45</div><div class="rl">错误/异常（语义官方，hex 需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">state-orange</div><div class="hx">需人工复核</div><div class="rl">警告/警示（语义官方，未给 hex）</div></div></div>
-<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">N300 card-border</div><div class="hx">需人工复核</div><div class="rl">卡片描边（官方仅给代号）</div></div></div>
-<div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">dark-bg</div><div class="hx">#1A1A1A</div><div class="rl">深色模式 bg-white（官方枚举）</div></div></div>
-<div class="sw"><div class="chip" style="background:#E8E9EB"></div><div class="meta"><div class="nm">dark-text</div><div class="hx">#E8E9EB</div><div class="rl">深色正文（推导值，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(31,35,41,0.12)"></div><div class="meta"><div class="nm">press-fill</div><div class="hx">rgba(31,35,41,0.12)</div><div class="rl">N900 12% press / focus 背景（官方规则）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1F2327"></div><div class="meta"><div class="nm">shadow-base</div><div class="hx">#1F2327</div><div class="rl">投影色值（官方样式页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#245BDB"></div><div class="meta"><div class="nm">shadow-primary</div><div class="hx">#245BDB</div><div class="rl">主色投影 shadow-down-pri 色值（官方样式页）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">dark-bg</div><div class="hx">#1A1A1A</div><div class="rl">深色模式 N00 / bg-white（官方枚举）</div></div></div>
+<div class="sw"><div class="chip" style="background:#EBEBEB"></div><div class="meta"><div class="nm">dark-text</div><div class="hx">#EBEBEB</div><div class="rl">深色模式 N900（官方枚举）</div></div></div>
     </div>
-    <div class="note">色值来自：飞书官方设计语言页（style / font / 消息卡片规范）经 open.larkenterprise.com 同源镜像域实际抓取到正文：品牌色 #1456F0、灰阶 #1F2329/#646A73/#8F959E/#BBBFC4/#2B2F36、圆角 4/6/8/10px、投影 S1~S5（色值 #1F2327）、字重 400/500/600、消息卡片 16/14/12px 与 #1C4CBA、间距 12/16px、分割线 N900 15% / hover 8% / press 12% 均为官方一手数据。N300 描边 #DEE0E3、状态色 hex、列表行高、输入框高度为推荐值；深色版为推导值（仅 bg-white 深色 #1A1A1A 为官方枚举）。</div>
+    <div class="note">色值来自：全部色值来自官方一手来源：① 官方色彩页 https://open.feishu.cn/document/design-specification/design-language/color（功能色文字态 #32A645/#ED6D0C/#F54A45/#1456F0、内容态 #35BD4B/#FF811A/#F54A45/#1456F0、Border 1 #D0D3D6 / Border 2 #DEE0E3、背景色 #EFF0F1/#F2F3F5/#F5F6F7、透明度梯度 5%~89%）；② 官方小程序样式页 https://open.feishu.cn/document/tools-and-resources/design-specification/gadget-design-specification/visual-specifications/style（N 代号全量 hex、功能色 Error_R500/Warning_O500/Success_G500/Info_B500、分割线 15% / hover 8% / focus 12% / press 12%）；③ 官方卡片颜色枚举 https://open.feishu.cn/document/feishu-cards/enumerations-for-fields-related-to-color（深色主题全套 grey-* 与 blue-* 对应值）；④ 官方样式页 https://open.feishu.cn/document/design-specification/design-language/style（圆角五档、投影 S1~S5、遮罩 rgba(0,0,0,0.55)）。深色版不再是推导值。</div>
   </div>
 
   <div class="sec">
     <h2>Typography · 字阶</h2>
     <div class="types">
+<div class="ty"><div class="tk">pc-特大标题</div><div class="sp">30px / 600 / 46px</div><div class="sm" style="font-size:30px;font-weight:600;line-height:46px">设计系统 Design System PC 端页面级标题（官方字体页 PC 端字阶图明文：字号 30，行高 46，字重 Semibold）</div></div>
+<div class="ty"><div class="tk">pc-一级标题</div><div class="sp">24px / 600 / 36px</div><div class="sm" style="font-size:24px;font-weight:600;line-height:36px">设计系统 Design System PC 端大标题（官方字阶图明文：字号 24，行高 36，Semibold）</div></div>
+<div class="ty"><div class="tk">pc-二级标题</div><div class="sp">20px / 500 / 30px</div><div class="sm" style="font-size:20px;font-weight:500;line-height:30px">设计系统 Design System PC 端内容标题（官方字阶图明文：字号 20，行高 30，Medium）</div></div>
+<div class="ty"><div class="tk">pc-三级标题</div><div class="sp">18px / 500 / 28px</div><div class="sm" style="font-size:18px;font-weight:500;line-height:28px">设计系统 Design System PC 端内容标题（官方字阶图明文：字号 18，行高 28，Medium）</div></div>
+<div class="ty"><div class="tk">pc-四级标题</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System PC 端群名称或弹窗标题（官方字阶图明文：字号 16，行高 24，Medium）</div></div>
+<div class="ty"><div class="tk">pc-五级标题</div><div class="sp">16px / 400 / 24px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:24px">设计系统 Design System PC 端标题性 Tab（官方字阶图明文：字号 16，行高 24，Regular）</div></div>
+<div class="ty"><div class="tk">pc-辅助标题</div><div class="sp">14px / 500 / 22px</div><div class="sm" style="font-size:14px;font-weight:500;line-height:22px">设计系统 Design System PC 端列表 Feed 会话 Button 文字加粗（官方字阶图明文）</div></div>
+<div class="ty"><div class="tk">pc-正文</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System PC 端列表 Feed 会话 Button 文字（官方字阶图明文；同消息卡片正文 14px）</div></div>
+<div class="ty"><div class="tk">pc-正文辅助</div><div class="sp">12px / 400 / 20px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:20px">设计系统 Design System PC 端正文字辅助（官方字阶图明文；同消息卡片备注 12px）</div></div>
+<div class="ty"><div class="tk">pc-辅助</div><div class="sp">12px / 500 / 20px</div><div class="sm" style="font-size:12px;font-weight:500;line-height:20px">设计系统 Design System PC 端标签加粗文字（官方字阶图明文）</div></div>
+<div class="ty"><div class="tk">pc-小辅助</div><div class="sp">10px / 500 / 16px</div><div class="sm" style="font-size:10px;font-weight:500;line-height:16px">设计系统 Design System PC 端标签文字加粗（官方字阶图明文）</div></div>
+<div class="ty"><div class="tk">pc-最小辅助</div><div class="sp">10px / 400 / 16px</div><div class="sm" style="font-size:10px;font-weight:400;line-height:16px">设计系统 Design System PC 端最小辅助如标签（官方字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-特大标题</div><div class="sp">26px / 600 / 40px</div><div class="sm" style="font-size:26px;font-weight:600;line-height:40px">设计系统 Design System 移动端 1 倍环境页面级标题（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-一级标题</div><div class="sp">24px / 600 / 36px</div><div class="sm" style="font-size:24px;font-weight:600;line-height:36px">设计系统 Design System 移动端大标题（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-二级标题</div><div class="sp">20px / 500 / 30px</div><div class="sm" style="font-size:20px;font-weight:500;line-height:30px">设计系统 Design System 移动端内容标题（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-三级标题</div><div class="sp">17px / 500 / 26px</div><div class="sm" style="font-size:17px;font-weight:500;line-height:26px">设计系统 Design System 移动端三级标题（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-四级标题</div><div class="sp">17px / 400 / 26px</div><div class="sm" style="font-size:17px;font-weight:400;line-height:26px">设计系统 Design System 移动端 Button 文字、Feed 人名（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-辅助标题</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System 移动端辅助标题、CTA Button（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-正文</div><div class="sp">16px / 400 / 24px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:24px">设计系统 Design System 移动端会话内文（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-正文大辅助</div><div class="sp">14px / 500 / 22px</div><div class="sm" style="font-size:14px;font-weight:500;line-height:22px">设计系统 Design System 移动端 Toast 文案（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-正文辅助</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 移动端 Tab 标签、引用、Feed 辅助（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-辅助</div><div class="sp">12px / 500 / 20px</div><div class="sm" style="font-size:12px;font-weight:500;line-height:20px">设计系统 Design System 移动端标签加粗文字（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-小辅助</div><div class="sp">12px / 400 / 20px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:20px">设计系统 Design System 移动端 Icon 辅助文字（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-次小辅助</div><div class="sp">10px / 500 / 16px</div><div class="sm" style="font-size:10px;font-weight:500;line-height:16px">设计系统 Design System 移动端 Tag 类加粗文字（官方移动端字阶图明文）</div></div>
+<div class="ty"><div class="tk">mb-最小辅助</div><div class="sp">10px / 400 / 16px</div><div class="sm" style="font-size:10px;font-weight:400;line-height:16px">设计系统 Design System 移动端 Tab bar 注释（官方移动端字阶图明文）</div></div>
 <div class="ty"><div class="tk">card-title</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System 消息卡片标题：官方明文「标题文本为 16px Medium」</div></div>
-<div class="ty"><div class="tk">card-body</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 消息卡片普通文本：官方明文「普通文本字号均为 14px」；也用于列表与常规正文</div></div>
+<div class="ty"><div class="tk">card-body</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 消息卡片普通文本：官方明文「普通文本字号均为 14px」</div></div>
 <div class="ty"><div class="tk">card-note</div><div class="sp">12px / 400 / 18px</div><div class="sm" style="font-size:12px;font-weight:400;line-height:18px">设计系统 Design System 消息卡片文本列表 / 备注：官方明文「字号 12px，颜色 #646A73」</div></div>
-<div class="ty"><div class="tk">heading-0</div><div class="sp">30px / 600 / 38px</div><div class="sm" style="font-size:30px;font-weight:600;line-height:38px">设计系统 Design System 卡片文本尺寸枚举 heading-0 特大标题（官方 plain-text 组件枚举）</div></div>
-<div class="ty"><div class="tk">heading-1</div><div class="sp">24px / 600 / 32px</div><div class="sm" style="font-size:24px;font-weight:600;line-height:32px">设计系统 Design System 一级标题（官方 plain-text 组件枚举 heading-1）</div></div>
-<div class="ty"><div class="tk">heading-2</div><div class="sp">20px / 500 / 28px</div><div class="sm" style="font-size:20px;font-weight:500;line-height:28px">设计系统 Design System 二级标题（官方 plain-text 组件枚举 heading-2）</div></div>
-<div class="ty"><div class="tk">heading-3</div><div class="sp">18px / 500 / 26px</div><div class="sm" style="font-size:18px;font-weight:500;line-height:26px">设计系统 Design System 三级标题（官方 plain-text 组件枚举 heading-3）</div></div>
-<div class="ty"><div class="tk">heading-4</div><div class="sp">16px / 500 / 24px</div><div class="sm" style="font-size:16px;font-weight:500;line-height:24px">设计系统 Design System 四级标题（官方 plain-text 组件枚举 heading-4，与 heading 同为 16px）</div></div>
-<div class="ty"><div class="tk">x-small</div><div class="sp">10px / 400 / 14px</div><div class="sm" style="font-size:10px;font-weight:400;line-height:14px">设计系统 Design System 卡片文本尺寸枚举 x-small：仅用于标签角标等极小辅助信息（官方枚举）</div></div>
-<div class="ty"><div class="tk">doc-body</div><div class="sp">16px / 400 / 28px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:28px">设计系统 Design System 云文档正文：推荐值，官方未在设计语言页给出文档正文行高，需人工复核</div></div>
+<div class="ty"><div class="tk">table-cell</div><div class="sp">14px / 400 / 22px</div><div class="sm" style="font-size:14px;font-weight:400;line-height:22px">设计系统 Design System 表格单元格文本：官方明文「文本字号 14px Regular，行高 22px」</div></div>
+<div class="ty"><div class="tk">doc-body</div><div class="sp">16px / 400 / 28px</div><div class="sm" style="font-size:16px;font-weight:400;line-height:28px">设计系统 Design System 云文档正文：推荐值（对齐移动端正文 16px / 行高 24px 与 PC 端 4N 间距），官方未单独给出文档正文行高，需人工复核</div></div>
     </div>
   </div>
 

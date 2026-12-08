@@ -1,16 +1,16 @@
 # 微博 DESIGN.md
 
-> 灰底白卡之上只留一抹橙的导视型信息流
+> 灰底白卡之上只留一抹官方橙的信息流
 
 > 目录：`designs/weibo/` · 分类：内容与社区
 
 ## 1. Visual Theme & Atmosphere
 
-微博的界面骨架是「灰底 + 白卡 + 细分割线」三层：页面底色铺一层中性灰，信息流每一条博文落在白色容器里，容器之间靠 1px 分割线和 10px／15px／20px 三种栅格单元块切分。橙色 #FF8200 只出现在「搜索提交」「登录胶囊」「当前选中导航」「关注按钮」这类必须被按下去的位置，其余全部让给灰阶。这是一种导视型配色——颜色不是装饰，而是路标：看到橙，就知道这里可以点。
+微博的界面骨架是「灰底 + 白卡 + 细分割线」三层：页面底色铺一层中性灰 #F2F2F2，信息流每一条博文落在白色容器 #FFFFFF 里，容器之间靠 1px 分割线 #E6E6E6 和 10px／15px／20px 三种栅格单元块切分。橙色 #FF8200（官方生产 CSS 的 .bg-brand）只出现在「搜索提交」「登录胶囊」「当前选中导航」「关注按钮」这类必须被按下去的位置，其余全部让给灰阶。这是一种导视型配色——颜色不是装饰，而是路标：看到橙，就知道这里可以点。
 
 形态语言偏保守。官方视觉规范给出的栅格体系是 30px 模数：两栏版 560-20-380、通栏版 940，顶部导航高度仅 25px，属于典型的「把纵向空间全部让给内容」的高密度信息流取向。字号体系也压在 12px／14px 两级——正文与链接 12px，标题 14px 加粗——这套 2011 年的官方建议至今仍是微博 Web 端信息流最鲜明的性格：字小、行密、一屏能塞下一整屏讨论。
 
-层级机制几乎不靠阴影。官方视觉规范全文没有给出任何投影 token，卡片与卡片之间的区分完全由「灰底 vs 白容器」的色差、1px 分割线、以及模块间距共同完成；唯一提到投影的地方是个人主页页卡 icon「高度限定 20px，含投影应在 22×22px 以内」，说明投影只被允许出现在极小的图标级元素上，大面积容器一律不投影。这种「平面化、轻薄化」的取向，官方在 Logo 规范里也明确写了：应避免过重的渐变质感、水晶和发光。
+层级机制几乎不靠阴影。官方 2014 版《应用设计规范》正文没有给出投影 token，卡片与卡片之间的区分完全由「灰底 vs 白容器」的色差、1px 分割线、以及模块间距共同完成；官方生产 CSS 中出现的阴影只有 Tailwind 默认两档（.shadow-sm 与 .shadow），量级极轻。官方在 Logo 规范里也明确写了：应避免过重的渐变质感、水晶和发光。
 
 色彩纪律被写进了官方禁止事项：应用内色彩「尽量控制在三种色彩以内，避免应用界面颜色杂乱而使主题不明确」；图标「无需添加任何装饰性效果，如高光、圆角等」；并且明确禁止漂浮层、漂浮图标等干扰型交互效果。翻译成设计语言就是：微博的克制不是审美偏好，而是产品约束——它要同时承载热搜、转发链、话题广场、超话、直播入口，视觉噪音必须让位给信息量。
 
@@ -31,54 +31,54 @@
 
 **Key Characteristics:**
 
-- 品牌橙 #FF8200（第三方实测，需人工复核）只用于搜索提交、登录胶囊、选中导航与关注按钮。
-- 页面灰底 #F2F2F2（第三方实测，需人工复核）配白色容器 #FFFFFF，靠色差而非阴影分层。
+- 品牌橙 #FF8200（官方生产 CSS .bg-brand 已确认）只用于主操作按钮、链接文字与描边。
+- 页面灰底 #F2F2F2（官方 .bg-line）配白色容器 #FFFFFF（官方 .bg-card），靠色差而非阴影分层。
 - 正文与链接 12px、标题 14px 加粗——官方 2011 版平台应用设计规范的字阶建议。
-- 顶部导航高度 25px，官方视觉规范 B3.1 明文给定。
+- 正文 12px、标题 14px 加粗——官方 2011 版平台应用设计规范的字阶建议。
 - 栅格三单元块：绿 10px、红 15px、紫 20px；30px 为模数单位。
 - 两栏版 560-20-380、通栏版 940，均为官方视觉规范给定值。
 - 个人主页页卡 icon 高度限定 20px，含投影不超过 22×22px——投影只允许出现在图标级元素。
 - 应用内图标尺寸仅两档：80×80（应用详情页）与 16×16（浮动层预览），16px 图标必须重新设计而非缩小。
 - 微博发布器 490×215px（无图）／490×350px（含图），好友选择器 425×435px，提示框 370px／120px 两档。
-- 中性灰阶 #333333／#666666／#999999（第三方实测，需人工复核）承担全部文字层级。
+- 中性灰阶 #333333／#636363／#939393（官方 .text-main／.text-mainb／.text-sub）承担全部文字层级。
 
 ## 2. Color Palette & Roles
 
-微博官方公开的设计规范有两份：2014 版《应用设计规范》（栅格、导航高度、icon 尺寸、布局分栏）与 2011 版《平台应用设计规范》（字号、字体族、组件尺寸、禁止事项）。两份文档都以文字和配图给出尺寸，**完全没有公开任何 hex 色值、圆角 token 或阴影 token**——官方色彩章节只写了「色彩应根据应用主题来确定」与「尽量控制在三种色彩以内」。因此本表中的全部色值均来自第三方对 weibo.com 的 getComputedStyle 实测（Greasy Fork 微博皮肤脚本）与第三方设计系统整理站（oh-my-design.kr），**第三方来源，非官方，需人工复核**。所有官方可查的尺寸项（25px 顶导、10/15/20px 栅格、560-20-380、940、30px 模数、20px icon、12/14px 字号）均已标注官方来源 URL。
+微博官方公开的设计规范有两份：2014 版《应用设计规范》（栅格、导航高度、icon 尺寸、布局分栏）与 2011 版《平台应用设计规范》（字号、字体族、组件尺寸、禁止事项）。两份文档都以文字和配图给出尺寸，**没有公开任何 hex 色值**。但本次实际抓取到微博官方登录页 https://passport.weibo.com/ （HTTP 200）引用的官方生产样式表 https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （HTTP 200，28338 bytes），其中以 Tailwind 语义类名公开了品牌色与中性色 token：.bg-brand / .text-brand / .border-brand = rgb(255 130 0) 即 **#FF8200**，.hover\:bg-brandhover = rgb(255 89 0) 即 **#FF5900**，.text-main = #333333，.text-mainb = #636363，.text-sub = #939393，.bg-line / .border-line = #F2F2F2，.border-lineb = #E6E6E6，.bg-card = #FFFFFF，.bg-cardin = #F9F9F9；并含完整的官方深色 token：.dark\:bg-branddark = #EA8011，.dark\:hover\:bg-brandhoverdark = #E54F00，.dark\:text-maindark = #BFBFBF，.dark\:text-mainbdark = #999999，.dark\:text-subdark = #797979，.dark\:bg-carddark = #191919，.dark\:bg-cardindark = #131313，.dark\:bg-linedark / .dark\:border-linedark = #222222，.dark\:border-linebdark = #151515。圆角与阴影官方同样给出：.rounded-sm=2px、.rounded-lg=8px、.rounded-\[12px\]=12px、.rounded-\[22px\]=22px、.rounded-full=9999px，.shadow-sm=0 1px 2px 0 rgb(0 0 0/.05)、.shadow=0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1)。本表品牌橙与灰阶已由该官方 CSS 确认；仍标「第三方来源」的条目（字标暖黑、链接蓝）未在官方 CSS 中出现，需人工复核。
 
 ### 品牌与功能色
 
-官方未公开任何品牌色 hex；以下均为第三方对 weibo.com 的实测值，第三方来源，非官方，需人工复核。
+品牌橙 #FF8200 已由官方生产 CSS 确认（.bg-brand / .text-brand / .border-brand）。字标暖黑与链接蓝未在官方 CSS 中出现，仍为第三方来源。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| brand-orange | `#FF8200` | 品牌橙：搜索提交按钮、登录胶囊、当前选中导航、加关注按钮——全站唯一的强调色 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
+| brand-orange | `#FF8200` | 品牌橙：官方生产 CSS 中的 brand token，用于主操作按钮、链接文字与描边——全站唯一强调色 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.bg-brand / .text-brand / .border-brand = rgb(255 130 0)）) |
 | wordmark-ink | `#231916` | 新浪字标暖黑：顶部导航中的新浪微博字标文字与 Logo 主体色 | [来源](https://oh-my-design.kr/ko/design-systems/weibo) |
 | link-blue | `#0C73C2` | 链接蓝：正文中的可点击链接、话题 #标签# 文字 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
 | hot-rank-red | `需人工复核` | 热搜榜序号与「爆」「沸」标签的强调红：承担榜单热度语义，官方未公开色值 | — |
 
 ### 文字与线条
 
-灰阶承担全部文字层级。官方 2011 版规范仅要求「文字与背景颜色不要过于接近，要有明显区分」，未给具体值。
+灰阶已由官方生产 CSS 确认：.text-main=#333333、.text-mainb=#636363、.text-sub=#939393、.border-lineb=#E6E6E6。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| text-primary | `#333333` | 正文主色：博文正文、昵称、评论内容 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| text-secondary | `#666666` | 次要文字：转发数/评论数/点赞数、来源设备、时间戳 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| text-tertiary | `#999999` | 三级文字：未选中导航项、占位符、失效态文案 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| border | `#D9D9D9` | 分割线与卡片描边：信息流条目分隔、模块边框 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| divider-hairline | `需人工复核` | 移动端 0.5px 细分割线色：官方未公开，第三方实测未覆盖 | — |
+| text-primary | `#333333` | 正文主色：博文正文、昵称、评论内容 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.text-main = rgb(51 51 51)）) |
+| text-secondary | `#636363` | 次要文字：官方 .text-mainb（#636363）；原第三方值 #666666 已被官方值取代 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.text-mainb = rgb(99 99 99)）) |
+| text-tertiary | `#939393` | 三级文字：官方 .text-sub（#939393）；原第三方值 #999999 已被官方值取代 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.text-sub = rgb(147 147 147)）) |
+| border | `#E6E6E6` | 分割线与卡片描边：官方 .border-lineb（#E6E6E6）；原第三方值 #D9D9D9 已被官方值取代 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.border-lineb = rgb(230 230 230)）) |
+| divider-hairline | `#F2F2F2` | 浅分割线：官方 .border-line（#F2F2F2），用于最轻一档分组 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.border-line = rgb(242 242 242)）) |
 
 ### 背景与表面
 
-微博的层级完全由「灰底 vs 白容器」两个背景色承担，官方视觉规范未提供阴影 token。
+背景与表面已由官方生产 CSS 确认：.bg-line=#F2F2F2、.bg-card=#FFFFFF、.bg-cardin=#F9F9F9。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| bg-page | `#F2F2F2` | 页面灰底：全站最底层背景，承载所有白卡 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| bg-container | `#FFFFFF` | 白色容器：博文卡片、右侧模块、对话框、发布器 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| bg-topbar | `需人工复核` | 顶部导航条底色：官方仅给高度 25px，未给色值 | — |
-| bg-hover-fill | `需人工复核` | 列表项 hover / 按下态填充色：官方未公开，第三方实测未覆盖 | — |
+| bg-page | `#F2F2F2` | 页面灰底：全站最底层背景，承载所有白卡 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.bg-line = rgb(242 242 242)）) |
+| bg-container | `#FFFFFF` | 白色容器：博文卡片、右侧模块、对话框、发布器 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.bg-card = rgb(255 255 255)）) |
+| bg-topbar | `#F9F9F9` | 次级容器底色：官方 .bg-cardin（#F9F9F9），可用于顶导/内嵌面板；官方未单独命名顶导底色 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.bg-cardin = rgb(249 249 249)）) |
+| bg-hover-fill | `#F9F9F9` | hover 填充：官方 .hover\:bg-cardin（#F9F9F9） | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （.hover\:bg-cardin = rgb(249 249 249)）) |
 
 ### 官方可查的尺寸型 token（非色值）
 
@@ -93,17 +93,17 @@
 
 ### 深色模式（Dark Mode）
 
-微博官方未公开任何深色模式 token，客户端是否存在完整深色主题亦无官方文档可查。以下深色值为按主色推导的合理值，非官方，需人工复核。
+深色值全部来自官方生产 CSS https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css 的 dark 变体类：.dark\:bg-linedark=#222222、.dark\:bg-carddark=#191919、.dark\:bg-cardindark=#131313、.dark\:text-maindark=#BFBFBF、.dark\:text-mainbdark=#999999、.dark\:text-subdark=#797979、.dark\:border-linedark=#222222、.dark\:border-linebdark=#151515、.dark\:bg-branddark=#EA8011、.dark\:hover\:bg-brandhoverdark=#E54F00。仅 link-blue 的深色值仍为推导值。
 
 | 语义名 | 浅色 | 深色 | 来源 |
 |---|---|---|---|
-| bg-page | `#F2F2F2` | `#121212` | — |
-| bg-container | `#FFFFFF` | `#1C1C1E` | — |
-| text-primary | `#333333` | `#E8E8E8` | — |
-| text-secondary | `#666666` | `#A0A0A0` | — |
-| text-tertiary | `#999999` | `#6E6E6E` | — |
-| border | `#D9D9D9` | `#2E2E30` | — |
-| brand-orange | `#FF8200` | `#FF8C1A` | — |
+| bg-page | `#F2F2F2` | `#222222` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| bg-container | `#FFFFFF` | `#191919` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| text-primary | `#333333` | `#BFBFBF` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| text-secondary | `#636363` | `#999999` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| text-tertiary | `#939393` | `#797979` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| border | `#E6E6E6` | `#151515` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| brand-orange | `#FF8200` | `#EA8011` | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
 | link-blue | `#0C73C2` | `#4DA3E0` | — |
 
 ## 3. Typography Rules
@@ -140,7 +140,7 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 ### 排版原则
 
 - 正文与链接统一 12px，标题统一 14px 加粗——两级字阶就是微博信息流的全部节奏。
-- 同一屏内字号层级不超过 4 级，靠颜色（#333333 / #666666 / #999999）而不是靠字号拉开信息主次。
+- 同一屏内字号层级不超过 4 级，靠颜色（#333333 / #636363 / #939393）而不是靠字号拉开信息主次。
 - 数字（转发数、评论数、阅读量）一律走 Arial / Tahoma 字体栈，保证等宽不跳动。
 - 行高取 1.5~1.6 倍，正文行距比浏览器默认略松，用于抵消 12px 小字的拥挤感。
 - 中文优先无衬线（微软雅黑 / PingFang SC），仅在官方历史建议的宋体场景保留衬线回退。
@@ -157,7 +157,7 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 | default（未关注） | 橙底 #FF8200 白字，文字「+ 关注」；圆角与高度官方未公开，需人工复核 |
 | hover | 官方未公开，需人工复核 |
 | active / pressed | 官方未公开，需人工复核 |
-| following（已关注） | 文案切换为「已关注」并置灰为 #999999 文字 + 描边态；官方未给具体色值，需人工复核 |
+| following（已关注） | 文案切换为「已关注」并置灰为 #939393 文字 + 描边态；官方未给具体色值，需人工复核 |
 | disabled | 官方未公开，需人工复核 |
 
 ```css
@@ -170,7 +170,7 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
   cursor:pointer;
 }
 .follow-btn.is-following{
-  background:#FFFFFF;color:#999999;border-color:#D9D9D9;
+  background:#FFFFFF;color:#939393;border-color:#E6E6E6;
 }
 ```
 
@@ -180,21 +180,21 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 
 ### 博文卡片 Feed Card
 
-信息流的最小单元：白色容器落在 #F2F2F2 灰底上，靠 1px #D9D9D9 分割线与 10/15/20px 栅格单元切分。
+信息流的最小单元：白色容器落在 #F2F2F2 灰底上，靠 1px #E6E6E6 分割线与 10/15/20px 栅格单元切分。
 
 | 状态 | 表现 |
 |---|---|
-| default | 白底 #FFFFFF，描边 #D9D9D9 1px，内边距取 15px 栅格单元 |
-| hover | 官方未公开，需人工复核（推荐：背景不变，操作图标由 #999999 提亮到 #666666） |
+| default | 白底 #FFFFFF，描边 #E6E6E6 1px，内边距取 15px 栅格单元 |
+| hover | 官方未公开，需人工复核（推荐：背景不变，操作图标由 #939393 提亮到 #636363） |
 | expanded（展开全文） | 正文区高度随内容增长，展开按钮使用 link-blue #0C73C2 文字按钮 |
 
 ```css
 .feed-card{
   background:#FFFFFF;
-  border-bottom:1px solid #D9D9D9;
+  border-bottom:1px solid #E6E6E6;
   padding:15px 20px;
 }
-.feed-card .meta{font-size:12px;color:#999999;line-height:1.4}
+.feed-card .meta{font-size:12px;color:#939393;line-height:1.4}
 .feed-card .body{font-size:12px;color:#333333;line-height:1.6;margin-top:10px}
 .feed-card .topic{color:#0C73C2}
 ```
@@ -209,16 +209,16 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 
 | 状态 | 表现 |
 |---|---|
-| default | 导航项文字 12px #666666；条高锁定 25px（官方给定） |
-| selected | 当前页导航项使用品牌橙 #FF8200（第三方实测，需人工复核） |
+| default | 导航项文字 12px #636363；条高锁定 25px（官方给定） |
+| selected | 当前页导航项使用品牌橙 #FF8200（官方 CSS .text-brand） |
 | hover | 官方未公开，需人工复核 |
 
 ```css
 .topbar{
   height:25px;line-height:25px;
   display:flex;justify-content:center;align-items:center;
-  background:#FFFFFF;border-bottom:1px solid #D9D9D9;
-  font-size:12px;color:#666666;
+  background:#FFFFFF;border-bottom:1px solid #E6E6E6;
+  font-size:12px;color:#636363;
 }
 .topbar .item.on{color:#FF8200}
 ```
@@ -241,14 +241,14 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 ```css
 .dialog{
   background:#FFFFFF;
-  border:1px solid #D9D9D9;
+  border:1px solid #E6E6E6;
   /* 圆角与阴影官方未公开，需人工复核 */
 }
 .dialog .hd{display:flex;justify-content:space-between;align-items:center;
   padding:15px 20px;font-size:14px;font-weight:700;color:#333333;text-align:left}
-.dialog .bd{padding:0 20px 15px;font-size:12px;color:#666666;text-align:left}
+.dialog .bd{padding:0 20px 15px;font-size:12px;color:#636363;text-align:left}
 .dialog .ft{display:flex;justify-content:flex-end;gap:10px;padding:10px 20px 15px}
-.popover{position:absolute;background:#FFFFFF;border:1px solid #D9D9D9}
+.popover{position:absolute;background:#FFFFFF;border:1px solid #E6E6E6}
 ```
 
 - 对话框高度不允许太高以至超出用户屏幕之外（官方明文要求）。
@@ -267,9 +267,9 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 | success / fail 语义色 | 官方未公开成功/失败色值，需人工复核 |
 
 ```css
-.toast-lg{width:370px;background:#FFFFFF;border:1px solid #D9D9D9;
+.toast-lg{width:370px;background:#FFFFFF;border:1px solid #E6E6E6;
   padding:15px 20px;font-size:12px;color:#333333}
-.toast-sm{width:120px;background:#FFFFFF;border:1px solid #D9D9D9;
+.toast-sm{width:120px;background:#FFFFFF;border:1px solid #E6E6E6;
   padding:10px;text-align:center;font-size:12px;color:#333333}
 ```
 
@@ -288,7 +288,7 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 | 发布按钮禁用态 | 官方未公开，需人工复核 |
 
 ```css
-.publisher{width:490px;height:215px;background:#FFFFFF;border:1px solid #D9D9D9}
+.publisher{width:490px;height:215px;background:#FFFFFF;border:1px solid #E6E6E6}
 .publisher.has-image{height:350px}
 ```
 
@@ -354,15 +354,15 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 
 ## 6. Depth & Elevation
 
-微博几乎不使用投影来建立层级。官方《应用设计规范》全文没有给出任何阴影 token，卡片与卡片的区分由三种手段完成：灰底 #F2F2F2 与白容器 #FFFFFF 的色差、1px #D9D9D9 分割线、以及 10/15/20px 栅格间距。官方在 Logo 规范 B8.4 中更是直接写明「建议的设计风格为：轻薄化、平面化。应避免使用过重的渐变质感、水晶和发光」。
+微博几乎不使用投影来建立层级。官方《应用设计规范》全文没有给出任何阴影 token，卡片与卡片的区分由三种手段完成：灰底 #F2F2F2 与白容器 #FFFFFF 的色差、1px #E6E6E6 分割线、以及 10/15/20px 栅格间距。官方在 Logo 规范 B8.4 中更是直接写明「建议的设计风格为：轻薄化、平面化。应避免使用过重的渐变质感、水晶和发光」。
 
 唯一被官方提及的投影出现在个人主页页卡 icon：「Icon 限定高度 20px，高度含投影应在 22×22px 以内」。这条数据反过来说明投影被严格限制在图标级元素，投影带来的额外尺寸开销不得超过 2px。模态对话框的「强制压黑背景」是官方给出的第二种深度手段——用遮罩而非投影表达层级，压黑色值官方未公开。
 
 | 层级 | 处理 | 用途 | 来源 |
 |---|---|---|---|
-| Level 0 页面底 | `background:#F2F2F2` | 全站最底层灰底，承载所有白卡（第三方实测，需人工复核） | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| Level 1 容器 | `background:#FFFFFF; border-bottom:1px solid #D9D9D9` | 博文卡片、右侧模块、发布器、对话框——不投影 | [来源](https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code) |
-| Level 2 弹层 | `background:#FFFFFF; border:1px solid #D9D9D9` | 操作对象附近的弹层、提示框（370px / 120px 两档） | [来源](https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83) |
+| Level 0 页面底 | `background:#F2F2F2` | 全站最底层灰底，承载所有白卡（官方 CSS .bg-line / .bg-card / .border-lineb） | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| Level 1 容器 | `background:#FFFFFF; border-bottom:1px solid #E6E6E6` | 博文卡片、右侧模块、发布器、对话框——不投影 | [来源](https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css) |
+| Level 2 弹层 | `background:#FFFFFF; border:1px solid #E6E6E6` | 操作对象附近的弹层、提示框（370px / 120px 两档） | [来源](https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83) |
 | Level 3 模态 | `强制压黑背景遮罩（色值官方未公开，需人工复核）` | 模态对话框，官方 B7.1 单独出图定义 | [来源](https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83) |
 | 图标投影（唯一例外） | `含投影总尺寸不得超过 22×22px（icon 本体 20px）` | 个人主页页卡 icon，仅此一处允许投影 | [来源](https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83) |
 
@@ -371,7 +371,7 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 ### Do
 
 - ✅ 把品牌橙 #FF8200 严格限制在「可按下的主操作」上：搜索提交、登录胶囊、当前选中导航、加关注按钮。
-- ✅ 用 #F2F2F2 灰底 + #FFFFFF 白卡 + 1px #D9D9D9 分割线三层结构建立层级，不要加阴影。
+- ✅ 用 #F2F2F2 灰底 + #FFFFFF 白卡 + 1px #E6E6E6 分割线三层结构建立层级，不要加重阴影。
 - ✅ 间距一律取官方栅格单元 10px / 15px / 20px，模块整体变化以 30px 为模数。
 - ✅ 正文与链接统一 12px，标题统一 14px 加粗——这是官方 2011 版规范给定值。
 - ✅ 顶部导航条高度锁定 25px，不要为了视觉舒适改成 44px / 48px。
@@ -385,7 +385,7 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 
 ### Don't
 
-- ❌ 不要给博文卡片加投影——官方全文无阴影 token，投影会立刻破坏微博的平面化性格。
+- ❌ 不要给博文卡片加重投影——官方生产 CSS 中最重的阴影只有 .shadow（0 1px 3px 0 rgb(0 0 0/.1)），重投影会破坏微博的平面化性格。
 - ❌ 不要把橙色铺成大色块背景或用于装饰性渐变；它是路标，不是主题色。
 - ❌ 不要出现漂浮层、漂浮图标等干扰型交互效果（官方禁止事项第 5 条）。
 - ❌ 不要让页面颜色超过三种，避免界面颜色杂乱而使主题不明确（官方明文要求）。
@@ -434,21 +434,21 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 ### 速查色值表
 
 ```css
---primary: #FF8200;   /* 品牌橙 / 主操作（第三方实测，需人工复核） */
---primary-press: #E67300;   /* 主按钮按下态（推导值） */
+--primary: #FF8200;   /* 品牌橙 / 主操作（官方 CSS .bg-brand） */
+--primary-press: #FF5900;   /* 主按钮 hover / 按下态（官方 .hover\:bg-brandhover） */
 --primary-tint: #FFF3E6;   /* 主色浅底 / 选中背景（推导值） */
 --on-primary: #FFFFFF;   /* 主色上的文字 */
 --link: #0C73C2;   /* 链接与话题标签蓝 */
 --wordmark: #231916;   /* 新浪字标暖黑 */
 --bg-page: #F2F2F2;   /* 页面灰底 */
 --bg-container: #FFFFFF;   /* 白色卡片容器 */
---text-1: #333333;   /* 正文主色 */
---text-2: #666666;   /* 次要文字 */
---text-3: #999999;   /* 三级文字 / 占位符 */
---line: #D9D9D9;   /* 分割线 / 描边 */
---fill: #F7F7F7;   /* 次级填充（推导值） */
---fill-hover: #EDEDED;   /* hover 填充（推导值） */
---elev-1: none;   /* 卡片阴影：官方无阴影 token */
+--text-1: #333333;   /* 正文主色（官方 .text-main） */
+--text-2: #636363;   /* 次要文字（官方 .text-mainb） */
+--text-3: #939393;   /* 三级文字 / 占位符（官方 .text-sub） */
+--line: #E6E6E6;   /* 分割线 / 描边（官方 .border-lineb） */
+--fill: #F9F9F9;   /* 次级填充（官方 .bg-cardin） */
+--fill-hover: #F9F9F9;   /* hover 填充（官方 .hover\:bg-cardin） */
+--elev-1: 0 1px 2px 0 rgb(0 0 0 / 0.05);   /* 轻投影（官方 .shadow-sm） */
 ```
 
 ### 速查字阶
@@ -468,58 +468,67 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 /* 页面底 */
 background:#F2F2F2;color:#333333;font-size:12px;line-height:1.6
 /* 博文卡片 */
-background:#FFFFFF;border-bottom:1px solid #D9D9D9;padding:15px 20px
+background:#FFFFFF;border-bottom:1px solid #E6E6E6;padding:15px 20px
 /* 加关注按钮 */
 height:28px;padding:0 12px;background:#FF8200;color:#FFFFFF;border:1px solid #FF8200;font-size:12px;font-weight:700
 /* 已关注按钮 */
-height:28px;padding:0 12px;background:#FFFFFF;color:#999999;border:1px solid #D9D9D9;font-size:12px;font-weight:700
+height:28px;padding:0 12px;background:#FFFFFF;color:#939393;border:1px solid #E6E6E6;font-size:12px;font-weight:700
 /* 顶部导航条 */
-height:25px;line-height:25px;background:#FFFFFF;border-bottom:1px solid #D9D9D9;font-size:12px;color:#666666
+height:25px;line-height:25px;background:#FFFFFF;border-bottom:1px solid #E6E6E6;font-size:12px;color:#636363
 /* 选中导航项 */
 color:#FF8200
 /* 话题标签 */
 color:#0C73C2;font-size:12px
 /* 次要文字 */
-color:#666666;font-size:12px;line-height:1.4
+color:#636363;font-size:12px;line-height:1.4
 /* 370px 提示框 */
-width:370px;background:#FFFFFF;border:1px solid #D9D9D9;padding:15px 20px;font-size:12px
+width:370px;background:#FFFFFF;border:1px solid #E6E6E6;padding:15px 20px;font-size:12px
 /* 120px 轻提示 */
-width:120px;background:#FFFFFF;border:1px solid #D9D9D9;padding:10px;text-align:center;font-size:12px
+width:120px;background:#FFFFFF;border:1px solid #E6E6E6;padding:10px;text-align:center;font-size:12px
 /* 发布器 */
-width:490px;height:215px;background:#FFFFFF;border:1px solid #D9D9D9
+width:490px;height:215px;background:#FFFFFF;border:1px solid #E6E6E6
 ```
 
 ### 可直接复制的 Prompt
 
-1. 做一个微博风格的信息流页面：页面底色 #F2F2F2，每条博文是白色卡片 #FFFFFF，卡片之间用 1px #D9D9D9 分割线而不是阴影分隔，卡片内边距 15px 20px。正文 12px #333333 行高 1.6，昵称 14px 加粗 #333333，时间戳与来源 12px #999999，话题标签用 #0C73C2。顶部导航条高度必须正好 25px，导航文字 12px #666666，当前选中项用 #FF8200。全页不得出现任何 box-shadow。
-2. 实现微博的加关注按钮：默认态橙底 #FF8200 白字 12px 加粗，高度 28px，左右内边距 12px，文案为「+ 关注」；已关注态切换为白底 #FFFFFF、#999999 文字、1px #D9D9D9 描边，文案为「已关注」。按钮文案必须描述动作本身，禁止使用「确定」。橙色的使用范围仅限此按钮，不得扩展到卡片背景或装饰图形。
+1. 做一个微博风格的信息流页面：页面底色 #F2F2F2，每条博文是白色卡片 #FFFFFF，卡片之间用 1px #E6E6E6 分割线而不是阴影分隔，卡片内边距 15px 20px。正文 12px #333333 行高 1.6，昵称 14px 加粗 #333333，时间戳与来源 12px #939393，话题标签用 #0C73C2。顶部导航条高度必须正好 25px，导航文字 12px #636363，当前选中项用 #FF8200。全页不得出现任何 box-shadow。
+2. 实现微博的加关注按钮：默认态橙底 #FF8200 白字 12px 加粗，高度 28px，左右内边距 12px，文案为「+ 关注」；已关注态切换为白底 #FFFFFF、#939393 文字、1px #E6E6E6 描边，文案为「已关注」。按钮文案必须描述动作本身，禁止使用「确定」。橙色的使用范围仅限此按钮，不得扩展到卡片背景或装饰图形。
 3. 搭建微博的两栏布局：主内容列 560px、中缝 20px、右侧栏 380px，总宽 940px 通栏或 560-20-380 两栏，这是官方栅格。间距一律取 10px / 15px / 20px 三个栅格单元，模块整体变化以 30px 为模数，不要用 8px / 12px / 16px 这类通用间距。右侧栏放推荐与帮助等次要内容，模块之间用 20px 紫色单元块隔开。
-4. 做一个微博对话框：白色容器 #FFFFFF 加 1px #D9D9D9 描边，不加阴影。结构必须包含标题、X 按钮、内容和命令四部分，标题与内容左对齐、关闭与命令右对齐。标题 14px 加粗 #333333，内容 12px #666666。信息类对话框的文本左侧必须放类型图标，删除、确认、警告用三个不同图标区分。命令区必须同时提供关闭操作，不能只有「确定」一个按钮。
-5. 做微博风格的提示框：只有两档宽度，370px 用于需要明确操作结果的弹出式提示，120px 用于几秒后自动消失的轻型提示（放在触发按钮旁边）。两者都是白底 #FFFFFF 加 1px #D9D9D9 描边，文字 12px #333333。120px 轻提示不得承载关键信息，因为官方明确「此提示文案不是用户必须看到的」。全页颜色控制在三种以内，图标不加高光、圆角和渐变。
+4. 做一个微博对话框：白色容器 #FFFFFF 加 1px #E6E6E6 描边，不加阴影。结构必须包含标题、X 按钮、内容和命令四部分，标题与内容左对齐、关闭与命令右对齐。标题 14px 加粗 #333333，内容 12px #636363。信息类对话框的文本左侧必须放类型图标，删除、确认、警告用三个不同图标区分。命令区必须同时提供关闭操作，不能只有「确定」一个按钮。
+5. 做微博风格的提示框：只有两档宽度，370px 用于需要明确操作结果的弹出式提示，120px 用于几秒后自动消失的轻型提示（放在触发按钮旁边）。两者都是白底 #FFFFFF 加 1px #E6E6E6 描边，文字 12px #333333。120px 轻提示不得承载关键信息，因为官方明确「此提示文案不是用户必须看到的」。全页颜色控制在三种以内，图标不加高光、圆角和渐变。
 
 ### 需人工复核项
 
-- 品牌橙 #FF8200 —— 来自第三方对 weibo.com 的 getComputedStyle 实测（Greasy Fork 微博皮肤脚本），**第三方来源，非官方，需人工复核**。已尝试抓取官方来源 https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83 （HTTP 200，实际抓到全文）：官方视觉规范 B 节仅给出栅格单元、25px 顶导、20px icon 等尺寸，色彩章节完全未公开任何 hex。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code
-- 字标暖黑 #231916 —— 来自第三方设计系统整理站 oh-my-design.kr，**第三方来源，非官方，需人工复核**。官方 Logo 规范 B8.3 只给出「背景明度 B70~B100 / B0~B60」两套配图，未给文字色值。来源：https://oh-my-design.kr/ko/design-systems/weibo
-- 灰阶 #333333 / #666666 / #999999 与分割线 #D9D9D9、页面底 #F2F2F2、容器白 #FFFFFF、链接蓝 #0C73C2 —— 全部来自同一份第三方实测脚本，**第三方来源，非官方，需人工复核**。官方 2011 版规范只要求「文字与背景颜色不要过于接近，要有明显区分」，未给数值。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code
-- 全部圆角 token（卡片 / 按钮 / 输入框 / 对话框 / 标签 / 头像）—— 官方两份设计规范（2011 版、2014 版）均未公开任何圆角数值，第三方实测亦未覆盖，本文档一律留空并标注需人工复核。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 全部阴影 token（卡片 / 下拉 / 模态 / Toast）—— 官方规范全文无阴影章节，唯一相关表述是个人主页页卡 icon「含投影应在 22×22px 以内」，未给阴影参数。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 字重与行高 —— 官方 2011 版规范只给「正文 12 号字、标题 14 号字（加粗）」，未给行高与除 bold 外的字重。本文档中 400 / 700 字重与 1.4~1.6 行高为推荐值，需人工复核。来源：https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 字体栈 —— 官方 2011 版建议「中文宋体、新宋体、黑体、微软雅黑；英文 Arial、Tahoma」，为 15 年前的历史版本；现行微博 Web 端与客户端实际 font-family 未公开。本文档 stack 为推荐值，需人工复核。来源：https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 按钮高度 28px、输入框高度、组件内边距 —— 官方未公开任何按钮 / 输入框高度 token（官方只给了加关注按钮的配图），本文档 28px 为推荐值，需人工复核。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 热搜榜单强调红、认证标识色、顶导底色、0.5px 细分割线色、hover/pressed 填充色 —— 官方完全未公开，第三方实测亦未覆盖，本文档在 palette 中写「需人工复核」。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 深色模式全部色值 —— **深色模式为推导值，非官方，需人工复核**。微博官方未公开任何深色模式 token；本文档 dark 组的 #121212 / #1C1C1E / #E8E8E8 / #A0A0A0 / #6E6E6E / #2E2E30 / #FF8C1A / #4DA3E0 均为按主色与浅色值推导。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 响应式断点 —— 官方两份规范均只定义桌面 Web 布局，未给任何断点；本文档 Tablet 600~960px 与 Mobile <600px 为推导值，需人工复核。已尝试来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
+- 品牌橙 #FF8200 —— 已核实：官方一手来源。微博官方登录页 https://passport.weibo.com/ （HTTP 200）引用官方生产样式表 https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css （HTTP 200，实抓 28338 bytes），其中 .bg-brand / .text-brand / .border-brand 均为 rgb(255 130 0) = #FF8200，另有一处 .bg-\[rgba\(255\,130\,0\,1\)\] 直接写出 #ff8200；登录页 JS 包 https://h5.sinaimg.cn/m/login/assets/pages/login/login-LnJ2gZQP.js （HTTP 200）中地图标记 SVG fill 亦为 #FF8200。原第三方来源（Greasy Fork 实测脚本）结论与官方一致，无需更正。
+- 主色 hover / 按下态 #FF5900 —— 已核实：官方 CSS .hover\:bg-brandhover 与 .active\:bg-brandhover = rgb(255 89 0)。原推导值 #E67300 / #F07A00 与官方不符，已更正为 #FF5900。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 深色模式品牌橙 #EA8011 与其 hover #E54F00 —— 已核实：官方 CSS .dark\:bg-branddark / .dark\:text-branddark = rgb(234 128 17)，.dark\:hover\:bg-brandhoverdark / .dark\:active\:bg-brandhoverdark = rgb(229 79 0)。原推导值 #FF8C1A 与官方不符，已更正。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 文字灰阶 —— 已核实：官方 CSS .text-main = #333333（与原第三方值一致）、.text-mainb = #636363、.text-sub = #939393。原第三方值 #666666 / #999999 与官方不符，已更正为 #636363 / #939393。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 分割线 —— 已核实：官方 CSS .border-lineb = #E6E6E6、.border-line = #F2F2F2。原第三方值 #D9D9D9 与官方不符，已更正为 #E6E6E6。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 背景与表面 —— 已核实：官方 CSS .bg-line = #F2F2F2（与原第三方值一致）、.bg-card = #FFFFFF、.bg-cardin = #F9F9F9、.hover\:bg-cardin = #F9F9F9。原推导值 #F7F7F7 / #EDEDED 与官方不符，已更正为 #F9F9F9。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 深色模式中性色 —— 已核实：官方 CSS .dark\:bg-linedark = #222222、.dark\:bg-carddark = #191919、.dark\:bg-cardindark = #131313、.dark\:text-maindark = #BFBFBF、.dark\:text-mainbdark = #999999、.dark\:text-subdark = #797979、.dark\:border-linedark = #222222、.dark\:border-linebdark = #151515。原推导值 #121212 / #1C1C1E / #E8E8E8 / #A0A0A0 / #6E6E6E / #2E2E30 与官方不符，已更正。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 圆角 token —— 部分已核实：官方 CSS 给出 .rounded-sm = 2px、.rounded-lg = 8px、.rounded-\[12px\] = 12px、.rounded-\[22px\] = 22px、.rounded-full = 9999px。官方 CSS 未按组件（卡片 / 按钮 / 输入框 / 对话框 / 头像）区分，组件级圆角映射仍需人工复核。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 阴影 token —— 部分已核实：官方 CSS 给出 .shadow-sm = 0 1px 2px 0 rgb(0 0 0/.05) 与 .shadow = 0 1px 3px 0 rgb(0 0 0/.1), 0 1px 2px -1px rgb(0 0 0/.1)。官方 2014 版规范正文未给阴影章节，组件级阴影分级仍需人工复核。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 字标暖黑 #231916 —— 来自第三方设计系统整理站 oh-my-design.kr，**第三方来源，非官方，需人工复核**；本次抓取的官方登录页 CSS 未出现该色值。来源：https://oh-my-design.kr/ko/design-systems/weibo
+- 链接蓝 #0C73C2 —— 来自第三方对 weibo.com 的实测脚本，**第三方来源，非官方，需人工复核**；官方登录页 CSS 中出现的蓝色为 #4A90E2（.text-\[\#4a90e2\]）与 #62B6EA，语义归属不明，未据此更正。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code
+- 官方生产 CSS 抓取失败记录 —— https://weibo.com/ 、https://www.weibo.com/ 、https://m.weibo.cn/ 、https://s.weibo.com/ 四个站点均返回 HTTP 200，但响应体为「Sina Visitor System」访客指纹页（9.4~9.5 KB），无任何样式表或色值；https://passport.weibo.com/sso/v2/login （HTTP 200，35 bytes）返回空响应。因此官方 CSS 只能从 passport.weibo.com 登录页取得。
+- 官方开源仓库 —— https://api.github.com/orgs/weibo/repos?per_page=100 与 https://api.github.com/orgs/weibo-inc/repos?per_page=100 均返回 HTTP 404，未找到微博官方 UI 组件库或 design token 仓库。
+- 官方设计规范 —— https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83 （HTTP 200，实抓 43530 bytes）与 2011 版《平台应用设计规范》（HTTP 200，实抓 33423 bytes）均确认：全文只给栅格、25px 顶导、icon 尺寸、12/14px 字号等尺寸，色彩章节未公开任何 hex。
+- 字重与行高 —— 官方 2011 版规范只给「正文 12 号字、标题 14 号字（加粗）」，未给行高与除 bold 外的字重；官方生产 CSS 仅给出 .text-xs=12px/.text-sm=14px/.text-s=13px/.text-xl=20px/.text-3xl=30px 与 leading 18/24/30/34/42px，组件级行高映射仍需人工复核。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 字体栈 —— 官方 2011 版建议「中文宋体、新宋体、黑体、微软雅黑；英文 Arial、Tahoma」；官方生产 CSS 的 html 规则为 Tailwind 默认 ui-sans-serif/system-ui 栈。本文档 stack 为推荐值，需人工复核。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- 按钮高度 28px、输入框高度、组件内边距 —— 官方未公开任何按钮 / 输入框高度 token，本文档 28px 为推荐值，需人工复核。
+- 热搜榜单强调红、认证标识色 —— 官方未公开，本次抓取的官方 CSS 中亦无对应语义类，需人工复核。
+- 响应式断点 —— 官方两份规范均只定义桌面 Web 布局；官方生产 CSS 中出现的断点前缀仅为 md（Tailwind 默认 768px），本文档 Tablet 600~960px 与 Mobile <600px 为推导值，需人工复核。来源：https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
 - 移动端字号 —— 官方只给桌面 12px / 14px；本文档建议移动端正文 14px、标题 16px 为推荐值，需人工复核。
-- 官方 2014 版《应用设计规范》的视觉规范配图（栅格图、对话框尺寸图、页头图）为图片形式，未能提取到其中的数值；本文档引用的 10/15/20px 单元块、25px 顶导、20px icon、560-20-380、940、30px 模数均来自该页面正文文字描述。来源：https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 官方色彩参考图 http://www.sinaimg.cn/blog/developer/wiki/sjgf4_3.png （2011 版规范「几种应用类型的色彩参考值」）为图片，未能从中提取可用的 hex；该图可能包含官方推荐色值，需人工读取核对。来源：https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
-- 第三方实测脚本的采集时间与微博现行版本是否一致未知；微博 Web 端改版频繁，实测值可能已过期，需人工复核。来源：https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code
+- 第三方实测脚本的采集时间与微博现行版本是否一致未知；官方登录页 CSS 属 passport 域，未必覆盖信息流页面的全部色值，需人工复核。
 
 ### 来源
 
 - https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
 - https://open.weibo.com/wiki/%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83
 - https://open.weibo.com/darwin/wiki/index.php?title=%E5%B9%B3%E5%8F%B0%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83&diff=6426&oldid=6341
+- https://passport.weibo.com/
+- https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css
+- https://h5.sinaimg.cn/m/login/assets/pages/login/login-LnJ2gZQP.js
 - https://greasyfork.org/en/scripts/599289-x-%e5%be%ae%e5%8d%9a-%e7%9a%ae%e8%82%a4-weibo-skin/code
 - https://oh-my-design.kr/ko/design-systems/weibo
 - https://www.sinaimg.cn/blog/developer/wiki/sjgf4_3.png

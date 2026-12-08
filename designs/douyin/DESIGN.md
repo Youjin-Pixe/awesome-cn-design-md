@@ -469,7 +469,8 @@ background:#252632; border-radius:12px;  /* 行背景 #292B35 */
 - 断点与折叠策略：抖音未公开声明，仅在 1440×900 桌面视口完成采集，**需人工复核**。
 - `#25F4EE`（标识青侧色）来自第三方色板 [ColorArchive](https://colorarchive.org/brands/douyin/)，抖音官网未声明为 UI token；官网实测的强调色是 `#00F3E9`（渲染 1 次）。
 - 图标与按钮尺寸档（32/24/16px；44/36/28/24pt）来自抖音开放平台直播小玩法视觉规范，属于**开放平台规范**，不等同于主产品 token。
-- 动效系统：424 个属性中无 transition / duration token，本文档不声明缓动曲线。
+- 动效系统 —— **部分已核实**。douyin.com 的 424 个自定义属性中无 transition / duration token，主产品未公开动效 token。但抖音开放平台 swiper 组件文档**明文给出 easing-function 合法值枚举**：`default`（默认缓动）/ `linear`（线性）/ `easeInCubic`（缓入）/ `easeOutCubic`（缓出）/ `easeInOutCubic`（缓入缓出），自基础库 2.45.0 起支持。这属于**开放平台组件规范**，不等同于主产品动效 token；本文档不声明主产品的缓动曲线。来源 https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/component/view-container/swiper
+- Semi Design —— **已核实：抖音官方设计系统，本文档原先遗漏**。Semi Design 由抖音前端团队与 MED 产品设计团队设计、开发并维护，官方自述「支撑近千计平台产品，服务内外部 10 万+ 用户」，并提供 DSM 主题编辑器，**含抖音品牌场景的官方示例主题**。这是抖音设计语言最权威的官方来源，但本仓库未采集其 token 值；若需补全抖音的完整设计 token，应从 Semi Design 的抖音主题入手。来源 https://semi.design/zh-CN/start/introduction
 
 ### 来源
 
@@ -478,3 +479,5 @@ background:#252632; border-radius:12px;  /* 行背景 #292B35 */
 - https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/operation/platform-capabilities/search-config/open-ruyi-ui-spec
 - https://oh-my-design.kr/design-systems/douyin
 - https://colorarchive.org/brands/douyin/
+- https://semi.design/zh-CN/start/introduction
+- https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/component/view-container/swiper

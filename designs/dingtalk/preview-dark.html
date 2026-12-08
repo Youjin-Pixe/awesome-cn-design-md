@@ -39,7 +39,7 @@ h1{font-size:24px;font-weight:600;line-height:1.25}
 .ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
 .ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{height:36px;padding:0 16px;border-radius:8px;border:0;
+.btn{height:34px;padding:7px 16px;border-radius:8px;border:0;
   font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center}
 .btn-primary{background:var(--primary);color:var(--on-primary)}
@@ -62,9 +62,9 @@ h1{font-size:24px;font-weight:600;line-height:1.25}
 .card .ft{display:flex;align-items:center;gap:8px;padding:0 16px 16px;
   font-size:12px;color:var(--text3)}
 .av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
-.inp{width:100%;height:36px;border-radius:8px;border:1px solid var(--line);
+.inp{width:100%;height:32px;border-radius:8px;border:1px solid var(--line);
   background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
-  padding:0 12px}
+  padding:0 11px}
 .inp::placeholder{color:var(--text3)}
 .inp:focus{outline:2px solid var(--primary);outline-offset:1px}
 .nav{display:flex;align-items:center;justify-content:center;height:60px;
@@ -120,7 +120,7 @@ h1{font-size:24px;font-weight:600;line-height:1.25}
 <div class="sw"><div class="chip" style="background:#C9E7FF"></div><div class="meta"><div class="nm">msg-self</div><div class="hx">#C9E7FF</div><div class="rl">自己消息气泡</div></div></div>
 <div class="sw"><div class="chip" style="background:#4D4D4D"></div><div class="meta"><div class="nm">tooltip-bg</div><div class="hx">#4D4D4D</div><div class="rl">Tooltip 与气泡背景</div></div></div>
     </div>
-    <div class="note">色值来自：色值来自三份官方一手来源：① 钉钉官网 https://www.dingtalk.com/ 内联 CSS 实测（品牌蓝 #007FFF / #007FFF7A、墨色 #181C1F、副标题 #4C5157、三级 #6E7286、聚焦环 rgba(20,101,255,0.45)）；② 钉钉官方客户端主题 token 文件 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css （完整 light / dark / white 三套主题的 500+ 条 CSS 变量，含主题色 #005FFF 及其状态档、#181C1F 透明度灰阶、状态色三档、IM 会话列表色、圆角八档、投影三档、字号行高 token）；③ 官方 JSON 卡片规范（仅引用 token 语义，遵守其「协议不固定色值」约束）。深色版全部为官方 dark 主题一手值，非推导。</div>
+    <div class="note">色值来自：色值来自四份官方一手来源：① 钉钉官网 https://www.dingtalk.com/ 内联 CSS 实测（品牌蓝 #007FFF / #007FFF7A、墨色 #181C1F、副标题 #4C5157、三级 #6E7286、聚焦环 rgba(20,101,255,0.45)）；② 官方客户端主题 token 文件 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css（完整 light / dark / white 三套主题的 500+ 条 CSS 变量，含主题色 #005FFF 及其状态档、#181C1F 透明度灰阶、状态色三档、IM 会话列表色、圆角八档、投影三档、字号行高 token）；③ **本次新增** 官方 PC 端主题文件 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css（PC 端同名 token 取不同值：theme_primary1 为 #007FFF、level1 为 rgba(23,26,29,1)、danger1 为 #FF5219）；④ **本次新增** 官方组件库 dingtalk-design-desktop@3.0.0 / dingtalk-design-mobile@3.0.2（npm 官方包）的组件样式，提供输入框 32px 高度、按钮 padding、列表 min-height 48/56px、头像 28/40px 等官方尺寸。深色版全部为官方 dark 主题一手值。</div>
   </div>
 
   <div class="sec">

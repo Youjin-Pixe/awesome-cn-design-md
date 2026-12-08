@@ -11,8 +11,23 @@
       "层级机制靠「阴影 + 渐变」双引擎。单元格与导航栏共用极淡的 0px 1px 7px rgba(237,238,241,1)，菜单栏用 0 2px 12px rgba(89,89,89,0.12) 制造明确浮起，搜索框只有 0 0 8px rgba(0,0,0,0.04) 的微阴影。按钮与通知条则用 135deg 渐变（#FA2C19 → #FA6419）制造体积感，这是京东最显著的视觉签名。",
       "深色模式有官方 token：背景 #131313、二级容器 #1B1B1B、三级 #141414、四级容器 #323233、五级 #646566，深色下的主色被替换为 #F2270C（dark-color2），比浅色的 #FA2C19 更饱和更亮，保证在黑底上不塌陷。整体策略是「黑底 + 提亮红 + 白字」，阴影在深色下基本失效，改用 #323233 容器色区分层级。"
     ],
-    "keywords": ["京东红", "货架式密度", "渐变按钮", "胶囊圆角", "价格视觉", "淡阴影分层", "履约信息", "高对比"],
-    "mood": ["高效", "促销", "可信", "密集", "利落"],
+    "keywords": [
+      "京东红",
+      "货架式密度",
+      "渐变按钮",
+      "胶囊圆角",
+      "价格视觉",
+      "淡阴影分层",
+      "履约信息",
+      "高对比"
+    ],
+    "mood": [
+      "高效",
+      "促销",
+      "可信",
+      "密集",
+      "利落"
+    ],
     "density": "极高：商品列表卡片高度约 120~140px，一屏可容纳 4~5 个商品卡片；首页首屏通常包含 1 个 32px 搜索栏 + 1 个 48px 导航栏 + 1 组金刚区宫格（4~5 列）+ 2~3 张促销横幅 + 1~2 个商品卡片。",
     "philosophy": [
       "红色是货币的颜色：#FA2C19 同时承担品牌、价格、必填、危险四重语义，任何新增的红色元素都必须先确认属于这四类之一。",
@@ -41,105 +56,415 @@
         "title": "品牌与功能色",
         "note": "主色与渐变终点构成京东最核心的视觉签名，四个语义（品牌/价格/必填/危险）共用 #FA2C19。",
         "colors": [
-          {"name": "primary", "hex": "#FA2C19", "role": "品牌主色 / 主按钮 / 价格 / 选中态", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "primary-end", "hex": "#FA6419", "role": "主色渐变终点（135deg 方向）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "required", "hex": "#FA2C19", "role": "表单必填星号与错误提示（与主色同值）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "info", "hex": "#496AF2", "role": "信息态按钮与通知条渐变端色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "success", "hex": "#26BF26", "role": "成功态按钮渐变起始色 / 履约达成", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "warning", "hex": "#FF9E0D", "role": "警告态按钮渐变起始色 / 库存紧张", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+          {
+            "name": "primary",
+            "hex": "#FA2C19",
+            "role": "品牌主色 / 主按钮 / 价格 / 选中态",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "primary-end",
+            "hex": "#FA6419",
+            "role": "主色渐变终点（135deg 方向）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "required",
+            "hex": "#FA2C19",
+            "role": "表单必填星号与错误提示（与主色同值）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "info",
+            "hex": "#496AF2",
+            "role": "信息态按钮与通知条渐变端色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "success",
+            "hex": "#26BF26",
+            "role": "成功态按钮渐变起始色 / 履约达成",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "warning",
+            "hex": "#FF9E0D",
+            "role": "警告态按钮渐变起始色 / 库存紧张",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          }
         ]
       },
       {
         "title": "文字与线条",
         "note": "四级灰阶 + 一档 #909CA4 专门给分组标题与分割线文字。",
         "colors": [
-          {"name": "title", "hex": "#1A1A1A", "role": "标题与主要文字（比纯黑更柔和）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "title-2", "hex": "#666666", "role": "副标题 / 单元格默认文字色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "text", "hex": "#808080", "role": "次要内容文字 / 说明文案", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "disable", "hex": "#CCCCCC", "role": "禁用文字 / 单元格描述 / 未选图标", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "cell-group-title", "hex": "#909CA4", "role": "分组标题 / 分割线文字", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "cell-after-border", "hex": "#F5F6F7", "role": "单元格底部分割线（比 help 更淡）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "black", "hex": "#000000", "role": "纯黑文字 / 搜索栏右侧外部图标", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "white", "hex": "#FFFFFF", "role": "容器背景 / 实底上文字", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+          {
+            "name": "title",
+            "hex": "#1A1A1A",
+            "role": "标题与主要文字（比纯黑更柔和）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "title-2",
+            "hex": "#666666",
+            "role": "副标题 / 单元格默认文字色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "text",
+            "hex": "#808080",
+            "role": "次要内容文字 / 说明文案",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "disable",
+            "hex": "#CCCCCC",
+            "role": "禁用文字 / 单元格描述 / 未选图标",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "cell-group-title",
+            "hex": "#909CA4",
+            "role": "分组标题 / 分割线文字",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "cell-after-border",
+            "hex": "#F5F6F7",
+            "role": "单元格底部分割线（比 help 更淡）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "black",
+            "hex": "#000000",
+            "role": "纯黑文字 / 搜索栏右侧外部图标",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "white",
+            "hex": "#FFFFFF",
+            "role": "容器背景 / 实底上文字",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          }
         ]
       },
       {
         "title": "背景与表面",
         "note": "只有三级：容器白、辅助灰、搜索框专用灰。",
         "colors": [
-          {"name": "help", "hex": "#F5F5F5", "role": "辅助填充背景 / 标签底 / 数字输入框底", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "searchbar-input", "hex": "#F7F7F7", "role": "搜索框输入区背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "uploader", "hex": "#F7F8FA", "role": "上传区域背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "key-active", "hex": "#EBEDF0", "role": "数字键盘按键按压背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "numberkeyboard", "hex": "#F2F3F5", "role": "数字键盘面板背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "tabbar-border", "hex": "#EEEEEE", "role": "标签栏上下边框", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+          {
+            "name": "help",
+            "hex": "#F5F5F5",
+            "role": "辅助填充背景 / 标签底 / 数字输入框底",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "searchbar-input",
+            "hex": "#F7F7F7",
+            "role": "搜索框输入区背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "uploader",
+            "hex": "#F7F8FA",
+            "role": "上传区域背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "key-active",
+            "hex": "#EBEDF0",
+            "role": "数字键盘按键按压背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "numberkeyboard",
+            "hex": "#F2F3F5",
+            "role": "数字键盘面板背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "tabbar-border",
+            "hex": "#EEEEEE",
+            "role": "标签栏上下边框",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          }
         ]
       },
       {
         "title": "深色模式",
         "note": "官方在 variables.scss 中以 $dark-* 系列暴露完整深色 token，共 7 级背景 + 4 级文字。",
         "colors": [
-          {"name": "dark-background", "hex": "#131313", "role": "深色模式页面背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-background-2", "hex": "#1B1B1B", "role": "深色模式二级背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-background-3", "hex": "#141414", "role": "深色模式三级背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-background-4", "hex": "#323233", "role": "深色模式容器（卡片）背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-background-5", "hex": "#646566", "role": "深色模式高亮块 / 次级控件", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-background-6", "hex": "#380E08", "role": "深色模式主色浅底（红底深色）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-background-7", "hex": "#707070", "role": "深色模式弱化元素", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-color-2", "hex": "#F2270C", "role": "深色模式主色（比浅色更饱和）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-color-3", "hex": "rgba(232,230,227,0.8)", "role": "深色模式次级文字", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "dark-calendar-choose", "hex": "rgba(227,227,227,0.2)", "role": "深色模式日历选中底色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+          {
+            "name": "dark-background",
+            "hex": "#131313",
+            "role": "深色模式页面背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-background-2",
+            "hex": "#1B1B1B",
+            "role": "深色模式二级背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-background-3",
+            "hex": "#141414",
+            "role": "深色模式三级背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-background-4",
+            "hex": "#323233",
+            "role": "深色模式容器（卡片）背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-background-5",
+            "hex": "#646566",
+            "role": "深色模式高亮块 / 次级控件",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-background-6",
+            "hex": "#380E08",
+            "role": "深色模式主色浅底（红底深色）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-background-7",
+            "hex": "#707070",
+            "role": "深色模式弱化元素",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-color-2",
+            "hex": "#F2270C",
+            "role": "深色模式主色（比浅色更饱和）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-color-3",
+            "hex": "rgba(232,230,227,0.8)",
+            "role": "深色模式次级文字",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "dark-calendar-choose",
+            "hex": "rgba(227,227,227,0.2)",
+            "role": "深色模式日历选中底色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          }
         ]
       },
       {
         "title": "状态与交互专用色",
         "note": "这些色只在特定组件中出现，不要挪作通用语义色。",
         "colors": [
-          {"name": "danger", "hex": "#FA2C19", "role": "危险态按钮（与主色同值）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "toast-bg", "hex": "rgba(0,0,0,0.8)", "role": "Toast 内层背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "overlay", "hex": "rgba(0,0,0,0.7)", "role": "弹层遮罩背景", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "switch-close", "hex": "#EBEBEB", "role": "Switch 关闭态轨道色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "sku-buy", "hex": "#FFC30D", "role": "SKU「立即购买」按钮渐变中段色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "address-del", "hex": "#E1251B", "role": "地址列表删除按钮色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-          {"name": "address-set", "hex": "#F5A623", "role": "地址列表设为默认按钮色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+          {
+            "name": "danger",
+            "hex": "#FA2C19",
+            "role": "危险态按钮（与主色同值）",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "toast-bg",
+            "hex": "rgba(0,0,0,0.8)",
+            "role": "Toast 内层背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "overlay",
+            "hex": "rgba(0,0,0,0.7)",
+            "role": "弹层遮罩背景",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "switch-close",
+            "hex": "#EBEBEB",
+            "role": "Switch 关闭态轨道色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "sku-buy",
+            "hex": "#FFC30D",
+            "role": "SKU「立即购买」按钮渐变中段色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "address-del",
+            "hex": "#E1251B",
+            "role": "地址列表删除按钮色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          },
+          {
+            "name": "address-set",
+            "hex": "#F5A623",
+            "role": "地址列表设为默认按钮色",
+            "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+          }
         ]
       }
     ],
     "dark": {
       "note": "NutUI 官方在 variables.scss 中提供完整的 $dark-background / $dark-color 系列 token，深色不是推导而是官方定义值。",
       "pairs": [
-        {"name": "primary", "light": "#FA2C19", "dark": "#F2270C", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "page-background", "light": "#FFFFFF", "dark": "#131313", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "container", "light": "#FFFFFF", "dark": "#323233", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "secondary-background", "light": "#F5F5F5", "dark": "#1B1B1B", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "title-text", "light": "#1A1A1A", "dark": "#FFFFFF", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "subtitle-text", "light": "#666666", "dark": "rgba(232,230,227,0.8)", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "secondary-text", "light": "#808080", "dark": "#707070", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "primary-tint", "light": "#FFF1EF", "dark": "#380E08", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-        {"name": "elevated-block", "light": "#F7F7F7", "dark": "#646566", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+        {
+          "name": "primary",
+          "light": "#FA2C19",
+          "dark": "#F2270C",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "page-background",
+          "light": "#FFFFFF",
+          "dark": "#131313",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "container",
+          "light": "#FFFFFF",
+          "dark": "#323233",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "secondary-background",
+          "light": "#F5F5F5",
+          "dark": "#1B1B1B",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "title-text",
+          "light": "#1A1A1A",
+          "dark": "#FFFFFF",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "subtitle-text",
+          "light": "#666666",
+          "dark": "rgba(232,230,227,0.8)",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "secondary-text",
+          "light": "#808080",
+          "dark": "#707070",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "primary-tint",
+          "light": "#FFF1EF",
+          "dark": "#380E08",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        },
+        {
+          "name": "elevated-block",
+          "light": "#F7F7F7",
+          "dark": "#646566",
+          "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+        }
       ]
     },
     "flat": [
-      {"name": "primary", "hex": "#FA2C19", "role": "品牌主色 / 价格 / 主按钮"},
-      {"name": "primary-end", "hex": "#FA6419", "role": "主色渐变终点"},
-      {"name": "success", "hex": "#26BF26", "role": "成功状态 / 履约达成"},
-      {"name": "warning", "hex": "#FF9E0D", "role": "警告状态 / 库存紧张"},
-      {"name": "info", "hex": "#496AF2", "role": "信息状态"},
-      {"name": "title", "hex": "#1A1A1A", "role": "标题与主要文字"},
-      {"name": "title-2", "hex": "#666666", "role": "副标题 / 单元格文字"},
-      {"name": "text", "hex": "#808080", "role": "次要内容文字"},
-      {"name": "disable", "hex": "#CCCCCC", "role": "禁用文字 / 未选图标"},
-      {"name": "group-title", "hex": "#909CA4", "role": "分组标题 / 分割线文字"},
-      {"name": "cell-line", "hex": "#F5F6F7", "role": "单元格底部分割线"},
-      {"name": "help", "hex": "#F5F5F5", "role": "辅助填充背景"},
-      {"name": "search-bg", "hex": "#F7F7F7", "role": "搜索框输入区背景"},
-      {"name": "white", "hex": "#FFFFFF", "role": "容器背景"},
-      {"name": "black", "hex": "#000000", "role": "纯黑文字"},
-      {"name": "sku-buy", "hex": "#FFC30D", "role": "立即购买按钮渐变色"},
-      {"name": "dark-bg", "hex": "#131313", "role": "深色模式页面背景"},
-      {"name": "dark-container", "hex": "#323233", "role": "深色模式容器背景"},
-      {"name": "dark-primary", "hex": "#F2270C", "role": "深色模式主色"},
-      {"name": "overlay", "hex": "rgba(0,0,0,0.7)", "role": "弹层遮罩"}
+      {
+        "name": "primary",
+        "hex": "#FA2C19",
+        "role": "品牌主色 / 价格 / 主按钮"
+      },
+      {
+        "name": "primary-end",
+        "hex": "#FA6419",
+        "role": "主色渐变终点"
+      },
+      {
+        "name": "success",
+        "hex": "#26BF26",
+        "role": "成功状态 / 履约达成"
+      },
+      {
+        "name": "warning",
+        "hex": "#FF9E0D",
+        "role": "警告状态 / 库存紧张"
+      },
+      {
+        "name": "info",
+        "hex": "#496AF2",
+        "role": "信息状态"
+      },
+      {
+        "name": "title",
+        "hex": "#1A1A1A",
+        "role": "标题与主要文字"
+      },
+      {
+        "name": "title-2",
+        "hex": "#666666",
+        "role": "副标题 / 单元格文字"
+      },
+      {
+        "name": "text",
+        "hex": "#808080",
+        "role": "次要内容文字"
+      },
+      {
+        "name": "disable",
+        "hex": "#CCCCCC",
+        "role": "禁用文字 / 未选图标"
+      },
+      {
+        "name": "group-title",
+        "hex": "#909CA4",
+        "role": "分组标题 / 分割线文字"
+      },
+      {
+        "name": "cell-line",
+        "hex": "#F5F6F7",
+        "role": "单元格底部分割线"
+      },
+      {
+        "name": "help",
+        "hex": "#F5F5F5",
+        "role": "辅助填充背景"
+      },
+      {
+        "name": "search-bg",
+        "hex": "#F7F7F7",
+        "role": "搜索框输入区背景"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "容器背景"
+      },
+      {
+        "name": "black",
+        "hex": "#000000",
+        "role": "纯黑文字"
+      },
+      {
+        "name": "sku-buy",
+        "hex": "#FFC30D",
+        "role": "立即购买按钮渐变色"
+      },
+      {
+        "name": "dark-bg",
+        "hex": "#131313",
+        "role": "深色模式页面背景"
+      },
+      {
+        "name": "dark-container",
+        "hex": "#323233",
+        "role": "深色模式容器背景"
+      },
+      {
+        "name": "dark-primary",
+        "hex": "#F2270C",
+        "role": "深色模式主色"
+      },
+      {
+        "name": "overlay",
+        "hex": "rgba(0,0,0,0.7)",
+        "role": "弹层遮罩"
+      }
     ]
   },
   "typography": {
@@ -147,21 +472,126 @@
     "digits": "",
     "family_note": "官方字体栈（$font-family / --nut-font-family）以 PingFang SC 打头，iOS 与 HarmonyOS 直接命中苹方；Android 走 Microsoft YaHei（第三方 ROM 通常映射到思源黑体），最后兜底 SimSun 与 sans-serif。栈中不含 Web Font，无需处理加载与 FOUT。官方未提供数字专用字体栈，但价格组件（Price）通过 $price-big-size 24px / $price-decimal-big-size 18px / $price-symbol-big-size 18px 的三段字号实现「整数大、小数小、符号小」的视觉层级，金额建议同时开启 font-variant-numeric: tabular-nums。",
     "scale": [
-      {"token": "font-size-0", "size": "10px", "weight": "需人工复核", "lh": "initial", "usage": "标签栏文字（tabbar-item-text-font-size 明确为 font-size-0，行高 initial）、价格小号符号与小数", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "font-size-1", "size": "12px", "weight": "需人工复核", "lh": "需人工复核", "usage": "font-size-small：辅助说明、单元格标题描述、价格小号整数", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "font-size-2", "size": "14px", "weight": "需人工复核", "lh": "需人工复核", "usage": "font-size-base：常规正文、单元格标题、按钮默认字号、导航栏标题", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "font-size-3", "size": "16px", "weight": "需人工复核", "lh": "需人工复核", "usage": "font-size-large：大号单元格标题、侧边导航项、Picker 标题、价格中号整数", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "font-size-4", "size": "18px", "weight": "需人工复核", "lh": "需人工复核", "usage": "标题 / 地址栏标题 / 日历标题 / 价格大号符号与小数", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "line-height-base", "size": "14px", "weight": "需人工复核", "lh": "1.5", "usage": "全局基础行高，作用于所有未单独指定行高的文本", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "cell-title", "size": "14px", "weight": "需人工复核", "lh": "20px", "usage": "单元格标题（cell-title-font + cell-line-height 明确配对）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "cell-large-title", "size": "16px", "weight": "需人工复核", "lh": "需人工复核", "usage": "大号单元格标题，配 cell-large-padding 15px 16px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "price-big", "size": "24px", "weight": "需人工复核", "lh": "需人工复核", "usage": "大号价格整数部分，配符号 18px / 小数 18px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "price-medium", "size": "16px", "weight": "需人工复核", "lh": "需人工复核", "usage": "中号价格整数部分，配符号 14px / 小数 14px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "button-small", "size": "12px", "weight": "需人工复核", "lh": "26px", "usage": "small 按钮文字，配 button-small-height 28px / line-height 26px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "button-default", "size": "14px", "weight": "需人工复核", "lh": "36px", "usage": "默认按钮文字，配 button-default-height 38px / line-height 36px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "button-large", "size": "14px", "weight": "需人工复核", "lh": "46px", "usage": "large 按钮文字，配 button-large-height 48px / line-height 46px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "numberkeyboard-key", "size": "28px", "weight": "需人工复核", "lh": "1.5", "usage": "数字键盘按键数字（全站最大字号），配 key-height 48px / border-radius 8px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "sku-spec-title", "size": "13px", "weight": "bold", "lh": "需人工复核", "usage": "SKU 规格分组标题（官方明确 font-weight: bold）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+      {
+        "token": "font-size-0",
+        "size": "10px",
+        "weight": "需人工复核",
+        "lh": "initial",
+        "usage": "标签栏文字（tabbar-item-text-font-size 明确为 font-size-0，行高 initial）、价格小号符号与小数",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-1",
+        "size": "12px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "font-size-small：辅助说明、单元格标题描述、价格小号整数",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-2",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "font-size-base：常规正文、单元格标题、按钮默认字号、导航栏标题",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-3",
+        "size": "16px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "font-size-large：大号单元格标题、侧边导航项、Picker 标题、价格中号整数",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "font-size-4",
+        "size": "18px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "标题 / 地址栏标题 / 日历标题 / 价格大号符号与小数",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "line-height-base",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "1.5",
+        "usage": "全局基础行高，作用于所有未单独指定行高的文本",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-title",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "20px",
+        "usage": "单元格标题（cell-title-font + cell-line-height 明确配对）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-large-title",
+        "size": "16px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "大号单元格标题，配 cell-large-padding 15px 16px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "price-big",
+        "size": "24px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "大号价格整数部分，配符号 18px / 小数 18px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "price-medium",
+        "size": "16px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "中号价格整数部分，配符号 14px / 小数 14px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "button-small",
+        "size": "12px",
+        "weight": "需人工复核",
+        "lh": "26px",
+        "usage": "small 按钮文字，配 button-small-height 28px / line-height 26px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "button-default",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "36px",
+        "usage": "默认按钮文字，配 button-default-height 38px / line-height 36px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "button-large",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "46px",
+        "usage": "large 按钮文字，配 button-large-height 48px / line-height 46px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "numberkeyboard-key",
+        "size": "28px",
+        "weight": "需人工复核",
+        "lh": "1.5",
+        "usage": "数字键盘按键数字（全站最大字号），配 key-height 48px / border-radius 8px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "sku-spec-title",
+        "size": "13px",
+        "weight": "bold",
+        "lh": "需人工复核",
+        "usage": "SKU 规格分组标题（官方明确 font-weight: bold）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
     ],
     "principles": [
       "正文基准 14px（font-size-base），行高 1.5；任何长文本都回到这一级，不要因为「想更清楚」而升到 16px。",
@@ -177,21 +607,66 @@
       "title": "按钮 Button",
       "intro": "胶囊 25px 圆角 + 135deg 渐变，是京东最显著的视觉签名。",
       "states": [
-        {"state": "default（次要）", "desc": "background #FFFFFF，border 1px solid rgba(204,204,204,1)，color rgba(102,102,102,1)，height 38px，line-height 36px，padding 0 18px，font-size 14px，border-radius 25px"},
-        {"state": "primary", "desc": "background linear-gradient(135deg, #FA2C19 0%, #FA2C19 100%)（官方默认两端同色），border 1px solid #FA2C19，color #FFFFFF"},
-        {"state": "info", "desc": "background linear-gradient(315deg, rgba(73,143,242,1) 0%, rgba(73,101,242,1) 100%)，border 1px solid rgba(73,106,242,1)，color #FFFFFF"},
-        {"state": "success", "desc": "background linear-gradient(135deg, #26BF26 0%, #27C530 45%, #28CF3F 83%, #29D446 100%)，border 1px solid rgba(38,191,38,1)"},
-        {"state": "warning", "desc": "background linear-gradient(135deg, #FF9E0D 0%, #FFA70D 45%, #FFB60D 83%, #FFBE0D 100%)，border 1px solid rgba(255,158,13,1)"},
-        {"state": "danger", "desc": "background rgba(250,44,25,1)（纯色，非渐变），border 1px solid rgba(250,44,25,1)，color #FFFFFF"},
-        {"state": "plain", "desc": "background #FFFFFF，文字与边框取对应语义色，用于次级促销入口"},
-        {"state": "hover", "desc": "官方未公开 hover 态，需人工复核"},
-        {"state": "active", "desc": "官方未公开独立 active 背景色，需人工复核"},
-        {"state": "disabled", "desc": "opacity 0.68（button-disabled-opacity 官方值），不是常见的 0.4"},
-        {"state": "size-mini", "desc": "height 24px，padding 0 12px，font-size 12px，line-height 1.2"},
-        {"state": "size-small", "desc": "height 28px，padding 0 12px，font-size 12px，line-height 26px"},
-        {"state": "size-default", "desc": "height 38px，padding 0 18px，font-size 14px，line-height 36px"},
-        {"state": "size-large", "desc": "height 48px，font-size 14px，line-height 46px"},
-        {"state": "size-block", "desc": "width 100%，height 48px，line-height 46px"}
+        {
+          "state": "default（次要）",
+          "desc": "background #FFFFFF，border 1px solid rgba(204,204,204,1)，color rgba(102,102,102,1)，height 38px，line-height 36px，padding 0 18px，font-size 14px，border-radius 25px"
+        },
+        {
+          "state": "primary",
+          "desc": "background linear-gradient(135deg, #FA2C19 0%, #FA2C19 100%)（官方默认两端同色），border 1px solid #FA2C19，color #FFFFFF"
+        },
+        {
+          "state": "info",
+          "desc": "background linear-gradient(315deg, rgba(73,143,242,1) 0%, rgba(73,101,242,1) 100%)，border 1px solid rgba(73,106,242,1)，color #FFFFFF"
+        },
+        {
+          "state": "success",
+          "desc": "background linear-gradient(135deg, #26BF26 0%, #27C530 45%, #28CF3F 83%, #29D446 100%)，border 1px solid rgba(38,191,38,1)"
+        },
+        {
+          "state": "warning",
+          "desc": "background linear-gradient(135deg, #FF9E0D 0%, #FFA70D 45%, #FFB60D 83%, #FFBE0D 100%)，border 1px solid rgba(255,158,13,1)"
+        },
+        {
+          "state": "danger",
+          "desc": "background rgba(250,44,25,1)（纯色，非渐变），border 1px solid rgba(250,44,25,1)，color #FFFFFF"
+        },
+        {
+          "state": "plain",
+          "desc": "background #FFFFFF，文字与边框取对应语义色，用于次级促销入口"
+        },
+        {
+          "state": "hover",
+          "desc": "官方未公开 hover 态，需人工复核"
+        },
+        {
+          "state": "active",
+          "desc": "官方未公开独立 active 背景色，需人工复核"
+        },
+        {
+          "state": "disabled",
+          "desc": "opacity 0.68（button-disabled-opacity 官方值），不是常见的 0.4"
+        },
+        {
+          "state": "size-mini",
+          "desc": "height 24px，padding 0 12px，font-size 12px，line-height 1.2"
+        },
+        {
+          "state": "size-small",
+          "desc": "height 28px，padding 0 12px，font-size 12px，line-height 26px"
+        },
+        {
+          "state": "size-default",
+          "desc": "height 38px，padding 0 18px，font-size 14px，line-height 36px"
+        },
+        {
+          "state": "size-large",
+          "desc": "height 48px，font-size 14px，line-height 46px"
+        },
+        {
+          "state": "size-block",
+          "desc": "width 100%，height 48px，line-height 46px"
+        }
       ],
       "css": ".nut-button {\n  box-sizing: border-box;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  height: 38px;            /* $button-default-height */\n  padding: 0 18px;          /* $button-default-padding */\n  font-size: 14px;          /* $button-default-font-size = font-size-2 */\n  line-height: 36px;        /* $button-default-line-height */\n  border-width: 1px;        /* $button-border-width */\n  border-style: solid;\n  border-radius: 25px;      /* $button-border-radius */\n  cursor: pointer;\n  /* 次要按钮 */\n  background: #FFFFFF;\n  border-color: rgba(204, 204, 204, 1);\n  color: rgba(102, 102, 102, 1);\n}\n.nut-button--primary {\n  background: linear-gradient(135deg, #FA2C19 0%, #FA2C19 100%);\n  border-color: #FA2C19;\n  color: #FFFFFF;\n}\n.nut-button--info {\n  background: linear-gradient(315deg, rgba(73,143,242,1) 0%, rgba(73,101,242,1) 100%);\n  border-color: rgba(73, 106, 242, 1);\n  color: #FFFFFF;\n}\n.nut-button--success {\n  background: linear-gradient(135deg, rgba(38,191,38,1) 0%, rgba(39,197,48,1) 45%, rgba(40,207,63,1) 83%, rgba(41,212,70,1) 100%);\n  border-color: rgba(38, 191, 38, 1);\n  color: #FFFFFF;\n}\n.nut-button--warning {\n  background: linear-gradient(135deg, rgba(255,158,13,1) 0%, rgba(255,167,13,1) 45%, rgba(255,182,13,1) 83%, rgba(255,190,13,1) 100%);\n  border-color: rgba(255, 158, 13, 1);\n  color: #FFFFFF;\n}\n.nut-button--danger {\n  background: rgba(250, 44, 25, 1);\n  border-color: rgba(250, 44, 25, 1);\n  color: #FFFFFF;\n}\n.nut-button--plain { background: #FFFFFF; }\n.nut-button--disabled { opacity: 0.68; cursor: not-allowed; }\n.nut-button--mini  { height: 24px; padding: 0 12px; font-size: 12px; line-height: 1.2; }\n.nut-button--small { height: 28px; padding: 0 12px; font-size: 12px; line-height: 26px; }\n.nut-button--large { height: 48px; font-size: 14px; line-height: 46px; }\n.nut-button--block { display: block; width: 100%; height: 48px; line-height: 46px; }",
       "bullets": [
@@ -206,12 +681,30 @@
       "title": "单元格 Cell",
       "intro": "货架式界面的基础容器：6px 圆角、13px 16px 内边距、20px 行高、淡阴影。",
       "states": [
-        {"state": "default", "desc": "background #FFFFFF，border-radius 6px，padding 13px 16px，标题 14px / line-height 20px 色 #1A1A1A（或 $title-color2 #666666），描述 12px 色 #CCCCCC，box-shadow 0px 1px 7px 0px rgba(237,238,241,1)"},
-        {"state": "large", "desc": "padding 15px 16px，标题 16px（cell-large-title-font = font-size-large），描述 14px"},
-        {"state": "divider", "desc": "底部 1px solid #F5F6F7（cell-after-border-bottom），right 偏移 16px，视觉上比 help #F5F5F5 更淡"},
-        {"state": "arrow", "desc": "右侧箭头距内容 16px（cell-after-right），颜色取 $title-color2 #666666"},
-        {"state": "disabled", "desc": "官方未公开 cell 的 disabled 透明度，需人工复核；可参考 button 的 0.68"},
-        {"state": "hover / active", "desc": "官方未公开，需人工复核"}
+        {
+          "state": "default",
+          "desc": "background #FFFFFF，border-radius 6px，padding 13px 16px，标题 14px / line-height 20px 色 #1A1A1A（或 $title-color2 #666666），描述 12px 色 #CCCCCC，box-shadow 0px 1px 7px 0px rgba(237,238,241,1)"
+        },
+        {
+          "state": "large",
+          "desc": "padding 15px 16px，标题 16px（cell-large-title-font = font-size-large），描述 14px"
+        },
+        {
+          "state": "divider",
+          "desc": "底部 1px solid #F5F6F7（cell-after-border-bottom），right 偏移 16px，视觉上比 help #F5F5F5 更淡"
+        },
+        {
+          "state": "arrow",
+          "desc": "右侧箭头距内容 16px（cell-after-right），颜色取 $title-color2 #666666"
+        },
+        {
+          "state": "disabled",
+          "desc": "官方未公开 cell 的 disabled 透明度，需人工复核；可参考 button 的 0.68"
+        },
+        {
+          "state": "hover / active",
+          "desc": "官方未公开，需人工复核"
+        }
       ],
       "css": ".nut-cell {\n  position: relative;\n  display: flex;\n  align-items: center;\n  padding: 13px 16px;              /* $cell-padding */\n  background: #FFFFFF;              /* $cell-background */\n  border-radius: 6px;               /* $cell-border-radius */\n  color: #666666;                   /* $cell-color = $title-color2 */\n  box-shadow: 0px 1px 7px 0px rgba(237, 238, 241, 1); /* $cell-box-shadow */\n}\n.nut-cell::after {\n  content: '';\n  position: absolute;\n  left: 16px; right: 16px; bottom: 0;\n  border-bottom: 1px solid #F5F6F7;  /* $cell-after-border-bottom */\n}\n.nut-cell__title { font-size: 14px; line-height: 20px; color: #1A1A1A; }\n.nut-cell__desc  { font-size: 12px; color: #CCCCCC; }\n.nut-cell--large { padding: 15px 16px; }\n.nut-cell--large .nut-cell__title { font-size: 16px; }\n.nut-cell--large .nut-cell__desc  { font-size: 14px; }\n.nut-cell__icon { margin: 0 4px 0 0; }",
       "bullets": [
@@ -226,11 +719,26 @@
       "title": "搜索栏 SearchBar",
       "intro": "京东首页的固定头部：32px 高胶囊输入框 + 极淡阴影。",
       "states": [
-        {"state": "default", "desc": "外层 background #FFFFFF，padding 9px 16px，width 100%；输入区 height 32px，background #F7F7F7，border-radius 16px，padding 0 0 0 13px，box-shadow 0 0 8px 0 rgba(0,0,0,0.04)"},
-        {"state": "placeholder", "desc": "color inherit（官方未指定 placeholder 色，需由业务侧设定，推荐 #808080），font-size 14px"},
-        {"state": "focus", "desc": "官方未公开 focus 态样式，需人工复核"},
-        {"state": "right-out", "desc": "输入框外右侧图标色 #000000（searchbar-right-out-color = $black）"},
-        {"state": "disabled", "desc": "官方未公开，需人工复核"}
+        {
+          "state": "default",
+          "desc": "外层 background #FFFFFF，padding 9px 16px，width 100%；输入区 height 32px，background #F7F7F7，border-radius 16px，padding 0 0 0 13px，box-shadow 0 0 8px 0 rgba(0,0,0,0.04)"
+        },
+        {
+          "state": "placeholder",
+          "desc": "color inherit（官方未指定 placeholder 色，需由业务侧设定，推荐 #808080），font-size 14px"
+        },
+        {
+          "state": "focus",
+          "desc": "官方未公开 focus 态样式，需人工复核"
+        },
+        {
+          "state": "right-out",
+          "desc": "输入框外右侧图标色 #000000（searchbar-right-out-color = $black）"
+        },
+        {
+          "state": "disabled",
+          "desc": "官方未公开，需人工复核"
+        }
       ],
       "css": ".nut-searchbar {\n  display: flex;\n  align-items: center;\n  width: 100%;\n  padding: 9px 16px;               /* $searchbar-padding */\n  background: #FFFFFF;              /* $searchbar-background */\n}\n.nut-searchbar__input {\n  flex: 1;\n  height: 32px;                     /* $searchbar-input-height */\n  padding: 0 0 0 13px;              /* $searchbar-input-padding */\n  background: #F7F7F7;              /* $searchbar-input-background */\n  border-radius: 16px;              /* $searchbar-input-border-radius */\n  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.04); /* $searchbar-input-box-shadow */\n  font-size: 14px;\n}\n.nut-searchbar__right-out { color: #000000; }",
       "bullets": [
@@ -244,10 +752,22 @@
       "title": "导航栏 NavBar",
       "intro": "44px 固定高，标题区限宽 100px，阴影与单元格一致。",
       "states": [
-        {"state": "default", "desc": "height 44px，padding 0 16px，background #FFFFFF，box-shadow 0px 1px 7px 0px rgba(237,238,241,1)，图标与文字色 #666666（navbar-color = $title-color2）"},
-        {"state": "title", "desc": "font-size 14px（navbar-title-font = font-size-2），font-weight 0（官方原值，浏览器回退为 normal），color #666666，width 100px，图标左外边距 13px"},
-        {"state": "transparent", "desc": "由业务侧覆盖 --nut-navbar-background 为 transparent，官方未提供专门状态，需人工复核"},
-        {"state": "hover / active", "desc": "官方未公开，需人工复核"}
+        {
+          "state": "default",
+          "desc": "height 44px，padding 0 16px，background #FFFFFF，box-shadow 0px 1px 7px 0px rgba(237,238,241,1)，图标与文字色 #666666（navbar-color = $title-color2）"
+        },
+        {
+          "state": "title",
+          "desc": "font-size 14px（navbar-title-font = font-size-2），font-weight 0（官方原值，浏览器回退为 normal），color #666666，width 100px，图标左外边距 13px"
+        },
+        {
+          "state": "transparent",
+          "desc": "由业务侧覆盖 --nut-navbar-background 为 transparent，官方未提供专门状态，需人工复核"
+        },
+        {
+          "state": "hover / active",
+          "desc": "官方未公开，需人工复核"
+        }
       ],
       "css": ".nut-navbar {\n  display: flex;\n  align-items: center;\n  height: 44px;                     /* $navbar-height */\n  padding: 0 16px;                  /* $navbar-padding */\n  background: #FFFFFF;              /* $navbar-background */\n  box-shadow: 0px 1px 7px 0px rgba(237, 238, 241, 1); /* $navbar-box-shadow */\n  color: #666666;                   /* $navbar-color */\n}\n.nut-navbar__title {\n  width: 100px;                      /* $navbar-title-width */\n  font-size: 14px;                   /* $navbar-title-font */\n  font-weight: 0;                    /* $navbar-title-font-weight（官方原值） */\n  color: #666666;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.nut-navbar__title-icon { margin: 0 0 0 13px; }",
       "bullets": [
@@ -261,10 +781,22 @@
       "title": "标签栏 TabBar",
       "intro": "50px 高，10px 文字，激活态与未激活态官方都指向主色。",
       "states": [
-        {"state": "default", "desc": "height 50px，border-top 1px solid #EEEEEE，border-bottom 1px solid #EEEEEE，box-shadow none，文字 font-size 10px、line-height initial"},
-        {"state": "active", "desc": "color #FA2C19（$tabbar-active-color = $primary-color）"},
-        {"state": "unactive", "desc": "color #FA2C19（$tabbar-unactive-color 官方同样等于 $primary-color），实际实现需业务侧覆盖为 #808080 或 #666666"},
-        {"state": "word-margin", "desc": "图标与文字间距 margin-top auto，文字贴底对齐"}
+        {
+          "state": "default",
+          "desc": "height 50px，border-top 1px solid #EEEEEE，border-bottom 1px solid #EEEEEE，box-shadow none，文字 font-size 10px、line-height initial"
+        },
+        {
+          "state": "active",
+          "desc": "color #FA2C19（$tabbar-active-color = $primary-color）"
+        },
+        {
+          "state": "unactive",
+          "desc": "color #FA2C19（$tabbar-unactive-color 官方同样等于 $primary-color），实际实现需业务侧覆盖为 #808080 或 #666666"
+        },
+        {
+          "state": "word-margin",
+          "desc": "图标与文字间距 margin-top auto，文字贴底对齐"
+        }
       ],
       "css": ".nut-tabbar {\n  display: flex;\n  height: 50px;                     /* $tabbar-height */\n  background: #FFFFFF;\n  border-top: 1px solid #EEEEEE;   /* $tabbar-border-top */\n  border-bottom: 1px solid #EEEEEE;/* $tabbar-border-bottom */\n  box-shadow: none;                 /* $tabbar-box-shadow */\n}\n.nut-tabbar-item {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  color: #FA2C19;                   /* $tabbar-active-color */\n  font-size: 10px;                  /* $tabbar-item-text-font-size */\n  line-height: initial;\n}\n.nut-tabbar-item__word { margin-top: auto; }\n.nut-tabbar-item--unactive { color: #808080; } /* 需业务侧覆盖，官方默认仍是主色 */",
       "bullets": [
@@ -278,11 +810,26 @@
       "title": "价格 Price",
       "intro": "京东最重要的信息单元：三段字号，整数最大。",
       "states": [
-        {"state": "big", "desc": "整数 24px、小数 18px、货币符号 18px；颜色取 $primary-color #FA2C19"},
-        {"state": "medium", "desc": "整数 16px、小数 14px、货币符号 14px"},
-        {"state": "small", "desc": "整数 12px、小数 10px、货币符号 10px"},
-        {"state": "color", "desc": "官方未在 Price 变量块中定义颜色 token，实践上继承 $primary-color #FA2C19；需人工复核"},
-        {"state": "line-through（划线价）", "desc": "官方未公开，需人工复核；SKU 规格禁用态用 line-through（$sku-item-disable-line）可作为参考"}
+        {
+          "state": "big",
+          "desc": "整数 24px、小数 18px、货币符号 18px；颜色取 $primary-color #FA2C19"
+        },
+        {
+          "state": "medium",
+          "desc": "整数 16px、小数 14px、货币符号 14px"
+        },
+        {
+          "state": "small",
+          "desc": "整数 12px、小数 10px、货币符号 10px"
+        },
+        {
+          "state": "color",
+          "desc": "官方未在 Price 变量块中定义颜色 token，实践上继承 $primary-color #FA2C19；需人工复核"
+        },
+        {
+          "state": "line-through（划线价）",
+          "desc": "官方未公开，需人工复核；SKU 规格禁用态用 line-through（$sku-item-disable-line）可作为参考"
+        }
       ],
       "css": ".nut-price { color: #FA2C19; font-variant-numeric: tabular-nums; }\n.nut-price--big .nut-price__symbol  { font-size: 18px; }\n.nut-price--big .nut-price__integer { font-size: 24px; }\n.nut-price--big .nut-price__decimal { font-size: 18px; }\n.nut-price--medium .nut-price__symbol  { font-size: 14px; }\n.nut-price--medium .nut-price__integer { font-size: 16px; }\n.nut-price--medium .nut-price__decimal { font-size: 14px; }\n.nut-price--small .nut-price__symbol  { font-size: 10px; }\n.nut-price--small .nut-price__integer { font-size: 12px; }\n.nut-price--small .nut-price__decimal { font-size: 10px; }",
       "bullets": [
@@ -296,10 +843,22 @@
       "title": "弹层 Popup 与 Toast",
       "intro": "20px 圆角弹层 + 12px 圆角黑色半透明 Toast。",
       "states": [
-        {"state": "popup", "desc": "border-radius 20px，关闭图标 margin 16px，遮罩 background rgba(0,0,0,0.7)"},
-        {"state": "toast", "desc": "内层 background rgba(0,0,0,0.8)，border-radius 12px，padding 24px 30px，标题 16px、正文 14px，文字色 #FFFFFF"},
-        {"state": "toast-cover", "desc": "带遮罩的 Toast 遮罩色 rgba(0,0,0,0)（完全透明）"},
-        {"state": "notify", "desc": "height 44px，padding 12px 0，font-size 14px，文字 #FFFFFF，背景 linear-gradient(135deg, #FA2C19 0%, #FA6419 100%)"}
+        {
+          "state": "popup",
+          "desc": "border-radius 20px，关闭图标 margin 16px，遮罩 background rgba(0,0,0,0.7)"
+        },
+        {
+          "state": "toast",
+          "desc": "内层 background rgba(0,0,0,0.8)，border-radius 12px，padding 24px 30px，标题 16px、正文 14px，文字色 #FFFFFF"
+        },
+        {
+          "state": "toast-cover",
+          "desc": "带遮罩的 Toast 遮罩色 rgba(0,0,0,0)（完全透明）"
+        },
+        {
+          "state": "notify",
+          "desc": "height 44px，padding 12px 0，font-size 14px，文字 #FFFFFF，背景 linear-gradient(135deg, #FA2C19 0%, #FA6419 100%)"
+        }
       ],
       "css": ".nut-popup {\n  border-radius: 20px;                /* $popup-border-radius */\n  background: #FFFFFF;\n}\n.nut-popup__close { margin: 16px; }  /* $popup-close-icon-margin */\n.nut-overlay { background: rgba(0, 0, 0, 0.7); } /* $overlay-bg-color */\n.nut-toast__inner {\n  padding: 24px 30px;                /* $toast-inner-padding */\n  background: rgba(0, 0, 0, 0.8);    /* $toast-inner-bg-color */\n  border-radius: 12px;               /* $toast-inner-border-radius */\n  color: #FFFFFF;                    /* $toast-font-color */\n}\n.nut-toast__title { font-size: 16px; }\n.nut-toast__text  { font-size: 14px; }\n.nut-notify {\n  height: 44px;\n  padding: 12px 0;\n  font-size: 14px;\n  color: #FFFFFF;\n  background: linear-gradient(135deg, #FA2C19 0%, #FA6419 100%);\n}",
       "bullets": [
@@ -317,18 +876,78 @@
       "所有间距都落在 4 / 6 / 8 / 10 / 12 / 13 / 15 / 16 / 24 这一组数值上，其中 8px（space-gap）、10px（list-item-margin）、13px/15px（cell padding 纵向）、16px（页面边距）、24px（menu-item-content-padding 横向）是官方明确给出的。4/6/12/24 为工程推荐值。"
     ],
     "spacing": [
-      {"token": "space-gap", "value": "8px", "usage": "通用元素间距（Space 组件 gap）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "cell-padding", "value": "13px 16px", "usage": "单元格内边距（纵向 13px / 横向 16px）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "cell-large-padding", "value": "15px 16px", "usage": "大号单元格内边距", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "searchbar-padding", "value": "9px 16px", "usage": "搜索栏上下 9px / 左右 16px", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "grid-item-content-padding", "value": "16px 8px", "usage": "宫格项内容内边距（上下 16px / 左右 8px）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "navbar-padding", "value": "0 16px", "usage": "导航栏左右内边距", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "list-item-margin", "value": "0 0 10px 0", "usage": "List 组件相邻列表项的下外边距", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "divider-margin", "value": "16px 0", "usage": "Divider 组件上下外边距", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "menu-item-content-padding", "value": "12px 24px", "usage": "菜单项内容内边距", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "xs", "value": "4px", "usage": "单元格图标右外边距、趋势箭头前间距（推荐值 / 官方局部值）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "sm", "value": "6px", "usage": "数字输入框左右外边距（inputnumber-input-margin 0 6px）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"token": "lg", "value": "24px", "usage": "大区块之间、菜单项横向内边距（推荐值 / 官方局部值）", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+      {
+        "token": "space-gap",
+        "value": "8px",
+        "usage": "通用元素间距（Space 组件 gap）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-padding",
+        "value": "13px 16px",
+        "usage": "单元格内边距（纵向 13px / 横向 16px）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "cell-large-padding",
+        "value": "15px 16px",
+        "usage": "大号单元格内边距",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "searchbar-padding",
+        "value": "9px 16px",
+        "usage": "搜索栏上下 9px / 左右 16px",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "grid-item-content-padding",
+        "value": "16px 8px",
+        "usage": "宫格项内容内边距（上下 16px / 左右 8px）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "navbar-padding",
+        "value": "0 16px",
+        "usage": "导航栏左右内边距",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "list-item-margin",
+        "value": "0 0 10px 0",
+        "usage": "List 组件相邻列表项的下外边距",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "divider-margin",
+        "value": "16px 0",
+        "usage": "Divider 组件上下外边距",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "menu-item-content-padding",
+        "value": "12px 24px",
+        "usage": "菜单项内容内边距",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "xs",
+        "value": "4px",
+        "usage": "单元格图标右外边距、趋势箭头前间距（推荐值 / 官方局部值）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "sm",
+        "value": "6px",
+        "usage": "数字输入框左右外边距（inputnumber-input-margin 0 6px）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "token": "lg",
+        "value": "24px",
+        "usage": "大区块之间、菜单项横向内边距（推荐值 / 官方局部值）",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
     ],
     "grid": [
       "页面级左右安全边距统一 16px（cell / navbar / searchbar 三处一致）。",
@@ -353,14 +972,54 @@
       "按钮与通知条走的是另一条路：用 linear-gradient(135deg, #FA2C19 0%, #FA6419 100%) 制造体积感，配合 25px 胶囊圆角形成「可按压的实体」。深色模式下阴影基本失效，层级改由 #131313 页面背景、#1B1B1B 二级背景、#323233 容器背景、#646566 高亮块这四级容器色承担。"
     ],
     "levels": [
-      {"level": "L0 页面底", "treatment": "background:#FFFFFF（深色 #131313）", "use": "页面与容器基础底色", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L1 辅助填充", "treatment": "background:#F5F5F5（$help-color；深色 #1B1B1B）", "use": "标签底、数字输入框底、次级内容块", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L2 搜索框底", "treatment": "background:#F7F7F7 + box-shadow:0 0 8px 0 rgba(0,0,0,0.04)", "use": "搜索输入区，让灰块从白底轻微分离", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L3 单元格/导航栏", "treatment": "box-shadow:0px 1px 7px 0px rgba(237,238,241,1)", "use": "Cell 与 NavBar 共用的纸张边缘阴影", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L4 菜单栏", "treatment": "box-shadow:0 2px 12px rgba(89,89,89,0.12)", "use": "筛选菜单栏展开时浮起，z-index 2001", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L5 分割线", "treatment": "border-bottom:1px solid #F5F6F7（cell）或 1px solid #EEEEEE（tabbar）", "use": "同层元素之间的内部分隔", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L6 浮层遮罩", "treatment": "background:rgba(0,0,0,0.7)；Toast 内层 rgba(0,0,0,0.8) + border-radius 12px", "use": "Popup 遮罩与 Toast 提示", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"level": "L7 深色容器", "treatment": "background:#323233（$dark-background-4）；高亮块 #646566（$dark-background-5）", "use": "深色模式下替代阴影承担层级", "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"}
+      {
+        "level": "L0 页面底",
+        "treatment": "background:#FFFFFF（深色 #131313）",
+        "use": "页面与容器基础底色",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L1 辅助填充",
+        "treatment": "background:#F5F5F5（$help-color；深色 #1B1B1B）",
+        "use": "标签底、数字输入框底、次级内容块",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L2 搜索框底",
+        "treatment": "background:#F7F7F7 + box-shadow:0 0 8px 0 rgba(0,0,0,0.04)",
+        "use": "搜索输入区，让灰块从白底轻微分离",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L3 单元格/导航栏",
+        "treatment": "box-shadow:0px 1px 7px 0px rgba(237,238,241,1)",
+        "use": "Cell 与 NavBar 共用的纸张边缘阴影",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L4 菜单栏",
+        "treatment": "box-shadow:0 2px 12px rgba(89,89,89,0.12)",
+        "use": "筛选菜单栏展开时浮起，z-index 2001",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L5 分割线",
+        "treatment": "border-bottom:1px solid #F5F6F7（cell）或 1px solid #EEEEEE（tabbar）",
+        "use": "同层元素之间的内部分隔",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L6 浮层遮罩",
+        "treatment": "background:rgba(0,0,0,0.7)；Toast 内层 rgba(0,0,0,0.8) + border-radius 12px",
+        "use": "Popup 遮罩与 Toast 提示",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "level": "L7 深色容器",
+        "treatment": "background:#323233（$dark-background-4）；高亮块 #646566（$dark-background-5）",
+        "use": "深色模式下替代阴影承担层级",
+        "source": "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      }
     ]
   },
   "dos": [
@@ -389,10 +1048,30 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "NutUI 官方 variables.scss 未暴露任何断点 token；来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"},
-      {"name": "Mobile（推导）", "width": "< 500px", "layout": "单列货架，左右安全边距 16px，顶部 50px 搜索栏 + 44px 导航栏，底部 50px 标签栏", "notes": "推导值，非官方，需人工复核"},
-      {"name": "Tablet（推导）", "width": "500px ~ 1024px", "layout": "商品列表转双列网格，导航栏保留，标签栏可隐藏", "notes": "推导值，非官方，需人工复核"},
-      {"name": "Desktop（推导）", "width": "> 1024px", "layout": "三列商品网格 + 左侧分类栏（参考京东 PC 站），内容区 max-width 1200px", "notes": "推导值，非官方，需人工复核"}
+      {
+        "name": "未公开",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "NutUI 官方 variables.scss 未暴露任何断点 token；来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+      },
+      {
+        "name": "Mobile（推导）",
+        "width": "< 500px",
+        "layout": "单列货架，左右安全边距 16px，顶部 50px 搜索栏 + 44px 导航栏，底部 50px 标签栏",
+        "notes": "推导值，非官方，需人工复核"
+      },
+      {
+        "name": "Tablet（推导）",
+        "width": "500px ~ 1024px",
+        "layout": "商品列表转双列网格，导航栏保留，标签栏可隐藏",
+        "notes": "推导值，非官方，需人工复核"
+      },
+      {
+        "name": "Desktop（推导）",
+        "width": "> 1024px",
+        "layout": "三列商品网格 + 左侧分类栏（参考京东 PC 站），内容区 max-width 1200px",
+        "notes": "推导值，非官方，需人工复核"
+      }
     ],
     "touch": [
       "默认按钮高 38px、large 按钮高 48px，均满足 40px 以上触控高度；mini（24px）与 small（28px）仅用于次级操作。",
@@ -411,26 +1090,106 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--nut-primary-color", "value": "#FA2C19", "role": "品牌主色 / 价格 / 主按钮"},
-      {"var": "--nut-primary-color-end", "value": "#FA6419", "role": "主色渐变终点"},
-      {"var": "--nut-help-color", "value": "#F5F5F5", "role": "辅助填充背景"},
-      {"var": "--nut-title-color", "value": "#1A1A1A", "role": "标题与主要文字"},
-      {"var": "--nut-title-color2", "value": "#666666", "role": "副标题 / 单元格默认文字"},
-      {"var": "--nut-text-color", "value": "#808080", "role": "次要内容文字"},
-      {"var": "--nut-disable-color", "value": "#CCCCCC", "role": "禁用文字 / 单元格描述"},
-      {"var": "--nut-required-color", "value": "#FA2C19", "role": "必填标记与错误提示"},
-      {"var": "--nut-info-color", "value": "#496AF2", "role": "信息状态"},
-      {"var": "--nut-success-color", "value": "#26BF26", "role": "成功状态"},
-      {"var": "--nut-warning-color", "value": "#FF9E0D", "role": "警告状态"},
-      {"var": "--nut-danger-color", "value": "#FA2C19", "role": "危险状态"},
-      {"var": "--nut-white", "value": "#FFFFFF", "role": "容器背景"},
-      {"var": "--nut-black", "value": "#000000", "role": "纯黑文字"},
-      {"var": "--nut-dark-background", "value": "#131313", "role": "深色模式页面背景"},
-      {"var": "--nut-dark-background-4", "value": "#323233", "role": "深色模式容器背景"},
-      {"var": "--nut-dark-color2", "value": "#F2270C", "role": "深色模式主色"},
-      {"var": "--nut-searchbar-input-background", "value": "#F7F7F7", "role": "搜索框输入区背景"},
-      {"var": "--nut-cell-after-border-bottom", "value": "1px solid #F5F6F7", "role": "单元格分割线"},
-      {"var": "--nut-overlay-bg-color", "value": "rgba(0,0,0,0.7)", "role": "弹层遮罩"}
+      {
+        "var": "--nut-primary-color",
+        "value": "#FA2C19",
+        "role": "品牌主色 / 价格 / 主按钮"
+      },
+      {
+        "var": "--nut-primary-color-end",
+        "value": "#FA6419",
+        "role": "主色渐变终点"
+      },
+      {
+        "var": "--nut-help-color",
+        "value": "#F5F5F5",
+        "role": "辅助填充背景"
+      },
+      {
+        "var": "--nut-title-color",
+        "value": "#1A1A1A",
+        "role": "标题与主要文字"
+      },
+      {
+        "var": "--nut-title-color2",
+        "value": "#666666",
+        "role": "副标题 / 单元格默认文字"
+      },
+      {
+        "var": "--nut-text-color",
+        "value": "#808080",
+        "role": "次要内容文字"
+      },
+      {
+        "var": "--nut-disable-color",
+        "value": "#CCCCCC",
+        "role": "禁用文字 / 单元格描述"
+      },
+      {
+        "var": "--nut-required-color",
+        "value": "#FA2C19",
+        "role": "必填标记与错误提示"
+      },
+      {
+        "var": "--nut-info-color",
+        "value": "#496AF2",
+        "role": "信息状态"
+      },
+      {
+        "var": "--nut-success-color",
+        "value": "#26BF26",
+        "role": "成功状态"
+      },
+      {
+        "var": "--nut-warning-color",
+        "value": "#FF9E0D",
+        "role": "警告状态"
+      },
+      {
+        "var": "--nut-danger-color",
+        "value": "#FA2C19",
+        "role": "危险状态"
+      },
+      {
+        "var": "--nut-white",
+        "value": "#FFFFFF",
+        "role": "容器背景"
+      },
+      {
+        "var": "--nut-black",
+        "value": "#000000",
+        "role": "纯黑文字"
+      },
+      {
+        "var": "--nut-dark-background",
+        "value": "#131313",
+        "role": "深色模式页面背景"
+      },
+      {
+        "var": "--nut-dark-background-4",
+        "value": "#323233",
+        "role": "深色模式容器背景"
+      },
+      {
+        "var": "--nut-dark-color2",
+        "value": "#F2270C",
+        "role": "深色模式主色"
+      },
+      {
+        "var": "--nut-searchbar-input-background",
+        "value": "#F7F7F7",
+        "role": "搜索框输入区背景"
+      },
+      {
+        "var": "--nut-cell-after-border-bottom",
+        "value": "1px solid #F5F6F7",
+        "role": "单元格分割线"
+      },
+      {
+        "var": "--nut-overlay-bg-color",
+        "value": "rgba(0,0,0,0.7)",
+        "role": "弹层遮罩"
+      }
     ],
     "quick_type": [
       "font-size-0 = 10px · 标签栏文字 / 价格小号符号与小数",
@@ -445,18 +1204,54 @@
       "numberkeyboard-key = 28px / 48px 高 / 8px 圆角 · 全站最大字号"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "background:linear-gradient(135deg,#FA2C19 0%,#FA6419 100%);color:#FFFFFF;border:1px solid #FA2C19;border-radius:25px;height:48px;padding:0 18px;font-size:14px;line-height:46px;"},
-      {"name": "次要按钮", "css": "background:#FFFFFF;color:rgba(102,102,102,1);border:1px solid rgba(204,204,204,1);border-radius:25px;height:38px;padding:0 18px;font-size:14px;line-height:36px;"},
-      {"name": "禁用态", "css": "opacity:.68;cursor:not-allowed;"},
-      {"name": "单元格", "css": "display:flex;align-items:center;padding:13px 16px;background:#FFFFFF;border-radius:6px;box-shadow:0px 1px 7px 0px rgba(237,238,241,1);color:#666666;"},
-      {"name": "单元格标题/描述", "css": "title{font-size:14px;line-height:20px;color:#1A1A1A} desc{font-size:12px;color:#CCCCCC}"},
-      {"name": "搜索框", "css": "padding:9px 16px;background:#FFFFFF; input{height:32px;padding:0 0 0 13px;background:#F7F7F7;border-radius:16px;box-shadow:0 0 8px 0 rgba(0,0,0,0.04);font-size:14px}"},
-      {"name": "导航栏", "css": "display:flex;align-items:center;height:44px;padding:0 16px;background:#FFFFFF;box-shadow:0px 1px 7px 0px rgba(237,238,241,1);color:#666666; title{width:100px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"},
-      {"name": "价格（大号）", "css": "color:#FA2C19;font-variant-numeric:tabular-nums; symbol{font-size:18px} integer{font-size:24px} decimal{font-size:18px}"},
-      {"name": "标签栏", "css": "display:flex;height:50px;background:#FFFFFF;border-top:1px solid #EEEEEE; item{flex:1;font-size:10px;color:#808080} item.on{color:#FA2C19}"},
-      {"name": "弹层", "css": "border-radius:20px;background:#FFFFFF; overlay{background:rgba(0,0,0,0.7)}"},
-      {"name": "Toast", "css": "padding:24px 30px;background:rgba(0,0,0,0.8);border-radius:12px;color:#FFFFFF; title{font-size:16px} text{font-size:14px}"},
-      {"name": "菜单栏", "css": "line-height:48px;font-size:14px;color:#1A1A1A;box-shadow:0 2px 12px rgba(89,89,89,0.12); active{color:#FA2C19;font-weight:500}"}
+      {
+        "name": "主按钮",
+        "css": "background:linear-gradient(135deg,#FA2C19 0%,#FA6419 100%);color:#FFFFFF;border:1px solid #FA2C19;border-radius:25px;height:48px;padding:0 18px;font-size:14px;line-height:46px;"
+      },
+      {
+        "name": "次要按钮",
+        "css": "background:#FFFFFF;color:rgba(102,102,102,1);border:1px solid rgba(204,204,204,1);border-radius:25px;height:38px;padding:0 18px;font-size:14px;line-height:36px;"
+      },
+      {
+        "name": "禁用态",
+        "css": "opacity:.68;cursor:not-allowed;"
+      },
+      {
+        "name": "单元格",
+        "css": "display:flex;align-items:center;padding:13px 16px;background:#FFFFFF;border-radius:6px;box-shadow:0px 1px 7px 0px rgba(237,238,241,1);color:#666666;"
+      },
+      {
+        "name": "单元格标题/描述",
+        "css": "title{font-size:14px;line-height:20px;color:#1A1A1A} desc{font-size:12px;color:#CCCCCC}"
+      },
+      {
+        "name": "搜索框",
+        "css": "padding:9px 16px;background:#FFFFFF; input{height:32px;padding:0 0 0 13px;background:#F7F7F7;border-radius:16px;box-shadow:0 0 8px 0 rgba(0,0,0,0.04);font-size:14px}"
+      },
+      {
+        "name": "导航栏",
+        "css": "display:flex;align-items:center;height:44px;padding:0 16px;background:#FFFFFF;box-shadow:0px 1px 7px 0px rgba(237,238,241,1);color:#666666; title{width:100px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+      },
+      {
+        "name": "价格（大号）",
+        "css": "color:#FA2C19;font-variant-numeric:tabular-nums; symbol{font-size:18px} integer{font-size:24px} decimal{font-size:18px}"
+      },
+      {
+        "name": "标签栏",
+        "css": "display:flex;height:50px;background:#FFFFFF;border-top:1px solid #EEEEEE; item{flex:1;font-size:10px;color:#808080} item.on{color:#FA2C19}"
+      },
+      {
+        "name": "弹层",
+        "css": "border-radius:20px;background:#FFFFFF; overlay{background:rgba(0,0,0,0.7)}"
+      },
+      {
+        "name": "Toast",
+        "css": "padding:24px 30px;background:rgba(0,0,0,0.8);border-radius:12px;color:#FFFFFF; title{font-size:16px} text{font-size:14px}"
+      },
+      {
+        "name": "菜单栏",
+        "css": "line-height:48px;font-size:14px;color:#1A1A1A;box-shadow:0 2px 12px rgba(89,89,89,0.12); active{color:#FA2C19;font-weight:500}"
+      }
     ],
     "prompts": [
       "为京东风格做一个商品列表页：页面底色 #FFFFFF，左右安全边距 16px。顶部搜索栏 padding 9px 16px、背景 #FFFFFF，输入区 height 32px、border-radius 16px、background #F7F7F7、box-shadow 0 0 8px 0 rgba(0,0,0,0.04)、左内边距 13px。商品卡片间距 10px，卡片内元素间距 8px，商品图 100×100px 圆角 0，标题 14px 色 #1A1A1A 两行截断，价格 #FA2C19 整数 24px / 小数 18px / 符号 18px 并加 font-variant-numeric: tabular-nums，促销标签 12px 底色 #F5F5F5。",
@@ -467,10 +1262,10 @@
     ]
   },
   "verify": [
-    "字重（font-weight）大部分标记为「需人工复核」：NutUI 官方 variables.scss 只暴露 $font-weight-bold = 400（该值与「bold」语义不符，疑为官方定义疏漏），其余字重未定义；仅 $calendar-title-font-weight 500、$calendar-day-font-weight 500、$menu-active-item-font-weight 500、$sku-spec-title-font-weight bold、$address-region-tab-active-item-font-weight bold、$elevator-list-item-code-font-weight 500、$picker-bar-title-font-weight normal、$navbar-title-font-weight 0 为明确值。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
+    "字重（font-weight）—— **已核实：官方只暴露一个字重 token**。variables.scss 全文仅有 `$font-weight-bold: var(--nut-font-weight-bold, 400)`（值 400 与 bold 语义不符，疑官方疏漏），另有 `$calendar-title-font-weight: 500`、`$calendar-day-font-weight: 500`、`$menu-active-item-font-weight: 500`、`$elevator-list-item-code-font-weight: 500`、`$sku-spec-title-font-weight: bold`、`$address-region-tab-active-item-font-weight: bold`。**不存在 600/700 的全局字重 token**。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
     "行高（line-height）大部分标记为「需人工复核」：官方仅给出 $line-height-base 1.5、$cell-line-height 20px、按钮系列 line-height（36px/26px/46px/1.2）、$collapse-item-line-height 24px、$collapse-wrapper-content-line-height 1.5、$cascader-line-height 22px，其余字号未配对行高。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
-    "$tabbar-unactive-color 官方值等于 $primary-color（#FA2C19），与 $tabbar-active-color 完全相同，疑为官方默认值疏漏；本文档在 dos 中要求实现时覆盖为 #808080，此为工程建议，非官方值。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
-    "$navbar-title-font-weight 官方值为 0（CSS 无效值，浏览器回退为 normal），本文档如实记录，不改为 400 或 bold。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
+    "`$tabbar-unactive-color` 官方值等于 `$primary-color`（#FA2C19），与 `$tabbar-active-color` 完全相同 —— **已核实为官方疏漏**。原文：`$tabbar-active-color: var(--nut-tabbar-active-color, $primary-color)` 与 `$tabbar-unactive-color: var(--nut-tabbar-unactive-color, $primary-color)`。本文档 dos 中要求实现时覆盖为 #808080，此为工程建议，非官方值。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
+    "`$navbar-title-font-weight` 官方值为 0（CSS 无效值，浏览器回退为 normal）—— **已核实**。原文：`$navbar-title-font-weight: var(--nut-navbar-title-font-weight, 0)`。本文档如实记录，不改为 400 或 bold。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
     "Price 组件的价格颜色：官方 variables.scss 的 price 变量块只定义了字号（$price-big-size 等），未定义颜色 token；本文档采用 $primary-color #FA2C19 作为价格色，属工程实践归纳，需人工复核。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
     "按钮 hover / active 态标记为「官方未公开」：variables.scss 与组件样式中未定义 hover 或 active 背景色变化，仅有 $button-disabled-opacity 0.68。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
     "Cell 的 disabled / hover / active 态标记为「官方未公开」：variables.scss 的 cell 变量块未定义任何状态色或透明度。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
@@ -484,7 +1279,9 @@
     "preview.dark 的 elev1 / elev2 写为 none：官方深色 token 中未提供深色阴影值，深色模式下阴影在黑底上基本不可见，此为工程判断，需人工复核。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
     "preview.metrics 中的 btn_h 38px、btn_pad 0 18px、btn_fw 400、inp_h 40px、tab_h 50px、tab_fs 10px、nav_h 44px 为预览页渲染用值：38px/0 18px/50px/10px/44px 为官方值，btn_fw 400 对应官方 $font-weight-bold，inp_h 40px 为预览页放大值（官方搜索框输入区高 32px）。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
     "数字专用字体栈（typography.digits）留空：官方 $font-family 未提供金额专用 font-family，Price 组件仅通过三段字号区分层级，需人工复核是否需要 tabular-nums 之外的方案。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
-    "SKU「立即购买」按钮渐变取自官方 $sku-opetate-bg-buy（#FFBA0D → #FFC30D → #FFCF0D），本文档在 prompt 中引用；该渐变与 warning 按钮渐变（#FF9E0D → #FFBE0D）色相接近但起点不同，实现时注意区分。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
+    "SKU「立即购买」按钮渐变取自官方 $sku-opetate-bg-buy（#FFBA0D → #FFC30D → #FFCF0D），本文档在 prompt 中引用；该渐变与 warning 按钮渐变（#FF9E0D → #FFBE0D）色相接近但起点不同，实现时注意区分。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
+    "动效 token —— **已核实：官方有全局动效 token，本文档原先遗漏**。variables.scss 明确 \\-duration: var(--nut-animation-duration, 0.25s) 与 \\-timing-fun: var(--nut-animation-timing-fun, cubic-bezier(0.55, 0.085, 0.68, 0.53))。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss",
+    "动效 token —— **已核实：官方有全局动效 token，本文档原先遗漏**。variables.scss 明确 `$animation-duration: var(--nut-animation-duration, 0.25s)` 与 `$animation-timing-fun: var(--nut-animation-timing-fun, cubic-bezier(0.55, 0.085, 0.68, 0.53))`。来源 https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
   ],
   "sources": [
     "https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss"
@@ -552,12 +1349,34 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "自营 · 次日达", "text": "京东物流，预计明天 12:00 前送达。", "foot": "履约时效"},
-      {"title": "满 199 减 30", "text": "家电数码会场，PLUS 会员再享 95 折。", "foot": "促销"},
-      {"title": "已售 10万+", "text": "好评率 98%，7 天无理由退货。", "foot": "评价"}
+      {
+        "title": "自营 · 次日达",
+        "text": "京东物流，预计明天 12:00 前送达。",
+        "foot": "履约时效"
+      },
+      {
+        "title": "满 199 减 30",
+        "text": "家电数码会场，PLUS 会员再享 95 折。",
+        "foot": "促销"
+      },
+      {
+        "title": "已售 10万+",
+        "text": "好评率 98%，7 天无理由退货。",
+        "foot": "评价"
+      }
     ],
-    "tabs": ["首页", "分类", "购物车", "我的"],
-    "tags": ["全部", "自营", "PLUS", "新品"],
+    "tabs": [
+      "首页",
+      "分类",
+      "购物车",
+      "我的"
+    ],
+    "tags": [
+      "全部",
+      "自营",
+      "PLUS",
+      "新品"
+    ],
     "nav_title": "京东",
     "primary_label": "立即购买",
     "secondary_label": "加入购物车",

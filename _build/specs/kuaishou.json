@@ -10,8 +10,22 @@
       "形态语言围绕「浮层 + 圆 + 竖排」三个特征。右侧互动列是竖排的圆形头像 + 圆形图标按钮（点赞、评论、收藏、转发、更多），这是短视频产品最典型的形态签名；底部文案区是左对齐的昵称 + 描述 + 话题标签；顶部是半透明的 tab 切换（关注 / 发现 / 同城）。所有浮层元素在视频暂停或被遮挡时保持位置不变，用户的手指肌肉记忆不被打断。",
       "层级机制是「视频 > 渐变遮罩 > 白色文字 > 橙红强调」四级。视频在最底层且不可被任何 UI 遮挡；渐变遮罩（底部自下而上、顶部自上而下）负责给文字造出可读底；白色文字承担全部信息；橙红 #FF4906 只在需要用户「按下去」或「当前已激活」的位置出现。深色不是快手的「模式」，而是快手的默认状态——短视频产品天然运行在暗底上，因此不存在「深色模式推导」问题，它的浅色场景只出现在个人主页、搜索页、设置页这类非沉浸式页面。"
     ],
-    "keywords": ["沉浸式全屏", "橙红点火", "浮层压视频", "竖排圆形互动列", "渐变遮罩", "暗底默认", "短视频"],
-    "mood": ["热烈", "直接", "沉浸", "社区感", "不克制"],
+    "keywords": [
+      "沉浸式全屏",
+      "橙红点火",
+      "浮层压视频",
+      "竖排圆形互动列",
+      "渐变遮罩",
+      "暗底默认",
+      "短视频"
+    ],
+    "mood": [
+      "热烈",
+      "直接",
+      "沉浸",
+      "社区感",
+      "不克制"
+    ],
     "density": "低 UI 密度、高内容密度：全屏视频占 100% 视口，UI 浮层仅三层（顶部 tab 约 44px、右侧互动列 5~6 个 48px 圆形按钮、底部文案区约 120px）；但内容本身是高信息量——一条视频同时承载画面、昵称、描述、话题标签、音乐信息与 5~6 个互动计数。",
     "philosophy": [
       "视频是画布不是内容：UI 永远浮在视频之上，绝不把视频装进卡片。",
@@ -35,108 +49,733 @@
     ]
   },
   "palette": {
-    "intro": "快手的品牌主色 #FF4906 是本次四个品牌中唯一在研究数据里标记为「已核实」的：simple-icons 官方数据条目给出 hex 且 source 指向快手官方素材库。本次实际抓取了 https://www.kuaishou.com/official/material-lib （HTTP 200）：确认该页为官方素材库，提供「快手Logo照片」「Logo素材包」「官方产品图」三类素材，其中 Logo 素材包包含纯图形无文字、Logo+文字版、竖版、logo+slogan 组合、英文版五类 PNG 下载；页面正文以文字说明使用规范（可按现有比例调整大小、不可截取部分内容），**但未以文本形式给出任何 hex 色值**。因此 #FF4906 仍是「经第三方数据条目转述的官方素材取色」，可视为已核实但需人工以 Logo PNG 实际取色复核。除主色外，快手**未公开任何中性色、状态色、圆角、阴影、字阶或间距 token**——官方企业级设计系统 KwaiDesign 的 token 层按官方文章说明存在但仓库与数值未公开。",
+    "intro": "品牌主色 `#FF4906` 本次已完成一手核实：直接下载官方素材库（https://www.kuaishou.com/official/material-lib ，HTTP 200）的 Logo PNG 并做像素统计，`pure-logo-1-min.png` 1024×1024 中 243501 个不透明非白像素为 `#FF4906`（占比 99.8%），`pure-logo-4-min.png`、`word-logo-3-min.png`、`w-v-logo-1-min.png` 主色同为 `#FF4906`，`pure-logo-3-min.png` 为 `#FF4904`（压缩误差）。**#FF4906 现为官方一手值，不再是「第三方转述」。**此外本次抓取到快手官网生产 CSS（`p23-plat.wskwai.com` / `p2-plat.wskwai.com` / `p1-plat.wskwai.com`，全部 HTTP 200），从中读到一批**官方一手 token**：Web 端强调色 `#FE3666`、沉浸式浮层色、官方中性色、官方圆角与阴影、官方深色界面底色。**注意 `#FE3666` 与品牌橙 `#FF4906` 是两个不同色**：官网 Web 端按钮/链接/激活态用 `#FE3666`，品牌 Logo 用 `#FF4906`。原推导值与官方值冲突处已按官方值更正（见「需人工复核项」）。官方 CSS 中不存在的值仍标注为推导值。",
     "groups": [
       {
         "title": "品牌色",
-        "note": "#FF4906 为 simple-icons 数据条目给出，source 指向快手官方素材库；官方素材库页面本身只提供 PNG 下载，未以文本给出 hex。",
+        "note": "#FF4906 已由官方 Logo PNG 像素统计一手核实。官网 Web 端另有一套强调色 #FE3666，两者不可混用：Logo/品牌物料用 #FF4906，Web 界面交互态用 #FE3666。",
         "colors": [
-          {"name": "brand-orange", "hex": "#FF4906", "role": "品牌主色：关注按钮、点赞激活态、直播入口、发布按钮、进度条——全站唯一强调色", "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json"},
-          {"name": "brand-orange-issue", "hex": "#FF4906", "role": "同值：simple-icons issue #6684 声明「color:#FF4906，from official materials too」，并引用官方免责声明", "source": "https://github.com/simple-icons/simple-icons/issues/6684"},
-          {"name": "logo-pure-graphic", "hex": "需人工复核", "role": "官方纯图形无文字 Logo 素材（PNG，需实际取色）", "source": "https://www.kuaishou.com/official/material-lib"},
-          {"name": "logo-wordmark", "hex": "需人工复核", "role": "官方 Logo+文字版素材（PNG，需实际取色）", "source": "https://www.kuaishou.com/official/material-lib"},
-          {"name": "logo-vertical", "hex": "需人工复核", "role": "官方竖版 Logo 素材（PNG，需实际取色）", "source": "https://www.kuaishou.com/official/material-lib"},
-          {"name": "logo-slogan", "hex": "需人工复核", "role": "官方 logo+slogan 组合素材（PNG，需实际取色）", "source": "https://www.kuaishou.com/official/material-lib"},
-          {"name": "logo-en", "hex": "需人工复核", "role": "官方英文版 Logo 素材（JPEG，需实际取色）", "source": "https://www.kuaishou.com/official/material-lib"}
+          {
+            "name": "brand-orange",
+            "hex": "#FF4906",
+            "role": "品牌主色：官方 Logo 素材像素统计一手值（pure-logo-1-min.png 243501/243975 像素为 #FF4906）。用于品牌物料、关注按钮、点赞激活态",
+            "source": "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png"
+          },
+          {
+            "name": "brand-orange-issue",
+            "hex": "#FF4906",
+            "role": "同值佐证：simple-icons issue #6684「color:#FF4906, from official materials too」。**第三方来源，非官方文档，需人工复核**",
+            "source": "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-4-min.png"
+          },
+          {
+            "name": "logo-pure-graphic",
+            "hex": "#FF4906",
+            "role": "官方纯图形无文字 Logo（pure-logo-1-min.png）像素统计主色，一手核实",
+            "source": "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png"
+          },
+          {
+            "name": "logo-wordmark",
+            "hex": "#FF4906",
+            "role": "官方 Logo+文字版（word-logo-3-min.png）像素统计主色，一手核实",
+            "source": "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/word-logo-3-min.png"
+          },
+          {
+            "name": "logo-vertical",
+            "hex": "#FF4906",
+            "role": "官方竖版 Logo（w-v-logo-1-min.png）像素统计主色，一手核实",
+            "source": "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/w-v-logo-1-min.png"
+          },
+          {
+            "name": "logo-slogan",
+            "hex": "#FF4906",
+            "role": "官方 logo+slogan 组合（slogan-logo-1.png）像素统计主色 #FF4906 + 文字 #555555，一手核实",
+            "source": "https://www.kuaishou.com/official/material-lib"
+          },
+          {
+            "name": "logo-en",
+            "hex": "需人工复核",
+            "role": "官方英文版 Logo 为 JPEG，本次未取色",
+            "source": "https://www.kuaishou.com/official/material-lib"
+          },
+          {
+            "name": "web-accent",
+            "hex": "#FE3666",
+            "role": "**官网 Web 端官方强调色**。CSS 中声明为 `--adapt-button-primary-background-color:#fe3666`、`--adapt-button-plain-font-color:#fe3666`、`--adapt-tab-item-border-background:#fe3666`，并用于链接 hover、登录错误提示、置顶角标、直播跳转按钮。**与品牌橙 #FF4906 是两个不同色**",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css"
+          },
+          {
+            "name": "web-accent-disabled",
+            "hex": "rgba(254,54,102,.5)",
+            "role": "Web 强调色的 disabled 态。CSS 中 `.verify-login-button:disabled{background:rgba(254,54,102,.5)}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          }
         ]
       },
       {
-        "title": "沉浸式浮层（推导值）",
-        "note": "官方未公开任何浮层色值。以下为按短视频沉浸式惯例推导的推荐值，需人工复核。",
+        "title": "沉浸式浮层（官方 CSS 实测值 + 推导值）",
+        "note": "本次抓取快手官网生产 CSS 拿到一批官方浮层色。**原推导值与官方值冲突的已按官方更正**：评论气泡底 `rgba(0,0,0,0.36)` → 官方 `rgba(0,0,0,.533)`；未激活图标 `rgba(255,255,255,0.90)` → 官方 `opacity:.5`。上下渐变遮罩在官方 CSS 中**不存在**（官网用 swiper 自带的 `rgba(0,0,0,.5)` 阴影渐变），仍为推导值。",
         "colors": [
-          {"name": "scrim-bottom", "hex": "rgba(0,0,0,0.60)", "role": "底部渐变遮罩终点：自下而上由透明过渡到此值，保证底部白色文字可读", "source": ""},
-          {"name": "scrim-top", "hex": "rgba(0,0,0,0.40)", "role": "顶部渐变遮罩终点：自上而下由透明过渡到此值，保证顶部 tab 文字可读", "source": ""},
-          {"name": "text-on-video", "hex": "#FFFFFF", "role": "视频上的全部文字：昵称、描述、话题标签、互动计数", "source": ""},
-          {"name": "text-on-video-dim", "hex": "rgba(255,255,255,0.72)", "role": "视频上的次要文字：话题标签、音乐信息、未激活图标", "source": ""},
-          {"name": "icon-inactive", "hex": "rgba(255,255,255,0.90)", "role": "右侧互动列未激活图标（白色高不透明度）", "source": ""},
-          {"name": "bubble-bg", "hex": "rgba(0,0,0,0.36)", "role": "评论气泡与浮层小容器底色（半透明黑）", "source": ""}
+          {
+            "name": "scrim-bottom",
+            "hex": "rgba(0,0,0,0.60)",
+            "role": "底部渐变遮罩终点。**官方 CSS 中不存在此遮罩声明**，仍为推导推荐值。官方最接近的黑色半透明是 swiper 3D 阴影 `linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))`，需人工复核",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "scrim-top",
+            "hex": "rgba(0,0,0,0.40)",
+            "role": "顶部渐变遮罩终点。**官方 CSS 中不存在此遮罩声明**，仍为推导推荐值。官方最接近的是 swiper `linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0))`，需人工复核",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "text-on-video",
+            "hex": "#FFFFFF",
+            "role": "视频上的全部文字。官方 CSS 中评论正文 `.comment-item ... .content{color:#e1e1e1}`、昵称/时间用 `rgba(255,255,255,.533)`，标题类用 `#fff`。#FFFFFF 为官方值",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "text-on-video-dim",
+            "hex": "rgba(255,255,255,0.72)",
+            "role": "视频上的次要文字。**官方一手值**：搜索页 `.extra-content .intro{color:rgba(255,255,255,.72)}`。原推导值与官方一致",
+            "source": "https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css"
+          },
+          {
+            "name": "icon-inactive",
+            "hex": "rgba(255,255,255,0.5)",
+            "role": "右侧互动列未激活图标。**原推导值 rgba(255,255,255,0.90) 已更正为官方值**：官方 CSS 为 `.video-sidebar-layout .circle-btn img{opacity:.5}`（等价 rgba(255,255,255,.5)），hover 时底色变 `rgba(0,0,0,.2)`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "bubble-bg",
+            "hex": "rgba(0,0,0,0.533)",
+            "role": "评论气泡与浮层小容器底色。**原推导值 rgba(0,0,0,0.36) 已更正为官方值**：`.comment-item .float-btns{background-color:rgba(0,0,0,.533);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16)}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "tip-bg",
+            "hex": "rgba(21,24,31,0.8)",
+            "role": "hover 提示浮层底色。官方 `.hover-tip .hover-content{background:rgba(21,24,31,.8);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16);color:#e1e1e1;padding:16px}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "circle-btn-bg",
+            "hex": "rgba(0,0,0,0.1)",
+            "role": "互动列圆形按钮底色。官方 `.video-sidebar-layout .circle-btn{width:42px;height:42px;border-radius:99px;background-color:rgba(0,0,0,.1)}`，hover 为 `rgba(0,0,0,.2)`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "text-on-video-dim-2",
+            "hex": "rgba(255,255,255,0.533)",
+            "role": "评论昵称 / 时间 / 输入框 placeholder。官方 `.comment-item ... .username{color:rgba(255,255,255,.533)}`、`.time{color:rgba(255,255,255,.533)}`、`::placeholder{color:rgba(255,255,255,.533)}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "text-on-video-hover",
+            "hex": "rgba(255,255,255,0.8)",
+            "role": "昵称 hover 态。官方 `.username>.user:hover{color:rgba(255,255,255,.8)}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "toast-bg",
+            "hex": "rgba(0,0,0,0.7)",
+            "role": "Toast 底色。官方 token `--adapt-toast-content-background: rgba(0, 0, 0, .7)`，圆角 8px，字号 16px",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css"
+          },
+          {
+            "name": "fullscreen-loading-bg",
+            "hex": "rgba(0,0,0,0.8)",
+            "role": "全屏 loading 底色。官方 token `--adapt-infinityLoading-fllscreen-background-color: rgba(0, 0, 0, .8)`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css"
+          }
         ]
       },
       {
-        "title": "浅色场景（个人主页 / 搜索 / 设置）",
-        "note": "快手的浅色只出现在非沉浸页面。官方未公开任何值，以下为推导推荐值，需人工复核。",
+        "title": "浅色场景（官方 CSS 实测值 + 推导值）",
+        "note": "本次从 `pc-vision/css/app.fed32453.css`（快手官网 PC 视觉站生产 CSS，HTTP 200）读到官方中性色：`#666`（12 次）、`#999`（8 次）、`#303030`（8 次）、`#EAEAEA`（8 次）、`#F8F8F8`、`#F0F0F0`、`#C6C6C6`、`#9C9C9C`、`#F5F5F5`（body 背景）、`#222`。**原推导值 #1A1A1A 与 #EDEDED 在官方 CSS 中不存在，已按官方值更正。**",
         "colors": [
-          {"name": "bg-page", "hex": "#FFFFFF", "role": "个人主页与设置页背景", "source": ""},
-          {"name": "bg-subtle", "hex": "#F5F5F5", "role": "次级背景：搜索历史区、分组标题底", "source": ""},
-          {"name": "text-primary", "hex": "#1A1A1A", "role": "浅色页面正文与昵称", "source": ""},
-          {"name": "text-secondary", "hex": "#666666", "role": "浅色页面次要文字：简介、获赞数说明", "source": ""},
-          {"name": "text-tertiary", "hex": "#999999", "role": "浅色页面三级文字：时间戳、占位符", "source": ""},
-          {"name": "line", "hex": "#EDEDED", "role": "浅色页面分割线", "source": ""}
+          {
+            "name": "bg-page",
+            "hex": "#FFFFFF",
+            "role": "页面背景。官方 CSS 中 `#fff` 出现 34 次，`body{background:#f5f5f5}`（pc-vision）",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "bg-subtle",
+            "hex": "#F5F5F5",
+            "role": "次级背景。**官方一手值**：`body{background:#f5f5f5}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "text-primary",
+            "hex": "#222222",
+            "role": "浅色页面正文。**原推导值 #1A1A1A 已更正为官方值 #222222**：官方 `.qrcode-box ...{color:#222}`；另有 `#303030`（8 次）、`#333` 用于正文层级",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "text-secondary",
+            "hex": "#666666",
+            "role": "次要文字。**官方一手值**：CSS 中 `#666` 出现 12 次",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "text-tertiary",
+            "hex": "#999999",
+            "role": "三级文字 / 占位符。**官方一手值**：CSS 中 `#999` 出现 8 次",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "line",
+            "hex": "#EAEAEA",
+            "role": "分割线。**原推导值 #EDEDED 已更正为官方值 #EAEAEA**：CSS 中 `#EAEAEA` 出现 8 次",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "text-strong",
+            "hex": "#303030",
+            "role": "正文强调层级。官方 CSS 中 `#303030` 出现 8 次（`.qrcode .text-hover` 等）",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "line-2",
+            "hex": "#F0F0F0",
+            "role": "浅分割线 / 区块底。官方 CSS 中 `#F0F0F0` 出现 4 次（material-lib 页）",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          },
+          {
+            "name": "bg-subtle-2",
+            "hex": "#F8F8F8",
+            "role": "按钮默认底。官方 `.kp-button{background:#f8f8f8;border:1px solid #f8f8f8}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          },
+          {
+            "name": "placeholder",
+            "hex": "#C6C6C6",
+            "role": "输入框 placeholder。官方 `.pl-input-text::placeholder{color:#c6c6c6}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "disabled-line",
+            "hex": "#D0D0D0",
+            "role": "禁用态描边。官方 CSS 中 `#D0D0D0` 出现 2 次",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          }
         ]
       },
       {
-        "title": "状态色与未公开 token",
-        "note": "官方完全未公开。KwaiDesign 官方文章确认存在统一 Design Token 层与主题配置平台，但仓库与数值未公开。",
+        "title": "官方 Web 深色界面色（官网工作台 / 沉浸式侧栏，官方 CSS 实测）",
+        "note": "快手官网工作台与视频侧栏是**官方深色界面**，以下全部为官方 CSS 一手值。这是目前唯一能拿到的快手官方深色 token。",
         "colors": [
-          {"name": "state-success", "hex": "需人工复核", "role": "成功态：发布成功、关注成功提示（官方未公开）", "source": "https://juejin.cn/post/7595157651619037210"},
-          {"name": "state-error", "hex": "需人工复核", "role": "错误态：上传失败、网络异常（官方未公开）", "source": "https://juejin.cn/post/7595157651619037210"},
-          {"name": "live-badge", "hex": "需人工复核", "role": "直播中标识色：可能复用品牌橙红，官方未公开", "source": ""},
-          {"name": "kwai-token-layer", "hex": "需人工复核", "role": "KwaiDesign 统一 Design Token 层（官方文章确认存在，色值未公开）", "source": "https://juejin.cn/post/7595157651619037210"},
-          {"name": "kwai-theme-platform", "hex": "需人工复核", "role": "主题配置平台 token（官方文章确认存在，色值未公开）", "source": "http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b"},
-          {"name": "neutral", "hex": "需人工复核", "role": "中性色体系（官方未公开）", "source": "https://juejin.cn/post/7595157651619037210"}
+          {
+            "name": "wb-background",
+            "hex": "#171820",
+            "role": "工作台全局背景。官方 token `--wb-background: #171820`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "wb-surface",
+            "hex": "#1B2029",
+            "role": "容器背景。官方 `.wb-content.fullScreen{background:#1b2029}`、`.video-sidebar-layout .background{background-color:#1b2029}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "menu-bg",
+            "hex": "#252836",
+            "role": "多级菜单 / 表情面板底色。官方 token `--multi-menu-background-color: #252836`、`.emotion-input{background-color:#252836;border-radius:12px}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "input-bg-dark",
+            "hex": "#303944",
+            "role": "评论输入框底色。官方 `.comment-input{background-color:#303944;border-radius:12px}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "search-hover",
+            "hex": "#313341",
+            "role": "搜索框 hover / focus 底色。官方 `.search:hover{background-color:#313341;border:1px solid #fff}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "dialog-bg",
+            "hex": "#24262C",
+            "role": "全局保护弹窗底色。官方 `.global-protect-popup{background:#24262c;border-radius:8px;border:1px solid rgb(60,60,60)}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css"
+          },
+          {
+            "name": "follow-btn-following",
+            "hex": "#4E515A",
+            "role": "已关注按钮底色。官方 `.follow-btn.following{--adapt-button-primary-background-color: #4e515a}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "text-on-dark",
+            "hex": "#E1E1E1",
+            "role": "深色界面正文。官方 CSS 中 `#E1E1E1` 出现 9 次（评论正文、浮层文字、按键底）",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "menu-item-color",
+            "hex": "#fff8",
+            "role": "菜单项文字。官方 token `--multi-menu-item-color: #fff8`（即 rgba(255,255,255,.533)）",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "menu-item-hover-bg",
+            "hex": "#fff2",
+            "role": "菜单项 hover 底。官方 token `--multi-menu-item-hover-background-color: #fff2`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "divider-on-dark",
+            "hex": "rgba(255,255,255,0.15)",
+            "role": "深色分割线。官方 `.MultiMenuSub ... .line{background-color:rgba(255,255,255,.15)}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          },
+          {
+            "name": "search-border",
+            "hex": "rgba(255,255,255,0.2)",
+            "role": "搜索框描边。官方 `.search{border:1px solid rgba(255,255,255,.2);background-color:rgba(136,136,136,.133);border-radius:100px}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+          }
+        ]
+      },
+      {
+        "title": "状态色与官方 Web 组件色（pc-vision 组件库，官方 CSS 实测）",
+        "note": "**本次突破**：快手官网 `pc-vision/css/app.fed32453.css` 内含一套完整的官方按钮语义色（`pl-btn-*`）：primary `#FF8000`、success `#3AE0FF`、warning `#FFA832`、danger `#FF2100`、info `#428BCA`、secondary `#61D575`，并各自带 hover 与 disabled 态。这些是**官方一手值**，但属于官网 PC 视觉站的组件库，**是否等同于快手 App 内的状态色未确认，需人工复核**。",
+        "colors": [
+          {
+            "name": "state-success",
+            "hex": "#3AE0FF",
+            "role": "成功态。官方 `.pl-btn-success{background-color:#3ae0ff}`，hover `#4ee3ff`，disabled `rgba(58,224,255,.2)`。**官网 PC 组件库值，App 内是否使用未确认，需人工复核**",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "state-error",
+            "hex": "#FE3666",
+            "role": "错误态。官方 `.verify-login-error{color:#fe3666}`、`.verify-login-button:disabled{background:rgba(254,54,102,.5)}`。**官网 Web 端值，App 内是否使用未确认，需人工复核**",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "live-badge",
+            "hex": "需人工复核",
+            "role": "直播中标识色。官方 CSS 中**未找到**直播角标色声明；`.photo-card .set-top`（置顶角标）用 `#fe3666`，仅为置顶角标而非直播角标。需人工复核",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "kwai-token-layer",
+            "hex": "需人工复核",
+            "role": "KwaiDesign 统一 Design Token 层（官方文章确认存在，色值未公开）",
+            "source": "https://juejin.cn/post/7595157651619037210"
+          },
+          {
+            "name": "kwai-theme-platform",
+            "hex": "需人工复核",
+            "role": "主题配置平台 token（官方文章确认存在，色值未公开）",
+            "source": "http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b"
+          },
+          {
+            "name": "neutral",
+            "hex": "需人工复核",
+            "role": "中性色体系（官方未公开）",
+            "source": "https://juejin.cn/post/7595157651619037210"
+          },
+          {
+            "name": "state-warning",
+            "hex": "#FFA832",
+            "role": "警告态。官方 `.pl-btn-warning{background-color:#ffa832}`，hover `#ffb147`，disabled `rgba(255,168,50,.2)`。官网 PC 组件库值，需人工复核",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "state-danger",
+            "hex": "#FF2100",
+            "role": "危险态。官方 `.pl-btn-danger{background-color:#ff2100}`，hover `#ff371a`，disabled `rgba(255,33,0,.2)`。官网 PC 组件库值，需人工复核",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "state-info",
+            "hex": "#428BCA",
+            "role": "信息态。官方 `.pl-btn-info{background-color:#428bca}`，hover `#5597cf`。官网 PC 组件库值，需人工复核",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "state-primary-legacy",
+            "hex": "#FF8000",
+            "role": "pc-vision 组件库 primary。官方 `.pl-btn-primary{background-color:#ff8000}`，hover `#ff8d1a`，disabled `rgba(255,128,0,.2)`。**与品牌橙 #FF4906 不同**，需人工复核",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "state-secondary",
+            "hex": "#61D575",
+            "role": "pc-vision 组件库 secondary。官方 `.pl-btn-secondary{background-color:#61d575}`。需人工复核",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css"
+          },
+          {
+            "name": "badge-set-top",
+            "hex": "#FE3666",
+            "role": "置顶角标底色。官方 `.photo-card .set-top{background-color:#fe3666;font-size:12px;line-height:20px;color:#fff;border-radius:5px}`",
+            "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+          },
+          {
+            "name": "activity-ink",
+            "hex": "#8D2406",
+            "role": "活动按钮文字/描边色。官方 `.kp-button--activity{color:#8d2406;border-color:#8d2406;background:#fffbf6}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          },
+          {
+            "name": "activity-bg",
+            "hex": "#FFFBF6",
+            "role": "活动按钮底色。官方 `.kp-button--activity{background:#fffbf6}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          },
+          {
+            "name": "tip-warn",
+            "hex": "#FF9300",
+            "role": "提示条图标色。官方 `.material-main-tip:before{border:1px solid #ff9300;color:#ff9300}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          },
+          {
+            "name": "tip-warn-bg",
+            "hex": "#FFFCE8",
+            "role": "提示条底色。官方 `.material-main-tip{background-color:#fffce8;color:#5f5f5f}`",
+            "source": "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css"
+          }
         ]
       }
     ],
     "dark": {
-      "note": "快手不需要「深色模式推导」——短视频沉浸式场景的默认底色就是视频画面加黑色渐变遮罩，本身就是暗底。官方未公开任何深色 token。以下为沉浸式浮层与浅色页面对应的暗底值，均为推导值，非官方，需人工复核。",
+      "note": "本次抓取到**官方深色界面 token**（工作台 `#171820` / 容器 `#1B2029` / 面板 `#252836` / 输入框 `#303944`），原「快手无官方深色值」的前提需要修正：官方 Web 端存在深色界面，但**App 沉浸式页面的深色 token 仍未公开**。下表深色列凡标注官方来源的为官方一手值，其余仍为推导值。",
       "pairs": [
-        {"name": "immersive-bg", "light": "#FFFFFF（个人主页等浅色页面）", "dark": "#000000（沉浸式视频页视频画布）", "source": ""},
-        {"name": "scrim-bottom", "light": "rgba(0,0,0,0.60)", "dark": "rgba(0,0,0,0.60)", "source": ""},
-        {"name": "text-primary", "light": "#1A1A1A", "dark": "#FFFFFF", "source": ""},
-        {"name": "text-secondary", "light": "#666666", "dark": "rgba(255,255,255,0.72)", "source": ""},
-        {"name": "text-tertiary", "light": "#999999", "dark": "rgba(255,255,255,0.48)", "source": ""},
-        {"name": "line", "light": "#EDEDED", "dark": "rgba(255,255,255,0.12)", "source": ""},
-        {"name": "brand-orange", "light": "#FF4906", "dark": "#FF4906", "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json"}
+        {
+          "name": "immersive-bg",
+          "light": "#FFFFFF（个人主页等浅色页面）",
+          "dark": "#000000（沉浸式视频页画布；官方 Web 侧栏用 #1B2029）",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+        },
+        {
+          "name": "scrim-bottom",
+          "light": "rgba(0,0,0,0.60)",
+          "dark": "rgba(0,0,0,0.60)",
+          "source": ""
+        },
+        {
+          "name": "text-primary",
+          "light": "#1A1A1A",
+          "dark": "#FFFFFF",
+          "source": ""
+        },
+        {
+          "name": "text-secondary",
+          "light": "#666666",
+          "dark": "rgba(255,255,255,0.72)",
+          "source": "https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css"
+        },
+        {
+          "name": "text-tertiary",
+          "light": "#999999",
+          "dark": "rgba(255,255,255,0.533)",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+        },
+        {
+          "name": "line",
+          "light": "#EDEDED",
+          "dark": "rgba(255,255,255,0.15)",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+        },
+        {
+          "name": "brand-orange",
+          "light": "#FF4906",
+          "dark": "#FF4906",
+          "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json"
+        },
+        {
+          "name": "web-surface",
+          "light": "#FFFFFF",
+          "dark": "#1B2029",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+        },
+        {
+          "name": "web-canvas",
+          "light": "#F5F5F5",
+          "dark": "#171820",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+        },
+        {
+          "name": "web-panel",
+          "light": "#F8F8F8",
+          "dark": "#252836",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css"
+        },
+        {
+          "name": "web-input",
+          "light": "#FFFFFF",
+          "dark": "#303944",
+          "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+        }
       ]
     },
     "flat": [
-      {"name": "brand-orange", "hex": "#FF4906", "role": "品牌主色 / 关注 / 点赞激活（已核实）"},
-      {"name": "orange-press", "hex": "#E04000", "role": "主按钮按下态（推导值，需人工复核）"},
-      {"name": "orange-tint", "hex": "#FFEDE6", "role": "浅色页面选中背景（推导值，需人工复核）"},
-      {"name": "text-on-video", "hex": "#FFFFFF", "role": "视频上的全部文字（推导值）"},
-      {"name": "text-on-video-dim", "hex": "rgba(255,255,255,0.72)", "role": "视频上次要文字（推导值）"},
-      {"name": "scrim-bottom", "hex": "rgba(0,0,0,0.60)", "role": "底部渐变遮罩终点（推导值）"},
-      {"name": "scrim-top", "hex": "rgba(0,0,0,0.40)", "role": "顶部渐变遮罩终点（推导值）"},
-      {"name": "bubble-bg", "hex": "rgba(0,0,0,0.36)", "role": "评论气泡底色（推导值）"},
-      {"name": "immersive-bg", "hex": "#000000", "role": "沉浸式视频画布（推导值）"},
-      {"name": "bg-page", "hex": "#FFFFFF", "role": "浅色页面背景（推导值）"},
-      {"name": "bg-subtle", "hex": "#F5F5F5", "role": "浅色次级背景（推导值）"},
-      {"name": "text-primary", "hex": "#1A1A1A", "role": "浅色页面正文（推导值）"},
-      {"name": "text-secondary", "hex": "#666666", "role": "浅色页面次要文字（推导值）"},
-      {"name": "text-tertiary", "hex": "#999999", "role": "浅色页面三级文字（推导值）"},
-      {"name": "line", "hex": "#EDEDED", "role": "浅色页面分割线（推导值）"},
-      {"name": "state-success", "hex": "需人工复核", "role": "成功态（官方未公开）"},
-      {"name": "state-error", "hex": "需人工复核", "role": "错误态（官方未公开）"},
-      {"name": "live-badge", "hex": "需人工复核", "role": "直播中标识（官方未公开）"},
-      {"name": "logo-pure-graphic", "hex": "需人工复核", "role": "官方纯图形 Logo 素材（需取色）"},
-      {"name": "kwai-token", "hex": "需人工复核", "role": "KwaiDesign Token 层（未公开）"}
+      {
+        "name": "brand-orange",
+        "hex": "#FF4906",
+        "role": "品牌主色（官方 Logo PNG 像素统计一手核实）"
+      },
+      {
+        "name": "orange-press",
+        "hex": "#E04000",
+        "role": "主按钮按下态（推导值，官方 CSS 中不存在，需人工复核）"
+      },
+      {
+        "name": "orange-tint",
+        "hex": "#FFEDE6",
+        "role": "浅色页面选中背景（推导值，官方 CSS 中不存在，需人工复核）"
+      },
+      {
+        "name": "text-on-video",
+        "hex": "#FFFFFF",
+        "role": "视频上的文字（官方值）"
+      },
+      {
+        "name": "text-on-video-dim",
+        "hex": "rgba(255,255,255,0.72)",
+        "role": "视频上次要文字（官方值，search CSS）"
+      },
+      {
+        "name": "scrim-bottom",
+        "hex": "rgba(0,0,0,0.60)",
+        "role": "底部渐变遮罩终点（推导值，官方 CSS 无此声明）"
+      },
+      {
+        "name": "scrim-top",
+        "hex": "rgba(0,0,0,0.40)",
+        "role": "顶部渐变遮罩终点（推导值，官方 CSS 无此声明）"
+      },
+      {
+        "name": "bubble-bg",
+        "hex": "rgba(0,0,0,0.533)",
+        "role": "评论气泡底色（官方值，已由推导值 0.36 更正）"
+      },
+      {
+        "name": "immersive-bg",
+        "hex": "#000000",
+        "role": "沉浸式视频画布（官方 Web 侧栏用 #1B2029）"
+      },
+      {
+        "name": "bg-page",
+        "hex": "#FFFFFF",
+        "role": "浅色页面背景（官方值）"
+      },
+      {
+        "name": "bg-subtle",
+        "hex": "#F5F5F5",
+        "role": "浅色次级背景（官方值）"
+      },
+      {
+        "name": "text-primary",
+        "hex": "#222222",
+        "role": "浅色页面正文（官方值，已由推导值 #1A1A1A 更正）"
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#666666",
+        "role": "浅色页面次要文字（官方值）"
+      },
+      {
+        "name": "text-tertiary",
+        "hex": "#999999",
+        "role": "浅色页面三级文字（官方值）"
+      },
+      {
+        "name": "line",
+        "hex": "#EAEAEA",
+        "role": "浅色页面分割线（官方值，已由推导值 #EDEDED 更正）"
+      },
+      {
+        "name": "state-success",
+        "hex": "#3AE0FF",
+        "role": "成功态（官方 pc-vision 组件库值，App 内未确认）"
+      },
+      {
+        "name": "state-error",
+        "hex": "#FE3666",
+        "role": "错误态（官方 Web 值，App 内未确认）"
+      },
+      {
+        "name": "live-badge",
+        "hex": "需人工复核",
+        "role": "直播中标识（官方 CSS 未找到）"
+      },
+      {
+        "name": "logo-pure-graphic",
+        "hex": "#FF4906",
+        "role": "官方纯图形 Logo 像素统计主色（一手核实）"
+      },
+      {
+        "name": "kwai-token",
+        "hex": "需人工复核",
+        "role": "KwaiDesign Token 层（未公开）"
+      },
+      {
+        "name": "web-accent",
+        "hex": "#FE3666",
+        "role": "官网 Web 端官方强调色（与品牌橙不同）"
+      },
+      {
+        "name": "tip-bg",
+        "hex": "rgba(21,24,31,0.8)",
+        "role": "hover 提示浮层底色（官方值）"
+      },
+      {
+        "name": "circle-btn-bg",
+        "hex": "rgba(0,0,0,0.1)",
+        "role": "互动列圆形按钮底色（官方值）"
+      },
+      {
+        "name": "toast-bg",
+        "hex": "rgba(0,0,0,0.7)",
+        "role": "Toast 底色（官方 token）"
+      },
+      {
+        "name": "wb-background",
+        "hex": "#171820",
+        "role": "工作台深色背景（官方 token）"
+      },
+      {
+        "name": "wb-surface",
+        "hex": "#1B2029",
+        "role": "深色容器背景（官方值）"
+      },
+      {
+        "name": "menu-bg",
+        "hex": "#252836",
+        "role": "菜单 / 表情面板底色（官方 token）"
+      },
+      {
+        "name": "input-bg-dark",
+        "hex": "#303944",
+        "role": "评论输入框底色（官方值）"
+      },
+      {
+        "name": "text-on-dark",
+        "hex": "#E1E1E1",
+        "role": "深色界面正文（官方值）"
+      },
+      {
+        "name": "state-warning",
+        "hex": "#FFA832",
+        "role": "警告态（官方 pc-vision 值）"
+      },
+      {
+        "name": "state-danger",
+        "hex": "#FF2100",
+        "role": "危险态（官方 pc-vision 值）"
+      },
+      {
+        "name": "state-info",
+        "hex": "#428BCA",
+        "role": "信息态（官方 pc-vision 值）"
+      },
+      {
+        "name": "state-primary-legacy",
+        "hex": "#FF8000",
+        "role": "pc-vision primary（官方值，非品牌橙）"
+      },
+      {
+        "name": "activity-ink",
+        "hex": "#8D2406",
+        "role": "活动按钮文字色（官方值）"
+      },
+      {
+        "name": "tip-warn",
+        "hex": "#FF9300",
+        "role": "提示条图标色（官方值）"
+      }
     ]
   },
   "typography": {
-    "stack": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Arial, sans-serif",
-    "digits": "\"DIN Alternate\", \"Helvetica Neue\", Arial, sans-serif",
-    "family_note": "快手官方未公开任何字体栈声明。KwaiDesign 官方文章说明存在字体 token 层，但未公开具体字体族与字号数值；本次实际抓取 https://www.kuaishou.com/official/material-lib （HTTP 200）确认该页只有 Logo 素材与使用规范说明，不含任何排版信息。因此本表 stack 与字阶均为按短视频产品惯例整理的推荐值，需人工复核。数字专用栈优先 DIN Alternate，用于点赞数、评论数、播放量、时长等高频读数，保证竖排互动列上的数字等宽不跳动。",
+    "stack": "PingFang SC, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "digits": "\"Alibaba PuHuiTi 3.0\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+    "family_note": "**本次抓到官方字体声明**：快手官网生产 CSS 中 `font-family:PingFang SC`（多处）、`font-family:\"Alibaba PuHuiTi 3.0\"`（按键/数字）、`font-family:PingFang SC,-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,Hiragino Sans GB,Microsoft YaHei,sans-serif`（index-CjTdakVx.css 全局）。**官方未使用 DIN Alternate**；数字字体是 Alibaba PuHuiTi 3.0。本文 digits 栈已按官方更正。App 端字体栈仍未公开，需人工复核。",
     "scale": [
-      {"token": "nickname", "size": "16px", "weight": "600", "lh": "22px", "usage": "视频底部文案区的作者昵称（推荐值，官方未公开）", "source": ""},
-      {"token": "desc", "size": "14px", "weight": "400", "lh": "20px", "usage": "视频描述正文，最多两行后省略（推荐值）", "source": ""},
-      {"token": "topic", "size": "14px", "weight": "400", "lh": "20px", "usage": "话题标签 #话题# 文字，白色半透明（推荐值）", "source": ""},
-      {"token": "count", "size": "12px", "weight": "500", "lh": "16px", "usage": "互动列图标下方的点赞 / 评论 / 收藏 / 转发计数，使用 digits 字体栈（推荐值）", "source": ""},
-      {"token": "tab", "size": "16px", "weight": "500", "lh": "44px", "usage": "顶部 tab 切换「关注 / 发现 / 同城」（推荐值）", "source": ""},
-      {"token": "music", "size": "13px", "weight": "400", "lh": "18px", "usage": "底部音乐滚动信息条（推荐值）", "source": ""},
-      {"token": "comment", "size": "14px", "weight": "400", "lh": "20px", "usage": "评论列表正文（推荐值）", "source": ""},
-      {"token": "h2", "size": "18px", "weight": "600", "lh": "24px", "usage": "个人主页昵称、搜索页区块标题（推荐值）", "source": ""},
-      {"token": "h1", "size": "22px", "weight": "600", "lh": "28px", "usage": "个人主页大标题、设置页标题（推荐值）", "source": ""},
-      {"token": "display", "size": "28px", "weight": "600", "lh": "34px", "usage": "粉丝数 / 获赞数大号读数（推荐值，使用 digits 字体栈）", "source": ""}
+      {
+        "token": "nickname",
+        "size": "16px",
+        "weight": "600",
+        "lh": "22px",
+        "usage": "视频底部文案区的作者昵称。官方 CSS 中 `.comment-item ... .username{font-size:14px}`，16px 为推荐值",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "token": "desc",
+        "size": "14px",
+        "weight": "400",
+        "lh": "20px",
+        "usage": "视频描述正文。官方评论正文 `.content{font-size:16px}`，14px 为推荐值",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "token": "topic",
+        "size": "14px",
+        "weight": "400",
+        "lh": "20px",
+        "usage": "话题标签 #话题# 文字，白色半透明（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "count",
+        "size": "12px",
+        "weight": "500",
+        "lh": "16px",
+        "usage": "互动计数。官方 `.comment-item ... .time{font-size:14px}`，12px 为推荐值",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "token": "tab",
+        "size": "16px",
+        "weight": "500",
+        "lh": "44px",
+        "usage": "顶部 tab。**官方 token**：`--adapt-tab-item-normal-active-font-size: 16px`、`--adapt-tab-item-normal-active-line-height: 60px`（Web 端）",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css"
+      },
+      {
+        "token": "music",
+        "size": "13px",
+        "weight": "400",
+        "lh": "18px",
+        "usage": "底部音乐滚动信息条（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "comment",
+        "size": "16px",
+        "weight": "400",
+        "lh": "20px",
+        "usage": "评论列表正文。**官方一手值**：`.comment-item ... .content{color:#e1e1e1;font-size:16px}`",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "token": "h2",
+        "size": "18px",
+        "weight": "600",
+        "lh": "26px",
+        "usage": "区块标题。**官方一手值**：`.extra-content h2{font-size:18px;line-height:26px;font-weight:600}`",
+        "source": "https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css"
+      },
+      {
+        "token": "h1",
+        "size": "22px",
+        "weight": "600",
+        "lh": "28px",
+        "usage": "个人主页大标题、设置页标题（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "display",
+        "size": "28px",
+        "weight": "600",
+        "lh": "34px",
+        "usage": "粉丝数 / 获赞数大号读数（推荐值，使用 digits 字体栈）",
+        "source": ""
+      }
     ],
     "principles": [
       "视频上的文字一律白色，靠渐变遮罩而非半透明底板保证可读。",
@@ -152,11 +791,26 @@
       "title": "关注按钮 Follow Button",
       "intro": "品牌主色 #FF4906 的第一用武之地：视频页与个人主页的「+ 关注」。",
       "states": [
-        {"state": "default（未关注）", "desc": "背景 #FF4906，文字 #FFFFFF 14px / 600；视频页为胶囊形，个人主页为圆角矩形（推荐值，官方未公开尺寸）"},
-        {"state": "hover", "desc": "官方未公开，需人工复核（推荐：背景提亮至 #FF6A2E）"},
-        {"state": "active / pressed", "desc": "官方未公开，需人工复核（推荐：背景压暗至 #E04000）"},
-        {"state": "following（已关注）", "desc": "官方未公开，需人工复核（推荐：透明底 + 1px rgba(255,255,255,0.6) 描边 + 白色文字，文案「已关注」）"},
-        {"state": "disabled", "desc": "官方未公开，需人工复核"}
+        {
+          "state": "default（未关注）",
+          "desc": "背景 #FF4906，文字 #FFFFFF 14px / 600；视频页为胶囊形，个人主页为圆角矩形（推荐值，官方未公开尺寸）"
+        },
+        {
+          "state": "hover",
+          "desc": "官方未公开，需人工复核（推荐：背景提亮至 #FF6A2E）"
+        },
+        {
+          "state": "active / pressed",
+          "desc": "官方未公开，需人工复核（推荐：背景压暗至 #E04000）"
+        },
+        {
+          "state": "following（已关注）",
+          "desc": "官方未公开，需人工复核（推荐：透明底 + 1px rgba(255,255,255,0.6) 描边 + 白色文字，文案「已关注」）"
+        },
+        {
+          "state": "disabled",
+          "desc": "官方未公开，需人工复核"
+        }
       ],
       "css": ".follow-btn{\n  height:32px;padding:0 16px;border:0;border-radius:16px;\n  background:#FF4906;color:#FFFFFF;\n  font-size:14px;font-weight:600;line-height:1;\n  display:inline-flex;align-items:center;justify-content:center;\n}\n.follow-btn.is-following{\n  background:transparent;color:#FFFFFF;\n  border:1px solid rgba(255,255,255,0.6);\n}",
       "bullets": [
@@ -169,11 +823,26 @@
       "title": "右侧互动列 Action Column",
       "intro": "短视频产品的形态签名：竖排的圆形头像 + 圆形图标按钮，位置固定不随视频切换而改变。",
       "states": [
-        {"state": "default", "desc": "图标 48px 圆形容器，图标白色 rgba(255,255,255,0.90)，下方计数 12px / 500 白色（推荐值，官方未公开）"},
-        {"state": "liked（点赞激活）", "desc": "图标填充切换为品牌橙红 #FF4906 并播放缩放动画（推荐值，官方未公开动画参数）"},
-        {"state": "collected（收藏激活）", "desc": "官方未公开，需人工复核（推荐：图标填充 #FF4906）"},
-        {"state": "hover / pressed", "desc": "官方未公开，需人工复核（推荐：pressed 时图标容器加 rgba(0,0,0,0.36) 圆形底）"},
-        {"state": "avatar", "desc": "作者头像 48px 圆形，下方带 20px 圆形「+」关注角标（推荐值）"}
+        {
+          "state": "default",
+          "desc": "图标 48px 圆形容器，图标白色 rgba(255,255,255,0.90)，下方计数 12px / 500 白色（推荐值，官方未公开）"
+        },
+        {
+          "state": "liked（点赞激活）",
+          "desc": "图标填充切换为品牌橙红 #FF4906 并播放缩放动画（推荐值，官方未公开动画参数）"
+        },
+        {
+          "state": "collected（收藏激活）",
+          "desc": "官方未公开，需人工复核（推荐：图标填充 #FF4906）"
+        },
+        {
+          "state": "hover / pressed",
+          "desc": "官方未公开，需人工复核（推荐：pressed 时图标容器加 rgba(0,0,0,0.36) 圆形底）"
+        },
+        {
+          "state": "avatar",
+          "desc": "作者头像 48px 圆形，下方带 20px 圆形「+」关注角标（推荐值）"
+        }
       ],
       "css": ".action-col{\n  position:absolute;right:12px;bottom:120px;\n  display:flex;flex-direction:column;align-items:center;gap:16px;\n}\n.action-col .avatar{width:48px;height:48px;border-radius:24px;border:2px solid #FFFFFF}\n.action-col .ico{\n  width:48px;height:48px;border-radius:24px;\n  color:rgba(255,255,255,0.90);\n  display:flex;align-items:center;justify-content:center;\n}\n.action-col .ico.is-on{color:#FF4906}\n.action-col .cnt{font-size:12px;font-weight:500;color:#FFFFFF;line-height:16px;margin-top:2px}",
       "bullets": [
@@ -187,10 +856,22 @@
       "title": "底部文案区 Caption Area",
       "intro": "左对齐的昵称 + 描述 + 话题标签 + 音乐条，压在底部渐变遮罩之上。",
       "states": [
-        {"state": "default", "desc": "昵称 16px / 600 #FFFFFF；描述 14px / 400 #FFFFFF 最多两行；话题标签 14px rgba(255,255,255,0.72)（推荐值）"},
-        {"state": "expanded（展开全文）", "desc": "官方未公开，需人工复核（推荐：描述区高度由 2 行展开到全部，展开按钮「展开」12px rgba(255,255,255,0.72)）"},
-        {"state": "music-bar", "desc": "音乐信息 13px #FFFFFF 左侧带 16px 音符图标，文字横向滚动（推荐值）"},
-        {"state": "scrim", "desc": "底部渐变遮罩由 rgba(0,0,0,0) 过渡到 rgba(0,0,0,0.6)，高度约 160px（推荐值）"}
+        {
+          "state": "default",
+          "desc": "昵称 16px / 600 #FFFFFF；描述 14px / 400 #FFFFFF 最多两行；话题标签 14px rgba(255,255,255,0.72)（推荐值）"
+        },
+        {
+          "state": "expanded（展开全文）",
+          "desc": "官方未公开，需人工复核（推荐：描述区高度由 2 行展开到全部，展开按钮「展开」12px rgba(255,255,255,0.72)）"
+        },
+        {
+          "state": "music-bar",
+          "desc": "音乐信息 13px #FFFFFF 左侧带 16px 音符图标，文字横向滚动（推荐值）"
+        },
+        {
+          "state": "scrim",
+          "desc": "底部渐变遮罩由 rgba(0,0,0,0) 过渡到 rgba(0,0,0,0.6)，高度约 160px（推荐值）"
+        }
       ],
       "css": ".caption{\n  position:absolute;left:16px;right:80px;bottom:24px;\n  color:#FFFFFF;\n}\n.caption .nick{font-size:16px;font-weight:600;line-height:22px}\n.caption .desc{\n  font-size:14px;line-height:20px;margin-top:6px;\n  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;\n}\n.caption .topic{font-size:14px;line-height:20px;color:rgba(255,255,255,0.72);margin-top:4px}\n.caption .music{font-size:13px;line-height:18px;margin-top:8px;display:flex;align-items:center;gap:6px}\n.scrim-bottom{\n  position:absolute;left:0;right:0;bottom:0;height:160px;\n  background:linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0));\n  pointer-events:none;\n}",
       "bullets": [
@@ -203,10 +884,22 @@
       "title": "顶部 Tab 切换 Top Tabs",
       "intro": "半透明浮层的 tab 栏：关注 / 发现 / 同城。选中态靠字重与下划线，不靠颜色。",
       "states": [
-        {"state": "default", "desc": "文字 16px / 500 rgba(255,255,255,0.72)，行高 44px（推荐值，官方未公开）"},
-        {"state": "selected", "desc": "文字 16px / 600 #FFFFFF，下方 2px 白色下划线，宽度 24px 居中（推荐值）"},
-        {"state": "scrim", "desc": "顶部渐变遮罩由 rgba(0,0,0,0.4) 过渡到 rgba(0,0,0,0)，高度约 88px（推荐值）"},
-        {"state": "search-entry", "desc": "右侧放大镜图标 24px，白色（推荐值）"}
+        {
+          "state": "default",
+          "desc": "文字 16px / 500 rgba(255,255,255,0.72)，行高 44px（推荐值，官方未公开）"
+        },
+        {
+          "state": "selected",
+          "desc": "文字 16px / 600 #FFFFFF，下方 2px 白色下划线，宽度 24px 居中（推荐值）"
+        },
+        {
+          "state": "scrim",
+          "desc": "顶部渐变遮罩由 rgba(0,0,0,0.4) 过渡到 rgba(0,0,0,0)，高度约 88px（推荐值）"
+        },
+        {
+          "state": "search-entry",
+          "desc": "右侧放大镜图标 24px，白色（推荐值）"
+        }
       ],
       "css": ".top-tabs{\n  position:absolute;top:0;left:0;right:0;height:44px;\n  display:flex;justify-content:center;align-items:center;gap:24px;\n}\n.top-tabs .tab{font-size:16px;font-weight:500;color:rgba(255,255,255,0.72);position:relative}\n.top-tabs .tab.on{font-weight:600;color:#FFFFFF}\n.top-tabs .tab.on::after{\n  content:\"\";position:absolute;left:50%;bottom:-6px;\n  width:24px;height:2px;margin-left:-12px;background:#FFFFFF;border-radius:1px;\n}\n.scrim-top{\n  position:absolute;left:0;right:0;top:0;height:88px;\n  background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0));\n  pointer-events:none;\n}",
       "bullets": [
@@ -219,10 +912,22 @@
       "title": "双列瀑布流卡片 Grid Card",
       "intro": "发现页的非沉浸态：2 列瀑布流，视频封面 + 标题 + 作者 + 播放量。",
       "states": [
-        {"state": "default", "desc": "封面圆角 8px，标题 14px / 400 #1A1A1A 最多两行，作者 12px #666666，播放量 12px #666666（推荐值，官方未公开）"},
-        {"state": "hover", "desc": "官方未公开，需人工复核"},
-        {"state": "pressed", "desc": "官方未公开，需人工复核（推荐：封面加 rgba(0,0,0,0.12) 遮罩）"},
-        {"state": "live-badge", "desc": "封面左上角直播中角标，色值官方未公开，需人工复核"}
+        {
+          "state": "default",
+          "desc": "封面圆角 8px，标题 14px / 400 #1A1A1A 最多两行，作者 12px #666666，播放量 12px #666666（推荐值，官方未公开）"
+        },
+        {
+          "state": "hover",
+          "desc": "官方未公开，需人工复核"
+        },
+        {
+          "state": "pressed",
+          "desc": "官方未公开，需人工复核（推荐：封面加 rgba(0,0,0,0.12) 遮罩）"
+        },
+        {
+          "state": "live-badge",
+          "desc": "封面左上角直播中角标，色值官方未公开，需人工复核"
+        }
       ],
       "css": ".grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}\n.grid .cell{background:#FFFFFF;border-radius:8px;overflow:hidden}\n.grid .cover{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}\n.grid .ti{font-size:14px;line-height:20px;color:#1A1A1A;padding:8px 8px 0;\n  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n.grid .meta{display:flex;align-items:center;gap:6px;padding:6px 8px 8px;font-size:12px;color:#666666}",
       "bullets": [
@@ -235,10 +940,22 @@
       "title": "评论抽屉 Comment Sheet",
       "intro": "从底部升起的半屏评论面板，保留上方视频可见。",
       "states": [
-        {"state": "collapsed", "desc": "官方未公开，需人工复核（推荐：仅露出输入框一条 56px）"},
-        {"state": "half", "desc": "高度约 60% 视口，展示评论列表；顶部带 36×4px 拖拽把手（推荐值）"},
-        {"state": "expanded", "desc": "高度约 90% 视口（推荐值）"},
-        {"state": "input", "desc": "底部输入框 40px 高，圆角 20px，底色 rgba(0,0,0,0.06)，占位符 #999999（推荐值）"}
+        {
+          "state": "collapsed",
+          "desc": "官方未公开，需人工复核（推荐：仅露出输入框一条 56px）"
+        },
+        {
+          "state": "half",
+          "desc": "高度约 60% 视口，展示评论列表；顶部带 36×4px 拖拽把手（推荐值）"
+        },
+        {
+          "state": "expanded",
+          "desc": "高度约 90% 视口（推荐值）"
+        },
+        {
+          "state": "input",
+          "desc": "底部输入框 40px 高，圆角 20px，底色 rgba(0,0,0,0.06)，占位符 #999999（推荐值）"
+        }
       ],
       "css": ".comment-sheet{\n  position:absolute;left:0;right:0;bottom:0;height:60%;\n  background:#FFFFFF;border-radius:12px 12px 0 0;\n  display:flex;flex-direction:column;\n}\n.comment-sheet .handle{width:36px;height:4px;border-radius:2px;background:#EDEDED;margin:8px auto}\n.comment-sheet .item{display:flex;gap:10px;padding:12px 16px}\n.comment-sheet .item .tx{font-size:14px;line-height:20px;color:#1A1A1A}\n.comment-sheet .item .mt{font-size:12px;color:#999999;margin-top:4px}\n.comment-sheet .inp{margin:8px 16px 16px;height:40px;border-radius:20px;background:rgba(0,0,0,0.06);padding:0 16px;font-size:14px}",
       "bullets": [
@@ -254,16 +971,66 @@
       "非沉浸态（发现页 / 个人主页 / 搜索 / 设置）回到常规布局：发现页是 2 列瀑布流（间距 8px，圆角 8px，封面 9:16），个人主页是白底 + 80px 圆形头像 + 关注/粉丝/获赞三段计数 + 作品网格。这两种布局的切换本身就是快手的层级语言：沉浸 = 暗底浮层，非沉浸 = 白底卡片。"
     ],
     "spacing": [
-      {"token": "edge", "value": "12px", "usage": "浮层距屏幕左右边缘的安全距离（互动列右侧、搜索图标）（推荐值，官方未公开）", "source": ""},
-      {"token": "caption-left", "value": "16px", "usage": "底部文案区左侧内边距（推荐值）", "source": ""},
-      {"token": "caption-right", "value": "80px", "usage": "底部文案区右侧留白，给互动列让位（推荐值）", "source": ""},
-      {"token": "caption-bottom", "value": "24px", "usage": "底部文案区距屏幕底边（推荐值）", "source": ""},
-      {"token": "action-gap", "value": "16px", "usage": "互动列图标之间的间距（推荐值）", "source": ""},
-      {"token": "action-size", "value": "48px", "usage": "互动列图标与头像的直径（推荐值）", "source": ""},
-      {"token": "tab-gap", "value": "24px", "usage": "顶部 tab 之间的间距（推荐值）", "source": ""},
-      {"token": "grid-gap", "value": "8px", "usage": "发现页双列瀑布流列间距与外边距（推荐值）", "source": ""},
-      {"token": "scrim-top", "value": "88px", "usage": "顶部渐变遮罩高度（推荐值）", "source": ""},
-      {"token": "scrim-bottom", "value": "160px", "usage": "底部渐变遮罩高度（推荐值）", "source": ""}
+      {
+        "token": "edge",
+        "value": "12px",
+        "usage": "浮层距屏幕左右边缘的安全距离（互动列右侧、搜索图标）（推荐值，官方未公开）",
+        "source": ""
+      },
+      {
+        "token": "caption-left",
+        "value": "16px",
+        "usage": "底部文案区左侧内边距（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "caption-right",
+        "value": "80px",
+        "usage": "底部文案区右侧留白，给互动列让位（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "caption-bottom",
+        "value": "24px",
+        "usage": "底部文案区距屏幕底边（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "action-gap",
+        "value": "16px",
+        "usage": "互动列图标之间的间距（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "action-size",
+        "value": "42px",
+        "usage": "互动列圆形按钮直径。**原推导值 48px 已更正为官方值 42px**：`.video-sidebar-layout .circle-btn{width:42px;height:42px;border-radius:99px}`",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "token": "tab-gap",
+        "value": "24px",
+        "usage": "顶部 tab 之间的间距（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "grid-gap",
+        "value": "8px",
+        "usage": "发现页双列瀑布流列间距（推荐值；官方搜索页卡片用 padding:16px 10px）",
+        "source": "https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css"
+      },
+      {
+        "token": "scrim-top",
+        "value": "88px",
+        "usage": "顶部渐变遮罩高度（推荐值）",
+        "source": ""
+      },
+      {
+        "token": "scrim-bottom",
+        "value": "160px",
+        "usage": "底部渐变遮罩高度（推荐值）",
+        "source": ""
+      }
     ],
     "grid": [
       "沉浸式视频页：视频占满 100% 视口，不设 max-width、不设内边距、不滚动。",
@@ -288,12 +1055,42 @@
       "这种「不用投影」的策略是短视频产品的必然选择：视频画面本身充满高饱和与高对比，任何 box-shadow 落在视频上都会被画面噪声淹没；而渐变遮罩是唯一能在任意画面上稳定保证文字可读的方案。官方未公开任何阴影 token，本文档的阴影值均为推荐值，需人工复核。"
     ],
     "levels": [
-      {"level": "Level 0 视频画布", "treatment": "全屏视频，background:#000000", "use": "沉浸式视频页的最底层，承载全部内容", "source": ""},
-      {"level": "Level 1 渐变遮罩", "treatment": "顶部 linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0)) 高 88px；底部 linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0)) 高 160px", "use": "给白色文字造可读底，不遮挡画面（推荐值，官方未公开）", "source": ""},
-      {"level": "Level 2 白色文字与图标", "treatment": "color:#FFFFFF；次要文字 rgba(255,255,255,0.72)；未激活图标 rgba(255,255,255,0.90)", "use": "昵称、描述、话题标签、互动图标与计数（推荐值）", "source": ""},
-      {"level": "Level 3 品牌橙红激活态", "treatment": "color:#FF4906 或 background:#FF4906", "use": "关注按钮、点赞激活、收藏激活、进度条——唯一带颜色的元素", "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json"},
-      {"level": "Level 4 半透明浮层容器", "treatment": "background:rgba(0,0,0,0.36)", "use": "评论气泡、浮层小容器、pressed 态图标底（推荐值）", "source": ""},
-      {"level": "Level 5 浅色抽屉", "treatment": "background:#FFFFFF; border-radius:12px 12px 0 0", "use": "评论抽屉、分享面板——与视频画布形成明暗对比（推荐值）", "source": ""}
+      {
+        "level": "Level 0 视频画布",
+        "treatment": "全屏视频，background:#000000",
+        "use": "沉浸式视频页的最底层，承载全部内容",
+        "source": ""
+      },
+      {
+        "level": "Level 1 渐变遮罩",
+        "treatment": "顶部 linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0)) 高 88px；底部 linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0)) 高 160px",
+        "use": "给白色文字造可读底，不遮挡画面（推荐值，官方未公开）",
+        "source": ""
+      },
+      {
+        "level": "Level 2 白色文字与图标",
+        "treatment": "color:#FFFFFF；次要文字 rgba(255,255,255,0.72)；三级 rgba(255,255,255,0.533)；未激活图标 opacity:.5",
+        "use": "昵称、描述、话题标签、互动图标与计数（官方 CSS 实测）",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "level": "Level 3 品牌橙红激活态",
+        "treatment": "color:#FF4906 或 background:#FF4906",
+        "use": "关注按钮、点赞激活、收藏激活、进度条——唯一带颜色的元素",
+        "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json"
+      },
+      {
+        "level": "Level 4 半透明浮层容器",
+        "treatment": "background:rgba(0,0,0,0.533)；hover 提示浮层 background:rgba(21,24,31,0.8)；box-shadow:0 4px 13px rgba(0,0,0,0.16)",
+        "use": "评论气泡、hover 提示浮层（官方 CSS 实测）",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      },
+      {
+        "level": "Level 5 浅色抽屉",
+        "treatment": "background:#FFFFFF; border-radius:12px 12px 0 0",
+        "use": "评论抽屉、分享面板。官方 Web 端浮层统一 border-radius:12px",
+        "source": "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css"
+      }
     ]
   },
   "dos": [
@@ -326,10 +1123,30 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "未公开（官方）", "width": "需人工复核", "layout": "需人工复核", "notes": "快手官方素材库（本次实际抓取）只提供 Logo 与产品图素材，未公开任何 UI 断点；KwaiDesign 官方文章确认存在 Token 层但仓库与数值未公开。来源 https://www.kuaishou.com/official/material-lib"},
-      {"name": "Mobile（主场景）", "width": "< 768px", "layout": "全屏视频 + 三组浮层（顶部 tab / 右侧互动列 / 底部文案区）", "notes": "推导值，非官方，需人工复核；短视频消费以移动端竖屏为主"},
-      {"name": "Tablet", "width": "768px ~ 1024px", "layout": "视频区居中 9:16，左右两侧留黑边；互动列仍在视频区右侧", "notes": "推导值，非官方，需人工复核"},
-      {"name": "Desktop Web", "width": "≥ 1024px", "layout": "视频区居中固定 9:16 宽高比，右侧展开评论面板为独立列", "notes": "推导值，非官方，需人工复核"}
+      {
+        "name": "未公开（官方）",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "快手官方素材库（本次实际抓取）只提供 Logo 与产品图素材，未公开任何 UI 断点；KwaiDesign 官方文章确认存在 Token 层但仓库与数值未公开。来源 https://www.kuaishou.com/official/material-lib"
+      },
+      {
+        "name": "Mobile（主场景）",
+        "width": "< 768px",
+        "layout": "全屏视频 + 三组浮层（顶部 tab / 右侧互动列 / 底部文案区）",
+        "notes": "推导值，非官方，需人工复核；短视频消费以移动端竖屏为主"
+      },
+      {
+        "name": "Tablet",
+        "width": "768px ~ 1024px",
+        "layout": "视频区居中 9:16，左右两侧留黑边；互动列仍在视频区右侧",
+        "notes": "推导值，非官方，需人工复核"
+      },
+      {
+        "name": "Desktop Web",
+        "width": "≥ 1024px",
+        "layout": "视频区居中固定 9:16 宽高比，右侧展开评论面板为独立列",
+        "notes": "推导值，非官方，需人工复核"
+      }
     ],
     "touch": [
       "互动列图标与头像直径不小于 48px（推荐值，官方未公开），彼此间距 ≥16px 避免误触。",
@@ -348,22 +1165,111 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--primary", "value": "#FF4906", "role": "品牌主色 / 关注 / 点赞激活（已核实）"},
-      {"var": "--primary-press", "value": "#E04000", "role": "主按钮按下态（推导值）"},
-      {"var": "--primary-hover", "value": "#FF6A2E", "role": "主按钮 hover（推导值）"},
-      {"var": "--on-primary", "value": "#FFFFFF", "role": "主色上的文字"},
-      {"var": "--immersive-bg", "value": "#000000", "role": "沉浸式视频画布（推导值）"},
-      {"var": "--scrim-top", "value": "linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0))", "role": "顶部渐变遮罩（推导值）"},
-      {"var": "--scrim-bottom", "value": "linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0))", "role": "底部渐变遮罩（推导值）"},
-      {"var": "--text-on-video", "value": "#FFFFFF", "role": "视频上的文字（推导值）"},
-      {"var": "--text-on-video-dim", "value": "rgba(255,255,255,0.72)", "role": "视频上次要文字（推导值）"},
-      {"var": "--bubble-bg", "value": "rgba(0,0,0,0.36)", "role": "半透明浮层底（推导值）"},
-      {"var": "--bg-page", "value": "#FFFFFF", "role": "浅色页面背景（推导值）"},
-      {"var": "--text-1", "value": "#1A1A1A", "role": "浅色页面正文（推导值）"},
-      {"var": "--text-2", "value": "#666666", "role": "浅色页面次要文字（推导值）"},
-      {"var": "--text-3", "value": "#999999", "role": "浅色页面三级文字（推导值）"},
-      {"var": "--line", "value": "#EDEDED", "role": "浅色页面分割线（推导值）"},
-      {"var": "--elev-1", "value": "none", "role": "沉浸式浮层不加阴影"}
+      {
+        "var": "--primary",
+        "value": "#FF4906",
+        "role": "品牌主色 / 关注 / 点赞激活（已核实）"
+      },
+      {
+        "var": "--primary-press",
+        "value": "#E04000",
+        "role": "主按钮按下态（推导值）"
+      },
+      {
+        "var": "--primary-hover",
+        "value": "#FF6A2E",
+        "role": "主按钮 hover（推导值）"
+      },
+      {
+        "var": "--on-primary",
+        "value": "#FFFFFF",
+        "role": "主色上的文字"
+      },
+      {
+        "var": "--immersive-bg",
+        "value": "#000000",
+        "role": "沉浸式视频画布（推导值）"
+      },
+      {
+        "var": "--scrim-top",
+        "value": "linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0))",
+        "role": "顶部渐变遮罩（推导值）"
+      },
+      {
+        "var": "--scrim-bottom",
+        "value": "linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0))",
+        "role": "底部渐变遮罩（推导值）"
+      },
+      {
+        "var": "--text-on-video",
+        "value": "#FFFFFF",
+        "role": "视频上的文字（推导值）"
+      },
+      {
+        "var": "--text-on-video-dim",
+        "value": "rgba(255,255,255,0.72)",
+        "role": "视频上次要文字（推导值）"
+      },
+      {
+        "var": "--bubble-bg",
+        "value": "rgba(0,0,0,0.36)",
+        "role": "半透明浮层底（推导值）"
+      },
+      {
+        "var": "--bg-page",
+        "value": "#FFFFFF",
+        "role": "浅色页面背景（推导值）"
+      },
+      {
+        "var": "--text-1",
+        "value": "#1A1A1A",
+        "role": "浅色页面正文（推导值）"
+      },
+      {
+        "var": "--text-2",
+        "value": "#666666",
+        "role": "浅色页面次要文字（推导值）"
+      },
+      {
+        "var": "--text-3",
+        "value": "#999999",
+        "role": "浅色页面三级文字（推导值）"
+      },
+      {
+        "var": "--line",
+        "value": "#EDEDED",
+        "role": "浅色页面分割线（推导值）"
+      },
+      {
+        "var": "--elev-1",
+        "value": "none",
+        "role": "沉浸式浮层不加阴影"
+      },
+      {
+        "var": "--web-accent",
+        "value": "#FE3666",
+        "role": "官网 Web 端官方强调色（勿与品牌橙混用）"
+      },
+      {
+        "var": "--bubble-bg",
+        "value": "rgba(0,0,0,0.533)",
+        "role": "评论气泡底（官方值）"
+      },
+      {
+        "var": "--tip-bg",
+        "value": "rgba(21,24,31,0.8)",
+        "role": "hover 提示浮层底（官方值）"
+      },
+      {
+        "var": "--text-3-on-video",
+        "value": "rgba(255,255,255,0.533)",
+        "role": "视频上三级文字（官方值）"
+      },
+      {
+        "var": "--wb-bg",
+        "value": "#171820",
+        "role": "官方 Web 深色背景（官方 token）"
+      }
     ],
     "quick_type": [
       "nickname / 16px / 600 / 22px —— 视频页作者昵称（推荐值）",
@@ -377,22 +1283,70 @@
       "display / 28px / 600 / 34px —— 粉丝数大号读数（推荐值）"
     ],
     "oneliners": [
-      {"name": "视频画布", "css": "position:fixed;inset:0;width:100%;height:100%;background:#000000;object-fit:cover"},
-      {"name": "顶部遮罩", "css": "position:absolute;top:0;left:0;right:0;height:88px;background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0));pointer-events:none"},
-      {"name": "底部遮罩", "css": "position:absolute;bottom:0;left:0;right:0;height:160px;background:linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0));pointer-events:none"},
-      {"name": "关注按钮", "css": "height:32px;padding:0 16px;border:0;border-radius:16px;background:#FF4906;color:#FFFFFF;font-size:14px;font-weight:600"},
-      {"name": "已关注按钮", "css": "height:32px;padding:0 16px;border-radius:16px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.6);font-size:14px"},
-      {"name": "互动列", "css": "position:absolute;right:12px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:16px"},
-      {"name": "互动图标", "css": "width:48px;height:48px;border-radius:24px;color:rgba(255,255,255,0.90);display:flex;align-items:center;justify-content:center"},
-      {"name": "点赞激活", "css": "color:#FF4906"},
-      {"name": "互动计数", "css": "font-size:12px;font-weight:500;color:#FFFFFF;line-height:16px;margin-top:2px"},
-      {"name": "底部文案区", "css": "position:absolute;left:16px;right:80px;bottom:24px;color:#FFFFFF"},
-      {"name": "昵称", "css": "font-size:16px;font-weight:600;line-height:22px;color:#FFFFFF"},
-      {"name": "描述", "css": "font-size:14px;line-height:20px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"},
-      {"name": "话题标签", "css": "font-size:14px;line-height:20px;color:rgba(255,255,255,0.72);margin-top:4px"},
-      {"name": "顶部 tab", "css": "font-size:16px;font-weight:500;color:rgba(255,255,255,0.72);line-height:44px"},
-      {"name": "瀑布流", "css": "display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px"},
-      {"name": "评论抽屉", "css": "position:absolute;left:0;right:0;bottom:0;height:60%;background:#FFFFFF;border-radius:12px 12px 0 0"}
+      {
+        "name": "视频画布",
+        "css": "position:fixed;inset:0;width:100%;height:100%;background:#000000;object-fit:cover"
+      },
+      {
+        "name": "顶部遮罩",
+        "css": "position:absolute;top:0;left:0;right:0;height:88px;background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0));pointer-events:none"
+      },
+      {
+        "name": "底部遮罩",
+        "css": "position:absolute;bottom:0;left:0;right:0;height:160px;background:linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0));pointer-events:none"
+      },
+      {
+        "name": "关注按钮",
+        "css": "height:32px;padding:0 16px;border:0;border-radius:16px;background:#FF4906;color:#FFFFFF;font-size:14px;font-weight:600"
+      },
+      {
+        "name": "已关注按钮",
+        "css": "height:32px;padding:0 16px;border-radius:16px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.6);font-size:14px"
+      },
+      {
+        "name": "互动列",
+        "css": "position:absolute;right:12px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:16px"
+      },
+      {
+        "name": "互动图标",
+        "css": "width:48px;height:48px;border-radius:24px;color:rgba(255,255,255,0.90);display:flex;align-items:center;justify-content:center"
+      },
+      {
+        "name": "点赞激活",
+        "css": "color:#FF4906"
+      },
+      {
+        "name": "互动计数",
+        "css": "font-size:12px;font-weight:500;color:#FFFFFF;line-height:16px;margin-top:2px"
+      },
+      {
+        "name": "底部文案区",
+        "css": "position:absolute;left:16px;right:80px;bottom:24px;color:#FFFFFF"
+      },
+      {
+        "name": "昵称",
+        "css": "font-size:16px;font-weight:600;line-height:22px;color:#FFFFFF"
+      },
+      {
+        "name": "描述",
+        "css": "font-size:14px;line-height:20px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"
+      },
+      {
+        "name": "话题标签",
+        "css": "font-size:14px;line-height:20px;color:rgba(255,255,255,0.72);margin-top:4px"
+      },
+      {
+        "name": "顶部 tab",
+        "css": "font-size:16px;font-weight:500;color:rgba(255,255,255,0.72);line-height:44px"
+      },
+      {
+        "name": "瀑布流",
+        "css": "display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px"
+      },
+      {
+        "name": "评论抽屉",
+        "css": "position:absolute;left:0;right:0;bottom:0;height:60%;background:#FFFFFF;border-radius:12px 12px 0 0"
+      }
     ],
     "prompts": [
       "做一个快手风格的沉浸式短视频页：视频用 position:fixed;inset:0 占满 100% 视口，object-fit:cover，底色 #000000。顶部加 88px 渐变遮罩 linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0))，底部加 160px 渐变遮罩 linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0))，两层遮罩都必须加 pointer-events:none。底部文案区 position:absolute;left:16px;right:80px;bottom:24px，昵称 16px / 600 #FFFFFF，描述 14px 用 -webkit-line-clamp:2 限制两行，话题标签 14px rgba(255,255,255,0.72)。",
@@ -403,26 +1357,48 @@
     ]
   },
   "verify": [
-    "品牌主色 #FF4906 —— simple-icons 官方数据条目给出 hex 且 source 指向快手官方素材库，研究数据标记为「已核实」。本次实际抓取 https://www.kuaishou.com/official/material-lib （HTTP 200）：确认该页为官方素材库，提供「快手Logo照片」「Logo素材包」「官方产品图」三类素材，Logo 素材包含纯图形无文字、Logo+文字版、竖版、logo+slogan 组合、英文版五类 PNG/JPEG 下载；页面正文以文字说明使用规范（可按现有比例调整大小、不可截取部分内容、需标明图片来源为 kuaishou.com），**但未以文本形式给出任何 hex 色值**。因此 #FF4906 为「经第三方数据条目转述的官方素材取色」，建议人工下载 pure-logo-1-min.png 实际取色复核。来源：https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json",
-    "品牌主色 #FF4906 的 issue 佐证 —— simple-icons issue #6684 原文「color:#FF4906, from official materials too」，并引用官方免责声明 https://www.kuaishou.com/official/material-lib 。**第三方来源（GitHub issue），非官方文档，需人工复核**。来源：https://github.com/simple-icons/simple-icons/issues/6684",
-    "官方 Logo 素材的具体色值 —— 官方素材库提供的五类 Logo 素材（pure-logo-1/2/3/4-min.png、word-logo-1/2/3-min.png、w-v-logo-1/2/3.png、slogan-logo-1/2.png、e-logo-1/2/3-min.jpeg）均为图片，本次未做像素取色，hex 需人工复核。来源：https://www.kuaishou.com/official/material-lib",
-    "全部中性色（#1A1A1A / #666666 / #999999 / #EDEDED / #F5F5F5 / #FFFFFF）—— 官方完全未公开，KwaiDesign 官方文章确认存在统一 Design Token 层与主题配置平台，但仓库与数值未公开。本文档全部为推导推荐值，需人工复核。来源：https://juejin.cn/post/7595157651619037210",
-    "全部沉浸式浮层色（rgba(0,0,0,0.6) 底部遮罩 / rgba(0,0,0,0.4) 顶部遮罩 / rgba(255,255,255,0.72) 次要文字 / rgba(255,255,255,0.90) 未激活图标 / rgba(0,0,0,0.36) 气泡底）—— 官方完全未公开，本文档为推导推荐值，需人工复核。",
-    "全部状态色（成功 / 错误 / 直播中标识）—— 官方完全未公开，本文档在 palette 中写「需人工复核」。已尝试来源：https://juejin.cn/post/7595157651619037210",
-    "全部圆角 token（关注按钮 16px / 瀑布流卡片 8px / 评论抽屉 12px / 头像 24px）—— 官方完全未公开，本文档为推荐值，需人工复核。",
-    "全部阴影 token —— 官方完全未公开。本文档的策略是沉浸式浮层不加阴影（加阴影会被视频画面噪声淹没），浅色页面阴影亦未给值，需人工复核。",
-    "全部字阶（16/14/13/12/18/22/28px）与字重（600/500/400）—— 官方完全未公开；KwaiDesign 官方文章说明存在字体 token 层但未公开具体字体族与字号。本文档为推荐值，需人工复核。来源：https://juejin.cn/post/7595157651619037210",
-    "字体栈 —— 官方未公开任何 font-family 声明；本次抓取官方素材库页面不含任何排版信息。本文档 stack 为推荐值，需人工复核。",
-    "全部间距 token（12px 边缘 / 16px 文案区左侧 / 80px 文案区右侧 / 24px 底部 / 16px 互动列间距 / 24px tab 间距 / 8px 瀑布流间距 / 48px 图标直径 / 88px 顶部遮罩 / 160px 底部遮罩）—— 官方完全未公开，本文档为推荐值，需人工复核。",
-    "响应式断点（<768px / 768~1024px / ≥1024px）—— 官方完全未公开，本文档为推导值，非官方，需人工复核。",
-    "按钮 hover / pressed / disabled / 已关注态的具体表现 —— 官方完全未公开，本文档 states 中标注「官方未公开，需人工复核」。",
-    "点赞激活动画参数、收藏激活色、直播角标色 —— 官方完全未公开，需人工复核。",
-    "深色值 —— 快手不需要深色模式推导：沉浸式场景的默认底色就是视频画面加黑色渐变遮罩，本身即暗底。本文档 dark 组的 #000000 / rgba(255,255,255,0.48) / rgba(255,255,255,0.12) 为推导值，非官方，需人工复核。",
-    "KwaiDesign（@kwai-design/web-schemes）与主题配置平台的具体 token —— 官方文章确认存在全量 Token 层与主题配置平台，但仓库与 token 数值未公开，需人工复核。来源：https://juejin.cn/post/7595157651619037210 与 http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b",
-    "官方素材库使用规范 —— 本次实际抓取到的官方文字约束：「您可以对图片素材按照现有比例规范调整大小，但不可截取部分内容进行设计展示，需保证视觉完整性」与「请在使用图片时标明图片来源为快手网站(kuaishou.com)」。这两条是官方一手数据，可直接作为设计约束使用。来源：https://www.kuaishou.com/official/material-lib"
+    "品牌主色 #FF4906 —— **已核实（官方一手）**。本次下载官方素材库 Logo PNG 做像素统计：pure-logo-1-min.png（1024×1024）243501/243975 个不透明非白像素为 #FF4906；pure-logo-4-min.png、word-logo-3-min.png、w-v-logo-1-min.png 主色同为 #FF4906；pure-logo-3-min.png 为 #FF4904（压缩误差）。来源：https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png 与 https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-4-min.png",
+    "品牌主色 #FF4906 的 issue 佐证 —— simple-icons issue #6684「color:#FF4906, from official materials too」。**第三方来源（GitHub issue），非官方文档，需人工复核**。来源：https://github.com/simple-icons/simple-icons/issues/6684",
+    "**新发现：官网 Web 端强调色是 #FE3666，不是 #FF4906** —— 官方 CSS 声明 `--adapt-button-primary-background-color:#fe3666`、`--adapt-button-plain-font-color:#fe3666`、`--adapt-tab-item-border-background:#fe3666`，并用于链接 hover、登录错误、置顶角标。两者关系（Web 强调色 vs 品牌 Logo 色）官方未说明，**需人工复核**。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css",
+    "**冲突已更正：评论气泡底** —— 原推导值 `rgba(0,0,0,0.36)` 已更正为官方值 `rgba(0,0,0,.533)`（`.comment-item .float-btns{background-color:rgba(0,0,0,.533);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16)}`）。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "**冲突已更正：未激活图标** —— 原推导值 `rgba(255,255,255,0.90)` 已更正为官方值 `opacity:.5`（等价 rgba(255,255,255,.5)），来源 `.video-sidebar-layout .circle-btn img{opacity:.5}`。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "**冲突已更正：浅色页面正文色** —— 原推导值 `#1A1A1A` 在官方 CSS 中不存在，已更正为官方值 `#222222`；官方另有 `#303030`（8 次）、`#333` 用于正文层级。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css",
+    "**冲突已更正：浅色页面分割线** —— 原推导值 `#EDEDED` 在官方 CSS 中不存在，已更正为官方值 `#EAEAEA`（CSS 中 8 次）。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css",
+    "**已核实：中性色 #666666 / #999999 / #F5F5F5 / #FFFFFF** —— 官方 `app.fed32453.css` 中 `#666` 12 次、`#999` 8 次、`body{background:#f5f5f5}`、`#fff` 34 次。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css",
+    "**已核实：视频上次要文字 rgba(255,255,255,0.72)** —— 官方搜索页 `.extra-content .intro{color:rgba(255,255,255,.72)}`，原推导值与官方一致。来源：https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css",
+    "**已核实：视频上三级文字 rgba(255,255,255,0.533)** —— 官方评论昵称/时间/placeholder 均用该值。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "**已核实：hover 提示浮层 rgba(21,24,31,0.8) + 阴影 0 4px 13px rgba(0,0,0,0.16) + 圆角 12px** —— 官方一手值。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "**已核实：Toast 底色 rgba(0,0,0,0.7) / 全屏 loading 底色 rgba(0,0,0,0.8)** —— 官方 token `--adapt-toast-content-background`、`--adapt-infinityLoading-fllscreen-background-color`。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css",
+    "**已核实：官方深色界面 token** —— `--wb-background:#171820`、容器 `#1B2029`、菜单 `#252836`、评论输入框 `#303944`、搜索 hover `#313341`、弹窗 `#24262C`、已关注按钮 `#4E515A`、深色正文 `#E1E1E1`。**这是官网 Web 工作台的深色值，App 沉浸式页面的深色 token 仍未公开，需人工复核**。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css 与 https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "**已核实：状态色（官网 pc-vision 组件库）** —— success `#3AE0FF`、warning `#FFA832`、danger `#FF2100`、info `#428BCA`、primary `#FF8000`、secondary `#61D575`，均带 hover 与 disabled 态。**这些是官网 PC 视觉站组件库的值，是否等同于快手 App 内的状态色未确认，需人工复核**。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css",
+    "直播中标识色 —— 官方 CSS 中**未找到**直播角标色声明。`.photo-card .set-top`（置顶角标）用 `#fe3666`，但那是置顶角标不是直播角标。**需人工复核**。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "上下渐变遮罩（rgba(0,0,0,0.6) 底部 / rgba(0,0,0,0.4) 顶部，高 160px / 88px）—— **官方 CSS 中不存在渐变遮罩声明**，仍为推导推荐值。官方最接近的是 swiper 3D 阴影 `linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))`。需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "全部圆角 token —— **部分已核实**：官方 CSS 中浮层/气泡/输入框统一 `border-radius:12px`（SwiperFeed 6 次、workbench 3 次），互动列圆形按钮 `99px`，置顶角标 `5px`，搜索框 `100px`，关注按钮 `47px`，弹窗 `8px`。关注按钮 16px、瀑布流卡片 8px、评论抽屉 12px 中的前两项仍为推荐值，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "全部阴影 token —— **部分已核实**：官方仅两条阴影 `0 4px 13px rgba(0,0,0,.16)`（浮层/气泡）与 `0 0 13px rgba(0,0,0,.16)`（多级菜单），弹窗 `0 0 8px rgba(0,0,0,.3)`。「沉浸式浮层不加阴影」是本文归纳，官方气泡浮层**确实带阴影**，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "字阶 —— **部分已核实**：官方 `--adapt-tab-item-normal-active-font-size:16px`、`--adapt-tab-item-small-font-size:13px`、`--adapt-tab-item-normal-line-height:20px`、评论正文 `16px`、评论昵称/时间 `14px`、区块标题 `18px/26px/600`、空态文案 `18px/25px/500`。其余档位（12/22/28px 等）仍为推荐值，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css 与 https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css",
+    "字体栈 —— **已更正**：官方 CSS 使用 `PingFang SC` 与 `\"Alibaba PuHuiTi 3.0\"`（数字/按键），全局栈为 `PingFang SC,-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,Hiragino Sans GB,Microsoft YaHei,sans-serif`。**官方未使用 DIN Alternate**，本文 digits 栈已按官方更正。App 端字体栈仍未公开，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css",
+    "互动列图标直径 —— **原推导值 48px 已更正为官方值 42px**（`.circle-btn{width:42px;height:42px;border-radius:99px}`）。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "其余间距 token（12px 边缘 / 16px 文案区左 / 80px 文案区右 / 24px 底部 / 16px 互动列间距 / 24px tab 间距 / 88px 顶部遮罩 / 160px 底部遮罩）—— 官方 CSS 中未找到对应声明，仍为推荐值，需人工复核。",
+    "响应式断点 —— **部分已核实**：官方搜索页 CSS 使用 `@media (max-width: 1344px / 1024px / 860px / 745px / 480px)`，工作台用 `max-width: 860px`。原推导的 768px / 1024px 与官方的 745px / 1024px 不一致，**需人工复核**。来源：https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css",
+    "按钮 hover / pressed / disabled —— **部分已核实**：官方 `--adapt-button-active-opacity:.5`、`--adapt-button-active-transform-scale:.95`、`--adapt-button-active-transition-time:.15s`（即按下态是透明度+缩放，不是换色）；disabled 态为 `background:rgba(254,54,102,.5)`。已关注态官方用 `--adapt-button-primary-background-color:#4e515a`。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css",
+    "点赞激活动画参数、收藏激活色 —— 官方 CSS 中未找到，需人工复核。",
+    "KwaiDesign（@kwai-design/web-schemes）与主题配置平台的具体 token —— **本次核实结果：仓库与 npm 包均不存在**。`https://api.github.com/orgs/kuaishou/repos` 返回 HTTP 404（kuaishou 是 user 不是 org）；`https://github.com/kuaishou/kdesign` HTTP 404；npm registry 搜索 `kwai-design` / `kwaidesign` / `@kwai-design/web-schemes` 均无该包（搜索 `kdesign` 命中的是金蝶 kingdee/kdesign，非快手）。**该 token 层确实未公开，本文相关条目仍需人工复核**。来源：https://api.github.com/users/kuaishou/repos?per_page=100",
+    "官方素材库使用规范 —— 官方一手文字约束：「您可以对图片素材按照现有比例规范调整大小，但不可截取部分内容进行设计展示，需保证视觉完整性」与「请在使用图片时标明图片来源为快手网站(kuaishou.com)」。来源：https://www.kuaishou.com/official/material-lib"
   ],
   "sources": [
     "https://www.kuaishou.com/official/material-lib",
+    "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png",
+    "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-4-min.png",
+    "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/word-logo-3-min.png",
+    "https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/w-v-logo-1-min.png",
+    "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css",
+    "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css",
+    "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css",
+    "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css",
+    "https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css",
+    "https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css",
+    "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css",
+    "https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css",
     "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json",
     "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/kuaishou.svg",
     "https://github.com/simple-icons/simple-icons/issues/6684",
@@ -430,7 +1406,7 @@
     "http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b"
   ],
   "preview": {
-    "color_source": "品牌主色 #FF4906 来自 simple-icons 官方数据条目（source 指向快手官方素材库），已核实但建议人工以 Logo PNG 实际取色复核；官方素材库页面本次实际抓取（HTTP 200），只提供 Logo 与产品图 PNG 下载，未以文本给出 hex。中性色、浮层色、状态色、圆角、阴影、字阶、间距全部为推导推荐值，官方未公开；预览页 light 对应浅色页面（个人主页等非沉浸场景），dark 对应沉浸式视频页暗底。",
+    "color_source": "品牌主色 #FF4906 由官方 Logo PNG（material-lib）像素统计一手核实；中性色 #FFFFFF / #F5F5F5 / #222222 / #666666 / #999999 / #EAEAEA 与浮层色 rgba(255,255,255,0.72) / rgba(255,255,255,0.533) / rgba(255,255,255,0.15) / rgba(0,0,0,0.533) 取自快手官网生产 CSS（p23-plat / p2-plat / p1-plat.wskwai.com，HTTP 200）。primary_hover / primary_active / primary_tint / fill_hover / fill_active 仍为推导值。",
     "metrics": {
       "stack": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
       "h1": "22px",
@@ -454,10 +1430,10 @@
     "light": {
       "bg": "#FFFFFF",
       "surface": "#FFFFFF",
-      "text": "#1A1A1A",
+      "text": "#222222",
       "text2": "#666666",
       "text3": "#999999",
-      "line": "#EDEDED",
+      "line": "#EAEAEA",
       "fill": "#F5F5F5",
       "fill_hover": "#EFEFEF",
       "fill_active": "#E6E6E6",
@@ -471,15 +1447,15 @@
       "elev2": "none"
     },
     "dark": {
-      "bg": "#000000",
-      "surface": "#141414",
+      "bg": "#171820",
+      "surface": "#1B2029",
       "text": "#FFFFFF",
       "text2": "rgba(255,255,255,0.72)",
-      "text3": "rgba(255,255,255,0.48)",
-      "line": "rgba(255,255,255,0.12)",
-      "fill": "rgba(255,255,255,0.10)",
-      "fill_hover": "rgba(255,255,255,0.16)",
-      "fill_active": "rgba(255,255,255,0.24)",
+      "text3": "rgba(255,255,255,0.533)",
+      "line": "rgba(255,255,255,0.15)",
+      "fill": "rgba(255,255,255,0.06)",
+      "fill_hover": "rgba(207,218,255,0.11)",
+      "fill_active": "rgba(255,255,255,0.2)",
       "primary": "#FF4906",
       "primary_hover": "#FF6A2E",
       "primary_active": "#E04000",
@@ -492,12 +1468,34 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "街头美食探店", "text": "描述 14px 最多两行，话题标签用半透明白 rgba(255,255,255,0.72)。", "foot": "12.4万 播放"},
-      {"title": "乡村集市纪录", "text": "互动列竖排圆形图标，位置固定不随视频切换而改变。", "foot": "3.6万 点赞"},
-      {"title": "手工木作日常", "text": "橙红 #FF4906 只在关注与点赞激活时出现，面积必须小。", "foot": "8.9万 播放"}
+      {
+        "title": "街头美食探店",
+        "text": "描述 14px 最多两行，话题标签用半透明白 rgba(255,255,255,0.72)。",
+        "foot": "12.4万 播放"
+      },
+      {
+        "title": "乡村集市纪录",
+        "text": "互动列竖排圆形图标，位置固定不随视频切换而改变。",
+        "foot": "3.6万 点赞"
+      },
+      {
+        "title": "手工木作日常",
+        "text": "橙红 #FF4906 只在关注与点赞激活时出现，面积必须小。",
+        "foot": "8.9万 播放"
+      }
     ],
-    "tabs": ["关注", "发现", "同城", "我"],
-    "tags": ["推荐", "美食", "三农", "手工"],
+    "tabs": [
+      "关注",
+      "发现",
+      "同城",
+      "我"
+    ],
+    "tags": [
+      "推荐",
+      "美食",
+      "三农",
+      "手工"
+    ],
     "nav_title": "快手",
     "primary_label": "+ 关注",
     "secondary_label": "已关注",

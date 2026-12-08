@@ -49,13 +49,13 @@
 
 ### 品牌与主题色（官网蓝 vs 客户端主题蓝）
 
-钉钉存在两套蓝：官网/品牌标准色 #007FFF，与客户端 UI 主题 theme_primary1_color #005FFF。做 Web 品牌页用 #007FFF，做客户端风格界面用 #005FFF 及其状态档。
+品牌标准蓝 #007FFF 来自官网内联 CSS 与 dingtalk-x 主题的 --im_chat_common_blue1_color；客户端主题主色 #005FFF 来自 dingtalk-x/index.css 的 --theme_primary1_color。**本次新增重要发现：同一官方 CDN 上还存在 dingtalk-x/pc.css（PC 端主题）与 dingtalk-x/build/.../native/.../index.css（原生端主题），三者的 theme_primary1_color 不同——index.css（移动/Web）为 #005FFF，pc.css 为 rgba(0,127,255,1)（即 #007FFF），native 构建同为 #005FFF。因此 #007FFF 与 #005FFF 的关系是「PC 端主题主色 vs 移动端主题主色」，而非新旧版本。**
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
 | brand-blue | `#007FFF` | 品牌标准蓝（官网内联 CSS .text-[#007fff] 实测；客户端 --im_chat_common_blue1_color 亦为 rgba(0,127,255,1) 即同值） | [来源](https://www.dingtalk.com/) |
 | brand-blue-alpha | `#007FFF7A` | 品牌蓝 48% 透明度描边版（官网 .border-[#007fff7a]） | [来源](https://www.dingtalk.com/) |
-| theme-primary1 | `#005FFF` | 客户端主题主色（--theme_primary1_color / --common_blue1_color / --common_link_color） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
+| theme-primary1 | `#005FFF` | 客户端主题主色（移动/Web 端，index.css --theme_primary1_color）；PC 端 pc.css 同名 token 为 #007FFF | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 | theme-primary-hover | `#1F70FF` | 主题悬停色（--theme_primary_hover_color / --common_blue1_hover_color 另为 rgba(36,145,255,1)） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 | theme-primary-press | `#0052DB` | 主题按下色（--theme_primary_press_color / --common_blue1_active_color / --common_link_hover_color） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 | theme-primary2 | `#639EFE` | 浅主题色（--theme_primary2_color / --common_blue2_color），用于较浅的主题高亮与辅助装饰 | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
@@ -63,6 +63,27 @@
 | theme-primary3 | `#E6EFFF` | 主题背景色（--theme_primary3_color / --common_blue3_color / --extended_blue0_color），用于承载主题样式的区域背景 | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 | link-press | `#0045B8` | 超链接按下色（--common_link_press_color） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 | focus-ring | `rgba(20,101,255,0.45)` | 官网聚焦环：outline:3px solid rgba(20,101,255,.45)，outline-offset 3~4px | [来源](https://www.dingtalk.com/) |
+
+### PC 端主题覆盖（dingtalk-x/pc.css，本次新增核实）
+
+官方 CDN 上 dingtalk-x/pc.css 是 PC 端主题文件，与 index.css 同为官方一手 token 文件，但 :root 下有 96 个 token 与 index.css 不同（PC 端整体采用 #007FFF 蓝系与 rgba(23,26,29) 墨色系）。这是钉钉「同一 token 名在不同端取不同值」的机制体现。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| pc theme-primary1 | `#007FFF` | PC 端 --theme_primary1_color: rgba(0,127,255,1) | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc theme-primary-hover | `#389BFF` | PC 端 --theme_primary_hover_color: rgba(56,155,255,1) | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc theme-primary-press | `#005DD6` | PC 端 --theme_primary_press_color: rgba(0,93,214,1) | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc level1-base | `#171A1D` | PC 端 --common_level1_base_color: rgba(23,26,29,1)（与 index.css 的 #181C1F 不同） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc level4-base | `rgba(23,26,29,0.24)` | PC 端 --common_level4_base_color（禁用文字，透明度 0.24 而非 0.2） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc bg-page | `#EBEBEB` | PC 端 --common_bg_color（与 index.css 的 #F2F2F6 不同） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc line-hard | `rgba(126,134,142,0.24)` | PC 端 --common_line_hard_color（与 index.css 的 rgba(24,28,31,0.2) 不同） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc line-light | `rgba(126,134,142,0.16)` | PC 端 --common_line_light_color | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc danger1 | `#FF5219` | PC 端 --theme_danger1_color: rgba(255,82,25,1)（与 index.css 的 #F2510C 不同） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc danger-hover | `#E84611` | PC 端 --theme_danger_hover_color | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc danger-press | `#D33F0E` | PC 端 --theme_danger_press_color | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc dark level1 | `rgba(255,255,255,0.8)` | PC 端深色 --common_level1_base_color（index.css 深色为 #FFFFFF） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc dark bg-z1 | `#1C1D1F` | PC 端深色 --common_bg_z1_color: rgba(28,29,31,1)（index.css 深色为 #18191A） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
+| pc dark primary1 | `#007FFF` | PC 端深色 --theme_primary1_color 仍为 rgba(0,127,255,1)（index.css 深色为 #578DE8） | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css) |
 
 ### 中性色（同一墨色的透明度梯度）
 
@@ -221,35 +242,36 @@ font-family: PingFang SC, "PingFangSC-Regular", "PingFangSC-Medium", "Microsoft 
 
 | 状态 | 表现 |
 |---|---|
-| default | background:#005FFF（--theme_primary1_color / --common_blue1_color）；color:#FFFFFF；font-size:14px（--common_action_text_style__font-size）；line-height:1.5；圆角 8px（--common_border_radius_l） |
-| hover | background:#1F70FF（--theme_primary_hover_color / --extended_blue5_color） |
-| active | background:#0052DB（--theme_primary_press_color / --common_blue1_active_color / --extended_blue7_color） |
+| default | background:var(--theme_primary1_color)；color:#FFFFFF；font-size:14px（--common_action_text_style__font-size）；line-height:20px（--common_action_text_style__line-height 1.5×14px）；padding:7px 16px（官方 dingtalk-design-desktop .dtd-btn 硬编码 var(--padding-y,7px) var(--padding-x,16px)） |
+| 尺寸梯度 | .dtd-btn 默认 padding 7px 16px / line-height 20px（高度约 34px+2px border）；.dtd-btn-lg padding 8px 20px / line-height 24px；.dtd-btn-sm padding 4px 12px（官方明文）。圆形按钮 .dtd-btn-circle 默认 min-width 32px、lg 36px、sm 28px |
+| hover | background:var(--theme_primary_hover_color)（官方主题文件值 #1F70FF；PC 端 pc.css 为 rgba(56,155,255,1)） |
+| active | background:var(--theme_primary_press_color)（官方主题文件值 #0052DB；PC 端 pc.css 为 rgba(0,93,214,1)） |
+| disabled | **已核实，本次更正**。官方 .dtd-btn[disabled] 明文：color: var(--common_level4_base_color, rgba(24,28,31,0.24))；border-color: transparent；background: var(--common_overlay_area_color, rgba(132,139,153,0.1))。此前「官方未声明 disabled 背景」已更正 |
 | focus-visible | 官网实测：outline:3px solid rgba(20,101,255,0.45)，outline-offset:3px（ConfigButton 系列）；产品卡片为 offset:4px |
-| disabled | 官方 dingtalk-x 主题未声明按钮 disabled 背景色；文字禁用色为 rgba(24,28,31,0.2)（--common_level4_base_color），需人工复核 |
-| 次按钮 | background:#FFFFFF（--button_secondary_bg_color）+ border:1px solid rgba(24,28,31,0.2)（--button_secondary_line_color）+ color:#181C1F |
+| 次按钮 | background:#FFFFFF（--button_secondary_bg_color）+ border:1px solid rgba(24,28,31,0.2)（--button_secondary_line_color）+ color:#181C1F（官方主题文件） |
+| 圆角 | 官方桌面端按钮基础态未硬编码 border-radius（继承主题 token）；按钮组内为 5px（.dtd-btn-group > .dtd-btn:only-child 硬编码 5px）、small 组 4px；a.dtd-btn-lg 硬编码 var(--common_border_radius_m, 6px)；.dtd-btn-round 为 1000px 全圆角 |
 
 ```css
 .btn{
-  height:36px;padding:0 16px;
-  border-radius:8px;                       /* --common_border_radius_l */
+  padding:7px 16px;                     /* 官方 .dtd-btn 硬编码 */
+  font-size:14px;line-height:20px;         /* --common_action_text_style */
+  border-radius:var(--common_border_radius_l);  /* 8px */
   border:1px solid transparent;
-  font-size:14px;line-height:1.5;           /* --common_action_text_style */
   font-family:PingFang SC,sans-serif;font-weight:500;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
 }
-.btn-primary{background:#005FFF;color:#FFFFFF;border-color:#005FFF}
-.btn-primary:hover{background:#1F70FF;border-color:#1F70FF}
-.btn-primary:active{background:#0052DB;border-color:#0052DB}
+.btn-primary{background:var(--theme_primary1_color);color:#FFFFFF}
+.btn-primary:hover{background:var(--theme_primary_hover_color)}
+.btn-primary:active{background:var(--theme_primary_press_color)}
 .btn-primary:focus-visible{outline:3px solid rgba(20,101,255,0.45);outline-offset:3px}
+.btn[disabled]{color:var(--common_level4_base_color);background:var(--common_overlay_area_color);border-color:transparent;cursor:not-allowed}
 .btn-secondary{background:#FFFFFF;color:#181C1F;border-color:rgba(24,28,31,0.2)}
-.btn-secondary:hover{background:rgba(24,28,31,0.051)}
-.btn-secondary:active{background:rgba(24,28,31,0.102)}
 ```
 
-- 主色用 #005FFF（客户端主题）还是 #007FFF（官网品牌）必须先确定场景——两者在官方文件里并存。
-- hover / press 是官方明确给出的状态色（#1F70FF / #0052DB），不要自己调暗。
-- 次按钮描边固定 rgba(24,28,31,0.2)，hover/press 用 5.1% / 10.2% 透明度叠加而不是换灰阶 hex。
-- 聚焦环 3px + rgba(20,101,255,0.45) + offset 3~4px 是官网实测值，不要用 2px outline。
+- 按钮高度不是固定值：官方桌面端按钮由 padding 7px + line-height 20px 撑出约 34px，lg 约 40px，sm 约 28px；移动端 dtm-button 由 padding 6px 16px + line-height 22px 撑出约 34px，small 约 28px，large 约 44px。此前文档的 btn_h 36px 是推荐值。
+- disabled 态官方明文：背景 --common_overlay_area_color（index.css 值 rgba(132,139,153,0.1)），文字 --common_level4_base_color。
+- 移动端 dtm-button 默认圆角是 1000px 全圆角（--dtm-button-border-radius），与桌面端 8px 差异很大，跨端复用时需注意。
+- hover / active 一律用主题 token，PC 与移动端取值不同，不要写死 hex。
 
 ### 会话列表项 Chat List Item
 
@@ -260,6 +282,11 @@ font-family: PingFang SC, "PingFangSC-Regular", "PingFangSC-Medium", "Microsoft 
 | default | 容器 background:rgba(255,255,255,1)（--im_chat_list_bg_z1_color）；名称 color:#7D8082（--im_chat_name_text_color） |
 | hover | background:rgba(126,134,142,0.12)（--im_chatlist_hover_bg_color） |
 | active | background:rgba(126,134,142,0.16)（--im_chatlist_press_bg_color） |
+| 行高（官方移动端组件） | **已核实，本次更正**。官方 dingtalk-design-mobile@3.0.2 与 dingdesign-site-demo 样式表明文：.dtm-list-item{min-height:48px}，另一处 .dtm-list-item{min-height:56px;padding-left:16px}（同一文件内两处，48px 为基础档、56px 为带 thumb 的档位）。桌面端 hover 背景为 var(--common_overlay_hover_color, rgba(0,0,0,.08))，active 为 var(--common_overlay_press_color, rgba(0,0,0,.16)) |
+| 头像（官方移动端组件） | **已核实，本次更正**。官方明文：.dtm-list-thumb .dtm-list-item-icon / .dtm-list-thumb-img 为 28×28px；.dtm-list-thumb-brief .dtm-list-item-icon / img 为 40×40px。此前文档的「头像 40×40px 为推荐值」已更正为官方值（brief 档 40×40，基础档 28×28） |
+| 内边距（官方移动端组件） | 官方 CSS 变量：--list-item-padding: 16px 16px 16px 0；--list-item-padding-small: 14px 16px 14px 0；--list-item-padding-desktop: 12px 12px 12px 0；--list-item-margin-left: 16px（desktop 12px） |
+| 字号行高（官方移动端组件） | --list-item-font-size 17px / desktop 14px；--list-item-line-height 24px / desktop 20px；--list-item-brief-font-size 13px / desktop 12px；--list-item-brief-line-height 18px |
+| 列表圆角（官方移动端组件） | --list-border-radius: var(--common_border_radius_3xl, 20px)；desktop 为 var(--common_border_radius_2xl, 16px)；--list-item-border-radius: 1000px |
 | 置顶标签 | background:rgba(45,132,250,0.24)（--im_sticky_to_top_tag_bg_color） |
 | 侧栏 | 会话侧栏 background:rgba(235,235,235,1)（--im_chat_sidebar_bg_color） |
 | 选中 | 官方未为会话列表声明选中态背景；通用选中态可参考 --common_select_bg_color rgba(126,134,142,0.16) 与 --common_text_selected_bg_color rgba(0,127,255,0.2)，需人工复核 |
@@ -267,22 +294,24 @@ font-family: PingFang SC, "PingFangSC-Regular", "PingFangSC-Medium", "Microsoft 
 ```css
 .chat-item{
   display:flex;align-items:center;gap:12px;
-  height:56px;padding:0 16px;
+  min-height:48px;padding:0 16px 0 0;  /* 官方 dtm-list-item 基础档 48px */
   background:rgba(255,255,255,1);
   border-bottom:1px solid rgba(24,28,31,0.102);
 }
+.chat-item.has-thumb{min-height:56px;padding-left:16px}  /* 官方带 thumb 档 56px */
 .chat-item:hover{background:rgba(126,134,142,0.12)}
 .chat-item:active{background:rgba(126,134,142,0.16)}
-.chat-item .avatar{width:40px;height:40px;border-radius:6px;flex:none}
-.chat-item .name{font-size:16px;line-height:1.5;color:#181C1F}
-.chat-item .meta{font-size:12px;line-height:1.5;color:#7D8082}
+.chat-item .avatar{width:28px;height:28px;flex:none}       /* 官方 dtm-list-thumb 28×28 */
+.chat-item .avatar.is-brief{width:40px;height:40px}          /* 官方 dtm-list-thumb-brief 40×40 */
+.chat-item .name{font-size:17px;line-height:24px;color:#181C1F}  /* 官方移动端 17/24 */
+.chat-item .meta{font-size:13px;line-height:18px;color:#7D8082}
 .chat-item .tag-top{background:rgba(45,132,250,0.24);border-radius:4px;font-size:10px;line-height:1.6}
 ```
 
-- hover 12% 与 press 16% 的透明度差是官方给的，不要改成 8% / 12%（那是飞书的规则）。
-- 会话名称色 #7D8082 是官方独立 token，与通用二级文字 rgba(24,28,31,0.6) 不同，不要混用。
-- 行高 56px 与头像 40×40px 为推荐值，官方 dingtalk-x 主题未声明列表行高与头像尺寸，需人工复核。
-- 置顶标签用 24% 透明度的 #2D84FA，不是主题蓝 #005FFF。
+- 会话列表行高官方为 min-height 48px（基础档）与 56px（带 thumb 档），此前文档的 56px 是推荐值，现已核实为官方档位之一。
+- 头像官方两档：28×28（基础 thumb）与 40×40（brief thumb），此前文档的 40×40 需人工复核已更正。
+- 移动端列表项字号是 17px / 行高 24px，桌面端是 14px / 20px——跨端差异由 --list-item-*-desktop 变量控制。
+- 桌面端列表 hover / active 用 --common_overlay_hover_color / --common_overlay_press_color，与移动端的 --im_chatlist_* 不同。
 
 ### 消息气泡 Message Bubble
 
@@ -295,6 +324,7 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 | 群公告消息 | background:#FCEDD9（--im_chat_announcement_message_bg_color）；按压 #E8DAC7；文字 #191F25（--im_chat_announcement_message_font_color） |
 | @提及文字 | color:rgba(255,255,255,1)（--im_chat_at_user_text_color） |
 | 会话区背景 | background:rgba(241,242,243,1)（--im_chat_bg_color） |
+| 气泡内边距与最大宽度 | **仍为推荐值，需人工复核**。官方 dingtalk-x 主题文件与 dingtalk-design-mobile/desktop 组件均未声明聊天气泡的 padding 与 max-width；本文档的 padding 10px 12px 与 max-width 60% 为推荐值 |
 | 深色模式 | 自己消息 rgba(23,50,84,1)、按压 rgba(41,66,97,1)；对方消息 rgba(32,35,40,1)、按压 rgba(44,48,56,1)；会话区 rgba(17,18,19,1)（官方 dark 主题明文） |
 
 ```css
@@ -312,10 +342,9 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 .bubble.is-announce:active{background:#E8DAC7}
 ```
 
-- 自己的气泡是浅蓝 #C9E7FF 而不是主题蓝 #005FFF——钉钉用浅色气泡区分归属，不用饱和色。
-- 群公告气泡是暖色 #FCEDD9，文字 #191F25（比通用一级文字 #181C1F 略深）。
-- 气泡圆角取 --common_border_radius_xl 12px；内边距 10px 12px 与 max-width 60% 为推荐值，需人工复核。
-- 深色模式下气泡不是简单反色，而是换成深蓝 rgba(23,50,84,1) 与深灰 rgba(32,35,40,1)。
+- 气泡背景色全部为官方 dingtalk-x 主题一手值。
+- 气泡 padding 与 max-width 官方未公开，仍为推荐值，需人工复核。
+- 气泡圆角 12px 取自 --common_border_radius_xl，为官方 token。
 
 ### 卡片容器 Card
 
@@ -328,6 +357,7 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 | 阴影 S | box-shadow:0px 1px 4px rgba(0,0,0,0.16)（--common_box_shadow_s__box-shadow） |
 | 阴影 M | box-shadow:0px 8px 24px rgba(0,0,0,0.16)（--common_box_shadow_m__box-shadow） |
 | 阴影 L | box-shadow:0px 12px 32px rgba(0,0,0,0.24)（--common_box_shadow_l__box-shadow） |
+| 卡片内边距 | **仍为推荐值，需人工复核**。官方 dingtalk-x 主题文件与 dingtalk-design 组件库均未声明卡片 padding；本文档 16px 为推荐值 |
 | 官网实测卡片 | 官网产品卡片：background:transparent、border:0、border-radius:12px、box-shadow:0 4.293px 32.196px rgba(0,0,0,0.1)、宽 960px、高 606px |
 
 ```css
@@ -351,36 +381,35 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 
 ### 输入框 Input
 
-钉钉的输入框官方 token 不完整——dingtalk-x 主题只给描边色与文字色，未给高度与圆角。
+本次从钉钉官方组件库 dingtalk-design-desktop@3.0.0（npm 官方包，maintainer 为钉钉内部账号）取得桌面端输入框的官方实现：默认高度 32px、圆角 8px、focus 描边 --theme_primary_hover_color、error 描边 --common_red1_color。此前「输入框高度 36px 与圆角 8px 为推导值」的判断已更正：高度官方为 32px（另有 lg 36px / sm 28px 两档）。
 
 | 状态 | 表现 |
 |---|---|
-| default | border:1px solid rgba(24,28,31,0.2)（--common_line_element_color / --common_line_hard_color）；background:#FFFFFF；color:#181C1F；font-size:14px（--common_body_text_style__font-size） |
-| placeholder | color:rgba(24,28,31,0.4)（--common_level3_base_color，官方定义为「三级文字与图标，用于更弱的补充信息」） |
-| focus | 官方未为输入框声明 focus 描边色；可参考官网全局聚焦环 outline:3px solid rgba(20,101,255,0.45)，需人工复核 |
-| disabled | 文字与图标 rgba(24,28,31,0.2)（--common_level4_base_color） |
-| error | 官方未为输入框声明错误描边；可参考 --theme_danger1_color #F2510C 与 --theme_danger3_color #FFEDE3，需人工复核 |
-| 高度与圆角 | 官方未公开输入框高度与圆角；本表取高 36px、圆角 8px（--common_border_radius_l）为推荐值，需人工复核 |
+| default | height:32px；padding:4px 11px；border:1px solid var(--common_line_hard_color)；border-radius:8px；font-size:14px；line-height:1.5715；background:var(--common_bg_z1_color)（官方 dingtalk-design-desktop input/style/index.css） |
+| 尺寸梯度 | .dtd-input 默认 32px / .dtd-input-lg 36px / .dtd-input-sm 28px；textarea min-height 32px（官方明文） |
+| focus | border-color: var(--theme_primary_hover_color, #0075eb)；outline:0（官方明文）。注意：官方用的是 hover token 而非 theme_primary1 |
+| error | border-color: var(--common_red1_color, #ff5219)；error + focus 时 border-color: var(--common_red1_hover_color, #FF642B)；error 前缀图标同色（官方明文）。背景不变，仍为 --common_bg_z1_color |
+| warning | focus 时 border-color:#ffc53d（官方明文，硬编码值） |
+| placeholder / disabled | 文字色 var(--common_level1_base_color, #171a1d)；disabled 由主题 token --common_level4_base_color 控制（官方主题文件） |
+| 圆角 | 8px（官方 input 组件硬编码 border-radius:8px，与 --common_border_radius_l 同值） |
 
 ```css
 .input{
-  width:100%;height:36px;padding:0 12px;
-  border-radius:8px;                        /* --common_border_radius_l，推荐值 */
-  border:1px solid rgba(24,28,31,0.2);
-  background:#FFFFFF;
-  font-family:PingFang SC,sans-serif;
-  font-size:14px;line-height:1.5;color:#181C1F;
+  width:100%;height:32px;padding:4px 11px;  /* 官方 dingtalk-design-desktop */
+  border-radius:8px;                        /* 官方硬编码 8px */
+  border:1px solid var(--common_line_hard_color);
+  background:var(--common_bg_z1_color);
+  font-size:14px;line-height:1.5715;color:var(--common_level1_base_color);
 }
-.input::placeholder{color:rgba(24,28,31,0.4)}
-.input:focus{outline:3px solid rgba(20,101,255,0.45);outline-offset:0;border-color:#005FFF}
-.input[disabled]{color:rgba(24,28,31,0.2);background:#F2F2F6}
-.input.is-error{border-color:#F2510C;background:#FFEDE3}
+.input:focus{border-color:var(--theme_primary_hover_color);outline:0}
+.input.is-error{border-color:var(--common_red1_color)}
+.input.is-error:focus{border-color:var(--common_red1_hover_color)}
 ```
 
-- 描边固定 rgba(24,28,31,0.2)，占位符固定 rgba(24,28,31,0.4)——都是 #181C1F 的透明度，不要换成 #CCCCCC / #999999。
-- 高度 36px 与圆角 8px 为推荐值，官方未公开，需人工复核。
-- focus 与 error 态官方未声明，本例为按官方聚焦环与危险色推导，需人工复核。
-- 深色模式下输入框背景应改为 --button_secondary_bg_color 的深色值 rgba(74,74,74,1)。
+- 输入框默认高度官方为 32px（lg 36px / sm 28px），此前文档的 36px 是推导值，已更正。
+- focus 描边官方用 --theme_primary_hover_color 而非 --theme_primary1_color，不要写死 #005FFF。
+- error 态只改描边色，官方不改背景色——此前文档的 error 背景 #FFEDE3 是推导值，已移除。
+- error 的官方 token 是 --common_red1_color（index.css 值 #F2510C，pc.css 值 #FF5219）。
 
 ### Tab 标签页 Tab
 
@@ -627,38 +656,52 @@ background:#4D4D4D;color:#FFFFFF;border-radius:6px;padding:6px 8px;font-size:12p
 
 ### 需人工复核项
 
-- 品牌蓝 #007FFF —— 官网内联 CSS 实测（.text-[#007fff]{color:#007fff}），本次实际抓取 https://www.dingtalk.com/ 完整 HTML（48KB）并解析其 34.6KB 内联 style 块。另有 .border-[#007fff7a]{border-color:#007fff7a}（48% 透明度描边版）。dingtalk-x 主题文件中 --im_chat_common_blue1_color 为 rgba(0,127,255,1)，即同一色值。来源：https://www.dingtalk.com/ 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 客户端主题主色 #005FFF 与状态档（hover #1F70FF / press #0052DB / 浅主题 #639EFE / 硬浅 #C2D7FF / 主题背景 #E6EFFF / 链接按下 #0045B8）—— 官方 dingtalk-x 主题文件明文（--theme_primary1_color / _hover_color / _press_color / theme_primary2_color / theme_primary2hard_color / theme_primary3_color / common_link_press_color）。**注意：品牌标准色 #007FFF 与客户端主题主色 #005FFF 在官方文件中并存，本文档两者都保留并分别标注用途，需人工复核以确认哪个是现行 UI 主色。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 中性色全部为 #181C1F 的透明度（一级 #181C1F / 二级 rgba(24,28,31,0.6) / 三级 rgba(24,28,31,0.4) / 禁用 rgba(24,28,31,0.2) / 水印 rgba(24,28,31,0.051) / 弱线 rgba(24,28,31,0.102) / 强线 rgba(24,28,31,0.2)）—— 官方 dingtalk-x 主题文件明文（--common_level1~4_base_color / _stamp_color / _line_light_color / _line_hard_color）。官网 HTML 中 #181C1F 出现 15 次，为全站出现最多的色值，与主题文件一致。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 背景与表面（页面 #F2F2F6 / 容器 #FFFFFF / 对话框 #FAFAFA / 悬浮 #FFFFFF / Tooltip #4D4D4D / 前景按压 #F6F6F6 / Tab 背景 #EEF0F4 / 遮罩 rgba(0,0,0,0.2) / 文字选中 rgba(0,127,255,0.2) / 顶栏蓝 #0076F6 / 次按钮背景 #FFFFFF + 描边 rgba(24,28,31,0.2)）—— 官方 dingtalk-x 主题文件明文。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 状态色三档（成功 #00BB55 / #5BD88F / #E1F8EA；警示 #FD9100 / #FFC26F / #FFF2E0；危险 #F2510C / #FF9C66 / #FFEDE3，危险 hover #FF6714、press #C14400；黄 #FDBD00 / #FFDB6F / #FDF8DC；紫 #B421FD / #D582FF / #F6E4FF；水蓝 #0084AD / #00C3FF / #E2F1F5）—— 官方 dingtalk-x 主题文件明文。**注意危险色是橙红 #F2510C 而非纯红。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- IM 会话列表与消息气泡全部色值（会话区 rgba(241,242,243,1) / 列表容器 rgba(255,255,255,1) / hover rgba(126,134,142,0.12) / press rgba(126,134,142,0.16) / 名称 #7D8082 / 自己气泡 #C9E7FF 按压 #BFDDF5 / 对方气泡 rgba(255,255,255,1) 按压 #E7E9EE 与 #F6F6F6 / 群公告 #FCEDD9 按压 #E8DAC7 文字 #191F25 / 侧栏 rgba(235,235,235,1) / 置顶标签 rgba(45,132,250,0.24) / @提及 rgba(255,255,255,1)）—— 官方 dingtalk-x 主题文件明文。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 深色模式全部 23 组配对 —— **官方一手深色值，非推导**。dingtalk-x 主题文件包含完整的 :root[data-dingtalk-theme="dark"] 块：一级文字 #FFFFFF / 二级 rgba(255,255,255,0.502) / 三级 rgba(255,255,255,0.4) / 禁用 rgba(255,255,255,0.2) / 页面 #111112 / 容器 #18191A / 悬浮 #353638 / 对话框 #2C2D2E / Tooltip #3A3A3A / 主色 #578DE8 / hover #2E74EB / press #7BA5ED / 主题背景 #011840 / 弱线 rgba(255,255,255,0.0588) / 强线 rgba(255,255,255,0.0902) / 成功 #22C869 / 警示 #E39D3E / 危险 #EA671F / 自己气泡 rgba(23,50,84,1) / 会话区 rgba(17,18,19,1)。另有 :root[data-dingtalk-theme="white"] 白色主题块。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 圆角八档（--common_border_radius_s 4px / _m 6px / _l 8px / _xl 12px / _2xl 16px / _3xl 20px / _4xl 24px / _5xl 34px / _auto 9.6px）—— 官方 dingtalk-x 主题文件明文，PC 平台块与默认块数值一致。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 投影三档（--common_box_shadow_s 0px 1px 4px rgba(0,0,0,0.16) / _m 0px 8px 24px rgba(0,0,0,0.16) / _l 0px 12px 32px rgba(0,0,0,0.24)）—— 官方 dingtalk-x 主题文件明文，X 偏移恒为 0px。官网实测另有 0 4.293px 32.196px rgba(0,0,0,0.1)（产品卡片）、0 19px 50px rgba(0,0,0,0.1)（回到顶部）、drop-shadow(0 12px 18px rgba(0,0,0,0.12))（千问入口）、0 10px 24px rgba(0,0,0,0.25)（黑色按钮 hover）、0 1px 4px rgba(0,0,0,0.2)（滑块）。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://www.dingtalk.com/
-- 字号与行高全部 16 级 token（PC：hypertitle 64px / supertitle 44px / largetitle 32px / h1 24px / h2 20px / h3 18px / h4 16px / h5 15px / body 14px / paragraph 14px / action 14px / subhead 15px / description 12px / footnote 12px / tiny 10px；默认：hypertitle 28px / supertitle 28px / largetitle 24px / h1 20px / h2 18px / body 17px / description 14px；行高：标题 1.2 / h1~h3 1.4 / h4~h5/body/action/subhead/description/footnote 1.5 / paragraph 1.6 / tiny 1.6）—— 官方 dingtalk-x 主题文件明文，含 :root 默认块与 :root[data-dingtalk-platform="pc"] 覆盖块。**字重官方 dingtalk-x 主题未声明，本文档 scale 中 weight 全部标为「需人工复核」；官网实测字重为 400 / 500 / 600 三档。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 动效 token（--common_light_motion_duration 0.2s ease-out / --common_normal_motion_duration 0.24s cubic-bezier(0.8,0,0.68,0.92) / --common_hard_motion_duration 0.36s cubic-bezier(0.66,0,0.01,1)）—— 官方 dingtalk-x 主题文件明文。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 字体族 —— 官网内联 CSS 实测三个声明：font-family:PingFang SC,sans-serif（公告条 .Announcement--noticeText）、.font-[PingFangSC-Medium]{font-family:PingFangSC-Medium}、.font-[PingFangSC-Regular]{font-family:PingFangSC-Regular}。**官方未公开跨平台完整字体回落栈，本文档 stack 中的 Microsoft YaHei 为按系统惯例补的推荐值，Windows 端实际字体族需人工复核。** dingtalk-x 主题文件不含字体族 token。来源：https://www.dingtalk.com/
-- 官网首页中性色与按钮（副标题 #4C5157 18px/400/26px、三级 #6E7286 14px/16px、浅灰 #E5E5E7、浅灰底 #F4F4F6、分页点 #D8D8DC、黑色按钮 #040000 + 描边 #000 + 文字 #17181C、白色按钮 hover 背景 #F4F4F6、聚焦环 rgba(20,101,255,0.45)、公告按钮深绿 #00672F、千问环亮绿 #41D87E）—— 官网内联 CSS 实测。来源：https://www.dingtalk.com/
-- 官网布局数值（.baseModRoot padding:0 64px + min-width:900px、.baseContainer max-width:1200px、BannerV2--root padding:120px 64px 28px、.Home--sectionGap 90px / _120 120px / _180 180px、.content-py120 padding:120px 0、.content-mt48 / mt88 / mt120、.mb52 margin-bottom:52px、.Home--DDheader height:60px、.Announcement--noticeContainer height:62px、.BannerV2--actions gap:20px + margin-top:40px、产品卡片 960×606px + left:120px）—— 官网内联 CSS 实测。**官方未声明 4px 或 8px 间距基准网格，官网用的是 20/48/52/64/88/90/120/180px 这组非规则值，间距基准需人工复核。** 来源：https://www.dingtalk.com/
-- 官网可点击元素尺寸（产品 Tab 高 40px 宽 76px padding 0 8px 激活态高 26px 字号 14px 字重 500、公告条按钮高 28px padding 4px 12px 字号 13px、回到顶部 44×44px、千问入口 44×44px、关闭按钮区 32×32px 内含 20×20px、公告头像 32×32px）—— 官网内联 CSS 实测。**客户端的触控目标最小尺寸官方未公开，需人工复核。** 来源：https://www.dingtalk.com/
+- 品牌蓝 #007FFF —— 已核实。官网内联 CSS 实测（.text-[#007fff]{color:#007fff}、.border-[#007fff7a]{border-color:#007fff7a}）。dingtalk-x 主题文件中 --im_chat_common_blue1_color 为 rgba(0,127,255,1)。**本次新增：PC 端主题文件 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css 的 --theme_primary1_color 同样为 rgba(0,127,255,1)，即 #007FFF 是 PC 端主题主色。** 来源：https://www.dingtalk.com/ 、 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 、 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- 客户端主题主色 #005FFF 与状态档（hover #1F70FF / press #0052DB / 浅主题 #639EFE / 硬浅 #C2D7FF / 主题背景 #E6EFFF / 链接按下 #0045B8）—— 已核实。官方 dingtalk-x/index.css 明文（--theme_primary1_color / _hover_color / _press_color / theme_primary2_color / theme_primary2hard_color / theme_primary3_color / common_link_press_color）。**本次新增结论：#007FFF 与 #005FFF 不是新旧版本关系，而是「PC 端主题主色 vs 移动/Web 端主题主色」——index.css（默认 :root）为 #005FFF，pc.css 为 #007FFF，原生构建 https://g.alicdn.com/dingding/dingtalk-theme/build/dingtalk-x/native/1646656944964/index.css 为 #005FFF。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 、 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css 、 https://g.alicdn.com/dingding/dingtalk-theme/build/dingtalk-x/native/1646656944964/index.css
+- PC 端主题覆盖（本次新增核实）—— 官方 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css 的 :root 块有 96 个 token 与 index.css 不同：--common_level1_base_color rgba(23,26,29,1)（index 为 #181C1F）、--common_level4_base_color rgba(23,26,29,0.24)（index 为 0.2）、--common_bg_color #EBEBEB（index 为 #F2F2F6）、--common_line_hard_color rgba(126,134,142,0.24)（index 为 rgba(24,28,31,0.2)）、--theme_danger1_color rgba(255,82,25,1)（index 为 #F2510C）、深色 --common_bg_z1_color rgba(28,29,31,1)（index 为 #18191A）、深色 --theme_primary1_color rgba(0,127,255,1)（index 为 #578DE8）。**因此本文档所有色值需注明取自哪个端的主题文件。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- 中性色全部为 #181C1F 的透明度（一级 #181C1F / 二级 rgba(24,28,31,0.6) / 三级 rgba(24,28,31,0.4) / 禁用 rgba(24,28,31,0.2) / 水印 rgba(24,28,31,0.051) / 弱线 rgba(24,28,31,0.102) / 强线 rgba(24,28,31,0.2)）—— 已核实（移动/Web 端）。官方 dingtalk-x/index.css 明文（--common_level1~4_base_color / _stamp_color / _line_light_color / _line_hard_color）。官网 HTML 中 #181C1F 出现 15 次。PC 端同组 token 基于 rgba(23,26,29)。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- 背景与表面（页面 #F2F2F6 / 容器 #FFFFFF / 对话框 #FAFAFA / 悬浮 #FFFFFF / Tooltip #4D4D4D / 前景按压 #F6F6F6 / Tab 背景 #EEF0F4 / 遮罩 rgba(0,0,0,0.2) / 文字选中 rgba(0,127,255,0.2) / 顶栏蓝 #0076F6 / 次按钮背景 #FFFFFF + 描边 rgba(24,28,31,0.2)）—— 已核实（移动/Web 端）。官方 dingtalk-x 主题文件明文；PC 端 --common_bg_color 为 #EBEBEB。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- 状态色三档（成功 #00BB55 / #5BD88F / #E1F8EA；警示 #FD9100 / #FFC26F / #FFF2E0；危险 #F2510C / #FF9C66 / #FFEDE3，危险 hover #FF6714、press #C14400；黄 #FDBD00 / #FFDB6F / #FDF8DC；紫 #B421FD / #D582FF / #F6E4FF；水蓝 #0084AD / #00C3FF / #E2F1F5）—— 已核实（移动/Web 端）。**注意危险色是橙红 #F2510C 而非纯红；PC 端 --theme_danger1_color 为 rgba(255,82,25,1)（#FF5219），与移动端不同。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- IM 会话列表与消息气泡全部色值（会话区 rgba(241,242,243,1) / 列表容器 rgba(255,255,255,1) / hover rgba(126,134,142,0.12) / press rgba(126,134,142,0.16) / 名称 #7D8082 / 自己气泡 #C9E7FF 按压 #BFDDF5 / 对方气泡 rgba(255,255,255,1) 按压 #E7E9EE 与 #F6F6F6 / 群公告 #FCEDD9 按压 #E8DAC7 文字 #191F25 / 侧栏 rgba(235,235,235,1) / 置顶标签 rgba(45,132,250,0.24) / @提及 rgba(255,255,255,1)）—— 已核实。官方 dingtalk-x 主题文件明文。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- 深色模式全部 23 组配对 —— 已核实，官方一手深色值，非推导。dingtalk-x 主题文件包含完整的 :root[data-dingtalk-theme="dark"] 块：一级文字 #FFFFFF / 二级 rgba(255,255,255,0.502) / 三级 rgba(255,255,255,0.4) / 禁用 rgba(255,255,255,0.2) / 页面 #111112 / 容器 #18191A / 悬浮 #353638 / 对话框 #2C2D2E / Tooltip #3A3A3A / 主色 #578DE8 / hover #2E74EB / press #7BA5ED / 主题背景 #011840 / 弱线 rgba(255,255,255,0.0588) / 强线 rgba(255,255,255,0.0902) / 成功 #22C869 / 警示 #E39D3E / 危险 #EA671F / 自己气泡 rgba(23,50,84,1) / 会话区 rgba(17,18,19,1)。另有 :root[data-dingtalk-theme="white"] 白色主题块。PC 端深色块另有 98 个 token 不同。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- 圆角八档（--common_border_radius_s 4px / _m 6px / _l 8px / _xl 12px / _2xl 16px / _3xl 20px / _4xl 24px / _5xl 34px / _auto 9.6px）—— 已核实。官方 dingtalk-x 主题文件明文，PC 平台块与默认块数值一致。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- 投影三档（--common_box_shadow_s 0px 1px 4px rgba(0,0,0,0.16) / _m 0px 8px 24px rgba(0,0,0,0.16) / _l 0px 12px 32px rgba(0,0,0,0.24)）—— 已核实。官方 dingtalk-x 主题文件明文，X 偏移恒为 0px。官网实测另有 0 4.293px 32.196px rgba(0,0,0,0.1)（产品卡片）、0 19px 50px rgba(0,0,0,0.1)（回到顶部）、drop-shadow(0 12px 18px rgba(0,0,0,0.12))（千问入口）、0 10px 24px rgba(0,0,0,0.25)（黑色按钮 hover）、0 1px 4px rgba(0,0,0,0.2)（滑块）。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://www.dingtalk.com/
+- 字号与行高全部 16 级 token —— 已核实。官方 dingtalk-x/index.css 明文，含 :root 默认块与 :root[data-dingtalk-platform="pc"] 覆盖块；**本次新增：PC 端主题文件 pc.css 的字号体系与 index.css 的 pc 平台块一致（hypertitle 64px / supertitle 44px / largetitle 32px / h1 24px / h2 20px / h3 18px / h4 16px / h5 15px / body 14px / paragraph 14px / action 14px / subhead 15px / description 12px / footnote 12px / tiny 10px；行高 1.2 / 1.4 / 1.5 / 1.6）。字重官方 dingtalk-x 主题未声明，本文档 scale 中 weight 全部标为「需人工复核」。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- 动效 token（--common_light_motion_duration 0.2s ease-out / --common_normal_motion_duration 0.24s cubic-bezier(0.8,0,0.68,0.92) / --common_hard_motion_duration 0.36s cubic-bezier(0.66,0,0.01,1)）—— 已核实。官方 dingtalk-x 主题文件明文。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- 字体族 —— 官网内联 CSS 实测三个声明：font-family:PingFang SC,sans-serif（公告条 .Announcement--noticeText）、.font-[PingFangSC-Medium]{font-family:PingFangSC-Medium}、.font-[PingFangSC-Regular]{font-family:PingFangSC-Regular}。官方未公开跨平台完整字体回落栈，本文档 stack 中的 Microsoft YaHei 为按系统惯例补的推荐值，Windows 端实际字体族需人工复核。dingtalk-x 主题文件不含字体族 token。来源：https://www.dingtalk.com/
+- 输入框的高度与圆角、focus 描边、error 描边 —— **已核实，本次更正**。官方组件库 dingtalk-design-desktop@3.0.0 的 es/input/style/index.css 明文：.dtd-input{height:32px;padding:4px 11px;border:1px solid var(--common_line_hard_color, rgba(126,134,142,0.24));border-radius:8px;font-size:14px;line-height:1.5715}；.dtd-input-lg{height:36px}；.dtd-input-sm{height:28px}；focus 时 border-color:var(--theme_primary_hover_color, #0075eb)；error 时 border-color:var(--common_red1_color, #ff5219)，error+focus 时 var(--common_red1_hover_color, #FF642B)；warning focus 时 #ffc53d；textarea min-height:32px。**此前文档的「高度 36px 为推导值」已更正为官方 32px（36px 是 lg 档）；「focus 描边 #005FFF」已更正为 --theme_primary_hover_color；「error 背景 #FFEDE3」官方不改背景，已移除。** 来源：https://registry.npmjs.org/dingtalk-design-desktop/-/dingtalk-design-desktop-3.0.0.tgz（包内 package/es/input/style/index.css）
+- 按钮高度与 disabled 态背景 —— **已核实，本次更正**。官方 dingtalk-design-desktop@3.0.0 的 es/button/style/index.css 明文：.dtd-btn{padding:var(--padding-y,7px) var(--padding-x,16px);font-size:var(--font-size,14px);line-height:var(--line-height,20px)}（默认高度约 34px）；.dtd-btn-lg{padding 8px 20px;line-height 24px}；.dtd-btn-sm{padding 4px 12px}；.dtd-btn-circle{min-width:32px}（lg 36px / sm 28px）；**disabled 明文：.dtd-btn[disabled]{color:var(--common_level4_base_color, rgba(24,28,31,0.24));border-color:transparent;background:var(--common_overlay_area_color, rgba(132,139,153,0.1))}**。移动端 dingtalk-design-mobile@3.0.2 的 .dtm-button：--button-padding-small 4px 12px / middle 6px 16px / large 10px 24px，--button-line-height-small 20px / middle 22px / large 24px，--button-border-radius 1000px（**移动端按钮是全圆角**）。此前文档的「按钮高度 36px 与 disabled 态背景为推荐值/推导值」已更正。来源：https://registry.npmjs.org/dingtalk-design-desktop/-/dingtalk-design-desktop-3.0.0.tgz 与 https://registry.npmjs.org/dingtalk-design-mobile/-/dingtalk-design-mobile-3.0.2.tgz
+- 会话列表行高与头像尺寸 —— **已核实，本次更正**。官方 dingtalk-design-mobile@3.0.2 的 es/list/style/index.css 与 dingdesign-site-demo 样式表明文：.dtm-list-item{min-height:48px} 与 .dtm-list-item{min-height:56px;padding-left:16px}（同一文件两处，48px 为基础档、56px 为带 thumb 档）；.dtm-list-thumb .dtm-list-item-icon / .dtm-list-thumb-img{height:28px;width:28px}；.dtm-list-thumb-brief .dtm-list-item-icon / img{height:40px;width:40px}；--list-item-padding:16px 16px 16px 0 / small 14px 16px 14px 0 / desktop 12px 12px 12px 0；--list-item-font-size 17px（desktop 14px）、--list-item-line-height 24px（desktop 20px）；--list-border-radius var(--common_border_radius_3xl,20px)（desktop _2xl 16px）；--list-item-border-radius 1000px。**此前文档的「行高 56px、头像 40×40px 为推荐值」已更正为官方值。** 来源：https://registry.npmjs.org/dingtalk-design-mobile/-/dingtalk-design-mobile-3.0.2.tgz 与 https://g.alicdn.com/dingding/dingdesign-site-demo/0.2.0/index/index.css
+- 气泡 padding 10px 12px 与 max-width 60%、卡片 padding 16px —— **仍为推荐值，需人工复核**。官方 dingtalk-x 主题文件、dingtalk-design-mobile/desktop 组件库与 dingdesign-site-demo 样式表均未声明聊天气泡的内边距与最大宽度，也未声明卡片 padding。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 、 https://registry.npmjs.org/dingtalk-design-mobile/-/dingtalk-design-mobile-3.0.2.tgz 、 https://registry.npmjs.org/dingtalk-design-desktop/-/dingtalk-design-desktop-3.0.0.tgz
+- 会话列表选中态背景 —— 官方未为会话列表声明选中态；本文档引用通用选中 token --common_select_bg_color rgba(126,134,142,0.16) 与 --common_text_selected_bg_color rgba(0,127,255,0.2) 作为参考，需人工复核。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- 响应式断点 —— 官方 dingtalk-x 主题文件未声明任何 @media 媒体查询，改用 :root[data-dingtalk-platform="pc"] 属性选择器做平台区分。官网 CSS 仅有 @media screen and (max-width:1120px) 一条（切换 .dd-mobile-nav-row 移动导航行）。dingdesign-site-demo 样式表只含 @media (any-hover:hover) 与 @media (min-resolution:2dppx) 两条，无宽度断点。**本文档 breakpoints 中的 PC / 默认两条是「平台 token 覆盖」而非真正的断点，已明确标注；客户端的响应式折叠策略需人工复核。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 、 https://www.dingtalk.com/ 、 https://g.alicdn.com/dingding/dingdesign-site-demo/0.2.0/index/index.css
+- dingtalk-x 主题文件的来源性质 —— **本次给出明确结论**。① 该文件托管在阿里 CDN 的 dingding/dingtalk-theme/dingtalk-x 路径下，**由钉钉官网 n.dingtalk.com 的 dingdesign-site-demo 页面直接 <link> 引用**（本次实际抓取该页面 HTML 确认：`https://n.dingtalk.com/dingding/dingdesign-site-demo/index/index.html?themeMode=light&themeKey=dingtalk-x` 的 head 中有 `<link href="//g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css" rel="stylesheet">`），属于钉钉官方前端资源，非第三方。② 同目录下的 entry.js 是官方主题加载脚本，明文调用 `dingtalk.platform.getCurrentTheme()` 读取**客户端当前主题**并写入 `data-dingtalk-theme` 属性，同时按 UA 写入 `data-dingtalk-platform`。③ 同 CDN 上存在三份同源主题文件：index.css（默认/移动 Web，theme_primary1 #005FFF）、pc.css（PC 端，theme_primary1 #007FFF）、build/dingtalk-x/native/1646656944964/index.css（原生端，theme_primary1 #005FFF）。**结论：dingtalk-x 不是设计站 demo 用的预览主题，而是钉钉客户端主题 token 的官方实现文件——entry.js 通过 dingtalk.platform.getCurrentTheme() 与客户端主题状态直接联动，pc.css / native 构建的存在也证明它按端分发。** 但它不是 open.dingtalk.com 文档站上的正式设计规范文档，引用时须说明「取自钉钉官方客户端主题 token 文件（移动/Web 端 index.css）」，且需注明端差异。来源：https://n.dingtalk.com/dingding/dingdesign-site-demo/index/index.html?themeMode=light&themeKey=dingtalk-x 、 https://g.alicdn.com/dingding/dingtalk-theme/entry.js 、 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 、 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css 、 https://g.alicdn.com/dingding/dingtalk-theme/build/dingtalk-x/native/1646656944964/index.css
+- 官方 OpenUI 基础规范定义页（dingtalk_blue_color / dingtalk_line_hard_color / dingtalk_background_color / dingtalk_foreground_color / dingtalk_text_level1~4_color 等资源 ID）—— 官方文档本次实际抓取（HTTP 200），但其「参考色」列为图片渲染，未能提取 hex。**该页另给出数值规范（Dimension）三个资源 ID：dingtalk_page_padding_left / dingtalk_page_padding_right / dingtalk_line_height，同样未给具体数值。** 因此该页只用于确认 token 语义命名，色值与尺寸均未从中取值，需人工复核。来源：https://open.dingtalk.com/document/development/basic-specification-definition.md
+- 官方设计规范页 —— 本次实际抓取（HTTP 200），该页把互动卡片 / 吊顶卡片 / 工作台卡片 / 个人 Profile 卡片的规范全部指向 https://ding.design/#/cate/1/page/785 等页面并提供设计资源下载入口。**ding.design 为前端渲染站点，本次抓取其 HTML 只得到 2857 字节的空壳（仅 root div 与脚本），正文未能取得；因此 ding.design 上的组件尺寸规范本次未能核实。** 来源：https://open.dingtalk.com/document/development/design-specification.md 与 https://ding.design/
 - 官方 JSON 卡片设计规范明确「实际色值与透明度由客户端按当前平台与主题解析，协议不固定色值」—— 本文档严格遵守该约束：JSON 卡片规范只用于引用 token 语义（如 common_level1_base_color、theme_primary1_color、common_line_light_color）与图标名（Search_L_outlined / Check_L_outlined / More_L_outlined 等），所有 hex 全部取自 dingtalk-x 主题文件，未从卡片规范中编造任何色值。来源：https://open.dingtalk.com/document/development/json-card-design-specification.md
 - 官方 JSON 卡片规范的设计原则（默认用客户端背景 / 生成中要有状态 / 执行细节收起来）与内容区块规划（header / hero / facts / summary / metrics / data / list / timeline / attachments / form / actions / details / progress / terminal-status 十四类）—— 官方文档明文，本文档 components 与 layout 中引用。来源：https://open.dingtalk.com/document/development/json-card-design-specification.md
-- 官方 OpenUI 基础规范定义页（dingtalk_blue_color / dingtalk_line_hard_color / dingtalk_background_color / dingtalk_foreground_color / dingtalk_text_level1~4_color 等资源 ID）—— 官方文档本次实际抓取（HTTP 200），但其「参考色」列为图片渲染，未能提取 hex。**因此该页只用于确认 token 语义命名，色值未从中取值，需人工复核。** 来源：https://open.dingtalk.com/document/development/basic-specification-definition.md
-- 输入框的高度 36px 与圆角 8px、focus 描边 #005FFF、error 描边 #F2510C + 背景 #FFEDE3 —— **为推导值，非官方，需人工复核**。官方 dingtalk-x 主题文件未声明输入框的高度、圆角、focus 与 error 态。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 会话列表行高 56px、头像 40×40px、气泡 padding 10px 12px 与 max-width 60%、卡片 padding 16px —— **为推荐值，非官方，需人工复核**。官方 dingtalk-x 主题文件未声明列表行高、头像尺寸与气泡内边距。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 按钮高度 36px 与 disabled 态背景 —— **为推荐值 / 推导值，非官方，需人工复核**。官方 dingtalk-x 主题未声明按钮高度与 disabled 背景色；文字禁用色 rgba(24,28,31,0.2)（--common_level4_base_color）为官方值。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 会话列表选中态背景 —— 官方未为会话列表声明选中态；本文档引用通用选中 token --common_select_bg_color rgba(126,134,142,0.16) 与 --common_text_selected_bg_color rgba(0,127,255,0.2) 作为参考，需人工复核。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 响应式断点 —— 官方 dingtalk-x 主题文件未声明任何 @media 媒体查询，改用 :root[data-dingtalk-platform="pc"] 属性选择器做平台区分。官网 CSS 仅有 @media screen and (max-width:1120px) 一条（切换 .dd-mobile-nav-row 移动导航行）。**本文档 breakpoints 中的 PC / 默认两条是「平台 token 覆盖」而非真正的断点，已明确标注；客户端的响应式折叠策略需人工复核。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 与 https://www.dingtalk.com/
-- preview.light 的 primary_hover / primary_active（#1F70FF / #0052DB）与 primary_tint（#E6EFFF）、fill 系列（#F2F2F6 / rgba(24,28,31,0.051) / rgba(24,28,31,0.102)）、elev1 / elev2（0px 1px 4px rgba(0,0,0,0.16) / 0px 8px 24px rgba(0,0,0,0.16)）—— **全部为官方 dingtalk-x 主题一手值，非推导**。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- preview.dark 全部 17 个键 —— **全部为官方 dingtalk-x 主题 dark 块一手值，非推导**：bg #111112 / surface #18191A / text #FFFFFF / text2 rgba(255,255,255,0.502) / text3 rgba(255,255,255,0.4) / line rgba(255,255,255,0.0588) / fill rgba(255,255,255,0.0392) / fill_hover rgba(255,255,255,0.0588) / fill_active rgba(255,255,255,0.0902) / primary #578DE8 / primary_hover #2E74EB / primary_active #7BA5ED / on_primary #FFFFFF / primary_tint #011840 / input_bg #29292A / elev1 0px 1px 4px rgba(0,0,0,0.4) / elev2 0px 12px 32px rgba(0,0,0,0.48)。其中 elev1 / elev2 的深色透明度为按官方深色遮罩 --color-overlay-page-mask rgba(10,10,9,0.4) 推导，需人工复核。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- 预览页 metrics（btn_h 36px / btn_pad 0 16px / btn_fs 14px / btn_fw 500 / r_btn 8px / r_card 12px / r_inp 8px / inp_h 36px / inp_fs 14px / inp_pad 12px / nav_h 60px / tab_h 40px / tab_fs 12px / gap 16px / card_pad 16px）—— nav_h 60px（官网 .Home--DDheader height:60px）、tab_h 40px 与 tab_fs 12px（官网产品 Tab 实测）、btn_fs 14px（--common_action_text_style）、r_btn 8px（--common_border_radius_l）、r_card 12px（--common_border_radius_xl）为官方值；**btn_h 36px / inp_h 36px / r_inp 8px / gap 16px / card_pad 16px 为推荐值，需人工复核。** 来源：https://www.dingtalk.com/ 与 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
-- dingtalk-x 主题文件的来源性质 —— 该文件托管在阿里 CDN 的 dingding/dingtalk-theme/dingtalk-x 路径下，由 n.dingtalk.com（钉钉设计站点）的 dingdesign-site-demo 页面引用，属于钉钉官方前端资源，非第三方。**但它不是 open.dingtalk.com 文档站上的正式设计规范文档，而是客户端主题实现文件；引用时需说明「取自钉钉官方客户端主题 token 文件」，需人工复核其与最新客户端版本的一致性。** 来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- 官网首页中性色与按钮（副标题 #4C5157 18px/400/26px、三级 #6E7286 14px/16px、浅灰 #E5E5E7、浅灰底 #F4F4F6、分页点 #D8D8DC、黑色按钮 #040000 + 描边 #000 + 文字 #17181C、白色按钮 hover 背景 #F4F4F6、聚焦环 rgba(20,101,255,0.45)、公告按钮深绿 #00672F、千问环亮绿 #41D87E）—— 官网内联 CSS 实测。来源：https://www.dingtalk.com/
+- 官网布局数值（.baseModRoot padding:0 64px + min-width:900px、.baseContainer max-width:1200px、BannerV2--root padding:120px 64px 28px、.Home--sectionGap 90px / _120 120px / _180 180px、.content-py120 padding:120px 0、.content-mt48 / mt88 / mt120、.mb52 margin-bottom:52px、.Home--DDheader height:60px、.Announcement--noticeContainer height:62px、.BannerV2--actions gap:20px + margin-top:40px、产品卡片 960×606px + left:120px）—— 官网内联 CSS 实测。**官方未声明 4px 或 8px 间距基准网格，官网用的是 20/48/52/64/88/90/120/180px 这组非规则值，间距基准需人工复核。** 来源：https://www.dingtalk.com/
+- 官网可点击元素尺寸（产品 Tab 高 40px 宽 76px padding 0 8px 激活态高 26px 字号 14px 字重 500、公告条按钮高 28px padding 4px 12px 字号 13px、回到顶部 44×44px、千问入口 44×44px、关闭按钮区 32×32px 内含 20×20px、公告头像 32×32px、ConfigButton 高 56px min-width 139px 字号 15px 字重 500 line-height 23px padding 4px 10px border-radius 200px）—— 官网内联 CSS 实测。**客户端的触控目标最小尺寸官方未公开，需人工复核。** 来源：https://www.dingtalk.com/
+- preview.light 的 primary_hover / primary_active（#1F70FF / #0052DB）与 primary_tint（#E6EFFF）、fill 系列（#F2F2F6 / rgba(24,28,31,0.051) / rgba(24,28,31,0.102)）、elev1 / elev2（0px 1px 4px rgba(0,0,0,0.16) / 0px 8px 24px rgba(0,0,0,0.16)）—— 全部为官方 dingtalk-x 主题一手值（移动/Web 端），非推导。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- preview.dark 全部 17 个键 —— 全部为官方 dingtalk-x 主题 dark 块一手值：bg #111112 / surface #18191A / text #FFFFFF / text2 rgba(255,255,255,0.502) / text3 rgba(255,255,255,0.4) / line rgba(255,255,255,0.0588) / fill rgba(255,255,255,0.0392) / fill_hover rgba(255,255,255,0.0588) / fill_active rgba(255,255,255,0.0902) / primary #578DE8 / primary_hover #2E74EB / primary_active #7BA5ED / on_primary #FFFFFF / primary_tint #011840 / input_bg #29292A / elev1 0px 1px 4px rgba(0,0,0,0.4) / elev2 0px 12px 32px rgba(0,0,0,0.48)。其中 elev1 / elev2 的深色透明度为按官方深色遮罩 --color-overlay-page-mask rgba(10,10,9,0.4) 推导，需人工复核。来源：https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- 预览页 metrics（btn_h 34px / btn_pad 7px 16px / btn_fs 14px / btn_fw 500 / r_btn 8px / r_card 12px / r_inp 8px / inp_h 32px / inp_fs 14px / inp_pad 11px / nav_h 60px / tab_h 40px / tab_fs 12px / gap 16px / card_pad 16px）—— btn_h 34px 与 btn_pad 7px 16px 取自官方 dingtalk-design-desktop .dtd-btn 硬编码；inp_h 32px 与 inp_pad 11px 取自官方 .dtd-input；r_btn / r_inp 8px 取自 --common_border_radius_l 与 input 硬编码；r_card 12px 取自 --common_border_radius_xl；btn_fs 14px 取自 --common_action_text_style；nav_h 60px 与 tab_h 40px / tab_fs 12px 为官网实测；**gap 16px 与 card_pad 16px 仍为推荐值，需人工复核。** 来源：https://registry.npmjs.org/dingtalk-design-desktop/-/dingtalk-design-desktop-3.0.0.tgz 、 https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css 、 https://www.dingtalk.com/
 
 ### 来源
 
 - https://www.dingtalk.com/
 - https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css
+- https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/pc.css
+- https://g.alicdn.com/dingding/dingtalk-theme/build/dingtalk-x/native/1646656944964/index.css
+- https://g.alicdn.com/dingding/dingtalk-theme/entry.js
+- https://n.dingtalk.com/dingding/dingdesign-site-demo/index/index.html?themeMode=light&themeKey=dingtalk-x
+- https://g.alicdn.com/dingding/dingdesign-site-demo/0.2.0/index/index.css
+- https://registry.npmjs.org/dingtalk-design-desktop/-/dingtalk-design-desktop-3.0.0.tgz
+- https://registry.npmjs.org/dingtalk-design-mobile/-/dingtalk-design-mobile-3.0.2.tgz
+- https://registry.npmjs.org/dingtalk-design-desktop
+- https://registry.npmjs.org/dingtalk-design-mobile
 - https://open.dingtalk.com/document/development/json-card-design-specification.md
 - https://open.dingtalk.com/document/development/basic-specification-definition.md
 - https://open.dingtalk.com/document/development/design-specification.md
+- https://open.dingtalk.com/document/dingstart/webapp-front-end-components-ding-design
+- https://ding.design/

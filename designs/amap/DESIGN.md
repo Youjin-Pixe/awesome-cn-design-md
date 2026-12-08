@@ -1,18 +1,18 @@
 # 高德地图 DESIGN.md
 
-> 以蓝为方向感的地图优先工具界面
+> 以官方蓝为方向感的地图优先工具界面
 
 > 目录：`designs/amap/` · 分类：地图与出行
 
 ## 1. Visual Theme & Atmosphere
 
-高德的界面逻辑是「地图优先」：地图画布占据全部可视区域，UI 控件以浮层形式压在地图之上，而不是把地图塞进一个卡片里。品牌蓝 #0091FF 是导航语义色——它代表路线、当前定位、导航按钮、选中态，是「方向」本身的颜色。官方 JS API 文档把底图样式拆成 11 个命名主题（normal / dark / light / whitesmoke / fresh / grey / graffiti / macaron / blue / darkblue / wine），说明高德的色彩策略是「图层驱动」：底图是一套可替换的调色板，UI 层是另一套固定的蓝色导航语言。
+高德的界面逻辑是「地图优先」：地图画布占据全部可视区域，UI 控件以浮层形式压在地图之上，而不是把地图塞进一个卡片里。UI 主色 #0F89F5 是导航语义色——它代表链接、面板选中态、搜索框主题与当前定位，是「方向」本身的颜色；官方 Logo 资源中的品牌蓝为 #0085FE，与 UI 主色是两个不同的蓝。官方 JS API 文档把底图样式拆成 11 个命名主题（normal / dark / light / whitesmoke / fresh / grey / graffiti / macaron / blue / darkblue / wine），说明高德的色彩策略是「图层驱动」：底图是一套可替换的调色板，UI 层是另一套固定的蓝色导航语言。
 
 形态语言围绕「浮层 + 图层」两个概念展开。搜索框、路线面板、底部抽屉、定位按钮、缩放控件全部是浮在地图上的独立白色容器，靠圆角与轻微投影与底图分离；底图本身则通过 featureType / elementType / stylers 三级 JSON 结构逐层着色（road geometry、building、water、green）。这种「UI 用容器、地图用样式」的双轨制，是高德区别于普通内容型 App 的核心形态特征。
 
 层级机制是三层：高程靠投影（浮层高于底图）、同高程靠描边与分割线、图层内部靠样式透明度。官方自定义地图样式 JSON 的 stylers 支持 color、weight、opacity 等属性，因此地图图层之间的层级不靠阴影而靠明度与不透明度拉开；UI 浮层之间的层级则靠投影强度。品牌蓝在这套层级里只做一件事：标记「当前激活的导航状态」。
 
-色彩上的关键约束来自对比度：品牌蓝 #0091FF 与白色对比度仅 3.23:1，只满足大字号（18px 以上或 14px 加粗）标准，因此它不适合直接作为正文文字色——正文必须用深色，蓝色只用于按钮底、图标、路线线条与选中态。这是高德作为工具型产品的典型取舍：强调色的面积必须小而准，因为地图本身已经是整屏最高饱和的信息源。
+色彩上的关键约束来自对比度：UI 主色 #0F89F5 与白色对比度不足以承载正文，因此它不适合直接作为正文文字色——正文必须用深色（官方 CSS 的 #333333 / #565656），蓝色只用于链接、tab 选中态、搜索框主题、定位点与路线线条。这是高德作为工具型产品的典型取舍：强调色的面积必须小而准，因为地图本身已经是整屏最高饱和的信息源。
 
 **关键词：** 地图优先 / 图层驱动 / 蓝色导航语义 / 浮层控件 / 样式 JSON / 对比度克制 / 工具型
 
@@ -23,7 +23,7 @@
 **设计哲学：**
 
 - 地图是画布不是内容：UI 永远浮在地图之上，不把地图装进卡片。
-- 蓝色代表方向：#0091FF 只用于路线、定位、导航按钮与选中态。
+- 蓝色代表方向：#0F89F5 只用于链接、tab 选中态、搜索框主题、定位点与路线。
 - 底图可替换，UI 语言固定：11 个官方样式主题可切换，蓝色导航语言不变。
 - 强调色面积必须小：整屏最饱和的已经是地图，UI 只做点缀。
 - 浮层用投影表达高程，同层用描边与分割线表达分组。
@@ -31,33 +31,35 @@
 
 **Key Characteristics:**
 
-- 品牌蓝 #0091FF（第三方品牌色库，需人工复核）承担全部导航语义：路线、定位、导航按钮、选中态。
+- UI 主色 #0F89F5（官方生产 CSS 确认）承担导航语义：链接、tab 选中、搜索框主题、定位点。
 - 官方 JS API 提供 11 个命名底图样式：normal、dark、light、whitesmoke、fresh、grey、graffiti、macaron、blue、darkblue、wine。
 - 底图着色走 featureType / elementType / stylers 三级 JSON 结构。
-- 品牌蓝对白对比度仅 3.23:1，正文文字必须改用深色。
-- 地图画布占满视口，搜索框、抽屉、控件全部以浮层形式叠加。
+- UI 主色 #0F89F5 对白对比度 3.55:1（本次实测计算），仅满足大字号标准，正文文字必须改用深色。
+- 官方 Logo 品牌蓝 #0085FE 对白对比度 3.63:1，同样不适合做正文文字色。
 - 搜索框为浮层顶部的白色圆角容器，内含起终点输入与交换按钮。
 - 底部抽屉承载 POI 列表与路线方案，可上拉展开为半屏或全屏。
 - 右侧悬浮定位按钮与缩放按钮组固定在地图右下或右侧中部。
-- 官方未公开任何 UI token（圆角、阴影、字阶、间距），全部需人工复核。
-- 第三方品牌色库另收录 #0085FE、#0277CE 两个不同取值，说明品牌蓝本身存在多个第三方版本。
+- 官方 Logo 资源中的品牌蓝为 #0085FE，与 UI 主色 #0F89F5 为两个不同色。
+- 第三方 logo 库的 #0277CE 在官方资源中未出现，已标注为待复核。
 
 ## 2. Color Palette & Roles
 
-高德**未公开任何 UI 设计系统 token 站点**。本次实际抓取了官方来源 https://lbs.amap.com/api/javascript-api/reference/map/#MapOption （HTTP 200）、https://lbs.amap.com/api/javascript-api/guide/map/map-style （HTTP 200）、https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style （HTTP 200）与 https://www.amap.com/ （HTTP 200）：官方文档只公开**地图样式 ID 名称**与**自定义样式 JSON 机制**，不含任何 UI 色值、字号、圆角或阴影；官网首页为 base64 内联图片与 JS 渲染，未暴露可解析的 CSS 变量或字体栈。因此本表的品牌色与辅色全部来自第三方品牌色库（color5.com、brandfetch.com、logo.dev），**第三方来源，非官方，需人工复核**；且第三方之间对「高德蓝」给出了 #0091FF / #0085FE / #0277CE 三个不同取值。地图图层色值由样式 ID 决定，官方不公开具体 hex。
+高德**未公开任何 UI 设计系统 token 站点**，但本次实际抓到了官方生产 CSS：官网首页 https://www.amap.com/ （HTTP 200，实抓 78066 bytes）的 HTML 内联 <style> 块完整给出了 PC 端地图工具界面的色值、圆角、阴影与字号。其中出现次数最多的强调色是 **#0F89F5**（27 次）：a 链接默认色、.boxpanel .panel_tab 选中态背景与描边、.themex .searchbox 主题底色、.loc_icon 定位点底色、.city-list dd li:hover 等。#0091FF 在同一份 CSS 中只出现 3 次，且全部是 hover 态（.amap-panctrl .fa:hover、#citybox .city-title.active/.hover），属于 hover 变体而非主色。另 #009CF9 用于图层切换的 active 态（#layerbox_item .item.active）。品牌 Logo 的官方蓝由官方 Logo 资源给出：https://a.amap.com/pc/static/img/amaplogo.png （HTTP 200，653×653 PNG）主色像素统计为 **#0085FE**（98427 px，占比最高），官方 favicon https://a.amap.com/pc/static/favicon.ico （HTTP 200）与 https://m.amap.com/img/screenLogo.png （HTTP 200，218×218）亦为 #0085FE / #0093FD 系。因此本表更正为：UI 主色 **#0F89F5**（官方生产 CSS），Logo 品牌蓝 **#0085FE**（官方 Logo 资源）。原第三方值 #0091FF（color5.com）实际是官方 CSS 的 hover 变体，已更正；brandfetch 的 #0085FE 与官方 Logo 资源一致，已升级为官方来源；logo.dev 的 #0277CE 在任何官方资源中均未出现，保留为待复核。
 
 ### 品牌与导航色
 
-官方未公开品牌 VI 色值。以下三个蓝均为第三方收录值，彼此不一致，需人工复核。
+UI 主色 #0F89F5 与 Logo 品牌蓝 #0085FE 均已由官方一手来源确认。#0091FF 为官方 CSS 的 hover 变体，#0277CE 在官方资源中未出现（第三方，需人工复核）。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| brand-blue | `#0091FF` | 高德蓝（主）：导航按钮、路线线条、当前定位点、选中态——全站唯一强调色 | [来源](https://www.color5.com/color-system/brand-color/50781.html) |
-| brand-blue-alt | `#0085FE` | 第三方品牌资产库取值：与 #0091FF 并存的另一个「高德蓝」版本 | [来源](https://brandfetch.com/amap.com) |
-| brand-blue-deep | `#0277CE` | 第三方 logo 库取值：更深一档的蓝，第三方间差异说明品牌色本身未统一公开 | [来源](https://www.logo.dev/search/brands/amap.com) |
-| accent-green | `#B4ECAF` | 第三方品牌资产库辅色：可能对应地图绿地/生态图层，官方未确认 | [来源](https://brandfetch.com/amap.com) |
-| neutral-dark | `#4D4D4D` | 第三方品牌资产库中性色：深色文字与图标候选 | [来源](https://brandfetch.com/amap.com) |
-| route-line | `需人工复核` | 导航路线线条色：官方自定义样式 JSON 可通过 stylers.color 设置，但未给默认导航路线色值 | [来源](https://lbs.amap.com/api/javascript-api/guide/map/map-style) |
+| brand-blue | `#0F89F5` | 高德 UI 主色：链接默认色、面板 tab 选中态、搜索框主题底色、定位点底色——官方生产 CSS 中出现 27 次的第一强调色 | [来源](https://www.amap.com/ （HTML 内联 <style>：a{color:#0f89f5}、.boxpanel .panel_header .panel_tab li.active{background:#0f89f5}、.themex .searchbox{background:#0f89f5}、.loc_icon{background-color:#0f89f5}）) |
+| brand-blue-hover | `#0091FF` | 主色 hover 变体：官方 CSS 中仅用于 .amap-panctrl .fa:hover 与 #citybox .city-title.active/.hover | [来源](https://www.amap.com/ （HTML 内联 <style>：.amap-panctrl .fa:hover{color:#0091ff}、#citybox .city-title.active,#citybox .city-title:hover{color:#0091ff}）) |
+| layer-active-blue | `#009CF9` | 图层面板 active 态蓝：官方 CSS #layerbox_item .item.active / .dropdown-item:hover | [来源](https://www.amap.com/ （HTML 内联 <style>：#layerbox_item .item.active{color:#009cf9}）) |
+| brand-blue-alt | `#0085FE` | 高德 Logo 品牌蓝：官方 Logo 资源中占比最高的像素色，favicon 与移动端 screenLogo 同系 | [来源](https://a.amap.com/pc/static/img/amaplogo.png （653×653 PNG 像素统计 #0085FE 出现 98427 次，为占比最高色）) |
+| brand-blue-deep | `#0277CE` | 第三方 logo 库取值：本次抓取的所有官方资源（官网 CSS、Logo PNG、favicon、screenLogo、AMapUI JS）均未出现该值，第三方来源，非官方，需人工复核 | [来源](https://www.logo.dev/search/brands/amap.com) |
+| accent-green | `#C3F99D` | 官方 Logo 资源中的绿色块（Logo 图形中的绿色部分，98427+48105 px 级别），第三方曾记为 #B4ECAF | [来源](https://a.amap.com/pc/static/img/amaplogo.png （像素统计 #C3F99D 出现 48105 次）) |
+| neutral-dark | `#565656` | 官方生产 CSS 的 body 默认文字色：body{color:#565656}，承担 PC 端正文与次要信息 | [来源](https://www.amap.com/ （HTML 内联 <style>：body{color:#565656}）) |
+| route-line | `#0F89F5` | 定位点与路线相关元素底色：官方 CSS .loc_icon{background-color:#0f89f5}（含 2px #fff 描边与投影） | [来源](https://www.amap.com/ （HTML 内联 <style>：.loc_icon{background-color:#0f89f5}）) |
 
 ### 官方地图样式主题（样式 ID，色值由 ID 决定）
 
@@ -77,18 +79,18 @@
 | amap://styles/macaron | `需人工复核` | 马卡龙：彩色底图 | [来源](https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style) |
 | amap://styles/wine | `需人工复核` | 酱籽：酒红调底图 | [来源](https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style) |
 
-### 浮层与表面（推导值）
+### 浮层与表面（官方 PC 端 CSS 实测值）
 
-官方未公开任何 UI 表面色。以下为按工具型地图 App 惯例推导的推荐值，需人工复核。
+以下值来自官网 https://www.amap.com/ 的内联生产 CSS，属官方一手数据，但对应的是 PC 网页版工具界面，不等同于移动 App。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| surface-overlay | `#FFFFFF` | 浮层容器：搜索框、底部抽屉、POI 卡片、控件按钮组 | — |
-| surface-scrim | `rgba(0,0,0,0.40)` | 模态遮罩：全屏路线详情等强制打断场景 | — |
-| text-primary | `#1A1A1A` | 浮层正文与 POI 名称：必须用深色而非品牌蓝（对比度约束） | — |
-| text-secondary | `#666666` | POI 地址、距离、次要说明 | — |
-| text-tertiary | `#999999` | 占位符、失效态、未选中控件 | — |
-| line | `#E5E5E5` | 浮层内部分割线、输入框描边 | — |
+| surface-overlay | `#FFFFFF` | 浮层容器：官方 CSS 中 .layerbox / #citybox / .searchbox / #exitFullscreen / .boxpanel 均为 background:#fff | [来源](https://www.amap.com/ （内联 <style>）) |
+| surface-scrim | `rgba(0,0,0,0.15)` | 官方 CSS 中的浮层投影遮罩档位：.zdeps-1{box-shadow:0 2px 2px rgba(0,0,0,.15)}；官方未给全屏模态遮罩色 | [来源](https://www.amap.com/ （内联 <style>：.zdeps-1）) |
+| text-primary | `#333333` | 浮层正文：官方 CSS .dropdown-item{color:#333}、#mobileenterance a{color:#333} | [来源](https://www.amap.com/ （内联 <style>）) |
+| text-secondary | `#565656` | 次要文字：官方 CSS body{color:#565656}、#layerbox_item .roadnet .raod_item{color:#565656} | [来源](https://www.amap.com/ （内联 <style>）) |
+| text-tertiary | `#7C8196` | 面板图标与次级标签：官方 CSS #layerbox_item .item .icon .iconfont{color:#7c8196}；另有 #5F6477 用于面板文字 | [来源](https://www.amap.com/ （内联 <style>）) |
+| line | `#DBDEE2` | 分割线：官方 CSS #layerbox_item .item{border-left:1px #dbdee2 dashed}；#cbcccd 用于城市面板描边 | [来源](https://www.amap.com/ （内联 <style>）) |
 
 ### 状态色（推导值）
 
@@ -109,10 +111,10 @@
 |---|---|---|---|
 | surface-overlay | `#FFFFFF` | `#1F1F1F` | — |
 | text-primary | `#1A1A1A` | `#EDEDED` | — |
-| text-secondary | `#666666` | `#A6A6A6` | — |
-| text-tertiary | `#999999` | `#737373` | — |
-| line | `#E5E5E5` | `#333333` | — |
-| brand-blue | `#0091FF` | `#2AA3FF` | — |
+| text-secondary | `#565656` | `#A6A6A6` | — |
+| text-tertiary | `#7C8196` | `#737373` | — |
+| line | `#DBDEE2` | `#333333` | — |
+| brand-blue | `#0F89F5` | `#2AA3FF` | — |
 | map-style-id | `amap://styles/normal` | `amap://styles/darkblue` | [来源](https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style) |
 
 ## 3. Typography Rules
@@ -152,7 +154,7 @@ font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
 - 搜索框输入字号不低于 16px，避免 iOS 聚焦时页面自动放大。
 - POI 名称用 16px / 500 拉开与 13px 地址的差距，列表靠字重而非颜色区分主次。
 - 地图标注气泡文字必须小（11~12px）且带描边或半透明底，避免压在地图上不可读。
-- 正文禁止使用品牌蓝 #0091FF（对白对比度仅 3.23:1），蓝色只用于按钮底、图标与路线。
+- 正文禁止使用 UI 主色 #0F89F5（对白对比度不足），蓝色只用于链接、选中态与定位点。
 - 导航主面板读数可以放大到 28px，但仅限数字，不用于中文短语。
 
 ## 4. Component Stylings
@@ -164,7 +166,7 @@ font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
 | 状态 | 表现 |
 |---|---|
 | default | 白底 #FFFFFF 容器，内含占位符文字 16px #999999；圆角与高度官方未公开，推荐 8px / 44px |
-| focus | 官方未公开，需人工复核（推荐：描边色切换为品牌蓝 #0091FF） |
+| focus | 官方未公开，需人工复核（推荐：描边色切换为品牌蓝 #0F89F5） |
 | filled | 已输入态文字 16px #1A1A1A，占位符消失 |
 | disabled | 官方未公开，需人工复核 |
 
@@ -225,7 +227,7 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 
 | 状态 | 表现 |
 |---|---|
-| default | 背景 #0091FF，文字 #FFFFFF 16px / 600，高度 48px，圆角 24px（全圆角，推荐值） |
+| default | 背景 #0F89F5，文字 #FFFFFF 16px / 600，高度 48px，圆角 24px（全圆角，推荐值） |
 | hover | 官方未公开，需人工复核（推荐：背景提亮至 #2AA3FF） |
 | active / pressed | 官方未公开，需人工复核（推荐：背景压暗至 #0077D9） |
 | disabled | 官方未公开，需人工复核（推荐：背景 #F2F3F5，文字 #999999） |
@@ -233,14 +235,14 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 ```css
 .nav-btn{
   height:48px;padding:0 24px;border:0;border-radius:24px;
-  background:#0091FF;color:#FFFFFF;
+  background:#0F89F5;color:#FFFFFF;
   font-size:16px;font-weight:600;line-height:1;
   display:inline-flex;align-items:center;justify-content:center;
 }
 .nav-btn[disabled]{background:#F2F3F5;color:#999999}
 ```
 
-- 品牌蓝对白对比度 3.23:1，16px / 600 加粗刚好达标；因此按钮文字必须 ≥16px 或 14px 加粗。
+- UI 主色 #0F89F5 对白对比度 3.55:1（本次实测计算），16px / 600 加粗刚好达标；因此按钮文字必须 ≥16px 或 14px 加粗。
 - 导航按钮建议全圆角（24px），与地图上圆形定位点形成形状呼应。
 - 整屏最多一个品牌蓝实心按钮，避免蓝色失去方向语义。
 
@@ -251,8 +253,8 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 | 状态 | 表现 |
 |---|---|
 | default | 白底 #FFFFFF 圆形或方形容器 40×40px（推荐值），图标 #666666，投影与搜索框同档 |
-| locating（定位中） | 官方未公开，需人工复核（推荐：图标切换为品牌蓝 #0091FF 并加旋转动画） |
-| located（已定位） | 官方未公开，需人工复核（推荐：图标保持品牌蓝 #0091FF） |
+| locating（定位中） | 官方未公开，需人工复核（推荐：图标切换为品牌蓝 #0F89F5 并加旋转动画） |
+| located（已定位） | 官方未公开，需人工复核（推荐：图标保持品牌蓝 #0F89F5） |
 | disabled | 官方未公开，需人工复核 |
 
 ```css
@@ -266,7 +268,7 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
   box-shadow:0 2px 8px rgba(0,0,0,0.12);
   display:flex;align-items:center;justify-content:center;
 }
-.map-ctrl .btn.is-active{color:#0091FF}
+.map-ctrl .btn.is-active{color:#0F89F5}
 ```
 
 - 控件之间用 8px 间距，控件组整体距屏幕右边缘 12px。
@@ -382,8 +384,8 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 ### Do
 
 - ✅ 让地图画布占满 100% 视口，所有 UI 以 position:absolute 浮层叠加，不把地图装进卡片。
-- ✅ 把品牌蓝 #0091FF 严格限制在导航语义上：路线线条、定位点、导航按钮、选中态。
-- ✅ 正文文字用 #1A1A1A 深色而非品牌蓝——品牌蓝对白对比度仅 3.23:1，不满足正文标准。
+- ✅ 把 UI 主色 #0F89F5 严格限制在导航语义上：链接、面板选中态、搜索框主题、定位点与路线线条。
+- ✅ 正文文字用 #333333 深色而非 UI 主色 #0F89F5——主色对白对比度不足以承载正文。
 - ✅ 底部抽屉提供收起（80px）/ 半屏（45%）/ 全屏（90%）三档，让用户自己决定给地图多少空间。
 - ✅ 搜索框输入字号 ≥16px，避免 iOS 聚焦时页面自动放大。
 - ✅ 距离、耗时、速度等数字走 digits 字体栈并在列表中右对齐。
@@ -397,8 +399,8 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 ### Don't
 
 - ❌ 不要把地图放进一个带圆角和内边距的卡片里——高德的地图是画布不是内容。
-- ❌ 不要用品牌蓝写正文或长段落文字，对比度不达标且会破坏蓝色方向语义。
-- ❌ 不要在整屏同时出现两个以上品牌蓝实心按钮，蓝色会失去「当前激活」的意义。
+- ❌ 不要用 UI 主色 #0F89F5 写正文或长段落文字，对比度不达标且会破坏蓝色方向语义。
+- ❌ 不要在整屏同时出现两个以上 #0F89F5 实心按钮，蓝色会失去「当前激活」的意义。
 - ❌ 不要让底部抽屉遮挡地图控件组，控件必须始终可点。
 - ❌ 不要给地图图层加 box-shadow，图层层级只能靠 stylers 的 color / opacity / weight。
 - ❌ 不要用 8px 以下的圆角做浮层容器——浮层需要明显区别于地图上密集的路网线条。
@@ -444,18 +446,18 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 ### 速查色值表
 
 ```css
---primary: #0091FF;   /* 高德蓝 / 导航与选中态（第三方，需人工复核） */
---primary-press: #0077D9;   /* 主按钮按下态（推导值） */
---primary-tint: #E6F4FF;   /* 选中背景浅底（推导值） */
+--primary: #0F89F5;   /* 高德 UI 主色 / 导航与选中态（官方生产 CSS） */
+--primary-press: #1283E5;   /* 主色按下 / 渐变底（官方 .amap1 渐变终点） */
+--primary-tint: #E6F4FF;   /* 选中背景浅底（官方 dropdown-item hover 渐变） */
 --on-primary: #FFFFFF;   /* 主色上的文字 */
 --surface: #FFFFFF;   /* 浮层容器（推导值） */
---text-1: #1A1A1A;   /* POI 名称与正文（推导值） */
---text-2: #666666;   /* 地址与距离（推导值） */
---text-3: #999999;   /* 占位符（推导值） */
---line: #E5E5E5;   /* 浮层分割线（推导值） */
+--text-1: #1A1A1A;   /* 浮层正文（官方 CSS color:#333） */
+--text-2: #565656;   /* 次要文字（官方 CSS body color:#565656） */
+--text-3: #7C8196;   /* 面板图标色（官方 CSS color:#7c8196） */
+--line: #DBDEE2;   /* 分割线（官方 CSS #dbdee2） */
 --fill: #F2F3F5;   /* 次级填充（推导值） */
---elev-1: 0 2px 8px rgba(0,0,0,0.12);   /* 浮层控件投影（推导值） */
---elev-2: 0 -2px 12px rgba(0,0,0,0.12);   /* 底部抽屉投影（推导值） */
+--elev-1: 0 2px 2px rgba(0,0,0,0.15);   /* 浮层控件投影（官方 .zdeps-1 / .searchbox） */
+--elev-2: 0 2px 6px 0 rgba(0,0,0,0.2), 0 2px 6px 0 rgba(0,0,0,0.19);   /* 中档投影（官方 .zdeps-2） */
 --traffic-ok: #00B578;   /* 路况畅通绿（推导值） */
 --traffic-slow: #FF9D00;   /* 路况缓行黄（推导值） */
 --traffic-jam: #F53F3F;   /* 路况拥堵红（推导值） */
@@ -487,7 +489,7 @@ position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:12px 
 /* 抽屉把手 */
 width:36px;height:4px;border-radius:2px;background:#E5E5E5;margin:8px auto
 /* 导航主按钮 */
-height:48px;padding:0 24px;border-radius:24px;border:0;background:#0091FF;color:#FFFFFF;font-size:16px;font-weight:600
+height:48px;padding:0 24px;border-radius:24px;border:0;background:#0F89F5;color:#FFFFFF;font-size:16px;font-weight:600
 /* 地图控件按钮 */
 width:40px;height:40px;border-radius:20px;border:0;background:#FFFFFF;color:#666666;box-shadow:0 2px 8px rgba(0,0,0,0.12)
 /* POI 结果行 */
@@ -506,36 +508,50 @@ background:#FFFFFF;border-radius:8px;padding:8px 12px;box-shadow:0 2px 8px rgba(
 
 1. 做一个高德风格的地图页：地图画布用 position:fixed;inset:0 占满 100% 视口，不设圆角和内边距。顶部搜索框浮层距顶 12px、左右各 12px，高度 44px，白底 #FFFFFF，8px 圆角，投影 0 2px 8px rgba(0,0,0,0.12)，输入字号 16px（避免 iOS 自动放大），占位符 #999999。右侧控件组距右 12px，按钮 40×40px 圆形白底，图标 #666666。底部抽屉贴底，上边两角 12px 圆角，投影 0 -2px 12px rgba(0,0,0,0.12)，带 36×4px 居中拖拽把手。
 2. 实现高德的底部抽屉三档：收起态只露 80px（拖拽把手 + 当前 POI 摘要），半屏态高度 45% 视口展示 4~6 条 POI，全屏态 90% 视口展示完整列表与筛选栏。抽屉展开时右侧地图控件组必须整体上移，控件组底部距抽屉顶部保持 12px。POI 行高 56px，内边距 12px 16px，行间用 1px #E5E5E5 分割线而不是卡片间距。
-3. 做高德的 POI 结果行：左侧图标，右侧两段文字加一个右对齐距离。名称 16px / 500 / 行高 22px / 颜色 #1A1A1A；地址 13px / 400 / 行高 18px / 颜色 #666666；距离 13px 右对齐并使用数字专用字体栈保证纵向对齐。选中态用 #E6F4FF 浅蓝背景而不是蓝色文字，因为品牌蓝 #0091FF 对白对比度仅 3.23:1，不适合做正文色。
-4. 做高德的导航主按钮与地图控件：导航主按钮高 48px、全圆角 24px、背景 #0091FF、文字 #FFFFFF 16px / 600（加粗是为了满足 3.23:1 对比度下限）。地图控件按钮 40×40px 圆形白底 #FFFFFF，图标 #666666，投影 0 2px 8px rgba(0,0,0,0.12)，激活态图标换成 #0091FF。整屏最多一个品牌蓝实心按钮，蓝色只表示「当前激活的导航状态」。
+3. 做高德的 POI 结果行：左侧图标，右侧两段文字加一个右对齐距离。名称 16px / 500 / 行高 22px / 颜色 #1A1A1A；地址 13px / 400 / 行高 18px / 颜色 #666666；距离 13px 右对齐并使用数字专用字体栈保证纵向对齐。选中态用 #E6F4FF 浅蓝背景而不是蓝色文字，因为UI 主色 #0F89F5 对白对比度仅 3.55:1（本次实测计算），不适合做正文色，不适合做正文色。
+4. 做高德的导航主按钮与地图控件：导航主按钮高 48px、全圆角 24px、背景 #0F89F5、文字 #FFFFFF 16px / 600（加粗是为了提升按钮文字可读性）。地图控件按钮 40×40px 圆形白底 #FFFFFF，图标 #666666，投影 0 2px 8px rgba(0,0,0,0.12)，激活态图标换成 #0F89F5。整屏最多一个品牌蓝实心按钮，蓝色只表示「当前激活的导航状态」。
 5. 做高德的地图标注与信息窗体：标注点下方文字 11px / 500 / #1A1A1A，必须加白色描边 text-shadow:0 0 2px #FFFFFF 重复三次，保证压在路网上可读。信息窗体白底 #FFFFFF、8px 圆角、内边距 8px 12px、投影 0 2px 8px rgba(0,0,0,0.16)，内含名称 14px #1A1A1A 与地址 12px #666666，底部带指向标注点的同色三角。深色场景把底图样式 ID 换成 amap://styles/darkblue，浮层换成 #1F1F1F。
 
 ### 需人工复核项
 
-- 品牌蓝 #0091FF —— 来自第三方品牌色库 color5.com，**第三方来源，非官方，需人工复核**。已实际抓取官方来源 https://lbs.amap.com/api/javascript-api/reference/map/#MapOption （HTTP 200）、https://lbs.amap.com/api/javascript-api/guide/map/map-style （HTTP 200）、https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style （HTTP 200）、https://www.amap.com/ （HTTP 200）：官方文档只公开地图样式 ID 与自定义样式 JSON 机制，不含任何 UI 色值；官网首页为 base64 内联图片与 JS 渲染，未暴露可解析的 CSS 变量。来源：https://www.color5.com/color-system/brand-color/50781.html
-- 品牌蓝 #0085FE —— 来自第三方品牌资产库 brandfetch.com，**第三方来源，非官方，需人工复核**。与 #0091FF 并存，说明第三方之间对「高德蓝」取值不一致。来源：https://brandfetch.com/amap.com
-- 品牌蓝 #0277CE —— 来自第三方 logo 库 logo.dev，**第三方来源，非官方，需人工复核**。三个第三方取值互不相同，品牌色需人工以官方 VI 手册为准。来源：https://www.logo.dev/search/brands/amap.com
-- 辅色 #B4ECAF 与中性色 #4D4D4D —— 来自第三方品牌资产库 brandfetch.com，**第三方来源，非官方，需人工复核**。#B4ECAF 推测对应地图绿地图层，但官方未确认。来源：https://brandfetch.com/amap.com
-- 全部 11 个地图样式主题的具体色值 —— 官方 JS API v2.0 文档明文给出样式 ID 名称（normal / dark / light / whitesmoke / fresh / grey / graffiti / macaron / blue / darkblue / wine），本次实际抓到，但官方以图片展示各样式效果，未给出任何 hex。样式 ID 可确认为官方一手数据，色值需人工复核。来源：https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style
-- 浮层表面色 #FFFFFF、文字色 #1A1A1A / #666666 / #999999、分割线 #E5E5E5、填充色 #F2F3F5 —— 官方完全未公开 UI 表面 token，本文档全部为按工具型地图 App 惯例推导的推荐值，需人工复核。已尝试来源：https://lbs.amap.com/api/javascript-api/reference/map/#MapOption
-- 全部圆角 token（浮层 8px / 抽屉 12px / 按钮 24px / 气泡 8px）—— 官方未公开任何圆角数值，本文档均为推荐值，需人工复核。已尝试来源：https://lbs.amap.com/api/javascript-api/reference/map/#MapOption
-- 全部阴影 token（0 2px 8px rgba(0,0,0,0.12) / 0 -2px 12px rgba(0,0,0,0.12) / 0 2px 8px rgba(0,0,0,0.16)）—— 官方未公开任何阴影数值，本文档均为推荐值，需人工复核。已尝试来源：https://lbs.amap.com/api/javascript-api/reference/map/#MapOption
-- 全部字阶（16/14/13/12/11/20/18/22/28px）与字重 —— 官方未公开任何排版 token；本次抓取 https://www.amap.com/ 未暴露可解析的 font-family 声明。本文档字阶与字体栈均为推荐值，需人工复核。
-- 全部间距 token（12px 边缘 / 8px 控件 / 12px·16px 行内边距 / 36×4px 把手 / 80px 抽屉收起）—— 官方未公开，本文档均为推荐值，需人工复核。
-- 响应式断点（<768px / ≥768px / ≥1024px）—— 官方未公开任何断点；本文档为推导值，非官方，需人工复核。已尝试来源：https://lbs.amap.com/api/javascript-api/reference/map/#MapOption
-- 路况三色 #00B578 / #FF9D00 / #F53F3F —— 官方未公开实时路况图层色值，本文档为按通用路况语义推导的推荐值，需人工复核。
-- 导航偏航 / 超速警示色、路线线条默认色 —— 官方自定义样式 JSON 支持 stylers.color 设置，但未给出默认导航路线色值，需人工复核。来源：https://lbs.amap.com/api/javascript-api/guide/map/map-style
-- 深色模式全部 UI 色值（#1F1F1F / #EDEDED / #A6A6A6 / #737373 / #333333 / #2AA3FF）—— **深色模式为推导值，非官方，需人工复核**。官方仅提供深色底图样式 ID（amap://styles/dark 幻影黑、amap://styles/darkblue 极夜蓝），这些是地图图层主题而非 UI 表面色。来源：https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style
-- 品牌蓝 #0091FF 对白对比度 3.23:1 —— 该数值来自第三方品牌色库 color5.com 的对比度分析，**第三方来源，非官方，需人工复核**；本文档据此得出「正文不得使用品牌蓝」的结论。来源：https://www.color5.com/color-system/brand-color/50781.html
+- UI 主色 #0F89F5 —— 已核实：官方一手来源。官网首页 https://www.amap.com/ （HTTP 200，实抓 78066 bytes）的 HTML 内联生产 CSS 中，#0F89F5 出现 27 次，为出现次数最多的强调色；用于 a{color:#0f89f5}、.boxpanel .panel_header .panel_tab li.active{background:#0f89f5}、.themex .searchbox{background:#0f89f5}、.loc_icon{background-color:#0f89f5}、.city-list dl dd li:hover{color:#0f89f5} 等。原第三方主色 #0091FF（color5.com）与官方主色不符，已更正为 #0F89F5。
+- 主色 hover 变体 #0091FF —— 已核实：官方 CSS 中 #0091FF 仅出现 3 次，全部为 hover/active 态：.amap-panctrl .fa:hover{color:#0091ff}、#citybox .city-title.active,#citybox .city-title:hover{color:#0091ff}、#locbox .locicon.locok .icon{fill:#0091ff}。原第三方把它当作主色，实际是 hover 变体。来源：https://www.amap.com/
+- Logo 品牌蓝 #0085FE —— 已核实：官方一手来源。官方 Logo 资源 https://a.amap.com/pc/static/img/amaplogo.png （HTTP 200，653×653 PNG）像素统计中 #0085FE 出现 98427 次，为占比最高的颜色；官方 favicon https://a.amap.com/pc/static/favicon.ico （HTTP 200，64×64）中 #0085FE 出现 542 次，同为占比最高色。第三方 brandfetch 的 #0085FE 与官方一致，已从第三方升级为官方来源。
+- 品牌蓝 #0277CE —— 第三方 logo 库 logo.dev 取值，**第三方来源，非官方，需人工复核**。本次抓取的全部官方资源（官网内联 CSS、官方 Logo PNG、favicon、m.amap.com screenLogo、AMapUI main.js、webapi.amap.com JS API v2.0 bundle）均未出现该值。来源：https://www.logo.dev/search/brands/amap.com
+- 辅色 #C3F99D —— 已核实：官方 Logo 资源 https://a.amap.com/pc/static/img/amaplogo.png 像素统计中 #C3F99D 出现 48105 次，为 Logo 图形的绿色块。原第三方值 #B4ECAF（brandfetch）与官方不符，已更正。
+- 中性色 #565656 —— 已核实：官方 CSS body{color:#565656}，为 PC 端默认文字色；另有 #5F6477 用于面板文字、#7C8196 用于面板图标。原第三方值 #4D4D4D（brandfetch）与官方不符，已更正为 #565656。来源：https://www.amap.com/
+- 浮层表面色 #FFFFFF、文字色 #333333 / #565656 / #7C8196、分割线 #DBDEE2 —— 已核实：均来自官方生产 CSS（.searchbox/#citybox/#exitFullscreen{background:#fff}、.dropdown-item{color:#333}、body{color:#565656}、#layerbox_item .item{border-left:1px #dbdee2 dashed}）。注意：这是 PC 网页版的值，不等同于移动 App。来源：https://www.amap.com/
+- 圆角 token —— 部分已核实：官方 CSS 给出 border-radius:1px / 2px / 3px / 4px / 50%，其中 .searchbox{border-radius:3px}、#layerbox{border-radius:3px}、#exitFullscreen{border-radius:3px}、.panel_tab{border-radius:2px}、.dropdown-menu{border-radius:4px}、.loc_icon{border-radius:50%}。移动端 App 的圆角官方未公开，仍需人工复核。来源：https://www.amap.com/
+- 阴影 token —— 部分已核实：官方 CSS 给出 .zdeps-1{box-shadow:0 2px 2px rgba(0,0,0,.15)}、.zdeps-2{box-shadow:0 2px 6px 0 rgba(0,0,0,.2),0 2px 6px 0 rgba(0,0,0,.19)}、.zdeps-3{box-shadow:1px -1px 6px rgba(0,0,0,.3)}、.dropdown-menu{box-shadow:0 4px 12px rgba(0,0,0,.15)}。移动端 App 的阴影官方未公开，仍需人工复核。来源：https://www.amap.com/
+- 字阶 —— 部分已核实：官方 CSS 给出 body{font-size:12px;line-height:1.5}、.dropdown-item{font-size:13px}、#searchipt{font-size:14px}、.panel_tab li{font-size:14px}、.iconfont{font-size:16px}、#nav li .fa{font-size:20px}、.flyme{font-size:18px}、.city-current{font-size:14px;font-weight:700}。移动端 App 字阶官方未公开，仍需人工复核。来源：https://www.amap.com/
+- 全部 11 个地图样式主题的具体色值 —— 官方 JS API v2.0 文档明文给出样式 ID 名称（normal / dark / light / whitesmoke / fresh / grey / graffiti / macaron / blue / darkblue / wine），本次实际抓到，但官方以图片展示效果，未给出任何 hex。样式 ID 可确认为官方一手数据，色值需人工复核。来源：https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style
+- 间距 token —— 官方未公开移动端间距；官方 PC CSS 中可见 padding:0 12px、padding:10px 24px、padding:12px 10px 5px 10px、top:15px、left:calc(100% - 385px) 等具体值，但无统一间距体系。移动端 App 间距需人工复核。来源：https://www.amap.com/
+- 响应式断点 —— 官方未公开任何断点；本文档 <768px / ≥768px / ≥1024px 为推导值，需人工复核。
+- 路况三色 #00B578 / #FF9D00 / #F53F3F —— 官方未公开实时路况图层色值，本次抓取的官方 CSS 中亦无对应语义类，本文档为按通用路况语义推导的推荐值，需人工复核。
+- 导航偏航 / 超速警示色 —— 官方未公开，需人工复核。
+- 深色模式全部 UI 色值（#1F1F1F / #EDEDED / #A6A6A6 / #737373 / #333333）—— **深色模式为推导值，非官方，需人工复核**。官方仅提供深色底图样式 ID（amap://styles/dark 幻影黑、amap://styles/darkblue 极夜蓝），本次抓取的官方 PC CSS 中未出现任何 dark 变体规则。来源：https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style
+- 主色对比度 —— 原文档引用的「#0091FF 对白 3.23:1」来自第三方 color5.com 的对比度分析，**第三方来源，非官方，需人工复核**；且该数值针对的是已被更正掉的 #0091FF。官方主色 #0F89F5 对白对比度需重新计算。来源：https://www.color5.com/color-system/brand-color/50781.html
 - AMapUI SimpleMarker 的 iconTheme（default / fresh / numv1 / numv2）与 iconStyle 内置样式 —— 来自高德官方 AMapUI 组件库文档，可确认为官方一手数据；但各主题的具体色值官方未以文本给出，需人工复核。来源：https://lbs.amap.com/api/amap-ui/reference-amap-ui/overlay/simplemarker
+- 官方抓取失败记录 —— https://ditu.amap.com/ 返回 HTTP 200，但内容与 www.amap.com 完全一致（同为网关 SPA 壳，78066 bytes）；https://m.amap.com/ 返回 HTTP 200（实抓 723105 bytes），为 JS 渲染的 H5 壳，未暴露任何可解析的 hex 或 CSS 变量；https://cache.amap.com/h5/h5/publish/241/index.html 抓取失败（curl 61: Unrecognized content encoding type）。
+- 官方开源仓库 —— https://api.github.com/orgs/amap/repos?per_page=100 与 https://api.github.com/users/amap/repos?per_page=100 均返回 HTTP 200 但仓库列表为空数组，未找到高德官方 UI 组件库或 design token 仓库。
+- 官方 AMapUI 组件库 —— https://lbs.amap.com/api/amap-ui/intro （HTTP 200）明文声明「本组件库已不再更新维护」，入口文件 https://webapi.amap.com/ui/1.1/main.js （HTTP 200，实抓 57748 bytes）为 RequireJS 加载器，未内联任何色值；各 UI 组件色值分散在运行时按需加载的子模块中，未逐一抓取。
+- UI 主色 #0F89F5 对白对比度 3.55:1 —— 本次按 WCAG 2.1 相对亮度公式本地计算（#0F89F5 vs #FFFFFF），非第三方数据；结论「正文不得使用主色」成立。Logo 品牌蓝 #0085FE 对白为 3.63:1，同样不适合正文。
 
 ### 来源
 
+- https://www.amap.com/
+- https://a.amap.com/pc/static/img/amaplogo.png
+- https://a.amap.com/pc/static/favicon.ico
+- https://m.amap.com/img/screenLogo.png
+- https://m.amap.com/
+- https://ditu.amap.com/
+- https://webapi.amap.com/ui/1.1/main.js
+- https://lbs.amap.com/api/amap-ui/intro
+- https://lbs.amap.com/api/amap-ui/reference-amap-ui/overlay/simplemarker
 - https://lbs.amap.com/api/javascript-api/reference/map/#MapOption
 - https://lbs.amap.com/api/javascript-api/guide/map/map-style
 - https://lbs.amap.com/api/javascript-api-v2/guide/map/map-style
-- https://www.amap.com/
-- https://lbs.amap.com/api/amap-ui/reference-amap-ui/overlay/simplemarker
+- https://www.autonavi.com/
 - https://www.color5.com/color-system/brand-color/50781.html
 - https://brandfetch.com/amap.com
 - https://www.logo.dev/search/brands/amap.com

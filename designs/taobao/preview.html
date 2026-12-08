@@ -8,7 +8,7 @@
 :root{
 --bg:#F5F5F5;--surface:#FFFFFF;--text:#1F1F1F;--text2:#7A7A7A;--text3:#999999;
 --line:#EBEBEB;--fill:#F5F5F5;--fill-hover:#EBEBEB;--fill-active:#D6D6D6;
---primary:#FF5000;--primary-hover:#FF6100;--primary-active:#E64500;
+--primary:#FF5000;--primary-hover:#FF6633;--primary-active:#E64500;
 --on-primary:#FFFFFF;--primary-tint:#FFF1EB;--input-bg:#FFFFFF;
 --elev-1:0 12px 36px 0 rgba(31,31,51,.12);--elev-2:0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2)}
 
@@ -39,7 +39,7 @@ h1{font-size:20px;font-weight:600;line-height:1.25}
 .ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
 .ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{height:36px;padding:0 20px;border-radius:1000px;border:0;
+.btn{height:32px;padding:5px 12px;border-radius:8px;border:0;
   font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center}
 .btn-primary{background:var(--primary);color:var(--on-primary)}
@@ -100,14 +100,16 @@ h1{font-size:20px;font-weight:600;line-height:1.25}
     <h2>Color Palette · 色板</h2>
     <div class="swatches">
 <div class="sw"><div class="chip" style="background:#FF5000"></div><div class="meta"><div class="nm">Primary Theme</div><div class="hx">#FF5000</div><div class="rl">主 CTA / 价格 / 促销标签</div></div></div>
-<div class="sw"><div class="chip" style="background:#E64500"></div><div class="meta"><div class="nm">Theme Pressed</div><div class="hx">#E64500</div><div class="rl">主题深阶（推断按压态）</div></div></div>
-<div class="sw"><div class="chip" style="background:#FF6100"></div><div class="meta"><div class="nm">Theme Hover</div><div class="hx">#FF6100</div><div class="rl">主题浅阶（推断 hover 态）</div></div></div>
+<div class="sw"><div class="chip" style="background:#E64500"></div><div class="meta"><div class="nm">Theme Pressed</div><div class="hx">#E64500</div><div class="rl">官方 active / 第二类按钮 hover（已核实）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF6633"></div><div class="meta"><div class="nm">Theme Hover</div><div class="hx">#FF6633</div><div class="rl">官方 hover（已核实，#f63）</div></div></div>
+<div class="sw"><div class="chip" style="background:rgba(255,80,0,.5)"></div><div class="meta"><div class="nm">Theme Disabled</div><div class="hx">rgba(255,80,0,.5)</div><div class="rl">官方 disabled（已核实）</div></div></div>
 <div class="sw"><div class="chip" style="background:#FFF1EB"></div><div class="meta"><div class="nm">Theme Tint</div><div class="hx">#FFF1EB</div><div class="rl">主题浅底 / 选中背景</div></div></div>
 <div class="sw"><div class="chip" style="background:#FFD5C2"></div><div class="meta"><div class="nm">Theme Border</div><div class="hx">#FFD5C2</div><div class="rl">主题描边</div></div></div>
 <div class="sw"><div class="chip" style="background:#FF500015"></div><div class="meta"><div class="nm">Theme Alpha</div><div class="hx">#FF500015</div><div class="rl">极淡主题底纹</div></div></div>
 <div class="sw"><div class="chip" style="background:#B88449"></div><div class="meta"><div class="nm">Gold</div><div class="hx">#B88449</div><div class="rl">会员 / 品质场景</div></div></div>
-<div class="sw"><div class="chip" style="background:#FF4D4F"></div><div class="meta"><div class="nm">Danger</div><div class="hx">#FF4D4F</div><div class="rl">错误 / 必填 / 删除</div></div></div>
-<div class="sw"><div class="chip" style="background:#33C900"></div><div class="meta"><div class="nm">Success</div><div class="hx">#33C900</div><div class="rl">成功状态（推断）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF4D4F"></div><div class="meta"><div class="nm">Danger Text</div><div class="hx">#FF4D4F</div><div class="rl">必填星号 / 错误提示文字（已核实）</div></div></div>
+<div class="sw"><div class="chip" style="background:#4CAF50"></div><div class="meta"><div class="nm">Success Solid</div><div class="hx">#4CAF50</div><div class="rl">官方成功终态底色（已核实）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F44336"></div><div class="meta"><div class="nm">Error Solid</div><div class="hx">#F44336</div><div class="rl">官方失败终态底色（已核实）</div></div></div>
 <div class="sw"><div class="chip" style="background:#FF0036"></div><div class="meta"><div class="nm">Tmall Red</div><div class="hx">#FF0036</div><div class="rl">天猫入口专用，非淘宝主色</div></div></div>
 <div class="sw"><div class="chip" style="background:#1F1F1F"></div><div class="meta"><div class="nm">Primary Text</div><div class="hx">#1F1F1F</div><div class="rl">标题与正文</div></div></div>
 <div class="sw"><div class="chip" style="background:#7A7A7A"></div><div class="meta"><div class="nm">Secondary Text</div><div class="hx">#7A7A7A</div><div class="rl">副标题 / 卖点</div></div></div>

@@ -6,11 +6,11 @@
 <title>微博 · 浅色预览</title>
 <style>
 :root{
---bg:#F2F2F2;--surface:#FFFFFF;--text:#333333;--text2:#666666;--text3:#999999;
---line:#D9D9D9;--fill:#F7F7F7;--fill-hover:#EDEDED;--fill-active:#E2E2E2;
---primary:#FF8200;--primary-hover:#F07A00;--primary-active:#E67300;
+--bg:#F2F2F2;--surface:#FFFFFF;--text:#333333;--text2:#636363;--text3:#939393;
+--line:#E6E6E6;--fill:#F9F9F9;--fill-hover:#F9F9F9;--fill-active:#E2E2E2;
+--primary:#FF8200;--primary-hover:#FF5900;--primary-active:#FF5900;
 --on-primary:#FFFFFF;--primary-tint:#FFF3E6;--input-bg:#FFFFFF;
---elev-1:none;--elev-2:none}
+--elev-1:0 1px 2px 0 rgb(0 0 0 / 0.05);--elev-2:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)}
 
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Helvetica Neue", Helvetica, Arial, Tahoma, "PingFang SC", "Microsoft YaHei", sans-serif;background:var(--bg);color:var(--text);
@@ -93,34 +93,34 @@ h1{font-size:22px;font-weight:600;line-height:1.25}
 <body>
 <div class="wrap">
   <h1>微博 设计系统预览</h1>
-  <div class="sub">灰底白卡之上只留一抹橙的导视型信息流</div>
+  <div class="sub">灰底白卡之上只留一抹官方橙的信息流</div>
   <div class="sub">当前：<strong>浅色</strong> · 切换到 <a href="preview-dark.html" style="color:var(--primary)">深色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
 
   <div class="sec">
     <h2>Color Palette · 色板</h2>
     <div class="swatches">
-<div class="sw"><div class="chip" style="background:#FF8200"></div><div class="meta"><div class="nm">brand-orange</div><div class="hx">#FF8200</div><div class="rl">品牌橙 / 主操作 / 选中态（第三方实测）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF8200"></div><div class="meta"><div class="nm">brand-orange</div><div class="hx">#FF8200</div><div class="rl">品牌橙 / 主操作 / 选中态（官方 CSS .bg-brand）</div></div></div>
 <div class="sw"><div class="chip" style="background:#231916"></div><div class="meta"><div class="nm">wordmark-ink</div><div class="hx">#231916</div><div class="rl">新浪字标暖黑</div></div></div>
 <div class="sw"><div class="chip" style="background:#0C73C2"></div><div class="meta"><div class="nm">link-blue</div><div class="hx">#0C73C2</div><div class="rl">链接与话题标签蓝</div></div></div>
-<div class="sw"><div class="chip" style="background:#333333"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#333333</div><div class="rl">正文主色</div></div></div>
-<div class="sw"><div class="chip" style="background:#666666"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#666666</div><div class="rl">次要文字 / 计数</div></div></div>
-<div class="sw"><div class="chip" style="background:#999999"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#999999</div><div class="rl">三级文字 / 占位符</div></div></div>
-<div class="sw"><div class="chip" style="background:#D9D9D9"></div><div class="meta"><div class="nm">border</div><div class="hx">#D9D9D9</div><div class="rl">分割线 / 描边</div></div></div>
-<div class="sw"><div class="chip" style="background:#F2F2F2"></div><div class="meta"><div class="nm">bg-page</div><div class="hx">#F2F2F2</div><div class="rl">页面灰底</div></div></div>
-<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">bg-container</div><div class="hx">#FFFFFF</div><div class="rl">白色卡片容器</div></div></div>
-<div class="sw"><div class="chip" style="background:#E67300"></div><div class="meta"><div class="nm">orange-press</div><div class="hx">#E67300</div><div class="rl">主按钮按下态（由主色推导，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#333333"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#333333</div><div class="rl">正文主色（官方 .text-main）</div></div></div>
+<div class="sw"><div class="chip" style="background:#636363"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#636363</div><div class="rl">次要文字 / 计数（官方 .text-mainb）</div></div></div>
+<div class="sw"><div class="chip" style="background:#939393"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#939393</div><div class="rl">三级文字 / 占位符（官方 .text-sub）</div></div></div>
+<div class="sw"><div class="chip" style="background:#E6E6E6"></div><div class="meta"><div class="nm">border</div><div class="hx">#E6E6E6</div><div class="rl">分割线 / 描边（官方 .border-lineb）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2F2F2"></div><div class="meta"><div class="nm">bg-page</div><div class="hx">#F2F2F2</div><div class="rl">页面灰底（官方 .bg-line）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">bg-container</div><div class="hx">#FFFFFF</div><div class="rl">白色卡片容器（官方 .bg-card）</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF5900"></div><div class="meta"><div class="nm">orange-press</div><div class="hx">#FF5900</div><div class="rl">主按钮 hover / 按下态（官方 .hover\:bg-brandhover / .active\:bg-brandhover）</div></div></div>
 <div class="sw"><div class="chip" style="background:#FFF3E6"></div><div class="meta"><div class="nm">orange-tint</div><div class="hx">#FFF3E6</div><div class="rl">主色浅底 / 选中背景（推导值，需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:#F7F7F7"></div><div class="meta"><div class="nm">fill-subtle</div><div class="hx">#F7F7F7</div><div class="rl">次级按钮与 hover 填充（推导值，需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:#EDEDED"></div><div class="meta"><div class="nm">fill-hover</div><div class="hx">#EDEDED</div><div class="rl">列表项 hover 填充（推导值，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F9F9F9"></div><div class="meta"><div class="nm">fill-subtle</div><div class="hx">#F9F9F9</div><div class="rl">次级容器填充（官方 .bg-cardin）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F9F9F9"></div><div class="meta"><div class="nm">fill-hover</div><div class="hx">#F9F9F9</div><div class="rl">hover 填充（官方 .hover\:bg-cardin）</div></div></div>
 <div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">hot-rank-red</div><div class="hx">需人工复核</div><div class="rl">热搜榜单强调红（官方未公开）</div></div></div>
 <div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">verified-badge</div><div class="hx">需人工复核</div><div class="rl">认证标识色（官方未公开）</div></div></div>
-<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">divider-hairline</div><div class="hx">需人工复核</div><div class="rl">0.5px 细分割线（官方未公开）</div></div></div>
-<div class="sw"><div class="chip" style="background:需人工复核"></div><div class="meta"><div class="nm">bg-topbar</div><div class="hx">需人工复核</div><div class="rl">顶导底色（官方仅给 25px 高度）</div></div></div>
-<div class="sw"><div class="chip" style="background:#121212"></div><div class="meta"><div class="nm">dark-bg</div><div class="hx">#121212</div><div class="rl">深色模式页面底（推导值，需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:#1C1C1E"></div><div class="meta"><div class="nm">dark-surface</div><div class="hx">#1C1C1E</div><div class="rl">深色模式卡片容器（推导值，需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:#E8E8E8"></div><div class="meta"><div class="nm">dark-text</div><div class="hx">#E8E8E8</div><div class="rl">深色模式正文（推导值，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2F2F2"></div><div class="meta"><div class="nm">divider-hairline</div><div class="hx">#F2F2F2</div><div class="rl">最轻一档分割线（官方 .border-line）</div></div></div>
+<div class="sw"><div class="chip" style="background:#F9F9F9"></div><div class="meta"><div class="nm">bg-topbar</div><div class="hx">#F9F9F9</div><div class="rl">次级面板底色（官方 .bg-cardin）</div></div></div>
+<div class="sw"><div class="chip" style="background:#222222"></div><div class="meta"><div class="nm">dark-bg</div><div class="hx">#222222</div><div class="rl">深色模式页面底（官方 .dark\:bg-linedark）</div></div></div>
+<div class="sw"><div class="chip" style="background:#191919"></div><div class="meta"><div class="nm">dark-surface</div><div class="hx">#191919</div><div class="rl">深色模式卡片容器（官方 .dark\:bg-carddark）</div></div></div>
+<div class="sw"><div class="chip" style="background:#BFBFBF"></div><div class="meta"><div class="nm">dark-text</div><div class="hx">#BFBFBF</div><div class="rl">深色模式正文（官方 .dark\:text-maindark）</div></div></div>
     </div>
-    <div class="note">色值来自：官方《应用设计规范》与《平台应用设计规范》仅公开尺寸（25px 顶导 / 10·15·20px 栅格 / 560-20-380 / 940 / 12·14px 字号），未公开任何 hex；本页色值全部来自第三方对 weibo.com 的实测（Greasy Fork 微博皮肤脚本）与第三方整理站 oh-my-design.kr，第三方来源，非官方，需人工复核。深色版为推导值。</div>
+    <div class="note">色值来自：品牌橙 #FF8200 与全部灰阶 / 表面色 / 深色 token 均来自微博官方登录页 https://passport.weibo.com/ 引用的官方生产 CSS https://h5.sinaimg.cn/m/login/assets/ajax-CN6SsZgn.css（HTTP 200，实抓 28338 bytes），语义类名 .bg-brand / .text-main / .text-sub / .bg-line / .bg-card 等。链接蓝 #0C73C2 与字标暖黑 #231916 未在官方 CSS 中出现，仍为第三方来源，需人工复核。</div>
   </div>
 
   <div class="sec">
@@ -164,7 +164,7 @@ h1{font-size:22px;font-weight:600;line-height:1.25}
     <h2>Cards · 卡片</h2>
     <div class="cards">
 <div class="card"><div class="ph"></div><div class="bd"><div class="ti">转发 1.2 万</div><div class="tx">正文 12px，行高 1.6，话题标签用链接蓝 #0C73C2 标注。</div></div><div class="ft"><div class="av"></div><span>3 分钟前 · 来自 微博网页版</span></div></div>
-<div class="card"><div class="ph"></div><div class="bd"><div class="ti">热搜第一</div><div class="tx">卡片之间靠 #F2F2F2 灰底与 1px #D9D9D9 分割线分层，不加阴影。</div></div><div class="ft"><div class="av"></div><span>阅读 4.8 亿</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">热搜第一</div><div class="tx">卡片之间靠 #F2F2F2 灰底与 1px #E6E6E6 分割线分层，不加阴影。</div></div><div class="ft"><div class="av"></div><span>阅读 4.8 亿</span></div></div>
 <div class="card"><div class="ph"></div><div class="bd"><div class="ti">已关注</div><div class="tx">橙色 #FF8200 只留给可按下的主操作，其余全部让给灰阶。</div></div><div class="ft"><div class="av"></div><span>互相关注</span></div></div>
     </div>
   </div>

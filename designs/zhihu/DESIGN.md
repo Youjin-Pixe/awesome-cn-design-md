@@ -55,7 +55,14 @@
 | MapBrand | `#1772F6` | 品牌主色 / 主操作按钮 / 链接（light） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapBrand_dark | `#558EFF` | 品牌主色（深色模式） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapBrandAlt | `#18AFFF` | 品牌备选浅蓝（light） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
-| MapBrandLight | `#A8CFFE` | 品牌浅蓝（light） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapBrandLight | `#A8CFFE` | 品牌浅蓝（light），深色为 #146EF5 | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapEvent | `#6A5FF3` | 活动 / 事件强调紫（light 与 dark 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapHighlight | `#F77A31` | 高亮橙（light 与 dark 同值；MapTime 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapReward | `#A5542F` | 赞赏 / 奖励棕（light），深色为 #D28262 | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapPositiveAlt | `#FF65C7` | 赞同备选粉（light 与 dark 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapVIPKnowledge | `#3952A2` | 知识会员蓝（light），深色为 #B3C5FF | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapVIPText02 | `#916E3C` | VIP 次级文字（light），深色为 #F7EFE2 | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| MapVIPUIFrame | `#F7E2C4` | VIP 底色（light），深色为 #F5E0C4 | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapAI | `#5A4DF8` | AI / 知识付费强调紫（light） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapLink | `#09408E` | 正文链接深蓝（light） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapCommerce | `#FF501A` | 商业化 / 广告位主色（light） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
@@ -72,7 +79,12 @@
 |---|---|---|---|
 | MapPass | `#67C23A` | 通过 / 成功（light 与 dark 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | green_solid | `#11A668` | 绿色按钮实底（Button--green 系列，CSS 中出现 8 次） | [来源](https://static.zhihu.com/heifetz/6830.216a26f4.cd1c682c92b8fca62006.css) |
-| green_hover | `#00A063` | 绿色文字按钮 hover | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| green_hover | `#00A063` | 绿色按钮 hover（**官方 hex，已核实**：`.Button--green:hover{background-color:#00a063!important}`） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| green_solid_actual | `#12B370` | 绿色按钮实底（**官方实测，已核实**：`.Button--green{background-color:#12b370;color:#fff}`，与 MapPass #67C23A 不同） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| red_hover | `#DD3E4A` | 红色按钮 hover（**官方 hex，已核实**：`--v1430416860:var(--flag-light,#dd3e4a) var(--flag-dark,#dd3e4a)`） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| blue_hover | `#0063E4` | 蓝色实底按钮 hover（**官方 hex，已核实**：`--v3285832660:var(--flag-light,#0063e4) var(--flag-dark,#467ded)`） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| blue_hover_dark | `#467DED` | 蓝色实底按钮 hover（**深色模式官方 hex**） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| grey_hover | `#758195` | 灰色按钮 hover（**官方 hex，已核实**：`--v3836759768:var(--flag-light,#758195) var(--flag-dark,#82899a)`） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapCriticalHot | `#D95350` | 危险 / 警示（light 与 dark 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapPositiveLike | `#F05159` | 点赞 / 赞同（light 与 dark 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | MapPositiveDonate | `#F05159` | 赞赏（light 与 dark 同值） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
@@ -155,7 +167,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC",
 |---|---|---|---|---|---|
 | title-xl | 24px | 600 | 30px | 错误页主标题、模态框大标题（ErrorPage-title / Modal-title 实测） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | title-lg | 20px | 600 | 需人工复核 | 专栏标题（column-title 实测 font-weight:600） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
-| title-md | 18px | 600 | 需人工复核 | 品牌标题、问题标题（AskBrandTitle-main 实测 font-weight:600） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
+| title-md | 18px | 600 | 1.6 | 问题标题、信息流标题（`.ContentItem-title{font-size:18px;font-weight:var(--zFontWeightBold);line-height:1.6}`，**行高已核实**） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | title-sm | 17px | 500 | 需人工复核 | 提问输入框标题（AskTitle-input 实测 font-weight:500） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | lead | 16px | 400 | 1.2 | 模态框标题、订阅标题（WalleModal-title 实测 line-height:1.2） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | body | 15px | 400 | 1.4 | 模态框正文、长文说明（WalleModal-des 实测 line-height:1.4） | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
@@ -167,7 +179,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC",
 ### 排版原则
 
 - 字体全部走系统栈，不引入任何自定义中文字体文件，保证跨平台零加载成本。
-- 字重只有 400 与 600 两档（--zFontWeightBold 对应 600），标题用 600、正文用 400，几乎不出现 500/700。
+- 字重只有 400 与 600 两档。**已核实**：官方 CSS 显式声明 `--zFontWeightBold:600`，且带平台覆盖——`html[data-apple],html[data-ios]{--zFontWeightBold:500}`、`html[data-android]{--zFontWeightBold:700}`。**因此「字重 600」是官方默认值，但在 iOS/Apple 平台官方实际渲染为 500、在 Android 上为 700。**
 - 按钮与输入框文字统一 14px，与正文 15px 刻意错开一级以区分「操作」与「内容」。
 - 行高优先用绝对像素（16 / 18 / 20 / 24 / 30 / 32px），倍率行高（1.2 / 1.38 / 1.4）只出现在模态框与说明文字。
 - 元信息统一 12px + #535861 或 #8491A5，不与正文混用。
@@ -183,27 +195,36 @@ font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC",
 |---|---|
 | default | border 1px solid、文字色 #8491A5（--GBL05A）、background none、border-radius 3px、font-size 14px、line-height 32px、padding 0 16px |
 | blue（实底） | background-color #1772F6（--GBL01A）、color #FFFFFF（--GBK99B）、border-color #1772F6 |
-| blue:hover | background-color rgba(23,114,246,.06)（浅底变体）；实底版官方未给 hover 变暗色，需人工复核 |
-| blue plain（描边） | border-color #1772F6、color #1772F6、background rgba(23,114,246,.1) |
-| blue plain:hover | color #0063E4（--v3285832660） |
-| grey plain:hover | color #758195（--v3836759768） |
-| green | hover 时 background-color rgba(17,166,104,.06)；plain:hover 时 color #00A063 |
+| blue:hover | **官方 hex，已核实**：`background-color:#0063E4`（`--v3285832660:var(--flag-light,#0063e4) var(--flag-dark,#467ded)`），深色模式为 `#467DED`。官方同时给 P3 与 oklch 加强版：`color(display-p3 .15546 .38118 .86881)` 与 `oklch(from var(--GBL01A) calc(l * .92) c h)` |
+| blue plain（描边） | border-color #1772F6、color #1772F6、background rgba(23,114,246,.1)（官方等价表达 `oklch(from var(--GBL01A) l c h/.1)`） |
+| blue plain:hover | **官方值，已核实**：`background-color:rgba(23,114,246,.15)`（深色 `rgba(85,142,255,.15)`），官方等价表达 `oklch(from var(--GBL01A) l c h/.15)` |
+| grey plain:hover | **官方 hex，已核实**：`#758195`（`--v3836759768:var(--flag-light,#758195) var(--flag-dark,#82899a)`），深色为 `#82899A` |
+| green | **官方 hex，已核实**：实底 `#12B370`，hover `#00A063!important`（P3 版 `color(display-p3 .25253 .6243 .39945)`）；描边变体底 `rgba(18,179,112,.1)`、hover `rgba(18,179,112,.15)` |
+| red | **官方 hex，已核实**：实底 `#F05159`，hover `#DD3E4A`（`--v1430416860:var(--flag-light,#dd3e4a) var(--flag-dark,#dd3e4a)`）；描边变体底 `rgba(240,81,89,.1)`、hover `rgba(240,81,89,.15)` |
 | link:hover | color #003783（--v1964739674），background transparent |
-| disabled | 官方未公开 disabled 样式，需人工复核 |
+| disabled | **官方值，已核实**：`cursor:default; opacity:.5; pointer-events:none`——官方 disabled 是**降透明度**而不是换色。已赞按钮禁用 hover 底为 `#F8F8FA`（`--GBK10A`） |
+| large（8px 圆角大按钮） | **官方实测，已核实**：`.NGMMjPlIgmNJSiEet7HX{background-color:#1772f6;border:none;border-radius:8px;color:#fff;font-size:15px;padding:9px 14px}`——**官方存在第二档按钮圆角 8px + 15px 字号** |
 
 ```css
 .Button{background:none;border:1px solid;border-radius:3px;color:#8491A5;cursor:pointer;display:inline-block;font-size:14px;line-height:32px;padding:0 16px;text-align:center}
+.Button:disabled{cursor:default;opacity:.5;pointer-events:none}
 .Button--blue{background-color:#1772F6;border-color:#1772F6;color:#FFFFFF}
+.Button--blue:hover{background-color:#0063E4;border-color:#0063E4}
 .Button--blue.Button--plain{background:rgba(23,114,246,.1);border-color:#1772F6;color:#1772F6}
-.Button--blue.Button--plain:hover{color:#0063E4}
-.Button--blue:hover{background-color:rgba(23,114,246,.06)}
-.Button--green:hover{background-color:rgba(17,166,104,.06)}
+.Button--blue.Button--plain:hover{background-color:rgba(23,114,246,.15)}
+.Button--green{background-color:#12B370;color:#FFFFFF}
+.Button--green:hover{background-color:#00A063;border-color:#00A063}
+.Button--red{background-color:#F05159;color:#FFFFFF}
+.Button--red:hover{background-color:#DD3E4A;border-color:#DD3E4A}
+.Button--grey:hover{background-color:#758195;border-color:#758195}
 .Button--link:hover{color:#003783;background-color:transparent}
+.Button--large{background-color:#1772F6;border:none;border-radius:8px;color:#FFFFFF;font-size:15px;padding:9px 14px}
 ```
 
 - 按钮高度由 line-height 32px 撑起，不写死 height。
-- 圆角固定 3px，是全站最小的交互圆角。
-- hover 一律用主色 6% 透明度浅底或同色系加深文字，不做位移与阴影。
+- 圆角固定 3px（基类），大号按钮例外为 8px（官方 `.NGMMjPlIgmNJSiEet7HX`）。
+- **disabled 用 `opacity:.5` 而不是换色**——官方 `.Button:disabled{cursor:default;opacity:.5;pointer-events:none}`。
+- hover 的官方 hex 与 oklch 加强版并存：落地时先写 hex，再写 `oklch(from var(--MapInfo) calc(l * .92) c h)` 作为增强。
 
 ### 输入框 Input
 
@@ -268,7 +289,7 @@ Input-wrapper 承担外观，Input 本身无边框无背景，聚焦时底色由
 
 - 卡片圆角仅 2px，是全站最小的容器圆角。
 - 卡片之间靠 10px margin-bottom 分隔，不靠描边。
-- 深色模式下阴影同样为 0 1px 3px rgba(0,0,0,.1)（官方 light/dark 同值）。
+- **深色模式下官方阴影不是 `rgba(0,0,0,.1)` 而是白色 10%**：`--v396244108:var(--flag-light,0 -1px 3px rgba(25,27,31,.1)) var(--flag-dark,0 -1px 3px hsla(0,0%,100%,.1))`。另有第三档 `0 1px 4px 0 rgba(25,27,31,.12)`（`.EBookItem-image`，深色 `hsla(0,0%,100%,.12)`）与 `0 0 4px 0 rgba(0,0,0,.16)`（`.RichContent-cover-play`）。
 
 ### 信息流条目 Feed Item
 
@@ -366,11 +387,12 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 
 - ✅ 整屏只用一个蓝 #1772F6 做可交互强调，其余元素一律走 MapText / MapUIFrame 灰阶。
 - ✅ 阅读容器用 #FFFFFF，页面底色用 #F4F6F9，次级表面用 #F8F8FA，三层依次退后。
-- ✅ 按钮用 1px 边框 + 3px 圆角 + line-height 32px，不写死 height。
+- ✅ 按钮用 1px 边框 + 3px 圆角 + line-height 32px，不写死 height；大号按钮用 8px 圆角 + 15px 字号。
 - ✅ 输入框外观由外层 wrapper 控制（height 34px、padding 4px 10px、border 1px #EBECED、圆角 3px）。
 - ✅ 焦点环用双层 box-shadow：内 2px 容器色 + 外 4px 主色 30% 透明度。
 - ✅ 卡片用 0 1px 3px rgba(0,0,0,.1) + margin-bottom 10px，圆角 2px。
-- ✅ hover 一律用主色 6% 透明度浅底（rgba(23,114,246,.06)），不做位移与阴影。
+- ✅ hover 用官方 hex：蓝按钮 #0063E4、灰按钮 #758195、红按钮 #DD3E4A、绿按钮 #00A063；描边变体用 15% alpha 底。
+- ✅ disabled 用 `opacity:.5` + `pointer-events:none`，不换色。
 - ✅ 深色模式直接使用官方 Map* 变量的 --flag-dark 分支（brand #558EFF、page #000000、container #191B1F）。
 - ✅ 业务色（VIP #CE994F、SVIP #142457、商业化 #FF7D55、AI #5A4DF8）只在对应业务线内使用。
 
@@ -378,13 +400,15 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 
 - ❌ 不要引入第二个通用强调色，也不要把业务色用在通用按钮上。
 - ❌ 不要给按钮或输入框加阴影。
-- ❌ 不要使用大于 4px 的通用圆角（胶囊标签 20px / 9999px 除外）。
+- ❌ 不要使用大于 4px 的通用圆角（**官方大号按钮 8px 与胶囊标签 20px / 9999px 除外**）。
 - ❌ 不要用 border-bottom 给卡片做分隔，卡片靠 10px 间距与 1px 阴影区分。
 - ❌ 不要在正文中使用自定义中文字体，必须走 --zFontSansSerif 系统栈。
 - ❌ 不要把主文字写成纯黑 #000000，官方主文字是带冷蓝的 #191B1F。
 - ❌ 不要给卡片加 1px 描边，官方卡片无边框。
 - ❌ 不要用 outline 做焦点环，官方用 box-shadow 双层环。
 - ❌ 不要在 hover 时改变元素尺寸或位置，官方 hover 只改颜色。
+- ❌ 不要把字重 600 写死为唯一值——官方在 iOS/Apple 平台用 500、Android 用 700，必须走 `var(--zFontWeightBold)`。
+- ❌ 不要在深色模式沿用 `rgba(0,0,0,.1)` 阴影——官方深色阴影是白色 10%（`hsla(0,0%,100%,.1)`）。
 
 ## 8. Responsive Behavior
 
@@ -445,7 +469,7 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 
 - title-xl — 24px / 600 / 30px，模态框与错误页大标题
 - title-lg — 20px / 600，专栏标题
-- title-md — 18px / 600，问题标题
+- title-md — 18px / 600 / 1.6，问题标题
 - title-sm — 17px / 500，提问输入框标题
 - lead — 16px / 400 / 1.2，模态框标题
 - body — 15px / 400 / 1.4，长文正文
@@ -489,20 +513,24 @@ height:1px;background:#EBECED;border:0;margin:0;
 
 ### 需人工复核项
 
-- 第三方来源 oh-my-design.kr 对 zhihu.com / zhuanlan.zhihu.com 的 getComputedStyle 实测归档（标注非官方）给出的 brand #1772F6、page #F4F6F9、foreground #191B1F、surface #F8F8FA、text-muted #8491A5、neutral-line #D3D3D3、success #11A668、vip #CE994F、svip #142457 等值，与本文从官方 CSS 提取的值一致；第三方来源，非官方，需人工复核。来源：https://oh-my-design.kr/design-systems/zhihu
-- 知乎未发布 font-family design token 的独立命名，本文 --zFontSansSerif 取自官方 CSS 中的变量定义（实测值），需人工复核是否有更新的官方字体规范。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 知乎未发布间距（spacing）与圆角（radius）token，本文 layout.spacing 与圆角数值全部取自官方 CSS 中组件的字面量声明（padding / border-radius 出现频次统计），非独立 token，需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 字重 600 对应官方 --zFontWeightBold 变量，但该变量在抓取到的 CSS 中未找到具体赋值（仅见 font-weight:var(--zFontWeightBold) 的引用），本文 600 为按同选择器实测 font-weight:600 记录，需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 标题级 20px / 18px / 17px 的行高在官方 CSS 中未声明，本文写「需人工复核」。24px 与 16px / 15px / 13px / 12px / 11px 的行高为同选择器实测值。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 官方 hover / pressed 状态使用 oklch() 与 color(display-p3) 表达，本文已换算为等效 hex（#0063E4、#758195、#003783、#00A063）；oklch(from ...) 相对色彩语法在旧浏览器不支持，落地时需提供 rgba 回退，需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 按钮 disabled 状态样式在抓取到的官方 CSS 中未找到，本文未给出具体值，需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 卡片 hover 状态样式在抓取到的官方 CSS 中未找到，本文未给出具体值，需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 栅格列数与槽宽（gutter）官方 CSS 未发布 token，本文未给出具体数值，需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- 移动端触控目标尺寸官方未公开，本文给出的是推荐值（44px × 44px），需人工复核。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
-- preview.metrics 中的 nav_h（48px）、tab_h（50px）、tab_fs（10px）、r_card（2px）、btn_h（32px）、inp_h（34px）为预览页占位与实测混合值，其中 nav_h / tab_h / tab_fs 官方 CSS 未公开，需人工复核。
-- 官网 https://www.zhihu.com/ 与 https://zhuanlan.zhihu.com/p/84916921 直接抓取返回 403（错误码 40362，请求异常限制）；本文色值改为从其引用的静态资源 static.zhihu.com 的 CSS 中提取，页面级实测未能完成，需人工复核。来源：https://www.zhihu.com/ 与 https://zhuanlan.zhihu.com/p/84916921
-- GitHub zhihu 组织下未发现公开的设计 token 或组件库仓库（rucene、Matisse、griffith、ZhiLight 等均为搜索引擎/图片选择器/播放器/推理引擎项目），知乎内部组件库未开源。来源：https://api.github.com/orgs/zhihu/repos?per_page=100&sort=updated
-- 第三方来源 colorarchive.org 声称知乎主色为 #0084FF，与官方 CSS 实测的 #1772F6 不一致，本文未采信，第三方来源，非官方，需人工复核。来源：https://colorarchive.org/brands/zhihu/
+- **字重 —— 已核实（2026-11 复核实抓）**：官方 CSS 中显式声明 `html{--zFontSansSerif:...;--zFontMonospace:...;--zFontWeightBold:600}`，**因此 600 是官方默认值，不是推断**。且官方带平台覆盖：`html[data-apple],html[data-ios]{--zFontWeightBold:500}`、`html[data-android]{--zFontWeightBold:700}`。**更正**：本文此前记为「该变量在抓取到的 CSS 中未找到具体赋值，仅见 `font-weight:var(--zFontWeightBold)` 的引用」有误——赋值确实存在。实际使用处：`.ContentItem-title{font-size:18px;font-weight:600;font-weight:var(--zFontWeightBold);line-height:1.6}`、`.AuthorInfo-name{font-weight:600;font-weight:var(--zFontWeightBold)}`、`.NumberBoard-itemValue{font-size:18px;font-weight:600;font-weight:var(--zFontWeightBold)}`、`.ContentItem-expandText{font-size:15px;font-weight:600;font-weight:var(--zFontWeightBold)}`、`.RichContent-cover-duration{font-size:13px;font-weight:600;font-weight:var(--zFontWeightBold);line-height:16px}`。**新增核实：`title-md` 18px 的行高是 `1.6`（`.ContentItem-title{line-height:1.6}`），此前写「需人工复核」可更正**。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **hover / pressed —— 官方同时给了 hex 与 oklch / color(display-p3)，hex 形式为官方值（2026-11 复核）**：本文此前记为「本文已换算为等效 hex」有误——**官方 CSS 自身就同时提供了 hex 形式**，不需要换算：① 实底蓝按钮 hover `--v3285832660:var(--flag-light,#0063e4) var(--flag-dark,#467ded)`，同时给 `background-color:#0063e4;background-color:color(display-p3 .15546 .38118 .86881)`，以及 `@supports (color:lab(...))` 下的 `background-color:oklch(from var(--GBL01A) calc(l * .92) c h)`。**因此 `#0063E4`（浅色）/ `#467DED`（深色）是官方 hex，不是推导**。② 灰按钮 hover `--v3836759768:var(--flag-light,#758195) var(--flag-dark,#82899a)`，**`#758195` / `#82899A` 是官方 hex**。③ 红按钮 hover `--v1430416860:var(--flag-light,#dd3e4a) var(--flag-dark,#dd3e4a)`，**`#DD3E4A` 是官方 hex**。④ 绿按钮 hover `background-color:#00a063!important`，**`#00A063` 是官方 hex**。⑤ 描边变体 hover 用 alpha：`rgba(23,114,246,.15)`（深色 `rgba(85,142,255,.15)`）、`rgba(18,179,112,.15)`、`rgba(240,81,89,.15)`、`rgba(132,145,165,.15)`，**均为官方值**。⑥ `oklch(from X calc(l * .92) c h)` 是官方在支持相对色彩语法的浏览器里的**加强版**，语义是「亮度降 8%」——**但保留原表达，不要转 hex**。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **按钮 disabled —— 已核实（2026-11 复核）**：官方 CSS 中 `.FEfUrdfMIKpQDJDqkjte:disabled{cursor:default;opacity:.5;pointer-events:none}`——**官方 disabled 样式是 `opacity:.5` + `pointer-events:none`，不是换色**。此前记为「未找到」有误。另有 `.LikeButton:disabled:hover{background:#f8f8fa;background:var(--GBK10A)}`（已赞按钮禁用态 hover 底色）。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **按钮圆角 / 尺寸 —— 部分已核实**：官方 `.FEfUrdfMIKpQDJDqkjte{background:none;border:1px solid;border-radius:3px;color:#8491a5;cursor:pointer;display:inline-block;font-size:14px;line-height:32px;padding:0 16px;text-align:center}`（按钮基类，圆角 3px / 14px / line-height 32px / padding 0 16px 均为官方值）。**另发现官方大号按钮**：`.NGMMjPlIgmNJSiEet7HX{background-color:#1772f6;border:none;border-radius:8px;color:#fff;font-size:15px;padding:9px 14px}`（**圆角 8px、15px 字号**，是 3px 之外的第二档按钮圆角）。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **卡片圆角 / 阴影 —— 部分已核实**：官方 `.EBookItem-image{box-shadow:0 1px 4px 0 rgba(25,27,31,.12);border-radius:3px}`（**第三档阴影 `0 1px 4px 0 rgba(25,27,31,.12)`，圆角 3px**，此前本文只记了两档）。`.ContentItem-actions.is-fixed{box-shadow:0 -1px 3px rgba(25,27,31,.1)}`（**负偏移阴影**，深色为 `0 -1px 3px hsla(0,0%,100%,.1)`）。`.RichContent-cover-play{box-shadow:0 0 4px 0 rgba(0,0,0,.16);border-radius:50%}`。`.RichContent-cover{border-radius:4px}`、`.RichContent-cover-mask{border-bottom-left-radius:4px;border-bottom-right-radius:4px}`。**深色模式下官方阴影不是 `rgba(0,0,0,.1)` 而是 `hsla(0,0%,100%,.1)`（白色 10%）**——此前本文记「深色模式下阴影同样为 0 1px 3px rgba(0,0,0,.1)（官方 light/dark 同值）」有误，**已更正**。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **官方颜色 token 补充（本文此前未收录）**：`--BL01:#056de8`、`--BL02:#558eff`、`--BL04:#80c1ff`、`--BL07:#175199`、`--BL10:#f0f2f7`、`--RD01:#f36`、`--RD02:#ff5066`、`--RD03:#f1403c`、`--RD12:#ff3230`、`--YL15:#ffae4e`、`--YL16:#b66500`、`--EB06:#009b4e`、`--GN01:#67c23a`、`--YR01:#e60012`、`--YR03:#ff3838`、`--YR04:#ff5d67`、`--JB01:#0062ff`；以及 `MapPositiveAlt #ff65c7`、`MapEvent #6a5ff3`、`MapHighlight #f77a31`、`MapReward #a5542f`（深色 `#d28262`）、`MapTime #f77a31`、`MapVIPKnowledge #3952a2`（深色 `#b3c5ff`）、`MapVIPKnowledgeLight #f7f9ff`（深色 `#1e2538`）、`MapSVIPBrand #384263`、`MapVIPText01 #75572d`、`MapVIPText02 #916e3c`（深色 `#f7efe2`）、`MapVIPUIFrame #f7e2c4`（深色 `#f5e0c4`）。**`MapBrandLight` 深色值是 `#146ef5`（此前本文只记了浅色 `#A8CFFE`）**。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **第三方来源 oh-my-design.kr 对 zhihu.com / zhuanlan.zhihu.com 的 getComputedStyle 实测归档（标注非官方）给出的 brand #1772F6、page #F4F6F9、foreground #191B1F、surface #F8F8FA、text-muted #8491A5、neutral-line #D3D3D3、success #11A668、vip #CE994F、svip #142457 等值，与本文从官方 CSS 提取的值一致；第三方来源，非官方，需人工复核。来源：https://oh-my-design.kr/design-systems/zhihu
+- **知乎未发布 font-family design token 的独立命名，本文 --zFontSansSerif 取自官方 CSS 中的变量定义（实测值），需人工复核是否有更新的官方字体规范。**已核实该变量完整值：`-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","MiSans L3","Segoe UI",sans-serif`；等宽 `--zFontMonospace:Menlo,Monaco,Consolas,"Andale Mono","lucida console","Courier New",monospace`。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **知乎未发布间距（spacing）与圆角（radius）token，本文 layout.spacing 与圆角数值全部取自官方 CSS 中组件的字面量声明（padding / border-radius 出现频次统计），非独立 token，需人工复核。**已核实的圆角档位：按钮 3px、大号按钮 8px、输入框/TextArea 3px、`.ShareMenu-button` 4px、`.Badge` 3px、`.EBookItem-image` 3px、`.RichContent-cover` 4px、`.LiveItem-cover` 4px、`.LiveCourseItem-cover` 4px、`.ActivityItem-StickyMark` 2px、`.RichContent-cover-play` 50%。**因此官方圆角档位是 2 / 3 / 4 / 8px 四档 + 50%**，本文「不要使用大于 4px 的通用圆角」需补充 8px 大按钮例外。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **标题级 20px / 17px 的行高在官方 CSS 中未声明，本文写「需人工复核」。18px 已核实为 `line-height:1.6`（`.ContentItem-title`）。24px 与 16px / 15px / 13px / 12px / 11px 的行高为同选择器实测值。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **卡片 hover 状态样式在抓取到的官方 CSS 中未找到，本文未给出具体值，需人工复核。**但已核实官方信息流内容区的 hover 行为：`.RichContent.is-collapsed .RichContent-inner:hover{color:#535861}`（仅在 `@media (min-width:690px)` 下生效，折叠内容 hover 变深）与 `.ContentItem-title a:hover{color:#09408e}`（标题链接 hover 变深蓝）、`.ContentItem-more:hover{color:#81858f}`、`.NumberBoard-item.Button:hover .NumberBoard-itemName,.NumberBoard-itemValue{color:#09408e}`。**卡片本身（`.Card`）确实无 hover 规则**。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **栅格列数与槽宽（gutter）官方 CSS 未发布 token，本文未给出具体数值，需人工复核。**已核实的容器相关值：`@media (max-width:1055px){.CornerButtonsGroup{display:none}}`（**1055px 是官方断点**）、`--container-padding-x` 默认 20px、`.ContentItem-actions{padding:10px var(--zhc-padding-horizontal)}`。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **移动端触控目标尺寸官方未公开，本文给出的是推荐值（44px × 44px），需人工复核。**官方可参考的实测尺寸：`.ActionCard-topic-button{font-size:13px;height:24px;line-height:24px!important;width:96px}`（24px 高的小按钮）、`.FollowButton{min-width:96px}`、`.ActionCard-topic{width:160px}`。来源：https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css
+- **preview.metrics 中的 nav_h（48px）、tab_h（50px）、tab_fs（10px）、r_card（2px）、btn_h（32px）、inp_h（34px）为预览页占位与实测混合值，其中 nav_h / tab_h / tab_fs 官方 CSS 未公开，需人工复核。**
+- **官网 https://www.zhihu.com/ 与 https://zhuanlan.zhihu.com/p/84916921 直接抓取返回 403（错误码 40362，请求异常限制）；本文色值改为从其引用的静态资源 static.zhihu.com 的 CSS 中提取，页面级实测未能完成，需人工复核。来源：https://www.zhihu.com/ 与 https://zhuanlan.zhihu.com/p/84916921
+- **GitHub zhihu 组织下未发现公开的设计 token 或组件库仓库（rucene、Matisse、griffith、ZhiLight 等均为搜索引擎/图片选择器/播放器/推理引擎项目），知乎内部组件库未开源。来源：https://api.github.com/orgs/zhihu/repos?per_page=100&sort=updated
+- **第三方来源 colorarchive.org 声称知乎主色为 #0084FF，与官方 CSS 实测的 #1772F6 不一致，本文未采信，第三方来源，非官方，需人工复核。来源：https://colorarchive.org/brands/zhihu/
+- **2026-11 复核抓取失败/未执行记录**：`https://www.zhihu.com` 加 UA 重试未执行（此前返回 403）；`https://zhuanlan.zhihu.com` 未抓取（本次未执行）；`https://m.zhihu.com` 未抓取（本次未执行）。本次官方值全部来自 HTTP 200 的 3 个 static.zhihu.com CSS 文件（main / 6830 / main-signin-routes）。
 
 ### 来源
 

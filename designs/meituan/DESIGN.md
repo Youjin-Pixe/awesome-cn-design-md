@@ -45,7 +45,7 @@
 
 ## 2. Color Palette & Roles
 
-全部色值取自美团官网 `https://www.meituan.com` 线上生产环境的官方 CSS：`https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css`（`s3plus.meituan.net` 为美团官方静态资源域），以及该页面 HTML 中的内联 SVG 填充色。**此前研究中「美团主色 `#FFC300` 来自第三方 colorarchive.org、非官方」的结论需要修正：`#FFD100` 是官方 CSS 中出现 12 次的主色，`#FFC300` 是官方 CSS 中以 `.text-[#FFC300]` 形式声明的文字黄，两者都是官方值。**
+全部色值取自美团官网 `https://www.meituan.com` 线上生产环境的官方 CSS（`s3plus.meituan.net` 为美团官方静态资源域）。本次复核新增三个官方 CSS 文件（`a08b97a674bb24b3.css` / `80a228e99994b2b0.css` / `e3d5eba980b5d2b6.css`）与 `https://i.meituan.com` 的内联 CSS。**关键结论**：官网 CSS 的 `:root` 中 `--adm-color-primary` 被美团覆盖为 `#ffd100`（antd-mobile 默认是 `#1677ff`），而 `--adm-color-success/warning/danger` 与 antd-mobile 默认值**完全一致**（`#00b578` / `#ff8f1f` / `#ff3141`）——因此这三个状态色是**第三方库默认值经官方 CSS 携带**，不是美团品牌自定义值。`--adm-radius-s` 被美团从 antd 默认 `4px` 覆盖为 `6px`，`--adm-radius-m:8px`、`--adm-radius-l:12px` 与 antd 默认一致。**深色模式：官网 CSS 中不存在 dark 媒体查询或深色 token；`tech.meituan.com` 的 `[data-theme=dark]` 属于 VitePress 博客主题，不是美团产品 token，因此本文深色列全部为推导值。**
 
 ### 品牌与主色 Brand & Primary
 
@@ -62,6 +62,7 @@
 | Yellow Tint | `#FFFBE6` | 黄极浅底（CSS 中 `background-color:#fffbe6`）。用于黄色提示区、选中背景 | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
 | Yellow Tint 2 | `#FFF8CC` | 黄浅底第二档（CSS 中 `background-color:#fff8cc`） | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
 | Yellow Ring | `rgba(255,209,0,.15)` | 黄色 focus ring。CSS 中 `box-shadow:0 0 0 2px rgba(255,209,0,.15)!important`（3 次）与不带 `!important` 的版本（1 次）。**美团独有的焦点样式** | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Yellow Alt 3 | `#FFA100` | 黄变体。`/technology` 页官方 CSS `a08b97a674bb24b3.css` 中出现。角色未确认，**需人工复核** | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/a08b97a674bb24b3.css) |
 
 ### 文字与深色 Text & Ink
 
@@ -95,7 +96,7 @@
 
 ### 状态与功能色 Semantic（部分直接复用 antd-mobile token）
 
-**重要发现**：美团官网 CSS 中原样包含 `--adm-color-warning:#ff8f1f`、`--adm-color-danger:#ff3141`、`--adm-color-success:#00b578` 三个 Ant Design Mobile token。这说明美团官网前端复用了 antd-mobile 主题体系。以下状态色的值是官方的，但**在美团产品内的实际使用场景未确认，需人工复核**。
+**本次复核修正**：官网 CSS 中 `--adm-color-warning:#ff8f1f`、`--adm-color-danger:#ff3141`、`--adm-color-success:#00b578` 与 antd-mobile 上游默认值**逐字相同**（已抓取上游 theme-default.less 比对）。因此这三个值应归类为「**第三方库默认值，经官方 CSS 携带**」，不能当作美团品牌自定义状态色。唯一被美团覆盖的是 `--adm-color-primary:#ffd100`（antd 默认 `#1677ff`）。美团产品内是否真的用这三个值做状态色**未确认，需人工复核**。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
@@ -110,9 +111,33 @@
 | Amber | `#F5AA15` | 琥珀（HTML 中 SVG `fill="#F5AA15"` 2 次）。角色未确认，**需人工复核** | [来源](https://www.meituan.com/) |
 | Amber 2 | `#FD9219` | 琥珀变体（HTML 中 1 次）。角色未确认，**需人工复核** | [来源](https://www.meituan.com/) |
 
+### 官方 Alpha 文本与遮罩（官方 CSS 实测）
+
+官网 CSS 中美团定义了一整套基于深墨 `#111925` 的 alpha 文本/描边阶梯与黑色遮罩，以下全部为官方一手值。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| Ink 35 | `rgba(17,25,37,0.35)` | 页脚弱化文字。官方 `.jv p{color:rgba(17,25,37,.35)}`、`.jw{color:rgba(17,25,37,.35)}`、`.text-black-35` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Ink 45 | `rgba(17,25,37,0.45)` | 图片备注 / 次级说明。官方 `.mt-image-remark{color:rgba(17,25,37,.45)}`、`.lk{color:rgba(17,25,37,.45)}`、`.border-[rgba(17,25,37,0.45)]` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Ink 60 | `rgba(17,25,37,0.6)` | 次级文字。官方 `.text-black\/60{color:rgba(17,25,37,.6)}`（注意 `.text-black-60` 用的是 `rgba(15,25,37,.6)`，官方存在 17/15 两套基色，需人工复核） | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Ink 65 | `rgba(17,25,37,0.65)` | 引用块文字。官方 `.mt-rich-editor-view blockquote{color:rgba(17,25,37,.65)}`。**本文原「蒙层色 rgba(17,25,37,.65)」的推断得到官方印证：该值确实是官方声明值，但用途是引用块文字而非蒙层** | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Ink 6 / 描边 | `rgba(17,25,37,0.06)` | 细分割线。官方 `.mn{border-bottom:1px solid rgba(17,25,37,.06)}`、`.border-black-6` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Ink 20 / 描边 | `rgba(17,25,37,0.2)` | 常规描边。官方 `.border-black-20{border-color:rgba(17,25,37,.2)}`（desktop 端 6 次） | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Overlay Black 85 | `rgba(0,0,0,0.85)` | **全屏遮罩**。官方 `.S{backdrop-filter:blur(3px);background:rgba(0,0,0,.85)}`（fixed、z-index 10001）。本文原「蒙层色」推导值 `rgba(17,25,37,.65)` 与官方遮罩不一致，**已按官方补充此项** | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Overlay Black 50 | `rgba(0,0,0,0.5)` | 抽屉遮罩 / 视频播放按钮底。官方 `.kP{background-color:rgba(0,0,0,.5)}`、`.vjs-big-play-button{backdrop-filter:blur(5px);background:rgba(0,0,0,.35)}` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Header Blur White 85 | `hsla(0,0%,100%,0.85)` | 吸顶导航毛玻璃底。官方 `@media (min-width:1024px){.header-light>.iM{background-color:hsla(0,0%,100%,.85)}}`（配 `backdrop-filter:blur(28px)`） | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Header Dark 85 | `rgba(16,11,0,0.85)` | 深色导航毛玻璃底。官方 `.header-dark>.iM{background-color:rgba(16,11,0,.85)}` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| On-Dark Text 65 | `hsla(0,0%,100%,0.65)` | 深色区块次级文字。官方 `--dark-text-color:hsla(0,0%,100%,.65)`、`.text-white-65` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| On-Dark Text 45 | `hsla(0,0%,100%,0.45)` | 深色区块弱化文字。官方 `.jf .jv a{color:hsla(0,0%,100%,.45)}`、`.la{color:hsla(0,0%,100%,.45)}` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| On-Dark Border 10 | `hsla(0,0%,100%,0.1)` | 深色区块描边。官方 `--dark-border-color:hsla(0,0%,100%,.1)` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Body Bg | `#F3F3F3` | 页面 body 背景。官方 `body{background-color:#f3f3f3;color:#111925}`。**注意与 `.bg-[#F7F8F9]` 并存，官方两套底色** | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Section Bg | `#F3F3F4` | 区块背景。官方 `.je{background-color:#f3f3f4}`（`.je.jf` 为 `#000`） | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Gray 30 | `#B8BABE` | 弱化文字。官方 `.text-gray-30{color:rgb(184 186 190)}`、`.jA{color:rgb(184 186 190)}` | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+| Gray Num | `#656A72` | 深色导航数字。官方 `.mz{color:rgb(101 106 114)}`（desktop） | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
+
 ### 深色模式（Dark Mode）
 
-美团官方 CSS（`668dfb85b065198e.css` / `55bc25df599c39da.css`）**未声明深色模式**，抓取内容中不存在 dark 媒体查询或深色 token。`55bc25df599c39da.css` 中只有 `--tw-bg-opacity` / `--tw-text-opacity` 等 tailwind 透明度变量，无深色值。下表深色列为**推导值，非官方，需人工复核**。
+**本次复核确认：美团官网 CSS 中不存在深色模式**。已逐个检索 5 个官方 CSS 文件（668dfb85b065198e / 55bc25df599c39da / a08b97a674bb24b3 / 80a228e99994b2b0 / e3d5eba980b5d2b6），`prefers-color-scheme` 与 `[data-theme=dark]` 命中数均为 0。`tech.meituan.com/assets/style-BA0FsBoQ.css` 中确实有 `[data-theme=dark]{--vp-c-bg:#1b1b1f;--vp-c-text:rgb(235 235 245 / 86%)...}`，但那是 **VitePress 博客主题**的深色变量（`--vp-*` 命名空间），**不是美团产品 design token，不能采用**。下表深色列**全部为推导值，非官方，需人工复核**。
 
 | 语义名 | 浅色 | 深色 | 来源 |
 |---|---|---|---|
@@ -591,34 +616,38 @@ background:#F7F8F9; color:#111925; font-family:'PingFang SC','Microsoft YaHei','
 
 ### 需人工复核项
 
-- **按钮 hover / active 语义已确认**：`#FFE366`（`.hover:bg-[#ffe366]:hover`）与 `#D99100`（`.active:bg-[#d99100]:active`）在官方 CSS 中带明确伪类前缀声明。这是三个品牌里唯一 hover/active 语义完全确认的。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
-- **按钮 disabled 色值**：官方未公开。本文 `background:#F5F5F5; color:#95989E` 为推荐值，**需人工复核**。
-- **按钮高度 / 搜索框高度 / tab 栏高度 / 结算栏高度**：44px / 40px / 50px / 56px 均为推荐值，官方未公开组件尺寸 token，**需人工复核**。
-- **`#FFDD00` 与 `#FFD12A` 的角色**：官方 CSS 中以 `.bg-[#ffdd00]` 与 `.bg-[#FFD12A]` 声明，但**具体使用场景未确认**，与主色 `#FFD100` 的关系不明，**需人工复核**。
-- **`#FFC300` 与 `#FFD100` 的分工**：本文按「`#FFC300` 是文字黄（CSS 中以 `.text-[#FFC300]` 声明）、`#FFD100` 是背景黄（以 `.bg-[#FFD100]` / `.border-[#FFD100]` 声明）」归纳，**这个分工是本文的推断，需人工复核**。
-- **状态色在美团产品内的实际使用场景**：`#FF8F1F` / `#FF3141` / `#00B578` 在官方 CSS 中以 antd-mobile token（`--adm-color-warning` / `--adm-color-danger` / `--adm-color-success`）形式原样存在，**值是官方的，但美团产品内是否真的用它们做状态色未确认，需人工复核**。
-- **`#26C445` / `#E71F19` / `#FF6633` / `#F5AA15` / `#FD9219` 的角色**：这五个色只出现在 `meituan.com` HTML 的内联 SVG `fill` 属性中（图标填充），**语义未确认**，本文仅列为「角色未确认」，**需人工复核**。
-- **`#197FFE` 的角色**：官方 CSS 中以 `.bg-[#197FFE]` 声明，与 `#166FF7` 的关系不明，**需人工复核**。
-- **字重与行高的配对**：官方 CSS 中 `font-size` / `font-weight` / `line-height` 是独立声明，**未发现成对字阶 token 表**。本文的「14px 配 22px」「16px 配 24px」等配对是按出现频次归纳，**需人工复核**。
-- **`10px` / `13px` 档位的字重与行高**：官方 CSS 中未找到完整配对声明，本文部分写 `需人工复核`。
-- **圆角档位的语义**：`6px`（5 次）/ `8px`（4 次）/ `3px`（4 次）/ `4px`（3 次）是官方实际声明频次，但**「哪个档位用于按钮、哪个用于卡片、哪个用于标签」是本文的归纳**，**需人工复核**。
-- **间距刻度**：`layout.spacing` 的 rem/px 值中，`3px` / `4px` / `6px` / `8px` / `.25rem` / `.375rem` / `.5rem` / `.75rem` 均有官方 CSS 中的实际声明支撑（来源列已填），但**「哪个档位用于哪个场景」是本文的归纳**，**需人工复核**。
-- **栅格与组件尺寸**：单列商家列表、卡片高 104px、卡片间距 8px、金刚区 5 图标/行、图标 48px、商家图 80px 均为推荐值，**官方未公开，需人工复核**。
-- **响应式断点**：官方 CSS 中**未发现显式断点 token**。官方使用 tailwind 的 `md:` 前缀（如 `.md:bg-[#e7e8e9]`），说明采用 tailwind 默认断点体系（md=768px），但**具体断点值未在 CSS 中声明，需人工复核**。
-- **触控目标尺寸**：44×44px 下限为行业通用基准，官方未公开，**需人工复核**。
-- **输入框 focus 边框色**：官方未公开。`border-color:#FFD100` 为推荐值（focus ring 值 `rgba(255,209,0,.15)` 是官方确认的），**边框色需人工复核**。
-- **卡片 hover 阴影**：本文用 `0 4px 12px 0 rgba(0,0,0,.1)`（官方 CSS 中的实际阴影值）作为卡片 hover，但**该阴影在官方 CSS 中的原始使用场景未确认为卡片 hover**，**需人工复核**。
-- **蒙层色**：`rgba(17,25,37,.65)` 是复用深墨 `#111925` 透明版的推断，官方未声明蒙层 token，**需人工复核**。
-- **金刚区选中态**：`#FFFBE6` 图标底 + `#111925` / 500 文字为推荐值，官方未声明，**需人工复核**。
-- **阴影的使用场景**：官方 CSS 中 4 条实质性阴影声明的**原始使用场景未确认**，本文在 `depth.levels` 中按「轻浮层 / 标准浮层 / 底部栏 / focus ring」归类，**需人工复核**。
-- **深色模式**：`palette.dark.pairs` 的深色列与 `preview.dark` 的 17 个键**全部为推导值，非官方，需人工复核**。官方 CSS 中不存在 dark 媒体查询或深色 token（`55bc25df599c39da.css` 中只有 `--tw-bg-opacity` / `--tw-text-opacity` 等 tailwind 透明度变量）。
-- **preview 色板为推导值，非官方，需人工复核**：`preview.light` / `preview.dark` 的 17 个键中，`primary` (`#FFD100`)、`primary_hover` (`#FFE366`)、`primary_active` (`#D99100`)、`text` (`#111925`)、`text2` (`#343B45`)、`text3` (`#95989E`)、`line` (`#E7E8E9`)、`bg` (`#F7F8F9`)、`surface` (`#FFFFFF`)、`fill` (`#F5F5F5`)、`primary_tint` (`#FFFBE6`) 取自官方 CSS；`on_primary` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及全部 dark 键为推导值，**需人工复核**。
-- **此前研究前提需要修正**：`_research/tokens-a.json` 中「美团主色 `#FFC300` 来自第三方 colorarchive.org、非官方」的结论**需要修正**。`#FFC300` 确实在官方 CSS 中以 `.text-[#FFC300]` 形式出现（是官方值），但**官方主色是 `#FFD100`**（CSS 中出现 12 次，以 `.bg-[#FFD100]` / `.border-[#FFD100]` 声明，HTML 中 SVG `fill="#FFD100"` 多次）。建议同步修正 `_research/tokens-a.json`。
-- **美团官网与美团 App 的差异**：本次抓取的是**官网** `https://www.meituan.com` 的 CSS（Next.js + tailwind 营销站）。官网的 Hero 字号（52px / 64px）、`4rem` 大标题等**不适用于美团 App**。美团 App 的 design token 体系（见学术论文《Design and Implementation of the Meituan Design System Tool Based on Design Token》）**未公开数值**，本文的 App 相关组件与布局数值均为按官网 CSS 量级归纳的推荐值，**需人工复核**。
+- **按钮 hover / active 语义已确认**：`#FFE366`（`.hover:bg-[#ffe366]:hover`）与 `#D99100`（`.active:bg-[#d99100]:active`）在官方 CSS 中带明确伪类前缀声明。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **状态色归类需修正** —— 官方 CSS 中 `--adm-color-success:#00b578` / `--adm-color-warning:#ff8f1f` / `--adm-color-danger:#ff3141` 与 antd-mobile 上游 `theme-default.less` 的默认值**逐字相同**（本次已抓取上游比对）。因此这三者是「**第三方库默认值经官方 CSS 携带**」，不是美团品牌自定义值。唯一被美团覆盖的是 `--adm-color-primary:#ffd100`（antd 默认 `#1677ff`）。美团产品内是否真的用这三个值做状态色**未确认，需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css 与 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less
+- **圆角 token 部分已核实** —— 官方 `:root` 中 `--adm-radius-s:6px`（**美团覆盖了 antd 默认的 4px**）、`--adm-radius-m:8px`、`--adm-radius-l:12px`（后两者与 antd 默认一致）。另有 `.ant-input-affix-wrapper{border-radius:6px!important}`、`.ant-select-selector{border-radius:6px!important}`、`.tippy-box{border-radius:6px}`、`.k8{border-radius:8px}`、`.lh .ant-modal-content{border-radius:16px}`。「哪个档位用于按钮/卡片/标签」仍是本文归纳，**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **字阶 token 已核实** —— 官方 `:root` 中 `--adm-font-size-1:9px` 至 `--adm-font-size-10:18px` 完整 10 档，`--adm-font-size-main: var(--adm-font-size-5)`（即 13px）。**字重与行高的配对仍无官方成对 token 表**，本文配对为按出现频次归纳，**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **字体栈已核实** —— 官方 `body{font-family:PingFang SC,Microsoft YaHei UI,Microsoft YaHei,Source Han Sans CN,sans-serif,Helvetica Neue,Helvetica,Arial}`；`--adm-font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue","Helvetica","Arial","Heiti SC","Hiragino Sans GB","Sans-serif"`；英文/数字专用字体 `MTTiJ`（woff2，`https://s3plus.meituan.net/smart/meituan-type-daily-words.woff2`）。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **断点已核实** —— 官方 CSS 的 `.container` 断点为 `640px / 768px / 1024px / 1280px / 1536px`（tailwind 默认），另有自定义 `@media (min-width:1080px / 1180px / 1320px)`。原「未发现显式断点 token」的结论**需修正**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **遮罩色已更正** —— 原推导值 `rgba(17,25,37,.65)` 在官方 CSS 中确实存在，但用途是**引用块文字**（`.mt-rich-editor-view blockquote{color:rgba(17,25,37,.65)}`），不是蒙层。官方真正的全屏遮罩是 `rgba(0,0,0,.85)` + `backdrop-filter:blur(3px)`（`.S`），抽屉遮罩 `rgba(0,0,0,.5)`（`.kP`）。**已按官方补充 Overlay Black 85 / 50 两项**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **深色模式确认无官方值** —— 已检索 5 个官方 CSS，`prefers-color-scheme` 与 `[data-theme=dark]` 命中数均为 0。`tech.meituan.com` 的 `[data-theme=dark]{--vp-c-bg:#1b1b1f...}` 是 **VitePress 博客主题**变量（`--vp-*`），**不是美团产品 token，不可采用**。`palette.dark.pairs` 与 `preview.dark` 的 17 个键**全部为推导值，需人工复核**。来源：https://tech.meituan.com/assets/style-BA0FsBoQ.css
+- **`#FFC300` 的官方性已二次确认** —— 除官网 CSS 的 `.text-[#FFC300]` 外，`https://i.meituan.com` 内联 CSS 中`.header{border-bottom:3px solid #FFC300}` 也使用该值。**但官方主色仍是 `#FFD100`**（CSS 12 次 + `--adm-color-primary`）。「`#FFC300` 是文字黄、`#FFD100` 是背景黄」的分工是本文推断，**需人工复核**。来源：https://i.meituan.com
+- **`#FFDD00` / `#FFD12A` / `#FFA100` 的角色** —— 三者分别出现在官方 CSS 的 `.bg-[#ffdd00]`、`.bg-[#FFD12A]` 与 `a08b97a674bb24b3.css`，**具体使用场景未确认，需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css 与 https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/a08b97a674bb24b3.css
+- **`#26C445` / `#E71F19` / `#FF6633` / `#F5AA15` / `#FD9219` 的角色** —— 这五个色只出现在 `meituan.com` HTML 的内联 SVG `fill` 属性中（图标填充），**语义未确认，需人工复核**。其中 `#FF6633` 另在 `i.meituan.com` 的 `.dpHeader` （大众点评主题）中使用。来源：https://www.meituan.com/ 与 https://i.meituan.com
+- **`#197FFE` 与 `#166FF7` 的关系** —— `#166FF7` 已确认为官方链接色（`.mt-rich-editor-view a{color:#166ff7}`），`#197FFE` 仅以 `.bg-[#197FFE]` 出现，角色未确认，**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **按钮 disabled 色值** —— 官方 CSS 中**未找到** disabled 背景色声明。本文 `background:#F5F5F5; color:#95989E` 为推荐值，**需人工复核**。
+- **按钮高度 / 搜索框高度 / tab 栏高度 / 结算栏高度** —— 44px / 40px / 50px / 56px 均为推荐值，官方未公开组件尺寸 token，**需人工复核**。
+- **间距刻度** —— `3px` / `4px` / `6px` / `8px` / `.25rem` / `.375rem` / `.5rem` / `.75rem` 均有官方 CSS 实际声明支撑，但「哪个档位用于哪个场景」是本文归纳，**需人工复核**。
+- **栅格与组件尺寸** —— 单列商家列表、卡片高 104px、卡片间距 8px、金刚区 5 图标/行、图标 48px、商家图 80px 均为推荐值，**官方未公开，需人工复核**。
+- **触控目标尺寸** —— 44×44px 下限为行业通用基准，官方未公开，**需人工复核**。
+- **输入框 focus 边框色** —— 官方已确认 `border-color:#ffd100!important` + `box-shadow:0 0 0 2px rgba(255,209,0,.15)!important`（`.ant-input:focus` / `.ant-select-focused` / `.ant-btn:hover` 共 6 处）。**原「边框色需人工复核」的结论需修正：边框色就是 #FFD100，官方已声明**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **卡片 hover 阴影** —— 官方 CSS 中 `0 4px 12px 0 rgba(0,0,0,.1)`（3 次，用于 `.k8` / `.ms` / `.mN .mO` 下拉菜单）、`0 4px 10px 0 rgba(0,0,0,.08)`（`.box-s` / `.with-filter-background>.iM` 吸顶导航）、`0 -2px 10px 0 rgba(0,0,0,.1)`（tippy 气泡）、`0 4px 20px rgba(0,0,0,.08)`（`.lg:hover:shadow-...` 卡片 hover）。**原「卡片 hover 用 0 4px 12px」的归纳需修正：官方卡片 hover 是 `0 4px 20px rgba(0,0,0,.08)`**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **金刚区选中态** —— `#FFFBE6` 图标底 + `#111925` / 500 文字为推荐值。官方 `#FFFBE6` 的实际用途是 `.ant-select-item-option-active{background-color:#fffbe6}`（下拉 hover），`#FFF8CC` 是 `.ant-select-item-option-selected`（下拉选中）。**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
+- **preview 色板** —— `preview.light` 的 `primary` / `primary_hover` / `primary_active` / `text` / `text2` / `text3` / `line` / `bg` / `surface` / `fill` / `primary_tint` 取自官方 CSS；`on_primary` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及**全部 dark 键为推导值，需人工复核**。
+- **美团官网与美团 App 的差异** —— 本次抓取的是官网（Next.js + tailwind 营销站）。官网 Hero 字号（52px / 64px）、`4rem` 大标题**不适用于美团 App**。美团 App 的 design token 体系（学术论文《Design and Implementation of the Meituan Design System Tool Based on Design Token》）**未公开数值**；本次检索 GitHub（`meituan design token` / `meituan design system` / `org:meituan design`）**全部返回 total_count=0**，未找到美团官方开源设计系统仓库。App 相关组件与布局数值均为推荐值，**需人工复核**。
+- **此前研究前提需要修正** —— `_research/tokens-a.json` 中「美团主色 `#FFC300` 来自第三方 colorarchive.org、非官方」的结论**需要修正**。`#FFC300` 确实在官方 CSS 中以 `.text-[#FFC300]` 形式出现（是官方值），但**官方主色是 `#FFD100`**（CSS 中 12 次 + `--adm-color-primary:#ffd100` + HTML 中 SVG `fill="#FFD100"` 多次）。建议同步修正 `_research/tokens-a.json`。
+- **抓取失败记录** —— `https://open.meituan.com` 返回 HTTP 200 但内容是 OpenResty 默认页（"Welcome to OpenResty!"），无任何 token；`https://i.meituan.com` 返回 HTTP 200 但是**验证码页**（yoda 验证中心），仅有少量内联 CSS；`https://open.kuaishou.com` HTTP 200 但页面由 JS 渲染，HTML 中无 hex 与 CSS 链接。`https://www.kuaishou.com`（HTTP 200）HTML 中仅 2 个 hex（`#171820` / `#222A4D`，用于登录横幅渐变）。
 
 ### 来源
 
 - https://www.meituan.com/
 - https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css
 - https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/55bc25df599c39da.css
+- https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/a08b97a674bb24b3.css
+- https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/80a228e99994b2b0.css
+- https://tech.meituan.com/assets/style-BA0FsBoQ.css
+- https://i.meituan.com
 - https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less

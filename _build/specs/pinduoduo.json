@@ -23,12 +23,15 @@
     ],
     "characteristics": [
       "正红 `#E02E24`（CSS 中 25 次），同时承担价格 / 按钮 / 倒计时 / 角标 / 已拼人数",
-      "正红深阶 `#C51E14`（1 次）与 `#DA2E24`（1 次），疑似按压态与中间态",
+      "**官方 active 态**：`background-color:#C51E14` + `color:#EDBBB8`（`.pdd-go-to-app:active`，已核实）",
+      "正红中间阶 `#DA2E24`（1 次，PC 版悬浮按钮 `.pdd-go-to-app-pc` 底色，**不是 hover**）与浅阶 `#FF6969`（1 次，语义未确认）",
+      "**官方无 `:hover` 规则**（移动端为主，全文 `:hover` 出现 0 次），也**无 `:disabled` 规则**",
       "促销渐变 `linear-gradient(90deg,#ef4961 0,#ff634a)`，唯一的红色渐变",
       "灰阶只有三档：`#151516`（主文字）、`#58595B` / `#444444`（次级）、`#9C9C9C`（弱化）",
       "默认圆角 `.02rem`（约 2px，出现 14 次），大档位 `.04rem`（4px）/ `.08rem`（8px）",
       "表面 `#FFFFFF` / `#FCFCFC`（9 次），填充 `#F4F4F4` / `#F8F8F8` / `#FAFAFA` / `#EDEDED`",
-      "绿色 `#25B513`（HTML 中 16 次），用于成功/保障/可提现类信息",
+      "绿色 `#25B513`（HTML 中 16 次，**官方 CSS 中实测 0 次**），用于成功/保障/可提现类信息",
+      "**官方 CSS 中不存在任何状态色 token**（成功绿/警示黄/信息蓝均无），错误态直接复用正红",
       "金色身份渐变 `linear-gradient(135deg,#e9c68c,#f8e2bd 50%,#eaca93)` + 金色文字 `#683B03` / `#7E4500` / `#572600`",
       "根字号动态：`html{font-size:128px}` / `110.4px` / `109.8666666667px`",
       "字重 700 为主力（15 次），`line-height:1` 出现 13 次"
@@ -42,12 +45,12 @@
         "note": "拼多多只有一个饱和红。它不做语义区分——价格是红的、按钮是红的、倒计时是红的、已拼人数也是红的。",
         "colors": [
           {"name": "Primary Red", "hex": "#E02E24", "role": "**官方主色**。价格数字、主 CTA、倒计时底、角标、已拼人数。CSS 中出现 25 次，HTML 中 24 次", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
-          {"name": "Red Dark", "hex": "#C51E14", "role": "正红深阶（CSS 中 `background-color:#c51e14`）。角色疑为按压态/深色底，**需人工复核**", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
-          {"name": "Red Mid", "hex": "#DA2E24", "role": "正红中间阶（CSS 中 `background-color:#da2e24`）。角色疑为 hover 态，**需人工复核**", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
-          {"name": "Red Light", "hex": "#FF6969", "role": "正红浅阶（CSS 中 `background-color:#ff6969!important`，带 `!important` 说明是覆盖式声明）。角色疑为禁用/浅底，**需人工复核**", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
+          {"name": "Red Dark", "hex": "#C51E14", "role": "**官方 active 值，已核实**：`.pdd-go-to-app:active{color:#edbbb8;background-color:#c51e14}`。主色按钮的按压态", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
+          {"name": "Red Mid", "hex": "#DA2E24", "role": "正红中间阶（CSS 中 `background-color:#da2e24`，1 次，仅出现在 `.pdd-go-to-app-pc` 的 PC 版悬浮按钮底色）。**不是 hover 态——官方 hover 态在移动端 CSS 中不存在，需人工复核**", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
+          {"name": "Red Light", "hex": "#FF6969", "role": "正红浅阶（CSS 中 `background-color:#ff6969!important`，1 次）。**未在任何按钮选择器上出现，语义未确认，需人工复核**", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
           {"name": "Promo Gradient", "hex": "linear-gradient(90deg,#EF4961 0,#FF634A)", "role": "促销渐变（CSS 中 `background:linear-gradient(90deg,#ef4961 0,#ff634a)`）。用于大促按钮与横幅", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
           {"name": "Red Tint", "hex": "#FDF0F0", "role": "正红极浅底（CSS 中 `background-color:#fdf0f0`）。用于价格区浅底、选中态背景", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
-          {"name": "Red Tint Text", "hex": "#EDBBB8", "role": "浅红文字（CSS 中 `color:#edbbb8`）。用于弱化促销文字", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"}
+          {"name": "Red Tint Text", "hex": "#EDBBB8", "role": "**官方 active 文字色，已核实**：`.pdd-go-to-app:active{color:#edbbb8;background-color:#c51e14}`——按压态下文字从 `#FFFFFF` 降为 `#EDBBB8`", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"}
         ]
       },
       {
@@ -82,7 +85,7 @@
         "title": "状态与身份色 Semantic & Identity",
         "note": "绿色是拼多多唯一的非红饱和色。金色渐变是付费身份体系（省钱月卡/黑卡）的专属语言。",
         "colors": [
-          {"name": "Green", "hex": "#25B513", "role": "成功/保障/可提现类信息（HTML 中出现 16 次）。CSS 中未直接出现", "source": "https://mobile.yangkeduo.com/"},
+          {"name": "Green", "hex": "#25B513", "role": "成功/保障/可提现类信息（HTML 中出现 16 次）。**本次实抓官方 CSS 中实测 0 次，且官方 CSS 无任何状态色 token，需人工复核**", "source": "https://mobile.yangkeduo.com/"},
           {"name": "Gold Gradient", "hex": "linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)", "role": "金色身份渐变（CSS 原文）。省钱月卡/黑卡等付费权益卡面底", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
           {"name": "Gold Text Dark", "hex": "#683B03", "role": "金色卡面上的深色文字（CSS 中 `color:#683b03`）", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
           {"name": "Gold Text Mid", "hex": "#7E4500", "role": "金色卡面上的中色文字（CSS 中 `color:#7e4500`）", "source": "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
@@ -109,9 +112,10 @@
     },
     "flat": [
       {"name": "Primary Red", "hex": "#E02E24", "role": "官方主色 / 价格 / 按钮 / 倒计时"},
-      {"name": "Red Dark", "hex": "#C51E14", "role": "正红深阶（推断按压态）"},
-      {"name": "Red Mid", "hex": "#DA2E24", "role": "正红中间阶（推断 hover）"},
-      {"name": "Red Light", "hex": "#FF6969", "role": "正红浅阶（推断禁用/浅底）"},
+      {"name": "Red Active", "hex": "#C51E14", "role": "官方 active 底色（已核实）"},
+      {"name": "Red Active Text", "hex": "#EDBBB8", "role": "官方 active 文字色（已核实）"},
+      {"name": "Red Mid", "hex": "#DA2E24", "role": "PC 版悬浮按钮底色（官方，非 hover）"},
+      {"name": "Red Light", "hex": "#FF6969", "role": "正红浅阶（语义未确认，需人工复核）"},
       {"name": "Red Tint", "hex": "#FDF0F0", "role": "正红极浅底"},
       {"name": "Promo Gradient", "hex": "linear-gradient(90deg,#EF4961,#FF634A)", "role": "大促按钮渐变"},
       {"name": "Green", "hex": "#25B513", "role": "成功 / 保障 / 可提现"},
@@ -166,17 +170,18 @@
       "title": "按钮 Button",
       "intro": "拼多多按钮是**近乎直角的正红块**。圆角只有 `.02rem`（约 2px），是三个品牌里最锐利的。",
       "states": [
-        {"state": "primary default", "desc": "背景 `#E02E24`，文字 `#FFFFFF`，圆角 `.02rem`（约 2px），字号 `.14rem`，字重 700"},
-        {"state": "primary hover", "desc": "官方 CSS 中存在 `#DA2E24`（`background-color:#da2e24`，1 次），疑为 hover 态。**未在按钮选择器上确认，需人工复核**"},
-        {"state": "primary pressed", "desc": "官方 CSS 中存在 `#C51E14`（`background-color:#c51e14`，1 次），疑为按压态。**未在按钮选择器上确认，需人工复核**"},
-        {"state": "primary disabled", "desc": "官方 CSS 中存在 `#FF6969`（`background-color:#ff6969!important`，1 次），疑为禁用/浅底态。**未在按钮选择器上确认，需人工复核**"},
+        {"state": "primary default", "desc": "背景 `#E02E24`，文字 `#FFFFFF`，圆角 `.02rem`（约 2px），字号 `.14rem`，字重 700。**官方实测参考**：`.pdd-go-to-app{background-color:#e02e24;border-bottom-left-radius:.04rem;border-top-left-radius:.04rem;height:.32rem;line-height:.32rem;font-size:.13rem}`"},
+        {"state": "primary hover", "desc": "**官方移动端 CSS 中不存在 hover 态**（移动端为主，`pdd.css` 中仅 2 条 `:active` 规则、无任何 `:hover` 规则）。本文 `#DA2E24` 不是 hover——它只出现在 `.pdd-go-to-app-pc` 的底色上。**hover 态需人工复核**"},
+        {"state": "primary pressed", "desc": "**官方值，已核实**：`background-color:#C51E14` + `color:#EDBBB8` —— `.pdd-go-to-app:active{color:#edbbb8;background-color:#c51e14}`"},
+        {"state": "primary disabled", "desc": "**官方 CSS 中不存在 disabled 态**（无 `:disabled` 规则）。本文 `#FF6969` 未在任何按钮选择器上出现，**需人工复核**"},
         {"state": "promo gradient", "desc": "背景 `linear-gradient(90deg,#EF4961 0,#FF634A)`（官方 CSS 原文）。用于大促主 CTA、限时秒杀入口"},
         {"state": "secondary", "desc": "背景 `#F4F4F4`，文字 `#151516`，圆角 `.02rem`。官方未声明次级按钮 token，此为按官方填充色推导，**需人工复核**"}
       ],
-      "css": ".pdd-btn-primary{\n  background:#E02E24; color:#FFFFFF;\n  border:0; border-radius:.02rem;\n  height:.4rem; padding:0 .16rem;\n  font-family:'PingFang SC',Helvetica,'Microsoft YaHei',Arial,sans-serif;\n  font-size:.14rem; font-weight:700; line-height:1;\n}\n.pdd-btn-primary:hover{ background:#DA2E24; }   /* 推断，需人工复核 */\n.pdd-btn-primary:active{ background:#C51E14; } /* 推断，需人工复核 */\n.pdd-btn-primary:disabled{ background:#FF6969; color:#FFFFFF; cursor:not-allowed; }  /* 推断 */\n.pdd-btn-promo{\n  background:linear-gradient(90deg,#EF4961 0,#FF634A);\n  color:#FFFFFF; border:0; border-radius:.02rem;\n  font-size:.14rem; font-weight:700;\n}\n.pdd-btn-secondary{\n  background:#F4F4F4; color:#151516; border:0; border-radius:.02rem;\n}",
+      "css": ".pdd-btn-primary{\n  background:#E02E24; color:#FFFFFF;\n  border:0; border-radius:.02rem;\n  height:.4rem; padding:0 .16rem;\n  font-family:'PingFang SC',Helvetica,'Microsoft YaHei',Arial,sans-serif;\n  font-size:.14rem; font-weight:700; line-height:1;\n}\n.pdd-btn-primary:active{ background:#C51E14; color:#EDBBB8; }  /* 官方 .pdd-go-to-app:active */\n.pdd-btn-promo{\n  background:linear-gradient(90deg,#EF4961 0,#FF634A);\n  color:#FFFFFF; border:0; border-radius:.02rem;\n  font-size:.14rem; font-weight:700;\n}\n.pdd-btn-secondary{\n  background:#F4F4F4; color:#151516; border:0; border-radius:.02rem;\n}",
       "bullets": [
         "**圆角只有 2px。** 不要给拼多多按钮加胶囊圆角——那会立刻变成淘宝。",
-        "按钮高度与 padding 官方未在 token 层暴露，`.4rem` / `0 .16rem` 为推荐值，**需人工复核**。"
+        "**官方只有 `:active` 没有 `:hover`**：拼多多官方 CSS 中 `:hover` 出现 0 次（唯一一条 `a:active,a:hover,a:visited{text-decoration:none;outline:0}` 是链接去装饰，不改色）。写移动端时不需要 hover 态。",
+        "按钮高度与 padding 官方未在 token 层暴露；官方 `.pdd-go-to-app` 实测 `height:.32rem; padding-right:.08rem`，`.4rem` / `0 .16rem` 仍为推荐值，**需人工复核**。"
       ]
     },
     {
@@ -322,6 +327,7 @@
   },
   "dos": [
     "正红 `#E02E24` 用在价格、按钮、倒计时、角标、已拼人数——一个红色承担全部促销语义。",
+    "按压态用官方值：`background:#C51E14` + `color:#EDBBB8`（`.pdd-go-to-app:active`）。**不要给移动端写 hover 态**——官方全文无 `:hover` 规则。",
     "圆角默认写 `.02rem`（约 2px）。角标例外，用 `.09rem` 或 `50%`。",
     "所有尺寸用 rem 写，因为官方根字号是动态的（`html{font-size:128px}` / `110.4px` / `109.87px`）。",
     "字重用 700 作为主力，价格与标题必须 700。",
@@ -335,6 +341,8 @@
   "donts": [
     "不要用 `#FC475D`（第三方 color5.com 的值）作为拼多多主色。官方主色是 `#E02E24`。",
     "不要加胶囊圆角按钮。拼多多按钮圆角是 `.02rem`，胶囊化会立刻变成淘宝。",
+    "不要给拼多多按钮写 `:hover` 或 `:disabled`——官方 CSS 中这两个伪类出现 0 次（移动端无 hover 态，无禁用样式）。",
+    "不要把 `#DA2E24` 当 hover 色——它只出现在 `.pdd-go-to-app-pc` 的底色上，与 hover 无关。",
     "不要给卡片加大范围阴影。官方只有 3 条 box-shadow 声明，全是小范围极淡投影。",
     "不要用 px 写死字号与间距。官方是 rem 缩放体系，写死 px 会破坏设备适配。",
     "不要用 `line-height: 1.5`。官方主力行高是 `1`（13 次），文字要挤。",
@@ -348,10 +356,13 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "官方未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "拼多多官方 CSS（index_645613707ea76085d1b9.css）中**未发现断点 token 或媒体查询断点**。官方采用 rem 全屏缩放（html{font-size:128px/110.4px/109.87px}）而非断点布局"},
-      {"name": "rem 缩放机制", "width": "按设备宽度动态设定根字号", "layout": "html{font-size:128px}（大屏）/ 110.4px（中屏）/ 109.8666666667px（小屏）", "notes": "这是官方实际的响应式机制，替代了断点。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"},
-      {"name": "Mobile", "width": "移动端为主（站点为 mobile.yangkeduo.com）", "layout": "单列，双列商品网格，24 分类横向滚动", "notes": "官方站点本身就是移动端站点"},
-      {"name": "PC 适配", "width": "需人工复核", "layout": "需人工复核", "notes": "官方 CSS 中存在 `font-size:26.6666666667vw` 等 vw 声明，说明有 vw 兜底方案，但具体 PC 布局未确认"}
+      {"name": "Small Phone", "width": "< 345px", "layout": "极窄屏兜底（320px 基准）", "notes": "**官方声明，已核实**：`@media only screen and (max-width:320px)`、`@media only screen and (max-width:345px)`"},
+      {"name": "Phone", "width": "360px ~ 414px", "layout": "主力移动端区间，rem 等比缩放", "notes": "**官方声明，已核实**：`max-width:360px/375px/393px/400px/412px/414px` 共 6 档"},
+      {"name": "Large Phone / 折叠外屏", "width": "< 480px", "layout": "大屏手机兜底", "notes": "**官方声明，已核实**：`@media only screen and (max-width:480px)`"},
+      {"name": "Tablet / PC", "width": "≥ 768px", "layout": "**官方唯一的 PC 断点**，进入 PC 适配布局（`.pdd-go-to-app-pc` 悬浮按钮在此档出现）", "notes": "**官方声明，已核实**：`@media only screen and (min-width:768px)`"},
+      {"name": "设备特定", "width": "device-width 320×568 / 360×640 / 393 / 412×732", "layout": "按具体机型微调", "notes": "**官方声明，已核实**：4 条 `device-width`/`device-height` 组合查询"},
+      {"name": "像素密度", "width": "min-resolution 1.5 / 2 / 2.75 / 3", "layout": "按 DPR 切换图片资源", "notes": "**官方声明，已核实**：4 条 `-webkit-min-device-pixel-ratio` / `min-resolution` 查询"},
+      {"name": "rem 缩放机制", "width": "按设备宽度动态设定根字号", "layout": "html{font-size:128px}（大屏）/ 110.4px（中屏）/ 109.8666666667px（小屏）", "notes": "官方实际的响应式主机制，与上述断点并存。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"}
     ],
     "touch": [
       "移动端最小触控目标 44×44px（rem 体系下约 `.44rem`，但官方未公开，**需人工复核**）。",
@@ -360,19 +371,20 @@
       "商品卡整体可点，热区为整张卡（不要只让价格可点）。"
     ],
     "collapse": [
-      "官方采用 rem 缩放而非断点折叠——所有元素按根字号等比缩放，不存在「折叠」概念。",
+      "官方采用 rem 缩放为主、媒体查询为辅的双机制：根字号按设备宽度动态设定，同时用 10 档 `max-width` + 1 档 `min-width:768px` + 4 条机型查询做兜底。",
       "分类词条条始终横向可滚动，不折行（官方 HTML 中 24 个分类词）。",
       "商品流始终双列，不随宽度变单列（这是 rem 缩放的直接结果）。",
-      "PC 访问 mobile.yangkeduo.com 时由 `font-size:26.6666666667vw` 等 vw 声明做兜底，具体表现**需人工复核**。"
+      "`≥ 768px` 是官方唯一的 PC 断点，此档出现 `.pdd-go-to-app-pc` 悬浮按钮（`#DA2E24` 底色）。"
     ],
     "type_note": "字号全部用 rem 写，根字号由 `html{font-size:...}` 动态设定（官方三档：128px / 110.4px / 109.8666666667px）。不要在任何位置写死 px 字号。最小字号档位是 `.08rem`，但实际使用应不低于 `.1rem`。"
   },
   "prompt": {
     "quick_colors": [
       {"var": "--primary", "value": "#E02E24", "role": "官方主色 / 价格 / 按钮 / 倒计时"},
-      {"var": "--primary-dark", "value": "#C51E14", "role": "正红深阶（推断按压态）"},
-      {"var": "--primary-mid", "value": "#DA2E24", "role": "正红中间阶（推断 hover）"},
-      {"var": "--primary-light", "value": "#FF6969", "role": "正红浅阶（推断禁用）"},
+      {"var": "--primary-active", "value": "#C51E14", "role": "官方 active 底色（已核实）"},
+      {"var": "--primary-active-text", "value": "#EDBBB8", "role": "官方 active 文字色（已核实）"},
+      {"var": "--primary-mid", "value": "#DA2E24", "role": "PC 版悬浮按钮底色（官方，非 hover）"},
+      {"var": "--primary-light", "value": "#FF6969", "role": "正红浅阶（语义未确认，需人工复核）"},
       {"var": "--primary-tint", "value": "#FDF0F0", "role": "正红极浅底"},
       {"var": "--promo-gradient", "value": "linear-gradient(90deg,#EF4961 0,#FF634A)", "role": "大促渐变"},
       {"var": "--success", "value": "#25B513", "role": "成功 / 保障 / 可提现"},
@@ -428,26 +440,29 @@
     ]
   },
   "verify": [
-    "**按钮 hover / pressed / disabled 色值**：`#DA2E24`（1 次）、`#C51E14`（1 次）、`#FF6969`（1 次）存在于官方 CSS，但**未在按钮选择器上确认**其语义。本文按「中间阶 = hover、深阶 = pressed、浅阶 = disabled」推断，**需人工复核**。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css",
-    "**`#FF6969` 带 `!important`**：官方声明为 `background-color:#ff6969!important`，说明它是覆盖式声明（可能是无障碍/高对比模式或活动态覆盖）。语义未确认，**需人工复核**。",
-    "**字重与行高的配对**：官方 CSS 中 `font-size` / `font-weight` / `line-height` 是独立声明，**未发现成对字阶 token 表**。本文的「.14rem 配 .16rem」等配对是按出现频次归纳，**需人工复核**。",
+    "**按钮 pressed —— 已核实（2026-11 复核实抓）**：官方 `index_645613707ea76085d1b9.css` 中 `.pdd-go-to-app{position:fixed;top:0;right:0;width:.9rem;height:.32rem;line-height:.32rem;padding-right:.08rem;margin-top:.12rem;font-size:.13rem;text-align:right;color:#fff;background-color:#e02e24;border-bottom-left-radius:.04rem;border-top-left-radius:.04rem;z-index:10001}` 配 `.pdd-go-to-app:active{color:#edbbb8;background-color:#c51e14}`。**因此 `#C51E14` 是官方 active 底色、`#EDBBB8` 是官方 active 文字色，已核实**。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css",
+    "**按钮 hover —— 官方不存在，已更正**：官方 CSS 中 `:hover` 出现 **0 次**（唯一相关声明是 `a:active,a:hover,a:visited{text-decoration:none;outline:0}`，只去装饰不改色）。**更正**：本文原把 `#DA2E24` 当 hover 态是错误的——`#DA2E24` 只出现在 `.pdd-go-to-app-pc{...background-color:#da2e24;border-radius:.03rem 0 0 .03rem}`（PC 版悬浮按钮底色），与 hover 无关。`preview.light.primary_hover` 已改为与 primary 同值 `#E02E24`（移动端无 hover）。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css",
+    "**按钮 disabled —— 官方不存在**：官方 CSS 中无任何 `:disabled` 规则。`#FF6969`（`background-color:#ff6969!important`，1 次）未在任何按钮选择器上出现，语义未确认，**需人工复核**。",
+    "**字重与行高的配对**：官方 CSS 中 `font-size` / `font-weight` / `line-height` 是独立声明，**未发现成对字阶 token 表**。本文的「.14rem 配 .16rem」等配对是按出现频次归纳，**需人工复核**。已核实的唯一成对声明：`.pdd-go-to-app{font-size:.13rem;line-height:.32rem;height:.32rem}`。",
     "**`.08rem` / `.10rem` 档位的字重与行高**：官方 CSS 中未找到配对声明，本文写 `需人工复核`。",
     "**`#333333` 的角色**：官方 CSS 中 `color:#333` 出现 2 次，本文归为「深灰/禁用」，**语义为推断，需人工复核**。",
     "**`#FFFF00` 的角色**：官方 CSS 中 `background:#ff0` 出现 1 次，纯黄在拼多多体系里无明确归属，**需人工复核**。",
-    "**圆角档位的语义**：`.02rem`（14 次）/ `.04rem`（5 次）/ `.08rem`（5 次）/ `50%`（14 次）/ `.09rem`（2 次）是官方实际声明频次，但**「哪个用于卡片、哪个用于角标」是本文的归纳**，**需人工复核**。",
+    "**状态色（成功/警示/错误/信息）—— 官方 CSS 中完全不存在**：本次实抓 `index_645613707ea76085d1b9.css` 全文，饱和色只有红系（`#E02E24`×25、`#DA2E24`、`#C51E14`、`#FF6969`、`#EF4961`/`#FF634A` 渐变、`#FDF0F0`、`#EDBBB8`）与金系（`#EACA93`/`#F8E2BD`/`#E9C68C`/`#FCDFB2`/`#FFE6C8`/`#FFD095`/`#683B03`/`#7E4500`/`#572600`）。**绿色 `#25B513` 在官方 CSS 中实测 0 次**（此前记录为「HTML 中 16 次」，本次未抓 HTML）；**没有任何成功绿/警示黄/信息蓝/错误红的状态色 token**。拼多多不做状态色体系——错误态直接复用正红。**需人工复核是否有 App 端独立状态色**。",
+    "**圆角档位的语义**：`.02rem`（14 次）/ `.04rem`（5 次）/ `.08rem`（5 次）/ `50%`（14 次）/ `.09rem`（2 次）是官方实际声明频次。已核实：`.pdd-go-to-app` 用 `.04rem`（左右两角）、`.pdd-go-to-app-pc` 用 `.03rem 0 0 .03rem`。**「哪个用于卡片、哪个用于角标」仍是本文的归纳，需人工复核**。",
     "**间距刻度**：`layout.spacing` 的 rem 值中，`.02rem` / `.04rem` / `.06rem` / `.08rem` / `.10rem` / `.12rem` / `.16rem` / `.49rem` 均有官方 CSS 中的实际声明支撑（来源列已填），但**「哪个档位用于哪个场景」是本文的归纳**，**需人工复核**。",
     "**栅格列数与组件尺寸**：双列网格、列间距 `.04rem`、外边距 `.08rem`、搜索框高 `.4rem`、tab 栏高 `.5rem`、图标 `.44rem` / `.24rem` 均为推荐值，**官方未公开，需人工复核**。",
-    "**响应式断点**：官方 CSS 中**未发现任何断点 token 或媒体查询断点**。官方采用 rem 缩放（`html{font-size:128px}` / `110.4px` / `109.8666666667px`）替代断点。`responsive.breakpoints` 中的宽度列为 `需人工复核`。",
-    "**触控目标尺寸**：44×44px 下限为行业通用基准，官方未公开，**需人工复核**。",
+    "**响应式断点 —— 已核实，官方存在媒体查询**：本次实抓官方 CSS 中实际存在 20 条 `@media` 规则：`@media only screen and (max-width:320px/345px/360px/375px/393px/400px/412px/414px/480px)`（10 档宽度上限）、`@media only screen and (min-width:768px)`（**唯一的 PC 断点**）、`@media only screen and (device-width:320px)and (device-height:568px)`、`@media only screen and (device-width:360px)and (device-height:640px)`、`@media only screen and (device-width:393px)and (-webkit-device-pixel-ratio:2.75)`、`@media screen and (device-width:412px)and (device-height:732px)and (resolution:3.5dppx)`，以及 4 档像素密度查询（1.5 / 2 / 2.75 / 3）。**更正**：本文原「官方 CSS 中未发现任何断点 token 或媒体查询断点」的结论**不成立**，已更正为上述实测断点表。来源：https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css",
+    "**触控目标尺寸**：44×44px 下限为行业通用基准，官方未公开，**需人工复核**。官方唯一可参考的实测尺寸是 `.pdd-go-to-app{height:.32rem}`（约 32px）。",
     "**输入框 focus / disabled 态**：官方未公开。`border-color:#E02E24` focus 与 `#F4F4F4` disabled 底为推荐值，**需人工复核**。",
-    "**卡片 hover 态**：官方未公开卡片 hover token。本文推荐「保持无变化」，**需人工复核**。",
-    "**蒙层色**：`rgba(0,0,0,.5)` 售罄蒙层为推荐值，官方未声明，**需人工复核**。",
+    "**卡片 hover 态**：官方 CSS 中 `:hover` 出现 0 次，官方无卡片 hover token。本文推荐「保持无变化」，**需人工复核**。",
+    "**蒙层色 —— 官方 CSS 中不存在**：本次实抓全文，`mask` / `overlay` / `modal` 相关选择器**均为 0 处**。`rgba(0,0,0,.5)` 售罄蒙层为推荐值，官方未声明，**需人工复核**。",
     "**倒计时条底色**：`#FDF0F0` 为推荐值（官方红色极浅底），官方未声明倒计时条底色，**需人工复核**。",
     "**阴影的使用场景**：官方 CSS 中 3 条 `box-shadow` 声明（`0 0 0 2px #fff` / `0 0 .05rem 0 rgba(0,0,0,.05)` / `0 0 4px 0 rgba(0,0,0,.1)`）的**原始使用场景未确认**，本文在 `depth.levels` 中按「描边环 / 极轻 / 轻」归类，**需人工复核**。",
     "**深色模式**：`palette.dark.pairs` 的深色列与 `preview.dark` 的 17 个键**全部为推导值，非官方，需人工复核**。官方 CSS 中不存在 dark 媒体查询或深色 token。",
-    "**preview 色板为推导值，非官方，需人工复核**：`preview.light` / `preview.dark` 的 17 个键中，`primary` (`#E02E24`)、`text` (`#151516`)、`text2` (`#58595B`)、`text3` (`#9C9C9C`)、`line` (`#E0E0E0`)、`bg` (`#FFFFFF`)、`surface` (`#FCFCFC`) 取自官方 CSS；`primary_hover` / `primary_active` / `on_primary` / `primary_tint` / `fill` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及全部 dark 键为推导值，**需人工复核**。",
+    "**preview 色板**：`preview.light` 中 `primary` (`#E02E24`)、`primary_active` (`#C51E14`)、`text` (`#151516`)、`text2` (`#58595B`)、`text3` (`#9C9C9C`)、`line` (`#E0E0E0`)、`bg` (`#FFFFFF`)、`surface` (`#FCFCFC`)、`fill` (`#F4F4F4`)、`fill_hover` (`#EDEDED`)、`fill_active` (`#E0E0E0`)、`primary_tint` (`#FDF0F0`)、`input_bg` (`#FFFFFF`) 均取自官方 CSS；`primary_hover` 已改为与 primary 同值（官方无 hover）；`on_primary` / `elev1` / `elev2` 及全部 dark 键为推导值，**需人工复核**。",
     "**此前研究前提已被推翻**：`_research/tokens-a.json` 中「拼多多主色 `#FC475D` 来自第三方 color5.com、非官方」的结论**不成立**。拼多多官方 CSS `https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css`（`pddpic.com` 为拼多多官方静态资源域，由 `https://mobile.yangkeduo.com/` 直接引用）中 `#E02E24` 出现 25 次，是真正的官方主色。`#FC475D` 未在官方 CSS 中出现。建议同步修正 `_research/tokens-a.json`。",
-    "**拼多多开放平台**：`https://open.pinduoduo.com/` 实抓后仅返回 1610 字节的壳页面（JS 渲染），HTML 中只有 `#000000` 一个 hex，无可提取 token。本次改用官方移动端站点 CSS 作为官方来源。"
+    "**拼多多开放平台**：`https://open.pinduoduo.com/` 实抓后仅返回 1610 字节的壳页面（JS 渲染），HTML 中只有 `#000000` 一个 hex，无可提取 token。本次改用官方移动端站点 CSS 作为官方来源。",
+    "**2026-11 复核抓取失败/未执行记录**：`https://www.pinduoduo.com` 未抓取（本次未执行）；`https://open.pinduoduo.com` 全部文档页未抓取（本次未执行）；`https://mobile.yangkeduo.com` HTML 未重新抓取（本次只抓 CSS）。本次官方值全部来自 HTTP 200 的 `index_645613707ea76085d1b9.css`。"
   ],
   "sources": [
     "https://mobile.yangkeduo.com/",
@@ -487,7 +502,7 @@
       "fill_hover": "#EDEDED",
       "fill_active": "#E0E0E0",
       "primary": "#E02E24",
-      "primary_hover": "#DA2E24",
+      "primary_hover": "#E02E24",
       "primary_active": "#C51E14",
       "on_primary": "#FFFFFF",
       "primary_tint": "#FDF0F0",
@@ -506,7 +521,7 @@
       "fill_hover": "#333336",
       "fill_active": "#3D3D40",
       "primary": "#E02E24",
-      "primary_hover": "#DA2E24",
+      "primary_hover": "#E02E24",
       "primary_active": "#C51E14",
       "on_primary": "#FFFFFF",
       "primary_tint": "rgba(224,46,36,.16)",

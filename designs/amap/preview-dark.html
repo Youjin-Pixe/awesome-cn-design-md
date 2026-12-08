@@ -8,7 +8,7 @@
 :root{
 --bg:#121212;--surface:#1F1F1F;--text:#EDEDED;--text2:#A6A6A6;--text3:#737373;
 --line:#333333;--fill:#2A2A2A;--fill-hover:#333333;--fill-active:#3D3D3D;
---primary:#2AA3FF;--primary-hover:#4DB3FF;--primary-active:#0091FF;
+--primary:#0F89F5;--primary-hover:#0091FF;--primary-active:#1283E5;
 --on-primary:#0D0D0D;--primary-tint:#14293A;--input-bg:#1F1F1F;
 --elev-1:0 2px 8px rgba(0,0,0,0.48);--elev-2:0 -2px 12px rgba(0,0,0,0.48)}
 
@@ -93,25 +93,25 @@ h1{font-size:22px;font-weight:600;line-height:1.25}
 <body>
 <div class="wrap">
   <h1>高德地图 设计系统预览</h1>
-  <div class="sub">以蓝为方向感的地图优先工具界面</div>
+  <div class="sub">以官方蓝为方向感的地图优先工具界面</div>
   <div class="sub">当前：<strong>深色</strong> · 切换到 <a href="preview.html" style="color:var(--primary)">浅色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
 
   <div class="sec">
     <h2>Color Palette · 色板</h2>
     <div class="swatches">
-<div class="sw"><div class="chip" style="background:#0091FF"></div><div class="meta"><div class="nm">brand-blue</div><div class="hx">#0091FF</div><div class="rl">高德蓝 / 导航与选中态（第三方，需人工复核）</div></div></div>
-<div class="sw"><div class="chip" style="background:#0085FE"></div><div class="meta"><div class="nm">brand-blue-alt</div><div class="hx">#0085FE</div><div class="rl">第三方另一版本高德蓝</div></div></div>
-<div class="sw"><div class="chip" style="background:#0277CE"></div><div class="meta"><div class="nm">brand-blue-deep</div><div class="hx">#0277CE</div><div class="rl">第三方 logo 库深蓝</div></div></div>
-<div class="sw"><div class="chip" style="background:#B4ECAF"></div><div class="meta"><div class="nm">accent-green</div><div class="hx">#B4ECAF</div><div class="rl">第三方辅色（疑似绿地图层）</div></div></div>
-<div class="sw"><div class="chip" style="background:#4D4D4D"></div><div class="meta"><div class="nm">neutral-dark</div><div class="hx">#4D4D4D</div><div class="rl">第三方中性深色</div></div></div>
-<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">surface</div><div class="hx">#FFFFFF</div><div class="rl">浮层容器（推导值）</div></div></div>
-<div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#1A1A1A</div><div class="rl">POI 名称与正文（推导值）</div></div></div>
-<div class="sw"><div class="chip" style="background:#666666"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#666666</div><div class="rl">地址与距离（推导值）</div></div></div>
-<div class="sw"><div class="chip" style="background:#999999"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#999999</div><div class="rl">占位符（推导值）</div></div></div>
-<div class="sw"><div class="chip" style="background:#E5E5E5"></div><div class="meta"><div class="nm">line</div><div class="hx">#E5E5E5</div><div class="rl">浮层分割线（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#0F89F5"></div><div class="meta"><div class="nm">brand-blue</div><div class="hx">#0F89F5</div><div class="rl">高德 UI 主色 / 导航与选中态（官方生产 CSS）</div></div></div>
+<div class="sw"><div class="chip" style="background:#0085FE"></div><div class="meta"><div class="nm">brand-blue-alt</div><div class="hx">#0085FE</div><div class="rl">高德 Logo 品牌蓝（官方 Logo 资源像素统计）</div></div></div>
+<div class="sw"><div class="chip" style="background:#0277CE"></div><div class="meta"><div class="nm">brand-blue-deep</div><div class="hx">#0277CE</div><div class="rl">第三方 logo 库深蓝（官方资源中未出现，需人工复核）</div></div></div>
+<div class="sw"><div class="chip" style="background:#C3F99D"></div><div class="meta"><div class="nm">accent-green</div><div class="hx">#C3F99D</div><div class="rl">官方 Logo 图形绿色块（像素统计）</div></div></div>
+<div class="sw"><div class="chip" style="background:#565656"></div><div class="meta"><div class="nm">neutral-dark</div><div class="hx">#565656</div><div class="rl">官方 body 默认文字色</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">surface</div><div class="hx">#FFFFFF</div><div class="rl">浮层容器（官方 CSS background:#fff）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">text-primary</div><div class="hx">#1A1A1A</div><div class="rl">浮层正文（官方 CSS color:#333）</div></div></div>
+<div class="sw"><div class="chip" style="background:#565656"></div><div class="meta"><div class="nm">text-secondary</div><div class="hx">#565656</div><div class="rl">次要文字（官方 CSS body color:#565656）</div></div></div>
+<div class="sw"><div class="chip" style="background:#7C8196"></div><div class="meta"><div class="nm">text-tertiary</div><div class="hx">#7C8196</div><div class="rl">面板图标色（官方 CSS color:#7c8196）</div></div></div>
+<div class="sw"><div class="chip" style="background:#DBDEE2"></div><div class="meta"><div class="nm">line</div><div class="hx">#DBDEE2</div><div class="rl">分割线（官方 CSS #dbdee2）</div></div></div>
 <div class="sw"><div class="chip" style="background:#F2F3F5"></div><div class="meta"><div class="nm">fill</div><div class="hx">#F2F3F5</div><div class="rl">次级填充（推导值）</div></div></div>
-<div class="sw"><div class="chip" style="background:#0077D9"></div><div class="meta"><div class="nm">blue-press</div><div class="hx">#0077D9</div><div class="rl">主按钮按下态（推导值）</div></div></div>
-<div class="sw"><div class="chip" style="background:#E6F4FF"></div><div class="meta"><div class="nm">blue-tint</div><div class="hx">#E6F4FF</div><div class="rl">选中背景浅底（推导值）</div></div></div>
+<div class="sw"><div class="chip" style="background:#1283E5"></div><div class="meta"><div class="nm">blue-press</div><div class="hx">#1283E5</div><div class="rl">主色按下 / 渐变底：官方 CSS .amap1 渐变 #0f89f5 → #1283e5</div></div></div>
+<div class="sw"><div class="chip" style="background:#E6F4FF"></div><div class="meta"><div class="nm">blue-tint</div><div class="hx">#E6F4FF</div><div class="rl">选中浅底：官方 CSS #layerbox_item .dropdown-item:hover 渐变 #f0f9ff → #e6f4ff</div></div></div>
 <div class="sw"><div class="chip" style="background:#00B578"></div><div class="meta"><div class="nm">traffic-smooth</div><div class="hx">#00B578</div><div class="rl">路况畅通绿（推导值）</div></div></div>
 <div class="sw"><div class="chip" style="background:#FF9D00"></div><div class="meta"><div class="nm">traffic-slow</div><div class="hx">#FF9D00</div><div class="rl">路况缓行黄（推导值）</div></div></div>
 <div class="sw"><div class="chip" style="background:#F53F3F"></div><div class="meta"><div class="nm">traffic-jam</div><div class="hx">#F53F3F</div><div class="rl">路况拥堵红（推导值）</div></div></div>
@@ -120,7 +120,7 @@ h1{font-size:22px;font-weight:600;line-height:1.25}
 <div class="sw"><div class="chip" style="background:#1F1F1F"></div><div class="meta"><div class="nm">dark-surface</div><div class="hx">#1F1F1F</div><div class="rl">深色浮层（推导值，需人工复核）</div></div></div>
 <div class="sw"><div class="chip" style="background:#EDEDED"></div><div class="meta"><div class="nm">dark-text</div><div class="hx">#EDEDED</div><div class="rl">深色正文（推导值，需人工复核）</div></div></div>
     </div>
-    <div class="note">色值来自：高德官方 JS API 文档（MapOption / map-style / v2.0 map-style，本次实际抓取）只公开地图样式 ID 与自定义样式 JSON 机制，不含任何 UI 色值；官网首页为 JS 渲染，未暴露 CSS 变量。本页品牌色 #0091FF 来自第三方品牌色库 color5.com，第三方来源，非官方，需人工复核；浮层表面色、文字色、圆角、阴影、字阶、间距全部为推导值；深色版为推导值。</div>
+    <div class="note">色值来自：UI 主色 #0F89F5、Logo 品牌蓝 #0085FE、浮层表面色、文字色、分割线、圆角、阴影与字号均来自官方一手来源：官网首页 https://www.amap.com/ （HTTP 200）的 HTML 内联生产 CSS，以及官方 Logo 资源 https://a.amap.com/pc/static/img/amaplogo.png （HTTP 200）的像素统计。#0277CE 在任何官方资源中均未出现，为第三方来源，需人工复核。深色版仍为推导值。</div>
   </div>
 
   <div class="sec">

@@ -10,8 +10,21 @@
       "抖音的 token 集暴露了产品真正在卖什么：除了常规的背景与文字族，还有 `gift-*`（19 个属性）与 `pk-*`（18 个属性）两族——虚拟礼物与直播 PK，这两个西方社交产品里没有的机制，在设计系统里各自拥有独立的 token 家族。`-ucenter` 后缀标记了一套独立的用户中心层，带有自己的浅色值。",
       "层级不靠阴影。官网 424 个自定义属性里**没有任何 shadow / elevation token**，层与层之间靠背景色阶（`#161823` → `#252632` → `#33343f`）分离。字号也不靠大小拉开层级——16px 承载了页面 63% 的文字，层级来自 alpha 与包围关系。"
     ],
-    "keywords": ["暗色优先", "全屏沉浸", "单一品红强调", "白色 alpha 分级", "12px 圆角", "无阴影", "直播礼物语汇"],
-    "mood": ["沉浸", "高对比", "克制的外壳", "内容即主角"],
+    "keywords": [
+      "暗色优先",
+      "全屏沉浸",
+      "单一品红强调",
+      "白色 alpha 分级",
+      "12px 圆角",
+      "无阴影",
+      "直播礼物语汇"
+    ],
+    "mood": [
+      "沉浸",
+      "高对比",
+      "克制的外壳",
+      "内容即主角"
+    ],
     "density": "低。视频铺满全屏，界面元素只占右侧一列竖排图标 + 底部两行文字，装饰性信息被压到最少。",
     "philosophy": [
       "外壳是画框：暗色、低对比、永不与视频争夺注意力。",
@@ -37,89 +50,322 @@
         "title": "品牌色",
         "note": "",
         "colors": [
-          {"name": "Douyin Red / 主色", "hex": "#FE2C55", "role": "`--color-primary` / `--color-primary-default-ucenter`，解析为 `rgba(255,44,85,1)`；主操作、关注按钮、关键强调", "source": "https://www.douyin.com/"},
-          {"name": "Brand Hover", "hex": "#D21B46", "role": "`--color-primary-hover` / `--color-primary-hover-ucenter`，解析为 `rgba(210,27,70,1)`", "source": "https://www.douyin.com/"},
-          {"name": "Accent Cyan", "hex": "#00F3E9", "role": "实测仅渲染 1 次。记录为「观察到的强调色」，非正式角色；品牌标识的青侧偏移色", "source": "https://www.douyin.com/"},
-          {"name": "Logo Cyan（品牌标识）", "hex": "#25F4EE", "role": "抖音/TikTok 音符标识的青侧色值，第三方色板广泛引用；抖音官网未声明为 UI token", "source": "https://colorarchive.org/brands/douyin/"},
-          {"name": "On Brand", "hex": "#FFFFFF", "role": "登录按钮文字色，实测于控件", "source": "https://www.douyin.com/"}
+          {
+            "name": "Douyin Red / 主色",
+            "hex": "#FE2C55",
+            "role": "`--color-primary` / `--color-primary-default-ucenter`，解析为 `rgba(255,44,85,1)`；主操作、关注按钮、关键强调",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Brand Hover",
+            "hex": "#D21B46",
+            "role": "`--color-primary-hover` / `--color-primary-hover-ucenter`，解析为 `rgba(210,27,70,1)`",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Accent Cyan",
+            "hex": "#00F3E9",
+            "role": "实测仅渲染 1 次。记录为「观察到的强调色」，非正式角色；品牌标识的青侧偏移色",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Logo Cyan（品牌标识）",
+            "hex": "#25F4EE",
+            "role": "抖音/TikTok 音符标识的青侧色值，第三方色板广泛引用；抖音官网未声明为 UI token",
+            "source": "https://colorarchive.org/brands/douyin/"
+          },
+          {
+            "name": "On Brand",
+            "hex": "#FFFFFF",
+            "role": "登录按钮文字色，实测于控件",
+            "source": "https://www.douyin.com/"
+          }
         ]
       },
       {
         "title": "暗色表面（默认）",
         "note": "`#252632` 是页面上出现次数最多的填充色（实测 47 次），被直播、礼物、消息多个场景复用。",
         "colors": [
-          {"name": "Canvas 画布", "hex": "#161823", "role": "`--color-bg-b0`；同时是 `gift-color-bg-2`", "source": "https://www.douyin.com/"},
-          {"name": "Surface 面板", "hex": "#252632", "role": "`--color-bg-base-b1`；同时是 `pk-color-bg-0` / `gift-color-bg-4` / `im-shareList-bg-start`", "source": "https://www.douyin.com/"},
-          {"name": "Surface Raised 浮起", "hex": "#33343F", "role": "`--color-bg-toast-ucenter`；Toast / 浮层", "source": "https://www.douyin.com/"},
-          {"name": "Surface Hover", "hex": "#2E2F3B", "role": "`--audience-color-hover-bg-0`；直播间 hover 背景", "source": "https://www.douyin.com/"},
-          {"name": "Surface Secondary", "hex": "#292B35", "role": "`--color-bg-rs` / `--comment-bg` / `gift-color-bg-3`；评论区背景", "source": "https://www.douyin.com/"},
-          {"name": "Surface Deep", "hex": "#20212C", "role": "`--small-bg-color`；小型控件背景", "source": "https://www.douyin.com/"}
+          {
+            "name": "Canvas 画布",
+            "hex": "#161823",
+            "role": "`--color-bg-b0`；同时是 `gift-color-bg-2`",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Surface 面板",
+            "hex": "#252632",
+            "role": "`--color-bg-base-b1`；同时是 `pk-color-bg-0` / `gift-color-bg-4` / `im-shareList-bg-start`",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Surface Raised 浮起",
+            "hex": "#33343F",
+            "role": "`--color-bg-toast-ucenter`；Toast / 浮层",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Surface Hover",
+            "hex": "#2E2F3B",
+            "role": "`--audience-color-hover-bg-0`；直播间 hover 背景",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Surface Secondary",
+            "hex": "#292B35",
+            "role": "`--color-bg-rs` / `--comment-bg` / `gift-color-bg-3`；评论区背景",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Surface Deep",
+            "hex": "#20212C",
+            "role": "`--small-bg-color`；小型控件背景",
+            "source": "https://www.douyin.com/"
+          }
         ]
       },
       {
         "title": "文字（白色 alpha 分级，不是灰阶）",
         "note": "抖音不使用离散的灰阶，而是同一白墨的固定 alpha。这让它在任意亮度的视频帧上都可读。",
         "colors": [
-          {"name": "Text Name", "hex": "rgba(255,255,255,0.9)", "role": "`--name-list-text-0`；昵称、名称", "source": "https://www.douyin.com/"},
-          {"name": "Text Close", "hex": "rgba(255,255,255,0.8)", "role": "`--color-text-close`；关闭按钮", "source": "https://www.douyin.com/"},
-          {"name": "Text Body", "hex": "rgba(255,255,255,0.75)", "role": "`--color-text-t2` / `--color-text-1`；正文主力", "source": "https://www.douyin.com/"},
-          {"name": "Text Secondary", "hex": "rgba(255,255,255,0.6)", "role": "`--color-const-text-white60`；次要文字", "source": "https://www.douyin.com/"},
-          {"name": "Text Tertiary", "hex": "rgba(255,255,255,0.34)", "role": "`--color-text-t4` / `-t5` / `pk-color-text-1`；三级文字、元数据", "source": "https://www.douyin.com/"},
-          {"name": "Foreground 近白", "hex": "#F9F9F9", "role": "实际渲染的近白，实测出现 795 次", "source": "https://www.douyin.com/"},
-          {"name": "Text Secondary (ucenter)", "hex": "#F2F2F4", "role": "`--color-secondary-default-ucenter`；用户中心层的次要文字", "source": "https://www.douyin.com/"}
+          {
+            "name": "Text Name",
+            "hex": "rgba(255,255,255,0.9)",
+            "role": "`--name-list-text-0`；昵称、名称",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Text Close",
+            "hex": "rgba(255,255,255,0.8)",
+            "role": "`--color-text-close`；关闭按钮",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Text Body",
+            "hex": "rgba(255,255,255,0.75)",
+            "role": "`--color-text-t2` / `--color-text-1`；正文主力",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Text Secondary",
+            "hex": "rgba(255,255,255,0.6)",
+            "role": "`--color-const-text-white60`；次要文字",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Text Tertiary",
+            "hex": "rgba(255,255,255,0.34)",
+            "role": "`--color-text-t4` / `-t5` / `pk-color-text-1`；三级文字、元数据",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Foreground 近白",
+            "hex": "#F9F9F9",
+            "role": "实际渲染的近白，实测出现 795 次",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Text Secondary (ucenter)",
+            "hex": "#F2F2F4",
+            "role": "`--color-secondary-default-ucenter`；用户中心层的次要文字",
+            "source": "https://www.douyin.com/"
+          }
         ]
       },
       {
         "title": "浅色层（用户中心 `-ucenter`）",
         "note": "用户中心是独立的一套浅色层，与主产品的暗色层并存。",
         "colors": [
-          {"name": "Light Canvas", "hex": "#F9F9FA", "role": "`--color-bg-b1-ucenter`；用户中心画布", "source": "https://www.douyin.com/"},
-          {"name": "Ucenter Text Body", "hex": "rgba(22,24,35,0.75)", "role": "`--color-text-t2-ucenter`；浅表面上的深色墨", "source": "https://www.douyin.com/"},
-          {"name": "Secondary Hover", "hex": "rgba(242,242,244,0.12)", "role": "`--color-secondary-hover`；次级按钮 hover 叠加", "source": "https://www.douyin.com/"}
+          {
+            "name": "Light Canvas",
+            "hex": "#F9F9FA",
+            "role": "`--color-bg-b1-ucenter`；用户中心画布",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Ucenter Text Body",
+            "hex": "rgba(22,24,35,0.75)",
+            "role": "`--color-text-t2-ucenter`；浅表面上的深色墨",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "Secondary Hover",
+            "hex": "rgba(242,242,244,0.12)",
+            "role": "`--color-secondary-hover`；次级按钮 hover 叠加",
+            "source": "https://www.douyin.com/"
+          }
         ]
       },
       {
         "title": "礼物与 PK 专属族",
         "note": "`gift-*`（19 个属性）与 `pk-*`（18 个属性）是抖音 token 集里最具产品辨识度的部分。它们复用主背景族，但拥有独立命名，说明礼物与 PK 在设计上被当作一等公民。",
         "colors": [
-          {"name": "gift-color-bg-2", "hex": "#161823", "role": "礼物面板画布，与主画布同值", "source": "https://www.douyin.com/"},
-          {"name": "gift-color-bg-3", "hex": "#292B35", "role": "礼物面板次级背景", "source": "https://www.douyin.com/"},
-          {"name": "gift-color-bg-4", "hex": "#252632", "role": "礼物面板主背景", "source": "https://www.douyin.com/"},
-          {"name": "pk-color-bg-0", "hex": "#252632", "role": "PK 面板背景", "source": "https://www.douyin.com/"},
-          {"name": "pk-color-text-1", "hex": "rgba(255,255,255,0.34)", "role": "PK 三级文字", "source": "https://www.douyin.com/"}
+          {
+            "name": "gift-color-bg-2",
+            "hex": "#161823",
+            "role": "礼物面板画布，与主画布同值",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "gift-color-bg-3",
+            "hex": "#292B35",
+            "role": "礼物面板次级背景",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "gift-color-bg-4",
+            "hex": "#252632",
+            "role": "礼物面板主背景",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "pk-color-bg-0",
+            "hex": "#252632",
+            "role": "PK 面板背景",
+            "source": "https://www.douyin.com/"
+          },
+          {
+            "name": "pk-color-text-1",
+            "hex": "rgba(255,255,255,0.34)",
+            "role": "PK 三级文字",
+            "source": "https://www.douyin.com/"
+          }
         ]
       }
     ],
     "dark": {
       "note": "抖音的「深色模式」就是默认模式。这里给出的是**用户中心浅色层 `-ucenter`** 与主暗色层的对照，用于在需要浅色表面时正确切换——注意浅色层有自己独立的 token 后缀，不是把暗色值反相。",
       "pairs": [
-        {"name": "画布", "light": "#F9F9FA", "dark": "#161823", "source": "https://www.douyin.com/"},
-        {"name": "面板", "light": "#FFFFFF", "dark": "#252632", "source": "https://www.douyin.com/"},
-        {"name": "浮起层", "light": "#F2F2F4", "dark": "#33343F", "source": "https://www.douyin.com/"},
-        {"name": "正文文字", "light": "rgba(22,24,35,0.75)", "dark": "rgba(255,255,255,0.75)", "source": "https://www.douyin.com/"},
-        {"name": "三级文字", "light": "rgba(22,24,35,0.34)", "dark": "rgba(255,255,255,0.34)", "source": "https://www.douyin.com/"},
-        {"name": "品牌主色", "light": "#FE2C55", "dark": "#FE2C55", "source": "https://www.douyin.com/"},
-        {"name": "品牌 hover", "light": "#D21B46", "dark": "#D21B46", "source": "https://www.douyin.com/"}
+        {
+          "name": "画布",
+          "light": "#F9F9FA",
+          "dark": "#161823",
+          "source": "https://www.douyin.com/"
+        },
+        {
+          "name": "面板",
+          "light": "#FFFFFF",
+          "dark": "#252632",
+          "source": "https://www.douyin.com/"
+        },
+        {
+          "name": "浮起层",
+          "light": "#F2F2F4",
+          "dark": "#33343F",
+          "source": "https://www.douyin.com/"
+        },
+        {
+          "name": "正文文字",
+          "light": "rgba(22,24,35,0.75)",
+          "dark": "rgba(255,255,255,0.75)",
+          "source": "https://www.douyin.com/"
+        },
+        {
+          "name": "三级文字",
+          "light": "rgba(22,24,35,0.34)",
+          "dark": "rgba(255,255,255,0.34)",
+          "source": "https://www.douyin.com/"
+        },
+        {
+          "name": "品牌主色",
+          "light": "#FE2C55",
+          "dark": "#FE2C55",
+          "source": "https://www.douyin.com/"
+        },
+        {
+          "name": "品牌 hover",
+          "light": "#D21B46",
+          "dark": "#D21B46",
+          "source": "https://www.douyin.com/"
+        }
       ]
     },
     "flat": [
-      {"name": "Primary", "hex": "#FE2C55", "role": "抖音红 / 唯一主色"},
-      {"name": "Primary Hover", "hex": "#D21B46", "role": "主色 hover 档"},
-      {"name": "Cyan (logo)", "hex": "#25F4EE", "role": "标识青侧色（非 UI token）"},
-      {"name": "Cyan (observed)", "hex": "#00F3E9", "role": "实测观察到的强调色"},
-      {"name": "Canvas", "hex": "#161823", "role": "画布 / 页面底色"},
-      {"name": "Surface", "hex": "#252632", "role": "面板 / 卡片"},
-      {"name": "Surface Raised", "hex": "#33343F", "role": "Toast / 浮起层"},
-      {"name": "Surface Secondary", "hex": "#292B35", "role": "评论区背景"},
-      {"name": "Surface Deep", "hex": "#20212C", "role": "小控件背景"},
-      {"name": "Surface Hover", "hex": "#2E2F3B", "role": "hover 背景"},
-      {"name": "Text .9", "hex": "rgba(255,255,255,0.9)", "role": "昵称 / 名称"},
-      {"name": "Text .75", "hex": "rgba(255,255,255,0.75)", "role": "正文"},
-      {"name": "Text .6", "hex": "rgba(255,255,255,0.6)", "role": "次要文字"},
-      {"name": "Text .34", "hex": "rgba(255,255,255,0.34)", "role": "三级 / 元数据"},
-      {"name": "Foreground", "hex": "#F9F9F9", "role": "渲染近白"},
-      {"name": "Light Canvas", "hex": "#F9F9FA", "role": "用户中心浅色画布"},
-      {"name": "On Brand", "hex": "#FFFFFF", "role": "主色上的文字"}
+      {
+        "name": "Primary",
+        "hex": "#FE2C55",
+        "role": "抖音红 / 唯一主色"
+      },
+      {
+        "name": "Primary Hover",
+        "hex": "#D21B46",
+        "role": "主色 hover 档"
+      },
+      {
+        "name": "Cyan (logo)",
+        "hex": "#25F4EE",
+        "role": "标识青侧色（非 UI token）"
+      },
+      {
+        "name": "Cyan (observed)",
+        "hex": "#00F3E9",
+        "role": "实测观察到的强调色"
+      },
+      {
+        "name": "Canvas",
+        "hex": "#161823",
+        "role": "画布 / 页面底色"
+      },
+      {
+        "name": "Surface",
+        "hex": "#252632",
+        "role": "面板 / 卡片"
+      },
+      {
+        "name": "Surface Raised",
+        "hex": "#33343F",
+        "role": "Toast / 浮起层"
+      },
+      {
+        "name": "Surface Secondary",
+        "hex": "#292B35",
+        "role": "评论区背景"
+      },
+      {
+        "name": "Surface Deep",
+        "hex": "#20212C",
+        "role": "小控件背景"
+      },
+      {
+        "name": "Surface Hover",
+        "hex": "#2E2F3B",
+        "role": "hover 背景"
+      },
+      {
+        "name": "Text .9",
+        "hex": "rgba(255,255,255,0.9)",
+        "role": "昵称 / 名称"
+      },
+      {
+        "name": "Text .75",
+        "hex": "rgba(255,255,255,0.75)",
+        "role": "正文"
+      },
+      {
+        "name": "Text .6",
+        "hex": "rgba(255,255,255,0.6)",
+        "role": "次要文字"
+      },
+      {
+        "name": "Text .34",
+        "hex": "rgba(255,255,255,0.34)",
+        "role": "三级 / 元数据"
+      },
+      {
+        "name": "Foreground",
+        "hex": "#F9F9F9",
+        "role": "渲染近白"
+      },
+      {
+        "name": "Light Canvas",
+        "hex": "#F9F9FA",
+        "role": "用户中心浅色画布"
+      },
+      {
+        "name": "On Brand",
+        "hex": "#FFFFFF",
+        "role": "主色上的文字"
+      }
     ]
   },
   "typography": {
@@ -127,14 +373,70 @@
     "digits": "",
     "family_note": "抖音官网 424 个自定义属性中**没有 font-family token**——它不把系统字体提升为品牌字体，正文字族计算结果是 `-apple-system`。抖音开放平台的直播小玩法视觉规范进一步要求：文本字体与系统字体保持一致，**只能使用苹方中黑体（PingFang_Medium）与苹方常规体（PingFang_Regular）**。生成界面时不要写 Inter / Roboto / Noto Sans 之类的品牌字体。",
     "scale": [
-      {"token": "Lead", "size": "24px", "weight": "500", "lh": "1.3", "usage": "区块引导标题（实测 14 处）", "source": "https://www.douyin.com/"},
-      {"token": "Base", "size": "16px", "weight": "400", "lh": "1.5", "usage": "绝对主力阅读字号——实测 1266 处，占页面文字 63%", "source": "https://www.douyin.com/"},
-      {"token": "Base Strong", "size": "16px", "weight": "500", "lh": "1.5", "usage": "名称、强调标签", "source": "https://www.douyin.com/"},
-      {"token": "Secondary", "size": "14px", "weight": "400", "lh": "1.5", "usage": "次要文字与控件标签（实测 490 处）", "source": "https://www.douyin.com/"},
-      {"token": "Dense", "size": "13px", "weight": "400", "lh": "1.45", "usage": "密集元数据（实测 138 处）", "source": "https://www.douyin.com/"},
-      {"token": "Caption", "size": "12px", "weight": "400", "lh": "1.4", "usage": "说明文字与计数（实测 58 处）", "source": "https://www.douyin.com/"},
-      {"token": "Micro", "size": "10px", "weight": "400", "lh": "1.3", "usage": "最小档（实测 11 处），角标、极小提示", "source": "https://www.douyin.com/"},
-      {"token": "Sign-in Label", "size": "15px", "weight": "500", "lh": "1.4", "usage": "登录按钮文字（实测于控件）", "source": "https://www.douyin.com/"}
+      {
+        "token": "Lead",
+        "size": "24px",
+        "weight": "500",
+        "lh": "1.3",
+        "usage": "区块引导标题（实测 14 处）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Base",
+        "size": "16px",
+        "weight": "400",
+        "lh": "1.5",
+        "usage": "绝对主力阅读字号——实测 1266 处，占页面文字 63%",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Base Strong",
+        "size": "16px",
+        "weight": "500",
+        "lh": "1.5",
+        "usage": "名称、强调标签",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Secondary",
+        "size": "14px",
+        "weight": "400",
+        "lh": "1.5",
+        "usage": "次要文字与控件标签（实测 490 处）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Dense",
+        "size": "13px",
+        "weight": "400",
+        "lh": "1.45",
+        "usage": "密集元数据（实测 138 处）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Caption",
+        "size": "12px",
+        "weight": "400",
+        "lh": "1.4",
+        "usage": "说明文字与计数（实测 58 处）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Micro",
+        "size": "10px",
+        "weight": "400",
+        "lh": "1.3",
+        "usage": "最小档（实测 11 处），角标、极小提示",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "token": "Sign-in Label",
+        "size": "15px",
+        "weight": "500",
+        "lh": "1.4",
+        "usage": "登录按钮文字（实测于控件）",
+        "source": "https://www.douyin.com/"
+      }
     ],
     "principles": [
       "**16px 承载 63% 的页面文字。** 层级不靠字号拉开，靠 alpha 与包围关系——这是抖音与多数产品的关键差异。",
@@ -149,11 +451,26 @@
       "title": "按钮 Button",
       "intro": "抖音官网未登录态只暴露一个控件：登录按钮。其余控件在登录墙之后，未被采集到，因此这里只声明 token 层可核实的部分，**不为未观察到的组件状态编造值**。",
       "states": [
-        {"state": "default（primary）", "desc": "背景 `#fe2c55`，文字 `#ffffff`，圆角 12px，高 38px，文字 15px / 500"},
-        {"state": "hover", "desc": "token 声明为 `--color-primary-hover` `#d21b46`；**实测该控件 hover 时不变化**（token 存在但未渲染）"},
-        {"state": "active", "desc": "未观察到。token 层无 pressed 变量"},
-        {"state": "disabled", "desc": "未观察到。token 层无 disabled 变量"},
-        {"state": "secondary hover", "desc": "`--color-secondary-hover` = `rgba(242,242,244,.12)`，token 存在但未观察到渲染"}
+        {
+          "state": "default（primary）",
+          "desc": "背景 `#fe2c55`，文字 `#ffffff`，圆角 12px，高 38px，文字 15px / 500"
+        },
+        {
+          "state": "hover",
+          "desc": "token 声明为 `--color-primary-hover` `#d21b46`；**实测该控件 hover 时不变化**（token 存在但未渲染）"
+        },
+        {
+          "state": "active",
+          "desc": "未观察到。token 层无 pressed 变量"
+        },
+        {
+          "state": "disabled",
+          "desc": "未观察到。token 层无 disabled 变量"
+        },
+        {
+          "state": "secondary hover",
+          "desc": "`--color-secondary-hover` = `rgba(242,242,244,.12)`，token 存在但未观察到渲染"
+        }
       ],
       "css": "/* 一级按钮（登录） */\n.btn-primary{\n  height: 38px;\n  background: #fe2c55;\n  color: #ffffff;\n  font-size: 15px; font-weight: 500;\n  border-radius: 12px; border: 0;\n}",
       "bullets": [
@@ -167,11 +484,26 @@
       "title": "圆角体系 Radius",
       "intro": "抖音公开了圆角 token，并且实测渲染分布明确。",
       "states": [
-        {"state": "small", "desc": "`--radius-small_1-ucenter` 4px"},
-        {"state": "large_1", "desc": "`--radius-large_1-ucenter` 12px —— 实测 81 处，占绝对主导"},
-        {"state": "large_2", "desc": "`--radius-large_2-ucenter` 16px"},
-        {"state": "pill", "desc": "72px —— 实测 5 处"},
-        {"state": "asymmetric", "desc": "`12px 0 0 12px` 与 `0 12px 12px 0` 各 1 处，是一个分割控件的两半"}
+        {
+          "state": "small",
+          "desc": "`--radius-small_1-ucenter` 4px"
+        },
+        {
+          "state": "large_1",
+          "desc": "`--radius-large_1-ucenter` 12px —— 实测 81 处，占绝对主导"
+        },
+        {
+          "state": "large_2",
+          "desc": "`--radius-large_2-ucenter` 16px"
+        },
+        {
+          "state": "pill",
+          "desc": "72px —— 实测 5 处"
+        },
+        {
+          "state": "asymmetric",
+          "desc": "`12px 0 0 12px` 与 `0 12px 12px 0` 各 1 处，是一个分割控件的两半"
+        }
       ],
       "css": ":root{\n  --radius-sm: 4px;\n  --radius-md: 12px;   /* 默认 */\n  --radius-lg: 16px;\n  --radius-pill: 72px;\n}",
       "bullets": [
@@ -183,11 +515,26 @@
       "title": "视频卡片 / 面板",
       "intro": "暗色面板压在更暗的画布上，是抖音唯一的分层手段。",
       "states": [
-        {"state": "default", "desc": "`#252632` 面板 + 12px 圆角，无阴影"},
-        {"state": "hover（观众侧）", "desc": "`#2E2F3B`（`--audience-color-hover-bg-0`）"},
-        {"state": "comment", "desc": "`#292B35`（`--comment-bg`）"},
-        {"state": "small control", "desc": "`#20212C`（`--small-bg-color`）"},
-        {"state": "toast / raised", "desc": "`#33343F`（`--color-bg-toast-ucenter`）"}
+        {
+          "state": "default",
+          "desc": "`#252632` 面板 + 12px 圆角，无阴影"
+        },
+        {
+          "state": "hover（观众侧）",
+          "desc": "`#2E2F3B`（`--audience-color-hover-bg-0`）"
+        },
+        {
+          "state": "comment",
+          "desc": "`#292B35`（`--comment-bg`）"
+        },
+        {
+          "state": "small control",
+          "desc": "`#20212C`（`--small-bg-color`）"
+        },
+        {
+          "state": "toast / raised",
+          "desc": "`#33343F`（`--color-bg-toast-ucenter`）"
+        }
       ],
       "css": ".dy-card{\n  background: #252632;\n  border-radius: 12px;\n  box-shadow: none;      /* 抖音无 elevation token */\n}\n.dy-card:hover{ background:#2E2F3B; }",
       "bullets": [
@@ -200,10 +547,22 @@
       "title": "文字叠加层（视频上的文字）",
       "intro": "这是抖音最关键的组件形态：文字直接压在不可预测亮度的视频帧上。",
       "states": [
-        {"state": "昵称", "desc": "16px / 500 / `rgba(255,255,255,.9)`"},
-        {"state": "正文描述", "desc": "16px / 400 / `rgba(255,255,255,.75)`"},
-        {"state": "次要信息", "desc": "14px / 400 / `rgba(255,255,255,.6)`"},
-        {"state": "元数据", "desc": "12px / 400 / `rgba(255,255,255,.34)`"}
+        {
+          "state": "昵称",
+          "desc": "16px / 500 / `rgba(255,255,255,.9)`"
+        },
+        {
+          "state": "正文描述",
+          "desc": "16px / 400 / `rgba(255,255,255,.75)`"
+        },
+        {
+          "state": "次要信息",
+          "desc": "14px / 400 / `rgba(255,255,255,.6)`"
+        },
+        {
+          "state": "元数据",
+          "desc": "12px / 400 / `rgba(255,255,255,.34)`"
+        }
       ],
       "css": ".dy-overlay-text{\n  color: rgba(255,255,255,.75);\n  font-size: 16px; line-height: 1.5;\n  text-shadow: 0 1px 2px rgba(0,0,0,.4);  /* 用于保证在亮视频帧上可读 */\n}",
       "bullets": [
@@ -216,11 +575,26 @@
       "title": "礼物与 PK 面板",
       "intro": "`gift-*`（19 属性）与 `pk-*`（18 属性）是抖音 token 集里最具辨识度的部分。它们复用主背景族但独立命名。",
       "states": [
-        {"state": "gift 画布", "desc": "`gift-color-bg-2` `#161823`"},
-        {"state": "gift 主背景", "desc": "`gift-color-bg-4` `#252632`"},
-        {"state": "gift 次级", "desc": "`gift-color-bg-3` `#292B35`"},
-        {"state": "pk 背景", "desc": "`pk-color-bg-0` `#252632`"},
-        {"state": "pk 三级文字", "desc": "`pk-color-text-1` `rgba(255,255,255,.34)`"}
+        {
+          "state": "gift 画布",
+          "desc": "`gift-color-bg-2` `#161823`"
+        },
+        {
+          "state": "gift 主背景",
+          "desc": "`gift-color-bg-4` `#252632`"
+        },
+        {
+          "state": "gift 次级",
+          "desc": "`gift-color-bg-3` `#292B35`"
+        },
+        {
+          "state": "pk 背景",
+          "desc": "`pk-color-bg-0` `#252632`"
+        },
+        {
+          "state": "pk 三级文字",
+          "desc": "`pk-color-text-1` `rgba(255,255,255,.34)`"
+        }
       ],
       "css": ".dy-gift-panel{ background:#252632; border-radius:12px; }\n.dy-gift-panel__row{ background:#292B35; }\n.dy-pk-panel{ background:#252632; }\n.dy-pk-panel__meta{ color:rgba(255,255,255,.34); }",
       "bullets": [
@@ -232,9 +606,18 @@
       "title": "图标规范（开放平台）",
       "intro": "抖音开放平台对图标尺寸有明确规范，属于官方文档可核实部分。",
       "states": [
-        {"state": "底 tab / 大面积", "desc": "96×96px 画布（3x），375 画布上显示 32×32px"},
-        {"state": "常规", "desc": "24×24px（3x 输出 72×72px）"},
-        {"state": "小", "desc": "16×16px"}
+        {
+          "state": "底 tab / 大面积",
+          "desc": "96×96px 画布（3x），375 画布上显示 32×32px"
+        },
+        {
+          "state": "常规",
+          "desc": "24×24px（3x 输出 72×72px）"
+        },
+        {
+          "state": "小",
+          "desc": "16×16px"
+        }
       ],
       "css": "/* 375 画布上的显示尺寸 */\n.icon-lg{ width:32px; height:32px; }\n.icon-md{ width:24px; height:24px; }\n.icon-sm{ width:16px; height:16px; }",
       "bullets": [
@@ -251,13 +634,48 @@
       "布局的具体间距值**未在官网 token 中声明**（424 个属性里没有 spacing 族）。下面给出的间距刻度是基于 16px 基准字号的推荐值，需人工复核。"
     ],
     "spacing": [
-      {"token": "xs", "value": "4px", "usage": "图标与计数之间、标签内间距（推荐值，需人工复核）", "source": ""},
-      {"token": "sm", "value": "8px", "usage": "行内元素间距（推荐值，需人工复核）", "source": ""},
-      {"token": "md", "value": "12px", "usage": "卡片内 padding、列表项间距（推荐值，需人工复核）", "source": ""},
-      {"token": "lg", "value": "16px", "usage": "基准间距单位、面板内 padding（推荐值，需人工复核）", "source": ""},
-      {"token": "xl", "value": "20px", "usage": "区块间距（推荐值，需人工复核）", "source": ""},
-      {"token": "2xl", "value": "24px", "usage": "大区块间距（推荐值，需人工复核）", "source": ""},
-      {"token": "3xl", "value": "32px", "usage": "页面级间距（推荐值，需人工复核）", "source": ""}
+      {
+        "token": "xs",
+        "value": "4px",
+        "usage": "图标与计数之间、标签内间距（推荐值，需人工复核）",
+        "source": ""
+      },
+      {
+        "token": "sm",
+        "value": "8px",
+        "usage": "行内元素间距（推荐值，需人工复核）",
+        "source": ""
+      },
+      {
+        "token": "md",
+        "value": "12px",
+        "usage": "卡片内 padding、列表项间距（推荐值，需人工复核）",
+        "source": ""
+      },
+      {
+        "token": "lg",
+        "value": "16px",
+        "usage": "基准间距单位、面板内 padding（推荐值，需人工复核）",
+        "source": ""
+      },
+      {
+        "token": "xl",
+        "value": "20px",
+        "usage": "区块间距（推荐值，需人工复核）",
+        "source": ""
+      },
+      {
+        "token": "2xl",
+        "value": "24px",
+        "usage": "大区块间距（推荐值，需人工复核）",
+        "source": ""
+      },
+      {
+        "token": "3xl",
+        "value": "32px",
+        "usage": "页面级间距（推荐值，需人工复核）",
+        "source": ""
+      }
     ],
     "grid": [
       "移动端：单列全屏视频流，右侧竖排操作列（点赞/评论/收藏/分享/头像），底部左对齐两行文字（昵称 + 描述）。",
@@ -279,13 +697,48 @@
       "同样地，424 个属性中**没有任何 transition / duration token**，动效系统未被公开声明。生成界面时不要发明一套缓动曲线并称之为抖音规范。"
     ],
     "levels": [
-      {"level": "Level 0 · 画布", "treatment": "#161823", "use": "页面底色、视频背后的底层", "source": "https://www.douyin.com/"},
-      {"level": "Level 1 · 面板", "treatment": "#252632", "use": "卡片、面板、礼物/PK 面板、消息列表", "source": "https://www.douyin.com/"},
-      {"level": "Level 2 · 次级", "treatment": "#292B35", "use": "评论区背景、礼物面板内的行", "source": "https://www.douyin.com/"},
-      {"level": "Level 3 · 小控件", "treatment": "#20212C", "use": "小型控件背景（`--small-bg-color`）", "source": "https://www.douyin.com/"},
-      {"level": "Level 4 · 浮起", "treatment": "#33343F", "use": "Toast、浮层（`--color-bg-toast-ucenter`）", "source": "https://www.douyin.com/"},
-      {"level": "Hover", "treatment": "#2E2F3B", "use": "观众侧 hover 背景（`--audience-color-hover-bg-0`）", "source": "https://www.douyin.com/"},
-      {"level": "Shadow", "treatment": "不存在", "use": "抖音无 shadow token，生成界面时一律不写 box-shadow", "source": "https://www.douyin.com/"}
+      {
+        "level": "Level 0 · 画布",
+        "treatment": "#161823",
+        "use": "页面底色、视频背后的底层",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "level": "Level 1 · 面板",
+        "treatment": "#252632",
+        "use": "卡片、面板、礼物/PK 面板、消息列表",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "level": "Level 2 · 次级",
+        "treatment": "#292B35",
+        "use": "评论区背景、礼物面板内的行",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "level": "Level 3 · 小控件",
+        "treatment": "#20212C",
+        "use": "小型控件背景（`--small-bg-color`）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "level": "Level 4 · 浮起",
+        "treatment": "#33343F",
+        "use": "Toast、浮层（`--color-bg-toast-ucenter`）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "level": "Hover",
+        "treatment": "#2E2F3B",
+        "use": "观众侧 hover 背景（`--audience-color-hover-bg-0`）",
+        "source": "https://www.douyin.com/"
+      },
+      {
+        "level": "Shadow",
+        "treatment": "不存在",
+        "use": "抖音无 shadow token，生成界面时一律不写 box-shadow",
+        "source": "https://www.douyin.com/"
+      }
     ]
   },
   "dos": [
@@ -316,9 +769,24 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "移动 App", "width": "375px 基准画布", "layout": "全屏视频流 + 右侧竖排操作列 + 底部两行文字", "notes": "抖音主要形态；图标按 375 画布定义显示尺寸"},
-      {"name": "平板", "width": "未公开声明", "layout": "需人工复核", "notes": "抖音未公开断点"},
-      {"name": "PC Web", "width": "1440px（实测视口）", "layout": "登录页与内容页，主体居中", "notes": "产品的次要视图；仅在此视口完成 token 采集"}
+      {
+        "name": "移动 App",
+        "width": "375px 基准画布",
+        "layout": "全屏视频流 + 右侧竖排操作列 + 底部两行文字",
+        "notes": "抖音主要形态；图标按 375 画布定义显示尺寸"
+      },
+      {
+        "name": "平板",
+        "width": "未公开声明",
+        "layout": "需人工复核",
+        "notes": "抖音未公开断点"
+      },
+      {
+        "name": "PC Web",
+        "width": "1440px（实测视口）",
+        "layout": "登录页与内容页，主体居中",
+        "notes": "产品的次要视图；仅在此视口完成 token 采集"
+      }
     ],
     "touch": [
       "图标显示尺寸：32×32px（底 tab / 大面积）、24×24px（常规）、16×16px（小）——均来自开放平台规范，3x 输出。",
@@ -334,20 +802,76 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--color-primary", "value": "#FE2C55", "role": "抖音红 / 唯一主色"},
-      {"var": "--color-primary-hover", "value": "#D21B46", "role": "主色 hover 档"},
-      {"var": "--color-bg-b0", "value": "#161823", "role": "画布 / 页面底色"},
-      {"var": "--color-bg-base-b1", "value": "#252632", "role": "面板 / 卡片"},
-      {"var": "--color-bg-toast-ucenter", "value": "#33343F", "role": "Toast / 浮起层"},
-      {"var": "--comment-bg", "value": "#292B35", "role": "评论区背景"},
-      {"var": "--small-bg-color", "value": "#20212C", "role": "小控件背景"},
-      {"var": "--audience-color-hover-bg-0", "value": "#2E2F3B", "role": "hover 背景"},
-      {"var": "--name-list-text-0", "value": "rgba(255,255,255,.9)", "role": "昵称 / 名称"},
-      {"var": "--color-text-t2", "value": "rgba(255,255,255,.75)", "role": "正文"},
-      {"var": "--color-const-text-white60", "value": "rgba(255,255,255,.6)", "role": "次要文字"},
-      {"var": "--color-text-t4", "value": "rgba(255,255,255,.34)", "role": "三级 / 元数据"},
-      {"var": "--color-bg-b1-ucenter", "value": "#F9F9FA", "role": "用户中心浅色画布"},
-      {"var": "--color-text-t2-ucenter", "value": "rgba(22,24,35,.75)", "role": "浅表面上的深色墨"}
+      {
+        "var": "--color-primary",
+        "value": "#FE2C55",
+        "role": "抖音红 / 唯一主色"
+      },
+      {
+        "var": "--color-primary-hover",
+        "value": "#D21B46",
+        "role": "主色 hover 档"
+      },
+      {
+        "var": "--color-bg-b0",
+        "value": "#161823",
+        "role": "画布 / 页面底色"
+      },
+      {
+        "var": "--color-bg-base-b1",
+        "value": "#252632",
+        "role": "面板 / 卡片"
+      },
+      {
+        "var": "--color-bg-toast-ucenter",
+        "value": "#33343F",
+        "role": "Toast / 浮起层"
+      },
+      {
+        "var": "--comment-bg",
+        "value": "#292B35",
+        "role": "评论区背景"
+      },
+      {
+        "var": "--small-bg-color",
+        "value": "#20212C",
+        "role": "小控件背景"
+      },
+      {
+        "var": "--audience-color-hover-bg-0",
+        "value": "#2E2F3B",
+        "role": "hover 背景"
+      },
+      {
+        "var": "--name-list-text-0",
+        "value": "rgba(255,255,255,.9)",
+        "role": "昵称 / 名称"
+      },
+      {
+        "var": "--color-text-t2",
+        "value": "rgba(255,255,255,.75)",
+        "role": "正文"
+      },
+      {
+        "var": "--color-const-text-white60",
+        "value": "rgba(255,255,255,.6)",
+        "role": "次要文字"
+      },
+      {
+        "var": "--color-text-t4",
+        "value": "rgba(255,255,255,.34)",
+        "role": "三级 / 元数据"
+      },
+      {
+        "var": "--color-bg-b1-ucenter",
+        "value": "#F9F9FA",
+        "role": "用户中心浅色画布"
+      },
+      {
+        "var": "--color-text-t2-ucenter",
+        "value": "rgba(22,24,35,.75)",
+        "role": "浅表面上的深色墨"
+      }
     ],
     "quick_type": [
       "字体：`-apple-system, \"PingFang SC\", \"Helvetica Neue\", \"Hiragino Sans GB\", \"Microsoft YaHei\", Arial, sans-serif`（跟随系统，官网无 font-family token）",
@@ -360,15 +884,42 @@
       "字重只有 400 与 500；最大字号 24px"
     ],
     "oneliners": [
-      {"name": "一级按钮", "css": "height:38px; padding:0 20px; background:#FE2C55; color:#fff; font-size:15px; font-weight:500; border-radius:12px; border:0;"},
-      {"name": "面板卡片", "css": "background:#252632; border-radius:12px; box-shadow:none;"},
-      {"name": "评论区容器", "css": "background:#292B35; border-radius:12px;"},
-      {"name": "浮起层 / Toast", "css": "background:#33343F; border-radius:12px; color:rgba(255,255,255,.75);"},
-      {"name": "视频上叠加的正文", "css": "color:rgba(255,255,255,.75); font-size:16px; line-height:1.5;"},
-      {"name": "视频上叠加的昵称", "css": "color:rgba(255,255,255,.9); font-size:16px; font-weight:500;"},
-      {"name": "元数据", "css": "color:rgba(255,255,255,.34); font-size:12px;"},
-      {"name": "页面画布", "css": "background:#161823; color:rgba(255,255,255,.75);"},
-      {"name": "礼物面板", "css": "background:#252632; border-radius:12px;  /* 行背景 #292B35 */"}
+      {
+        "name": "一级按钮",
+        "css": "height:38px; padding:0 20px; background:#FE2C55; color:#fff; font-size:15px; font-weight:500; border-radius:12px; border:0;"
+      },
+      {
+        "name": "面板卡片",
+        "css": "background:#252632; border-radius:12px; box-shadow:none;"
+      },
+      {
+        "name": "评论区容器",
+        "css": "background:#292B35; border-radius:12px;"
+      },
+      {
+        "name": "浮起层 / Toast",
+        "css": "background:#33343F; border-radius:12px; color:rgba(255,255,255,.75);"
+      },
+      {
+        "name": "视频上叠加的正文",
+        "css": "color:rgba(255,255,255,.75); font-size:16px; line-height:1.5;"
+      },
+      {
+        "name": "视频上叠加的昵称",
+        "css": "color:rgba(255,255,255,.9); font-size:16px; font-weight:500;"
+      },
+      {
+        "name": "元数据",
+        "css": "color:rgba(255,255,255,.34); font-size:12px;"
+      },
+      {
+        "name": "页面画布",
+        "css": "background:#161823; color:rgba(255,255,255,.75);"
+      },
+      {
+        "name": "礼物面板",
+        "css": "background:#252632; border-radius:12px;  /* 行背景 #292B35 */"
+      }
     ],
     "prompts": [
       "做一个抖音风格的视频流页面：画布 `#161823`，视频区域铺满视口（用 `#20212C` 占位）；右侧竖排操作列，图标 24×24px 白色 `rgba(255,255,255,.9)`，下方计数 12px `rgba(255,255,255,.34)`；底部左对齐两行文字——昵称 16px/500 `rgba(255,255,255,.9)`、描述 16px/400 `rgba(255,255,255,.75)`；一个「关注」按钮 `#FE2C55` 背景、12px 圆角、白色文字。全页不出现 box-shadow，不出现第二个饱和色。",
@@ -385,14 +936,17 @@
     "断点与折叠策略：抖音未公开声明，仅在 1440×900 桌面视口完成采集，**需人工复核**。",
     "`#25F4EE`（标识青侧色）来自第三方色板 [ColorArchive](https://colorarchive.org/brands/douyin/)，抖音官网未声明为 UI token；官网实测的强调色是 `#00F3E9`（渲染 1 次）。",
     "图标与按钮尺寸档（32/24/16px；44/36/28/24pt）来自抖音开放平台直播小玩法视觉规范，属于**开放平台规范**，不等同于主产品 token。",
-    "动效系统：424 个属性中无 transition / duration token，本文档不声明缓动曲线。"
+    "动效系统 —— **部分已核实**。douyin.com 的 424 个自定义属性中无 transition / duration token，主产品未公开动效 token。但抖音开放平台 swiper 组件文档**明文给出 easing-function 合法值枚举**：`default`（默认缓动）/ `linear`（线性）/ `easeInCubic`（缓入）/ `easeOutCubic`（缓出）/ `easeInOutCubic`（缓入缓出），自基础库 2.45.0 起支持。这属于**开放平台组件规范**，不等同于主产品动效 token；本文档不声明主产品的缓动曲线。来源 https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/component/view-container/swiper",
+    "Semi Design —— **已核实：抖音官方设计系统，本文档原先遗漏**。Semi Design 由抖音前端团队与 MED 产品设计团队设计、开发并维护，官方自述「支撑近千计平台产品，服务内外部 10 万+ 用户」，并提供 DSM 主题编辑器，**含抖音品牌场景的官方示例主题**。这是抖音设计语言最权威的官方来源，但本仓库未采集其 token 值；若需补全抖音的完整设计 token，应从 Semi Design 的抖音主题入手。来源 https://semi.design/zh-CN/start/introduction"
   ],
   "sources": [
     "https://www.douyin.com/",
     "https://developer.open-douyin.com/docs/resource/zh-CN/interaction/design/design/vision",
     "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/operation/platform-capabilities/search-config/open-ruyi-ui-spec",
     "https://oh-my-design.kr/design-systems/douyin",
-    "https://colorarchive.org/brands/douyin/"
+    "https://colorarchive.org/brands/douyin/",
+    "https://semi.design/zh-CN/start/introduction",
+    "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/component/view-container/swiper"
   ],
   "preview": {
     "color_source": "douyin.com 生产环境 `getComputedStyle` 实测（424 个自定义属性）+ 抖音开放平台视觉规范",
@@ -457,12 +1011,34 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "推荐视频", "text": "面板 #252632 压在画布 #161823 上，只差一档色阶。", "foot": "视频卡片"},
-      {"title": "直播礼物", "text": "礼物面板复用主背景族，不发明新色。", "foot": "gift-*"},
-      {"title": "PK 对战", "text": "pk-color-bg-0 = #252632，文字 rgba(255,255,255,.34)。", "foot": "pk-*"}
+      {
+        "title": "推荐视频",
+        "text": "面板 #252632 压在画布 #161823 上，只差一档色阶。",
+        "foot": "视频卡片"
+      },
+      {
+        "title": "直播礼物",
+        "text": "礼物面板复用主背景族，不发明新色。",
+        "foot": "gift-*"
+      },
+      {
+        "title": "PK 对战",
+        "text": "pk-color-bg-0 = #252632，文字 rgba(255,255,255,.34)。",
+        "foot": "pk-*"
+      }
     ],
-    "tabs": ["首页", "朋友", "消息", "我"],
-    "tags": ["推荐", "关注", "直播", "热榜"],
+    "tabs": [
+      "首页",
+      "朋友",
+      "消息",
+      "我"
+    ],
+    "tags": [
+      "推荐",
+      "关注",
+      "直播",
+      "热榜"
+    ],
     "nav_title": "抖音",
     "primary_label": "关注",
     "secondary_label": "稍后再看",

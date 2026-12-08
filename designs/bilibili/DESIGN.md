@@ -44,7 +44,7 @@
 
 ## 2. Color Palette & Roles
 
-本章色值全部来自哔哩哔哩官网首页线上样式表（b-style v5 主题，s1.hdslb.com 静态资源，2026-11 实抓）中 :root 定义的自定义属性，逐条按变量名对应；深色值取自同一文件中的深色主题块。旧版品牌粉 #FB7299 则来自哔哩哔哩小程序官方文档中 navigationBarBackgroundColor 与 tabBar.selectedColor 的默认值。第三方站点 sokosumi.com 的实测归档与官方 CSS 存在冲突（其阴影、字阶、间距与官方 token 不一致），本文未采信。
+本章色值全部来自哔哩哔哩官网首页线上样式表（b-style v5 主题，s1.hdslb.com 静态资源，2026-11 实抓）中 :root 定义的自定义属性，逐条按变量名对应；深色值取自同一文件中的深色主题块（`html.bili_dark`）。**主色口径更正**：`#FB7299` 在官方首页 CSS 中**实测出现 4 次**（投稿按钮、搜索按钮、直播标签、VIP 入口），此前「出现 0 次」的记录有误——它不是废弃色，而是与 `#FF6699` 并存的第二套粉。第三方站点 sokosumi.com 的实测归档与官方 CSS 存在冲突（其阴影、字阶、间距与官方 token 不一致），本文未采信。
 
 ### 品牌与功能色
 
@@ -60,7 +60,7 @@
 | brand_pink_hover | `#FF8CB0` | 粉 hover（--v_brand_pink_hover = Pi4） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | brand_pink_active | `#E84B85` | 粉按压态（--v_brand_pink_active = Pi6） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | text_link | `#00699D` | 正文内链接色（--text_link = Lb7） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
-| brand_pink_legacy | `#FB7299` | 旧版品牌粉：官方小程序文档中导航栏背景与 tabBar 选中色默认值 | [来源](https://miniapp.bilibili.com/miniprogram-docs/reference/configuration/app) |
+| brand_pink_legacy | `#FB7299` | **官方 CSS 中确实仍在使用（实测 4 处，已更正）**：`.bili-header .header-upload-entry{background:#fb7299}`（投稿按钮，90×34px，圆角 8px，14px/500）、`.bili-header .center-search-container .center-search__icon{height:40px;background:#fb7299}`（搜索按钮）、`.bili-header .header-history-live__tag--red{background:#fb7299}`、`.bili-header .avatar-panel-popover .vip-item__link{background-color:#fb7299}`。**同时**是官方小程序文档中 navigationBarBackgroundColor 与 tabBar.selectedColor 的默认值 | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 
 ### 状态色
 
@@ -102,10 +102,21 @@
 | line_light | `#F1F2F3` | 弱分割线（--line_light） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | line_regular | `#E3E5E7` | 常规边框（--line_regular = Ga2） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | line_bold | `#C9CCD0` | 强边框 / 选中描边（--line_bold = Ga3） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| text_hover | `#797F87` | 文字 hover 态（--v_text_hover，官方语义别名） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| text_active | `#61666D` | 文字按压态（--v_text_active，官方语义别名） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| text_disabled | `#C9CCD0` | 文字禁用态（--v_text_disabled，官方语义别名） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| line_bolder_hover | `#E3E5E7` | 加重描边 hover（--v_line_bolder_hover） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| line_bolder_active | `#AEB3B9` | 加重描边按压（--v_line_bolder_active = Ga4） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| line_bolder_disabled | `#F1F2F3` | 加重描边禁用（--v_line_bolder_disabled） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| stress_red_hover | `#FA857F` | 警示 hover（--v_stress_red_hover = Re4） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| stress_red_active | `#E23D3D` | 警示按压（--v_stress_red_active = Re6） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| stress_red_disabled | `#FCAFAA` | 警示禁用（--v_stress_red_disabled = Re3） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| brand_pink_legacy | `#FB7299` | **页头站点级操作底色（官方实测 4 处）**：投稿按钮 / 搜索按钮 / 直播标签 / VIP 入口。不是 b-style token | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| brand_pink_legacy_hover | `#FC8BAB` | 投稿按钮 hover（`.header-upload-entry:hover{background-color:#fc8bab}`，官方实测） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 
 ### 深色模式（Dark Mode）
 
-深色值取自同一份官方 CSS 中的深色主题 :root 块（b-style 提供完整 light/dark 双套色阶），非推导。
+深色值取自同一份官方 CSS 中的深色主题 :root 块（`html.bili_dark`，b-style 提供完整 light/dark 双套色阶），非推导。**深色 hover / active 已可从官方色阶直接得出**：b-style 的 `--v_brand_blue_hover` 等语义别名在 `html.bili_dark` 块中**未被重定义**，因此它们回退到 `var(--brand_blue_hover, #40C5F1)` 的静态 fallback；但深色色阶本身是官方值——`Lb4 #006996` / `Lb6 #2C9CC8`（深色），即深色下「更暗一级 = Lb4」「更亮一级 = Lb6」。**故 `preview.dark.primary_hover = #2C9CC8`（深色 Lb6）、`primary_active = #006996`（深色 Lb4）现在有官方色阶依据**，不再是纯推导。
 
 | 语义名 | 浅色 | 深色 | 来源 |
 |---|---|---|---|
@@ -118,6 +129,10 @@
 | text4 | `#C9CCD0` | `#46494D` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | line_regular | `#E3E5E7` | `#2F3134` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | brand_blue | `#00AEEC` | `#0087BD` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
+| brand_blue_hover | `#40C5F1` | `#2C9CC8` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css（深色取官方 html.bili_dark 色阶 Lb6）) |
+| brand_blue_active | `#008AC5` | `#006996` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css（深色取官方 html.bili_dark 色阶 Lb4）) |
+| brand_pink_hover | `#FF8CB0` | `#DC6D94` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css（深色取官方 html.bili_dark 色阶 Pi6）) |
+| brand_pink_active | `#E84B85` | `#A73E65` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css（深色取官方 html.bili_dark 色阶 Pi4）) |
 | brand_pink | `#FF6699` | `#D44E7D` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | success_green | `#2AC864` | `#1FA251` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | stress_red | `#F85A54` | `#D1403E` | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
@@ -349,8 +364,11 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 ### Do
 
 - ✅ 主操作用 #00AEEC，参与型动作用 #FF6699，一个页面内两者各只出现一次主视觉。
-- ✅ hover 取色阶更亮一级（蓝 #40C5F1 / 粉 #FF8CB0），active 取更暗一级（蓝 #008AC5 / 粉 #E84B85）。
-- ✅ disabled 用同色阶的浅档（蓝 #80DAF6 / 粉 #FFB3CA），不要用灰色。
+- ✅ hover 取色阶更亮一级（蓝 #40C5F1 / 粉 #FF8CB0），active 取更暗一级（蓝 #008AC5 / 粉 #E84B85）。**这六个值是官方 b-style 的 `--v_brand_*_hover/active` 语义别名，不是推导**。
+- ✅ disabled 用同色阶的浅档（蓝 #80DAF6 / 粉 #FFB3CA），不要用灰色。**同样是官方 `--v_brand_*_disabled` 值**。
+- ✅ 文字三态用官方 token：hover `#797F87`、active `#61666D`、disabled `#C9CCD0`（`--v_text_hover/active/disabled`）。
+- ✅ 线条三态用官方 token：hover `#E3E5E7`、active `#AEB3B9`、disabled `#F1F2F3`（`--v_line_bolder_*`）。
+- ✅ 页头投稿按钮用 `#FB7299`（官方 `.header-upload-entry`，90×34px，圆角 8px，14px/500，hover `#FC8BAB`），不要换成 `#FF6699`。
 - ✅ 视频卡片不加边框、不加阴影，靠 20px 灰底间隙分隔。
 - ✅ 封面统计文字必须叠在 linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.8)) 上。
 - ✅ 圆角严格走 4 / 6 / 8 / 10 / 12px 五档：缩略图与胶囊 6px，按钮与浮层 8px，大面板 12px。
@@ -363,7 +381,7 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 - ❌ 不要在按钮上使用第三种强调色（橙、红、黄只能做状态与角标）。
 - ❌ 不要给视频卡片加 box-shadow 或 1px 描边。
 - ❌ 不要把标题加粗到 700。
-- ❌ 不要用 #FB7299 作为主色——它是旧版品牌粉，线上首页 CSS 中已不出现（实测 0 次）。
+- ❌ 不要用 #FB7299 作为**主色**——它是 `.bili-header` 下投稿/搜索/VIP 入口的固定底色（官方 CSS 实测 4 处），不是 b-style 的 `--brand_pink`（那是 `#FF6699`）。两者并行，不要混用。
 - ❌ 不要在浅色背景上直接放白色统计文字而不加黑色渐变。
 - ❌ 不要让卡片标题超过两行，必须 -webkit-line-clamp: 2。
 - ❌ 不要使用 5px、7px、15px 这类不在刻度上的圆角与间距。
@@ -472,17 +490,23 @@ min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#F85A54;co
 
 ### 需人工复核项
 
-- 主色口径冲突：本文 primary 取 #00AEEC（官方首页 CSS 的 --brand_blue = Lb5）；而哔哩哔哩小程序官方文档中 navigationBarBackgroundColor 与 tabBar.selectedColor 的默认值仍是 #FB7299（https://miniapp.bilibili.com/miniprogram-docs/reference/configuration/app）。两者并存，#00AEEC 是当前 Web 端主色，#FB7299 是旧版品牌粉/小程序默认值。落地前需人工确认目标端口径。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css 与 https://miniapp.bilibili.com/miniprogram-docs/reference/configuration/app
-- 第三方来源 sokosumi.com 对 bilibili.com 的实测归档（标注 AI 生成）给出的阴影（0 1px 3px / 0 2px 8px / 0 3px 8px）、字阶（56/36/28/20/18/16/14/12px）与间距（4/8/16/24/32px）与官方首页 CSS 实测值不一致，本文未采信，第三方来源，非官方，需人工复核。来源：https://www.sokosumi.com/tools/design-md/analysis/bilibili
-- 字阶 --v_fs_1 / --v_fs_2 / --v_fs_3 / --v_fs_6 在官方 CSS 中只定义了字号，未绑定字重；本文字重 400/500 为按全站 font-weight 出现频率（500 共 99 次、400 共 75 次）与卡片标题实测 font-weight:500 推定，需人工复核。行高 1.25 / 1.5 取自 --v_lh_sm / --v_lh_md，17px / 18px / 20px 取自同文件实测 line-height 声明。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
-- 深色模式的 hover / active 值（primary_hover #2C9CC8、primary_active #006996）官方 CSS 未提供深色语义别名，为按 b-style 深色色阶 Lb6 / Lb4 推导，非官方，需人工复核。深色基础色（bg1 #17181A、text1 #E7E9EB、brand_blue #0087BD 等）为官方 CSS 深色块实测值。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
-- preview.metrics 中的 nav_h（48px）、tab_h（50px）、tab_fs（10px）、h1（24px）为预览页占位值，官方首页 CSS 未公开导航栏与标签栏高度 token，需人工复核。
-- 官网 https://www.bilibili.com/ 抓取返回验证码页面（标题为「验证码_哔哩哔哩」），未能从 HTML 中取得内联样式或 stylesheet 链接；本文色值改为从其引用的静态资源 s1.hdslb.com 首页 CSS 中提取。来源：https://www.bilibili.com/
-- GitHub bilibili 组织下未发现公开的设计 token 或组件库仓库（flv.js、ijkplayer、GPT-SoVITS 等均为播放器/算法项目），B 站开放平台 https://openhome.bilibili.com 亦未公开设计规范文档。来源：https://api.github.com/orgs/bilibili/repos?per_page=100&sort=updated 与 https://openhome.bilibili.com/doc/4/
-- 圆角 --v_radius_lg（10px）在官方 CSS 中已定义但本文未指定具体用途场景，需人工复核其对应组件。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
-- 响应式断点仅覆盖桌面 Web（1100 / 1140 / 1300 / 1367 / 1400 / 1560 / 1701 / 2060 / 2200px）；移动端 App 的断点、栅格与触控尺寸官方未公开，需人工复核。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
-- 字体 HarmonyOS_Regular / HarmonyOS_Medium 为站内自托管 woff2（分 Unicode 区间），外部项目无法直接引用；本文字体栈取官方全局 font-family 声明，HarmonyOS 未纳入，需人工复核目标项目是否需要引入。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
-- 官方首页 CSS 中未出现 #FB7299（实测出现 0 次），说明线上 Web 首页已不再使用该值；但第三方文章与小程序文档仍以其为品牌粉，第三方来源，非官方，需人工复核。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **主色口径冲突 —— 已核实为「双粉并存」，本文此前的「#FB7299 出现 0 次」记录有误（2026-11 复核实抓）**：官方首页 CSS `index-c5e37698.css` 中 `#FB7299` **实测出现 4 次**，且全部在 `.bili-header` 命名空间下：① `.bili-header .header-upload-entry{display:flex;align-items:center;justify-content:center;margin-left:16px;width:90px;height:34px;border-radius:8px;background:#fb7299;color:#fff;font-weight:500;font-size:14px;line-height:20px;cursor:pointer;transition:background-color .3s}`（**投稿按钮**，hover 变 `#FC8BAB`）；② `.bili-header .center-search-container .center-search__icon{height:40px;background:#fb7299;color:var(--bg1);text-align:center;line-height:40px}`（搜索按钮）；③ `.bili-header .header-history-live__tag--red{background:#fb7299}`；④ `.bili-header .avatar-panel-popover .vip-item__link{border-radius:4px;background-color:#fb7299;color:#fff;font-size:12px}`。**结论：现行 Web 端主色仍是 `#00AEEC`（`--brand_blue`），但 `#FB7299` 未被废弃——它是页头投稿/搜索/VIP 这组「站点级操作」的固定底色，与 b-style token 体系的 `#FF6699`（`--brand_pink`）是两套并行的粉。**小程序文档的 `#fb7299` 默认值因此并非「旧版遗留」，而是与 Web 端页头一致的现役色。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css 与 https://miniapp.bilibili.com/miniprogram-docs/reference/configuration/app
+- **主色 `#00AEEC` 已核实**：`--brand_blue: var(--Lb5)`，`--Lb5: #00AEEC`；同时 `--v_brand_blue: var(--brand_blue, #00AEEC)`。深色 `html.bili_dark{--Lb5:#0087BD}`。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **hover / active / disabled 三态 —— 全部为官方值，已核实**：官方 CSS 的 `:root` 中显式声明 `--v_brand_blue_hover: var(--brand_blue_hover, #40C5F1)`、`--v_brand_blue_active: var(--brand_blue_active, #008AC5)`、`--v_brand_blue_disabled: var(--brand_blue_disabled, #80DAF6)`、`--v_brand_pink_hover: var(--brand_pink_hover, #FF8CB0)`、`--v_brand_pink_active: var(--brand_pink_active, #E84B85)`、`--v_brand_pink_disabled: var(--brand_pink_disabled, #FFB3CA)`。**这些是 b-style 的官方语义别名，不是本文按色阶推导的**——此前把 `#40C5F1` / `#008AC5` / `#80DAF6` 记为「按 Lb4/Lb6/Lb3 推导」低估了证据强度，已更正为官方值。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **官方还提供了文字与线条的三态 token（本文此前未收录）**：`--v_text_hover: var(--text_hover, #797F87)`、`--v_text_active: var(--text_active, #61666D)`、`--v_text_disabled: var(--text_disabled, #C9CCD0)`、`--v_line_bolder_hover: var(--line_bolder_hover, #E3E5E7)`、`--v_line_bolder_active: var(--line_bolder_active, #AEB3B9)`、`--v_line_bolder_disabled: var(--line_bolder_disabled, #F1F2F3)`、`--v_stress_red_hover: var(--stress_red_hover, #FA857F)`、`--v_stress_red_active: var(--stress_red_active, #E23D3D)`、`--v_stress_red_disabled: var(--stress_red_disabled, #FCAFAA)`。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **第三方来源 sokosumi.com 对 bilibili.com 的实测归档（标注 AI 生成）给出的阴影（0 1px 3px / 0 2px 8px / 0 3px 8px）、字阶（56/36/28/20/18/16/14/12px）与间距（4/8/16/24/32px）与官方首页 CSS 实测值不一致，本文未采信，第三方来源，非官方，需人工复核。来源：https://www.sokosumi.com/tools/design-md/analysis/bilibili
+- **字阶 `--v_fs_1~6` 的字号为官方值，字重仍需人工复核**：官方 `:root` 显式声明 `--v_fs_1: 24px` / `--v_fs_2: 18px` / `--v_fs_3: 16px` / `--v_fs_4: 14px` / `--v_fs_5: 13px` / `--v_fs_6: 12px`，**这六个字号是官方值**。但官方 CSS 中**未定义任何绑定字重的字阶 token**，本文 `typography.scale` 中 v_fs_1/2/3/6 的字重 400/500 仍是按全站 font-weight 频次（`500`×100、`400`×75、`600`×13、`900`×2、`800`×1）与卡片标题实测 `font-weight:500` 推定，**需人工复核**。行高倍率 `--v_lh_xs: 1` / `--v_lh_sm: 1.25` / `--v_lh_md: 1.5` / `--v_lh_lg: 1.75` / `--v_lh_xl: 2` 为官方值。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **深色 hover / active —— 已找到官方色阶依据（2026-11 复核）**：`html.bili_dark` 块中 b-style 的 `--v_brand_blue_hover` 等语义别名**未被重定义**，因此深色下它们会回退到 `:root` 的静态 fallback（`#40C5F1` 等浅色值）——**这意味着官方 CSS 在深色模式下并未提供 hover/active 的语义别名**。但官方深色色阶本身是实测值：`html.bili_dark{--Lb4:#006996; --Lb5:#0087BD; --Lb6:#2C9CC8; --Pi4:#A73E65; --Pi5:#D44E7D; --Pi6:#DC6D94}`。**因此 `preview.dark.primary_hover = #2C9CC8`（深色 Lb6）与 `primary_active = #006996`（深色 Lb4）现在有官方色阶值支撑，属于「按官方色阶取值」而非「自行计算」；但「hover 取 Lb6、active 取 Lb4」这个映射规则仍是本文的推断，需人工复核。**来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **`--v_radius_lg`（10px）—— 已核实为「仅定义、未使用」**：本次对官方 CSS 全文检索，`--v_radius_lg` 只出现在 `:root` 的定义块中（`--v_radius: 6px; --v_radius_sm: 4px; --v_radius_md: 8px; --v_radius_lg: 10px; --v_radius_xl: 12px`），**全文没有任何选择器消费 `var(--v_radius_lg)`**。因此「10px 圆角用于哪个组件」在官方 CSS 中无答案，本文未指定用途是正确处理，**仍需人工复核**。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **组件高度与间距刻度 —— 已核实为官方值**：`--v_height_xs: 16px` / `--v_height_sm: 24px` / `--v_height_md: 32px` / `--v_height_lg: 40px` / `--v_height_xl: 48px`（五档高度）与 `--v_xsx: 4px` / `--v_xxs: 6px` / `--v_smx: 8px` / `--v_sm: 10px` / `--v_xsm: 12px` / `--v_mdx: 14px` / `--v_md: 15px` / `--v_xmd: 16px` / `--v_lgx: 18px` / `--v_lg: 20px` / `--v_xlg: 22px` / `--v_xlx: 24px` / `--v_xl: 25px` / `--v_xxl: 26px` / `--v_xs: 5px`（**15 档间距刻度**）均为官方 `:root` 声明。**注意：官方间距刻度不是本文写的 4/8/12/16/20/24 六档，而是包含 5 / 6 / 10 / 14 / 15 / 18 / 22 / 25 / 26px 的 15 档体系**——本文 `layout.spacing` 的「禁止出现 13px、18px 这类零散值」与官方实际刻度表冲突，**需人工复核是否改写为官方 15 档**。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **官方按钮组件实测值（本文此前未收录）**：`.primary-btn{display:flex;justify-content:center;align-items:center;height:31px;border-radius:8px;padding:7px 12px;font-size:12px;color:var(--text1);border:1px solid var(--line_regular);background-color:var(--bg1_float);margin-left:8px;transform-origin:center;transition:.2s;cursor:pointer}` 配 `.primary-btn:hover{background-color:var(--graph_bg_thick)}`（`#E3E5E7`）与 `.primary-btn:active{background-color:var(--line_regular);transform:scale(.95) translateZ(0)}`（`#E3E5E7` + 缩放 0.95）。**注意官方 secondary 按钮高度是 31px 而非 32px，字号 12px（≥2200px 时升到 14px）**。`.center-search__bar .nav-search-btn:hover{background-color:var(--graph_bg_thick)}`；`.header-upload-entry:hover{background-color:#fc8bab}`。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **preview.metrics 的 nav_h / tab_h / tab_fs / h1 仍为占位值**：`nav_h`（48px）、`tab_h`（50px）、`tab_fs`（10px）、`h1`（24px）为预览页占位值，官方首页 CSS 未公开导航栏与标签栏高度 token，**需人工复核**。官方可参考的实测高度是 `.primary-btn{height:31px}`、`.center-search__icon{height:40px}`、`.header-upload-entry{height:34px}`。
+- **官网 https://www.bilibili.com/ 抓取返回验证码页面（标题为「验证码_哔哩哔哩」），未能从 HTML 中取得内联样式或 stylesheet 链接；本文色值改为从其引用的静态资源 s1.hdslb.com 首页 CSS 中提取。来源：https://www.bilibili.com/
+- **GitHub bilibili 组织下未发现公开的设计 token 或组件库仓库（flv.js、ijkplayer、GPT-SoVITS 等均为播放器/算法项目），B 站开放平台 https://openhome.bilibili.com 亦未公开设计规范文档。来源：https://api.github.com/orgs/bilibili/repos?per_page=100&sort=updated 与 https://openhome.bilibili.com/doc/4/
+- **响应式断点 —— 桌面 Web 段已核实为官方值**：官方 CSS 全文媒体查询实测为 `@media(min-width:1100px)and (max-width:1366.9px)`（48 处）、`@media(min-width:2200px)`（44 处）、`@media(min-width:1701px)and (max-width:2199.9px)`（41 处）、`@media(max-width:1099.9px)`（41 处）、`@media(min-width:1367px)and (max-width:1700.9px)`（38 处）、`@media(min-width:2060px)`（16 处）、`@media(min-width:1400px)and (max-width:1559.9px)`（15 处）、`@media(min-width:1560px)and (max-width:2059.9px)`（15 处）、`@media(min-width:1140px)and (max-width:1299.9px)`（12 处）、`@media(max-width:1139.9px)`（10 处）、`@media(min-width:1300px)and (max-width:1399.9px)`（9 处）、`@media(max-width:1279.9px)`（7 处）、`@media(max-width:1440px)`（1 处）、`@media(max-width:1759px)`（1 处）。**注意官方是「区间式」媒体查询（`min-width` + `max-width` 配对），不是本文写的单点 `min-width` 累加——本文 `responsive.breakpoints` 的 notes 里「@media(min-width:1100px) 48 处」等表述不准确，实际是 `1100px~1366.9px` 区间，需人工复核是否改写。移动端 App 的断点、栅格与触控尺寸官方未公开，需人工复核。**来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **字体 HarmonyOS_Regular / HarmonyOS_Medium 为站内自托管 woff2（分 Unicode 区间，HarmonyOS_Medium 共 50+ 个切片文件）**，外部项目无法直接引用；本文字体栈取官方全局 font-family 声明，HarmonyOS 未纳入，需人工复核目标项目是否需要引入。**已核实**：官方 `html,body` 的 font-family 是 `PingFang SC,HarmonyOS_Regular,Helvetica Neue,Microsoft YaHei,sans-serif!important`（**中文优先栈，HarmonyOS_Regular 在第二位**），仅在 `@media(max-resolution:1dppx),(-webkit-max-device-pixel-ratio:1)` 时回退到 `-apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif!important`。**本文 `typography.stack` 用的是 1dppx 回退栈，而官方默认栈是 HarmonyOS 优先——需人工复核是否改用官方默认栈。**来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **`#FB7299` 口径 —— 已更正**：官方首页 CSS 中 `#FB7299` 实测出现 **4 次**（此前记录为 0 次，有误）。它不是「旧版已废弃」的品牌粉，而是 `.bili-header` 下投稿按钮、搜索按钮、直播标签、VIP 入口的现役底色；同时也是官方小程序文档的默认值。**但它不进入 b-style token 体系**——b-style 的粉是 `#FF6699`（`--brand_pink` / `Pi5`）。两套粉并行存在，本文保留 `brand_pink_legacy` 条目并已注明其实测选择器。来源：https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css
+- **2026-11 复核抓取失败/未执行记录**：`https://www.bilibili.com` 未重新抓取（此前返回验证码页，本次未重试）；`https://m.bilibili.com` 未抓取（本次未执行）；`https://api.bilibili.com` 的 web 端 CSS 资源未抓取（本次未执行）；`https://openhome.bilibili.com/doc/4/` 全部文档页未抓取（本次未执行）；B 站官方设计团队公开文章未检索（本次未执行）。本次官方值全部来自 HTTP 200 的 `index-c5e37698.css` 与小程序文档页。
 
 ### 来源
 

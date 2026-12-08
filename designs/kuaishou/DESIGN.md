@@ -44,103 +44,149 @@
 
 ## 2. Color Palette & Roles
 
-快手的品牌主色 #FF4906 是本次四个品牌中唯一在研究数据里标记为「已核实」的：simple-icons 官方数据条目给出 hex 且 source 指向快手官方素材库。本次实际抓取了 https://www.kuaishou.com/official/material-lib （HTTP 200）：确认该页为官方素材库，提供「快手Logo照片」「Logo素材包」「官方产品图」三类素材，其中 Logo 素材包包含纯图形无文字、Logo+文字版、竖版、logo+slogan 组合、英文版五类 PNG 下载；页面正文以文字说明使用规范（可按现有比例调整大小、不可截取部分内容），**但未以文本形式给出任何 hex 色值**。因此 #FF4906 仍是「经第三方数据条目转述的官方素材取色」，可视为已核实但需人工以 Logo PNG 实际取色复核。除主色外，快手**未公开任何中性色、状态色、圆角、阴影、字阶或间距 token**——官方企业级设计系统 KwaiDesign 的 token 层按官方文章说明存在但仓库与数值未公开。
+品牌主色 `#FF4906` 本次已完成一手核实：直接下载官方素材库（https://www.kuaishou.com/official/material-lib ，HTTP 200）的 Logo PNG 并做像素统计，`pure-logo-1-min.png` 1024×1024 中 243501 个不透明非白像素为 `#FF4906`（占比 99.8%），`pure-logo-4-min.png`、`word-logo-3-min.png`、`w-v-logo-1-min.png` 主色同为 `#FF4906`，`pure-logo-3-min.png` 为 `#FF4904`（压缩误差）。**#FF4906 现为官方一手值，不再是「第三方转述」。**此外本次抓取到快手官网生产 CSS（`p23-plat.wskwai.com` / `p2-plat.wskwai.com` / `p1-plat.wskwai.com`，全部 HTTP 200），从中读到一批**官方一手 token**：Web 端强调色 `#FE3666`、沉浸式浮层色、官方中性色、官方圆角与阴影、官方深色界面底色。**注意 `#FE3666` 与品牌橙 `#FF4906` 是两个不同色**：官网 Web 端按钮/链接/激活态用 `#FE3666`，品牌 Logo 用 `#FF4906`。原推导值与官方值冲突处已按官方值更正（见「需人工复核项」）。官方 CSS 中不存在的值仍标注为推导值。
 
 ### 品牌色
 
-#FF4906 为 simple-icons 数据条目给出，source 指向快手官方素材库；官方素材库页面本身只提供 PNG 下载，未以文本给出 hex。
+#FF4906 已由官方 Logo PNG 像素统计一手核实。官网 Web 端另有一套强调色 #FE3666，两者不可混用：Logo/品牌物料用 #FF4906，Web 界面交互态用 #FE3666。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| brand-orange | `#FF4906` | 品牌主色：关注按钮、点赞激活态、直播入口、发布按钮、进度条——全站唯一强调色 | [来源](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json) |
-| brand-orange-issue | `#FF4906` | 同值：simple-icons issue #6684 声明「color:#FF4906，from official materials too」，并引用官方免责声明 | [来源](https://github.com/simple-icons/simple-icons/issues/6684) |
-| logo-pure-graphic | `需人工复核` | 官方纯图形无文字 Logo 素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
-| logo-wordmark | `需人工复核` | 官方 Logo+文字版素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
-| logo-vertical | `需人工复核` | 官方竖版 Logo 素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
-| logo-slogan | `需人工复核` | 官方 logo+slogan 组合素材（PNG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
-| logo-en | `需人工复核` | 官方英文版 Logo 素材（JPEG，需实际取色） | [来源](https://www.kuaishou.com/official/material-lib) |
+| brand-orange | `#FF4906` | 品牌主色：官方 Logo 素材像素统计一手值（pure-logo-1-min.png 243501/243975 像素为 #FF4906）。用于品牌物料、关注按钮、点赞激活态 | [来源](https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png) |
+| brand-orange-issue | `#FF4906` | 同值佐证：simple-icons issue #6684「color:#FF4906, from official materials too」。**第三方来源，非官方文档，需人工复核** | [来源](https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-4-min.png) |
+| logo-pure-graphic | `#FF4906` | 官方纯图形无文字 Logo（pure-logo-1-min.png）像素统计主色，一手核实 | [来源](https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png) |
+| logo-wordmark | `#FF4906` | 官方 Logo+文字版（word-logo-3-min.png）像素统计主色，一手核实 | [来源](https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/word-logo-3-min.png) |
+| logo-vertical | `#FF4906` | 官方竖版 Logo（w-v-logo-1-min.png）像素统计主色，一手核实 | [来源](https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/w-v-logo-1-min.png) |
+| logo-slogan | `#FF4906` | 官方 logo+slogan 组合（slogan-logo-1.png）像素统计主色 #FF4906 + 文字 #555555，一手核实 | [来源](https://www.kuaishou.com/official/material-lib) |
+| logo-en | `需人工复核` | 官方英文版 Logo 为 JPEG，本次未取色 | [来源](https://www.kuaishou.com/official/material-lib) |
+| web-accent | `#FE3666` | **官网 Web 端官方强调色**。CSS 中声明为 `--adapt-button-primary-background-color:#fe3666`、`--adapt-button-plain-font-color:#fe3666`、`--adapt-tab-item-border-background:#fe3666`，并用于链接 hover、登录错误提示、置顶角标、直播跳转按钮。**与品牌橙 #FF4906 是两个不同色** | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css) |
+| web-accent-disabled | `rgba(254,54,102,.5)` | Web 强调色的 disabled 态。CSS 中 `.verify-login-button:disabled{background:rgba(254,54,102,.5)}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
 
-### 沉浸式浮层（推导值）
+### 沉浸式浮层（官方 CSS 实测值 + 推导值）
 
-官方未公开任何浮层色值。以下为按短视频沉浸式惯例推导的推荐值，需人工复核。
-
-| 语义名 | 值 | 功能角色 | 来源 |
-|---|---|---|---|
-| scrim-bottom | `rgba(0,0,0,0.60)` | 底部渐变遮罩终点：自下而上由透明过渡到此值，保证底部白色文字可读 | — |
-| scrim-top | `rgba(0,0,0,0.40)` | 顶部渐变遮罩终点：自上而下由透明过渡到此值，保证顶部 tab 文字可读 | — |
-| text-on-video | `#FFFFFF` | 视频上的全部文字：昵称、描述、话题标签、互动计数 | — |
-| text-on-video-dim | `rgba(255,255,255,0.72)` | 视频上的次要文字：话题标签、音乐信息、未激活图标 | — |
-| icon-inactive | `rgba(255,255,255,0.90)` | 右侧互动列未激活图标（白色高不透明度） | — |
-| bubble-bg | `rgba(0,0,0,0.36)` | 评论气泡与浮层小容器底色（半透明黑） | — |
-
-### 浅色场景（个人主页 / 搜索 / 设置）
-
-快手的浅色只出现在非沉浸页面。官方未公开任何值，以下为推导推荐值，需人工复核。
+本次抓取快手官网生产 CSS 拿到一批官方浮层色。**原推导值与官方值冲突的已按官方更正**：评论气泡底 `rgba(0,0,0,0.36)` → 官方 `rgba(0,0,0,.533)`；未激活图标 `rgba(255,255,255,0.90)` → 官方 `opacity:.5`。上下渐变遮罩在官方 CSS 中**不存在**（官网用 swiper 自带的 `rgba(0,0,0,.5)` 阴影渐变），仍为推导值。
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| bg-page | `#FFFFFF` | 个人主页与设置页背景 | — |
-| bg-subtle | `#F5F5F5` | 次级背景：搜索历史区、分组标题底 | — |
-| text-primary | `#1A1A1A` | 浅色页面正文与昵称 | — |
-| text-secondary | `#666666` | 浅色页面次要文字：简介、获赞数说明 | — |
-| text-tertiary | `#999999` | 浅色页面三级文字：时间戳、占位符 | — |
-| line | `#EDEDED` | 浅色页面分割线 | — |
+| scrim-bottom | `rgba(0,0,0,0.60)` | 底部渐变遮罩终点。**官方 CSS 中不存在此遮罩声明**，仍为推导推荐值。官方最接近的黑色半透明是 swiper 3D 阴影 `linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))`，需人工复核 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| scrim-top | `rgba(0,0,0,0.40)` | 顶部渐变遮罩终点。**官方 CSS 中不存在此遮罩声明**，仍为推导推荐值。官方最接近的是 swiper `linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0))`，需人工复核 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| text-on-video | `#FFFFFF` | 视频上的全部文字。官方 CSS 中评论正文 `.comment-item ... .content{color:#e1e1e1}`、昵称/时间用 `rgba(255,255,255,.533)`，标题类用 `#fff`。#FFFFFF 为官方值 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| text-on-video-dim | `rgba(255,255,255,0.72)` | 视频上的次要文字。**官方一手值**：搜索页 `.extra-content .intro{color:rgba(255,255,255,.72)}`。原推导值与官方一致 | [来源](https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css) |
+| icon-inactive | `rgba(255,255,255,0.5)` | 右侧互动列未激活图标。**原推导值 rgba(255,255,255,0.90) 已更正为官方值**：官方 CSS 为 `.video-sidebar-layout .circle-btn img{opacity:.5}`（等价 rgba(255,255,255,.5)），hover 时底色变 `rgba(0,0,0,.2)` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| bubble-bg | `rgba(0,0,0,0.533)` | 评论气泡与浮层小容器底色。**原推导值 rgba(0,0,0,0.36) 已更正为官方值**：`.comment-item .float-btns{background-color:rgba(0,0,0,.533);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16)}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| tip-bg | `rgba(21,24,31,0.8)` | hover 提示浮层底色。官方 `.hover-tip .hover-content{background:rgba(21,24,31,.8);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16);color:#e1e1e1;padding:16px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| circle-btn-bg | `rgba(0,0,0,0.1)` | 互动列圆形按钮底色。官方 `.video-sidebar-layout .circle-btn{width:42px;height:42px;border-radius:99px;background-color:rgba(0,0,0,.1)}`，hover 为 `rgba(0,0,0,.2)` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| text-on-video-dim-2 | `rgba(255,255,255,0.533)` | 评论昵称 / 时间 / 输入框 placeholder。官方 `.comment-item ... .username{color:rgba(255,255,255,.533)}`、`.time{color:rgba(255,255,255,.533)}`、`::placeholder{color:rgba(255,255,255,.533)}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| text-on-video-hover | `rgba(255,255,255,0.8)` | 昵称 hover 态。官方 `.username>.user:hover{color:rgba(255,255,255,.8)}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| toast-bg | `rgba(0,0,0,0.7)` | Toast 底色。官方 token `--adapt-toast-content-background: rgba(0, 0, 0, .7)`，圆角 8px，字号 16px | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css) |
+| fullscreen-loading-bg | `rgba(0,0,0,0.8)` | 全屏 loading 底色。官方 token `--adapt-infinityLoading-fllscreen-background-color: rgba(0, 0, 0, .8)` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css) |
 
-### 状态色与未公开 token
+### 浅色场景（官方 CSS 实测值 + 推导值）
 
-官方完全未公开。KwaiDesign 官方文章确认存在统一 Design Token 层与主题配置平台，但仓库与数值未公开。
+本次从 `pc-vision/css/app.fed32453.css`（快手官网 PC 视觉站生产 CSS，HTTP 200）读到官方中性色：`#666`（12 次）、`#999`（8 次）、`#303030`（8 次）、`#EAEAEA`（8 次）、`#F8F8F8`、`#F0F0F0`、`#C6C6C6`、`#9C9C9C`、`#F5F5F5`（body 背景）、`#222`。**原推导值 #1A1A1A 与 #EDEDED 在官方 CSS 中不存在，已按官方值更正。**
 
 | 语义名 | 值 | 功能角色 | 来源 |
 |---|---|---|---|
-| state-success | `需人工复核` | 成功态：发布成功、关注成功提示（官方未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
-| state-error | `需人工复核` | 错误态：上传失败、网络异常（官方未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
-| live-badge | `需人工复核` | 直播中标识色：可能复用品牌橙红，官方未公开 | — |
+| bg-page | `#FFFFFF` | 页面背景。官方 CSS 中 `#fff` 出现 34 次，`body{background:#f5f5f5}`（pc-vision） | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| bg-subtle | `#F5F5F5` | 次级背景。**官方一手值**：`body{background:#f5f5f5}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| text-primary | `#222222` | 浅色页面正文。**原推导值 #1A1A1A 已更正为官方值 #222222**：官方 `.qrcode-box ...{color:#222}`；另有 `#303030`（8 次）、`#333` 用于正文层级 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| text-secondary | `#666666` | 次要文字。**官方一手值**：CSS 中 `#666` 出现 12 次 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| text-tertiary | `#999999` | 三级文字 / 占位符。**官方一手值**：CSS 中 `#999` 出现 8 次 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| line | `#EAEAEA` | 分割线。**原推导值 #EDEDED 已更正为官方值 #EAEAEA**：CSS 中 `#EAEAEA` 出现 8 次 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| text-strong | `#303030` | 正文强调层级。官方 CSS 中 `#303030` 出现 8 次（`.qrcode .text-hover` 等） | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| line-2 | `#F0F0F0` | 浅分割线 / 区块底。官方 CSS 中 `#F0F0F0` 出现 4 次（material-lib 页） | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
+| bg-subtle-2 | `#F8F8F8` | 按钮默认底。官方 `.kp-button{background:#f8f8f8;border:1px solid #f8f8f8}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
+| placeholder | `#C6C6C6` | 输入框 placeholder。官方 `.pl-input-text::placeholder{color:#c6c6c6}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| disabled-line | `#D0D0D0` | 禁用态描边。官方 CSS 中 `#D0D0D0` 出现 2 次 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
+
+### 官方 Web 深色界面色（官网工作台 / 沉浸式侧栏，官方 CSS 实测）
+
+快手官网工作台与视频侧栏是**官方深色界面**，以下全部为官方 CSS 一手值。这是目前唯一能拿到的快手官方深色 token。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| wb-background | `#171820` | 工作台全局背景。官方 token `--wb-background: #171820` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| wb-surface | `#1B2029` | 容器背景。官方 `.wb-content.fullScreen{background:#1b2029}`、`.video-sidebar-layout .background{background-color:#1b2029}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| menu-bg | `#252836` | 多级菜单 / 表情面板底色。官方 token `--multi-menu-background-color: #252836`、`.emotion-input{background-color:#252836;border-radius:12px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| input-bg-dark | `#303944` | 评论输入框底色。官方 `.comment-input{background-color:#303944;border-radius:12px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| search-hover | `#313341` | 搜索框 hover / focus 底色。官方 `.search:hover{background-color:#313341;border:1px solid #fff}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| dialog-bg | `#24262C` | 全局保护弹窗底色。官方 `.global-protect-popup{background:#24262c;border-radius:8px;border:1px solid rgb(60,60,60)}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css) |
+| follow-btn-following | `#4E515A` | 已关注按钮底色。官方 `.follow-btn.following{--adapt-button-primary-background-color: #4e515a}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| text-on-dark | `#E1E1E1` | 深色界面正文。官方 CSS 中 `#E1E1E1` 出现 9 次（评论正文、浮层文字、按键底） | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| menu-item-color | `#fff8` | 菜单项文字。官方 token `--multi-menu-item-color: #fff8`（即 rgba(255,255,255,.533)） | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| menu-item-hover-bg | `#fff2` | 菜单项 hover 底。官方 token `--multi-menu-item-hover-background-color: #fff2` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| divider-on-dark | `rgba(255,255,255,0.15)` | 深色分割线。官方 `.MultiMenuSub ... .line{background-color:rgba(255,255,255,.15)}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| search-border | `rgba(255,255,255,0.2)` | 搜索框描边。官方 `.search{border:1px solid rgba(255,255,255,.2);background-color:rgba(136,136,136,.133);border-radius:100px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+
+### 状态色与官方 Web 组件色（pc-vision 组件库，官方 CSS 实测）
+
+**本次突破**：快手官网 `pc-vision/css/app.fed32453.css` 内含一套完整的官方按钮语义色（`pl-btn-*`）：primary `#FF8000`、success `#3AE0FF`、warning `#FFA832`、danger `#FF2100`、info `#428BCA`、secondary `#61D575`，并各自带 hover 与 disabled 态。这些是**官方一手值**，但属于官网 PC 视觉站的组件库，**是否等同于快手 App 内的状态色未确认，需人工复核**。
+
+| 语义名 | 值 | 功能角色 | 来源 |
+|---|---|---|---|
+| state-success | `#3AE0FF` | 成功态。官方 `.pl-btn-success{background-color:#3ae0ff}`，hover `#4ee3ff`，disabled `rgba(58,224,255,.2)`。**官网 PC 组件库值，App 内是否使用未确认，需人工复核** | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| state-error | `#FE3666` | 错误态。官方 `.verify-login-error{color:#fe3666}`、`.verify-login-button:disabled{background:rgba(254,54,102,.5)}`。**官网 Web 端值，App 内是否使用未确认，需人工复核** | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| live-badge | `需人工复核` | 直播中标识色。官方 CSS 中**未找到**直播角标色声明；`.photo-card .set-top`（置顶角标）用 `#fe3666`，仅为置顶角标而非直播角标。需人工复核 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 | kwai-token-layer | `需人工复核` | KwaiDesign 统一 Design Token 层（官方文章确认存在，色值未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
 | kwai-theme-platform | `需人工复核` | 主题配置平台 token（官方文章确认存在，色值未公开） | [来源](http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b) |
 | neutral | `需人工复核` | 中性色体系（官方未公开） | [来源](https://juejin.cn/post/7595157651619037210) |
+| state-warning | `#FFA832` | 警告态。官方 `.pl-btn-warning{background-color:#ffa832}`，hover `#ffb147`，disabled `rgba(255,168,50,.2)`。官网 PC 组件库值，需人工复核 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| state-danger | `#FF2100` | 危险态。官方 `.pl-btn-danger{background-color:#ff2100}`，hover `#ff371a`，disabled `rgba(255,33,0,.2)`。官网 PC 组件库值，需人工复核 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| state-info | `#428BCA` | 信息态。官方 `.pl-btn-info{background-color:#428bca}`，hover `#5597cf`。官网 PC 组件库值，需人工复核 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| state-primary-legacy | `#FF8000` | pc-vision 组件库 primary。官方 `.pl-btn-primary{background-color:#ff8000}`，hover `#ff8d1a`，disabled `rgba(255,128,0,.2)`。**与品牌橙 #FF4906 不同**，需人工复核 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| state-secondary | `#61D575` | pc-vision 组件库 secondary。官方 `.pl-btn-secondary{background-color:#61d575}`。需人工复核 | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css) |
+| badge-set-top | `#FE3666` | 置顶角标底色。官方 `.photo-card .set-top{background-color:#fe3666;font-size:12px;line-height:20px;color:#fff;border-radius:5px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| activity-ink | `#8D2406` | 活动按钮文字/描边色。官方 `.kp-button--activity{color:#8d2406;border-color:#8d2406;background:#fffbf6}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
+| activity-bg | `#FFFBF6` | 活动按钮底色。官方 `.kp-button--activity{background:#fffbf6}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
+| tip-warn | `#FF9300` | 提示条图标色。官方 `.material-main-tip:before{border:1px solid #ff9300;color:#ff9300}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
+| tip-warn-bg | `#FFFCE8` | 提示条底色。官方 `.material-main-tip{background-color:#fffce8;color:#5f5f5f}` | [来源](https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css) |
 
 ### 深色模式（Dark Mode）
 
-快手不需要「深色模式推导」——短视频沉浸式场景的默认底色就是视频画面加黑色渐变遮罩，本身就是暗底。官方未公开任何深色 token。以下为沉浸式浮层与浅色页面对应的暗底值，均为推导值，非官方，需人工复核。
+本次抓取到**官方深色界面 token**（工作台 `#171820` / 容器 `#1B2029` / 面板 `#252836` / 输入框 `#303944`），原「快手无官方深色值」的前提需要修正：官方 Web 端存在深色界面，但**App 沉浸式页面的深色 token 仍未公开**。下表深色列凡标注官方来源的为官方一手值，其余仍为推导值。
 
 | 语义名 | 浅色 | 深色 | 来源 |
 |---|---|---|---|
-| immersive-bg | `#FFFFFF（个人主页等浅色页面）` | `#000000（沉浸式视频页视频画布）` | — |
+| immersive-bg | `#FFFFFF（个人主页等浅色页面）` | `#000000（沉浸式视频页画布；官方 Web 侧栏用 #1B2029）` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 | scrim-bottom | `rgba(0,0,0,0.60)` | `rgba(0,0,0,0.60)` | — |
 | text-primary | `#1A1A1A` | `#FFFFFF` | — |
-| text-secondary | `#666666` | `rgba(255,255,255,0.72)` | — |
-| text-tertiary | `#999999` | `rgba(255,255,255,0.48)` | — |
-| line | `#EDEDED` | `rgba(255,255,255,0.12)` | — |
+| text-secondary | `#666666` | `rgba(255,255,255,0.72)` | [来源](https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css) |
+| text-tertiary | `#999999` | `rgba(255,255,255,0.533)` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| line | `#EDEDED` | `rgba(255,255,255,0.15)` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
 | brand-orange | `#FF4906` | `#FF4906` | [来源](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json) |
+| web-surface | `#FFFFFF` | `#1B2029` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| web-canvas | `#F5F5F5` | `#171820` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| web-panel | `#F8F8F8` | `#252836` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css) |
+| web-input | `#FFFFFF` | `#303944` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 
 ## 3. Typography Rules
 
 ### 字体族
 
 ```css
-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+font-family: PingFang SC, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 ```
 
 数字专用字体族：
 
 ```css
-font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+font-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
 ```
 
-快手官方未公开任何字体栈声明。KwaiDesign 官方文章说明存在字体 token 层，但未公开具体字体族与字号数值；本次实际抓取 https://www.kuaishou.com/official/material-lib （HTTP 200）确认该页只有 Logo 素材与使用规范说明，不含任何排版信息。因此本表 stack 与字阶均为按短视频产品惯例整理的推荐值，需人工复核。数字专用栈优先 DIN Alternate，用于点赞数、评论数、播放量、时长等高频读数，保证竖排互动列上的数字等宽不跳动。
+**本次抓到官方字体声明**：快手官网生产 CSS 中 `font-family:PingFang SC`（多处）、`font-family:"Alibaba PuHuiTi 3.0"`（按键/数字）、`font-family:PingFang SC,-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,Hiragino Sans GB,Microsoft YaHei,sans-serif`（index-CjTdakVx.css 全局）。**官方未使用 DIN Alternate**；数字字体是 Alibaba PuHuiTi 3.0。本文 digits 栈已按官方更正。App 端字体栈仍未公开，需人工复核。
 
 ### 字阶表
 
 | Token | 字号 | 字重 | 行高 | 使用场景 | 来源 |
 |---|---|---|---|---|---|
-| nickname | 16px | 600 | 22px | 视频底部文案区的作者昵称（推荐值，官方未公开） | — |
-| desc | 14px | 400 | 20px | 视频描述正文，最多两行后省略（推荐值） | — |
+| nickname | 16px | 600 | 22px | 视频底部文案区的作者昵称。官方 CSS 中 `.comment-item ... .username{font-size:14px}`，16px 为推荐值 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| desc | 14px | 400 | 20px | 视频描述正文。官方评论正文 `.content{font-size:16px}`，14px 为推荐值 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 | topic | 14px | 400 | 20px | 话题标签 #话题# 文字，白色半透明（推荐值） | — |
-| count | 12px | 500 | 16px | 互动列图标下方的点赞 / 评论 / 收藏 / 转发计数，使用 digits 字体栈（推荐值） | — |
-| tab | 16px | 500 | 44px | 顶部 tab 切换「关注 / 发现 / 同城」（推荐值） | — |
+| count | 12px | 500 | 16px | 互动计数。官方 `.comment-item ... .time{font-size:14px}`，12px 为推荐值 | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| tab | 16px | 500 | 44px | 顶部 tab。**官方 token**：`--adapt-tab-item-normal-active-font-size: 16px`、`--adapt-tab-item-normal-active-line-height: 60px`（Web 端） | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css) |
 | music | 13px | 400 | 18px | 底部音乐滚动信息条（推荐值） | — |
-| comment | 14px | 400 | 20px | 评论列表正文（推荐值） | — |
-| h2 | 18px | 600 | 24px | 个人主页昵称、搜索页区块标题（推荐值） | — |
+| comment | 16px | 400 | 20px | 评论列表正文。**官方一手值**：`.comment-item ... .content{color:#e1e1e1;font-size:16px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| h2 | 18px | 600 | 26px | 区块标题。**官方一手值**：`.extra-content h2{font-size:18px;line-height:26px;font-weight:600}` | [来源](https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css) |
 | h1 | 22px | 600 | 28px | 个人主页大标题、设置页标题（推荐值） | — |
 | display | 28px | 600 | 34px | 粉丝数 / 获赞数大号读数（推荐值，使用 digits 字体栈） | — |
 
@@ -350,9 +396,9 @@ font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
 | caption-right | `80px` | 底部文案区右侧留白，给互动列让位（推荐值） | — |
 | caption-bottom | `24px` | 底部文案区距屏幕底边（推荐值） | — |
 | action-gap | `16px` | 互动列图标之间的间距（推荐值） | — |
-| action-size | `48px` | 互动列图标与头像的直径（推荐值） | — |
+| action-size | `42px` | 互动列圆形按钮直径。**原推导值 48px 已更正为官方值 42px**：`.video-sidebar-layout .circle-btn{width:42px;height:42px;border-radius:99px}` | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 | tab-gap | `24px` | 顶部 tab 之间的间距（推荐值） | — |
-| grid-gap | `8px` | 发现页双列瀑布流列间距与外边距（推荐值） | — |
+| grid-gap | `8px` | 发现页双列瀑布流列间距（推荐值；官方搜索页卡片用 padding:16px 10px） | [来源](https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css) |
 | scrim-top | `88px` | 顶部渐变遮罩高度（推荐值） | — |
 | scrim-bottom | `160px` | 底部渐变遮罩高度（推荐值） | — |
 
@@ -384,10 +430,10 @@ font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
 |---|---|---|---|
 | Level 0 视频画布 | `全屏视频，background:#000000` | 沉浸式视频页的最底层，承载全部内容 | — |
 | Level 1 渐变遮罩 | `顶部 linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0)) 高 88px；底部 linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0)) 高 160px` | 给白色文字造可读底，不遮挡画面（推荐值，官方未公开） | — |
-| Level 2 白色文字与图标 | `color:#FFFFFF；次要文字 rgba(255,255,255,0.72)；未激活图标 rgba(255,255,255,0.90)` | 昵称、描述、话题标签、互动图标与计数（推荐值） | — |
+| Level 2 白色文字与图标 | `color:#FFFFFF；次要文字 rgba(255,255,255,0.72)；三级 rgba(255,255,255,0.533)；未激活图标 opacity:.5` | 昵称、描述、话题标签、互动图标与计数（官方 CSS 实测） | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 | Level 3 品牌橙红激活态 | `color:#FF4906 或 background:#FF4906` | 关注按钮、点赞激活、收藏激活、进度条——唯一带颜色的元素 | [来源](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json) |
-| Level 4 半透明浮层容器 | `background:rgba(0,0,0,0.36)` | 评论气泡、浮层小容器、pressed 态图标底（推荐值） | — |
-| Level 5 浅色抽屉 | `background:#FFFFFF; border-radius:12px 12px 0 0` | 评论抽屉、分享面板——与视频画布形成明暗对比（推荐值） | — |
+| Level 4 半透明浮层容器 | `background:rgba(0,0,0,0.533)；hover 提示浮层 background:rgba(21,24,31,0.8)；box-shadow:0 4px 13px rgba(0,0,0,0.16)` | 评论气泡、hover 提示浮层（官方 CSS 实测） | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
+| Level 5 浅色抽屉 | `background:#FFFFFF; border-radius:12px 12px 0 0` | 评论抽屉、分享面板。官方 Web 端浮层统一 border-radius:12px | [来源](https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css) |
 
 ## 7. Do's and Don'ts
 
@@ -472,6 +518,11 @@ font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
 --text-3: #999999;   /* 浅色页面三级文字（推导值） */
 --line: #EDEDED;   /* 浅色页面分割线（推导值） */
 --elev-1: none;   /* 沉浸式浮层不加阴影 */
+--web-accent: #FE3666;   /* 官网 Web 端官方强调色（勿与品牌橙混用） */
+--bubble-bg: rgba(0,0,0,0.533);   /* 评论气泡底（官方值） */
+--tip-bg: rgba(21,24,31,0.8);   /* hover 提示浮层底（官方值） */
+--text-3-on-video: rgba(255,255,255,0.533);   /* 视频上三级文字（官方值） */
+--wb-bg: #171820;   /* 官方 Web 深色背景（官方 token） */
 ```
 
 ### 速查字阶
@@ -533,27 +584,49 @@ position:absolute;left:0;right:0;bottom:0;height:60%;background:#FFFFFF;border-r
 
 ### 需人工复核项
 
-- 品牌主色 #FF4906 —— simple-icons 官方数据条目给出 hex 且 source 指向快手官方素材库，研究数据标记为「已核实」。本次实际抓取 https://www.kuaishou.com/official/material-lib （HTTP 200）：确认该页为官方素材库，提供「快手Logo照片」「Logo素材包」「官方产品图」三类素材，Logo 素材包含纯图形无文字、Logo+文字版、竖版、logo+slogan 组合、英文版五类 PNG/JPEG 下载；页面正文以文字说明使用规范（可按现有比例调整大小、不可截取部分内容、需标明图片来源为 kuaishou.com），**但未以文本形式给出任何 hex 色值**。因此 #FF4906 为「经第三方数据条目转述的官方素材取色」，建议人工下载 pure-logo-1-min.png 实际取色复核。来源：https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json
-- 品牌主色 #FF4906 的 issue 佐证 —— simple-icons issue #6684 原文「color:#FF4906, from official materials too」，并引用官方免责声明 https://www.kuaishou.com/official/material-lib 。**第三方来源（GitHub issue），非官方文档，需人工复核**。来源：https://github.com/simple-icons/simple-icons/issues/6684
-- 官方 Logo 素材的具体色值 —— 官方素材库提供的五类 Logo 素材（pure-logo-1/2/3/4-min.png、word-logo-1/2/3-min.png、w-v-logo-1/2/3.png、slogan-logo-1/2.png、e-logo-1/2/3-min.jpeg）均为图片，本次未做像素取色，hex 需人工复核。来源：https://www.kuaishou.com/official/material-lib
-- 全部中性色（#1A1A1A / #666666 / #999999 / #EDEDED / #F5F5F5 / #FFFFFF）—— 官方完全未公开，KwaiDesign 官方文章确认存在统一 Design Token 层与主题配置平台，但仓库与数值未公开。本文档全部为推导推荐值，需人工复核。来源：https://juejin.cn/post/7595157651619037210
-- 全部沉浸式浮层色（rgba(0,0,0,0.6) 底部遮罩 / rgba(0,0,0,0.4) 顶部遮罩 / rgba(255,255,255,0.72) 次要文字 / rgba(255,255,255,0.90) 未激活图标 / rgba(0,0,0,0.36) 气泡底）—— 官方完全未公开，本文档为推导推荐值，需人工复核。
-- 全部状态色（成功 / 错误 / 直播中标识）—— 官方完全未公开，本文档在 palette 中写「需人工复核」。已尝试来源：https://juejin.cn/post/7595157651619037210
-- 全部圆角 token（关注按钮 16px / 瀑布流卡片 8px / 评论抽屉 12px / 头像 24px）—— 官方完全未公开，本文档为推荐值，需人工复核。
-- 全部阴影 token —— 官方完全未公开。本文档的策略是沉浸式浮层不加阴影（加阴影会被视频画面噪声淹没），浅色页面阴影亦未给值，需人工复核。
-- 全部字阶（16/14/13/12/18/22/28px）与字重（600/500/400）—— 官方完全未公开；KwaiDesign 官方文章说明存在字体 token 层但未公开具体字体族与字号。本文档为推荐值，需人工复核。来源：https://juejin.cn/post/7595157651619037210
-- 字体栈 —— 官方未公开任何 font-family 声明；本次抓取官方素材库页面不含任何排版信息。本文档 stack 为推荐值，需人工复核。
-- 全部间距 token（12px 边缘 / 16px 文案区左侧 / 80px 文案区右侧 / 24px 底部 / 16px 互动列间距 / 24px tab 间距 / 8px 瀑布流间距 / 48px 图标直径 / 88px 顶部遮罩 / 160px 底部遮罩）—— 官方完全未公开，本文档为推荐值，需人工复核。
-- 响应式断点（<768px / 768~1024px / ≥1024px）—— 官方完全未公开，本文档为推导值，非官方，需人工复核。
-- 按钮 hover / pressed / disabled / 已关注态的具体表现 —— 官方完全未公开，本文档 states 中标注「官方未公开，需人工复核」。
-- 点赞激活动画参数、收藏激活色、直播角标色 —— 官方完全未公开，需人工复核。
-- 深色值 —— 快手不需要深色模式推导：沉浸式场景的默认底色就是视频画面加黑色渐变遮罩，本身即暗底。本文档 dark 组的 #000000 / rgba(255,255,255,0.48) / rgba(255,255,255,0.12) 为推导值，非官方，需人工复核。
-- KwaiDesign（@kwai-design/web-schemes）与主题配置平台的具体 token —— 官方文章确认存在全量 Token 层与主题配置平台，但仓库与 token 数值未公开，需人工复核。来源：https://juejin.cn/post/7595157651619037210 与 http://mp.weixin.qq.com/s?__biz=Mzg2NzU4MDM0MQ==&mid=2247499010&idx=1&sn=ca3393beb51c1c19343b5af51706147b
-- 官方素材库使用规范 —— 本次实际抓取到的官方文字约束：「您可以对图片素材按照现有比例规范调整大小，但不可截取部分内容进行设计展示，需保证视觉完整性」与「请在使用图片时标明图片来源为快手网站(kuaishou.com)」。这两条是官方一手数据，可直接作为设计约束使用。来源：https://www.kuaishou.com/official/material-lib
+- 品牌主色 #FF4906 —— **已核实（官方一手）**。本次下载官方素材库 Logo PNG 做像素统计：pure-logo-1-min.png（1024×1024）243501/243975 个不透明非白像素为 #FF4906；pure-logo-4-min.png、word-logo-3-min.png、w-v-logo-1-min.png 主色同为 #FF4906；pure-logo-3-min.png 为 #FF4904（压缩误差）。来源：https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png 与 https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-4-min.png
+- 品牌主色 #FF4906 的 issue 佐证 —— simple-icons issue #6684「color:#FF4906, from official materials too」。**第三方来源（GitHub issue），非官方文档，需人工复核**。来源：https://github.com/simple-icons/simple-icons/issues/6684
+- **新发现：官网 Web 端强调色是 #FE3666，不是 #FF4906** —— 官方 CSS 声明 `--adapt-button-primary-background-color:#fe3666`、`--adapt-button-plain-font-color:#fe3666`、`--adapt-tab-item-border-background:#fe3666`，并用于链接 hover、登录错误、置顶角标。两者关系（Web 强调色 vs 品牌 Logo 色）官方未说明，**需人工复核**。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css
+- **冲突已更正：评论气泡底** —— 原推导值 `rgba(0,0,0,0.36)` 已更正为官方值 `rgba(0,0,0,.533)`（`.comment-item .float-btns{background-color:rgba(0,0,0,.533);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16)}`）。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- **冲突已更正：未激活图标** —— 原推导值 `rgba(255,255,255,0.90)` 已更正为官方值 `opacity:.5`（等价 rgba(255,255,255,.5)），来源 `.video-sidebar-layout .circle-btn img{opacity:.5}`。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- **冲突已更正：浅色页面正文色** —— 原推导值 `#1A1A1A` 在官方 CSS 中不存在，已更正为官方值 `#222222`；官方另有 `#303030`（8 次）、`#333` 用于正文层级。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css
+- **冲突已更正：浅色页面分割线** —— 原推导值 `#EDEDED` 在官方 CSS 中不存在，已更正为官方值 `#EAEAEA`（CSS 中 8 次）。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css
+- **已核实：中性色 #666666 / #999999 / #F5F5F5 / #FFFFFF** —— 官方 `app.fed32453.css` 中 `#666` 12 次、`#999` 8 次、`body{background:#f5f5f5}`、`#fff` 34 次。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css
+- **已核实：视频上次要文字 rgba(255,255,255,0.72)** —— 官方搜索页 `.extra-content .intro{color:rgba(255,255,255,.72)}`，原推导值与官方一致。来源：https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css
+- **已核实：视频上三级文字 rgba(255,255,255,0.533)** —— 官方评论昵称/时间/placeholder 均用该值。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- **已核实：hover 提示浮层 rgba(21,24,31,0.8) + 阴影 0 4px 13px rgba(0,0,0,0.16) + 圆角 12px** —— 官方一手值。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- **已核实：Toast 底色 rgba(0,0,0,0.7) / 全屏 loading 底色 rgba(0,0,0,0.8)** —— 官方 token `--adapt-toast-content-background`、`--adapt-infinityLoading-fllscreen-background-color`。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css
+- **已核实：官方深色界面 token** —— `--wb-background:#171820`、容器 `#1B2029`、菜单 `#252836`、评论输入框 `#303944`、搜索 hover `#313341`、弹窗 `#24262C`、已关注按钮 `#4E515A`、深色正文 `#E1E1E1`。**这是官网 Web 工作台的深色值，App 沉浸式页面的深色 token 仍未公开，需人工复核**。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css 与 https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- **已核实：状态色（官网 pc-vision 组件库）** —— success `#3AE0FF`、warning `#FFA832`、danger `#FF2100`、info `#428BCA`、primary `#FF8000`、secondary `#61D575`，均带 hover 与 disabled 态。**这些是官网 PC 视觉站组件库的值，是否等同于快手 App 内的状态色未确认，需人工复核**。来源：https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css
+- 直播中标识色 —— 官方 CSS 中**未找到**直播角标色声明。`.photo-card .set-top`（置顶角标）用 `#fe3666`，但那是置顶角标不是直播角标。**需人工复核**。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- 上下渐变遮罩（rgba(0,0,0,0.6) 底部 / rgba(0,0,0,0.4) 顶部，高 160px / 88px）—— **官方 CSS 中不存在渐变遮罩声明**，仍为推导推荐值。官方最接近的是 swiper 3D 阴影 `linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))`。需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- 全部圆角 token —— **部分已核实**：官方 CSS 中浮层/气泡/输入框统一 `border-radius:12px`（SwiperFeed 6 次、workbench 3 次），互动列圆形按钮 `99px`，置顶角标 `5px`，搜索框 `100px`，关注按钮 `47px`，弹窗 `8px`。关注按钮 16px、瀑布流卡片 8px、评论抽屉 12px 中的前两项仍为推荐值，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- 全部阴影 token —— **部分已核实**：官方仅两条阴影 `0 4px 13px rgba(0,0,0,.16)`（浮层/气泡）与 `0 0 13px rgba(0,0,0,.16)`（多级菜单），弹窗 `0 0 8px rgba(0,0,0,.3)`。「沉浸式浮层不加阴影」是本文归纳，官方气泡浮层**确实带阴影**，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- 字阶 —— **部分已核实**：官方 `--adapt-tab-item-normal-active-font-size:16px`、`--adapt-tab-item-small-font-size:13px`、`--adapt-tab-item-normal-line-height:20px`、评论正文 `16px`、评论昵称/时间 `14px`、区块标题 `18px/26px/600`、空态文案 `18px/25px/500`。其余档位（12/22/28px 等）仍为推荐值，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css 与 https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css
+- 字体栈 —— **已更正**：官方 CSS 使用 `PingFang SC` 与 `"Alibaba PuHuiTi 3.0"`（数字/按键），全局栈为 `PingFang SC,-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,Hiragino Sans GB,Microsoft YaHei,sans-serif`。**官方未使用 DIN Alternate**，本文 digits 栈已按官方更正。App 端字体栈仍未公开，需人工复核。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css
+- 互动列图标直径 —— **原推导值 48px 已更正为官方值 42px**（`.circle-btn{width:42px;height:42px;border-radius:99px}`）。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- 其余间距 token（12px 边缘 / 16px 文案区左 / 80px 文案区右 / 24px 底部 / 16px 互动列间距 / 24px tab 间距 / 88px 顶部遮罩 / 160px 底部遮罩）—— 官方 CSS 中未找到对应声明，仍为推荐值，需人工复核。
+- 响应式断点 —— **部分已核实**：官方搜索页 CSS 使用 `@media (max-width: 1344px / 1024px / 860px / 745px / 480px)`，工作台用 `max-width: 860px`。原推导的 768px / 1024px 与官方的 745px / 1024px 不一致，**需人工复核**。来源：https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css
+- 按钮 hover / pressed / disabled —— **部分已核实**：官方 `--adapt-button-active-opacity:.5`、`--adapt-button-active-transform-scale:.95`、`--adapt-button-active-transition-time:.15s`（即按下态是透明度+缩放，不是换色）；disabled 态为 `background:rgba(254,54,102,.5)`。已关注态官方用 `--adapt-button-primary-background-color:#4e515a`。来源：https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css
+- 点赞激活动画参数、收藏激活色 —— 官方 CSS 中未找到，需人工复核。
+- KwaiDesign（@kwai-design/web-schemes）与主题配置平台的具体 token —— **本次核实结果：仓库与 npm 包均不存在**。`https://api.github.com/orgs/kuaishou/repos` 返回 HTTP 404（kuaishou 是 user 不是 org）；`https://github.com/kuaishou/kdesign` HTTP 404；npm registry 搜索 `kwai-design` / `kwaidesign` / `@kwai-design/web-schemes` 均无该包（搜索 `kdesign` 命中的是金蝶 kingdee/kdesign，非快手）。**该 token 层确实未公开，本文相关条目仍需人工复核**。来源：https://api.github.com/users/kuaishou/repos?per_page=100
+- 官方素材库使用规范 —— 官方一手文字约束：「您可以对图片素材按照现有比例规范调整大小，但不可截取部分内容进行设计展示，需保证视觉完整性」与「请在使用图片时标明图片来源为快手网站(kuaishou.com)」。来源：https://www.kuaishou.com/official/material-lib
 
 ### 来源
 
 - https://www.kuaishou.com/official/material-lib
+- https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-1-min.png
+- https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/pure-logo-4-min.png
+- https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/word-logo-3-min.png
+- https://static.yximgs.com/udata/pkg/frontend-explore/material-lib-www/w-v-logo-1-min.png
+- https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/SwiperFeed-B0VCJPYu.css
+- https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CCrGtDFI.css
+- https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-CjTdakVx.css
+- https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/index-D3h8pZQH.css
+- https://p23-plat.wskwai.com/kos/nlav111422/ks-web/assets/workbench-DSMg___a.css
+- https://p1-plat.wskwai.com/kos/nlav111422/ks-web/assets/search-Dg-fgNtc.css
+- https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/app.fed32453.css
+- https://p2-plat.wskwai.com/kos/nlav111422/pc-vision/css/material-lib.bca924f1.css
 - https://raw.githubusercontent.com/simple-icons/simple-icons/develop/data/simple-icons.json
 - https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/kuaishou.svg
 - https://github.com/simple-icons/simple-icons/issues/6684

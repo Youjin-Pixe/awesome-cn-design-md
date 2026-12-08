@@ -61,6 +61,12 @@
 
 每个 `DESIGN.md` 的第 9 章末尾都有「需人工复核项」清单与完整来源列表。
 
+**当前状态：17 个品牌的主色全部来自官方一手来源。** 官方来源包括 Tencent/weui、jd-opensource/nutui、ant-design-mobile、Tencent/tdesign-common、Tencent/dingtalk-theme 等官方开源仓库，以及各品牌官网生产环境 CSS 与官方设计规范文档。
+
+**核实轮次（2026-12）**：对全部 322 条「需人工复核」项做过一轮定向核实，96 条升级为已核实，并更正了多处与官方不符的值（例如高德主色 `#0091FF` → `#0F89F5`：原值在官方 CSS 中只出现在 hover 态）。仍标「需人工复核」的条目多为官方确实未公开的数值（间距刻度、断点、阴影、字重等），各条都附了尝试过的来源 URL。
+
+复核统计见 [`_build/verify_report.json`](_build/verify_report.json)，可用 `python _build/verify_report.py` 重新生成。
+
 ---
 
 ## Request a DESIGN.md
@@ -89,8 +95,8 @@ IM 与熟人社交。列表优先、单一强调色、高信息密度。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **QQ** | 天蓝主色配圆润胶囊的年轻化社交界面 | 部分需人工复核 | [浅色](designs/qq/preview.html) · [深色](designs/qq/preview-dark.html) |
-| **微信** | 绿意、克制、工具化的国民 IM：白底、细线、8px 圆角、17px 正文 | 已核实 | [浅色](designs/wechat/preview.html) · [深色](designs/wechat/preview-dark.html) |
+| **QQ** | 天蓝主色配圆润胶囊的年轻化社交界面 | 主色已核实 | [浅色](designs/qq/preview.html) · [深色](designs/qq/preview-dark.html) |
+| **微信** | 绿意、克制、工具化的国民 IM：白底、细线、8px 圆角、17px 正文 | 主色已核实 | [浅色](designs/wechat/preview.html) · [深色](designs/wechat/preview-dark.html) |
 
 ### 内容与社区
 
@@ -98,12 +104,12 @@ IM 与熟人社交。列表优先、单一强调色、高信息密度。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **哔哩哔哩** | 青蓝主色配粉橙点缀的活泼二次元视频社区 | 部分需人工复核 | [浅色](designs/bilibili/preview.html) · [深色](designs/bilibili/preview-dark.html) |
-| **抖音** | 暗色优先的沉浸式短视频：近黑画布、单一品红强调、文字只用白色 alpha 分级 | 部分需人工复核 | [浅色](designs/douyin/preview.html) · [深色](designs/douyin/preview-dark.html) |
-| **快手** | 橙红点燃的沉浸式全屏短视频界面 | 多数需人工复核 | [浅色](designs/kuaishou/preview.html) · [深色](designs/kuaishou/preview-dark.html) |
-| **微博** | 灰底白卡之上只留一抹橙的导视型信息流 | 部分需人工复核 | [浅色](designs/weibo/preview.html) · [深色](designs/weibo/preview-dark.html) |
-| **小红书** | 单一品牌红 + 透明中性色 + 大圆角 + 零阴影：把界面做成用户照片的画框 | 部分需人工复核 | [浅色](designs/xiaohongshu/preview.html) · [深色](designs/xiaohongshu/preview-dark.html) |
-| **知乎** | 近乎隐形的中性界面，只留一个可交互的蓝 | 部分需人工复核 | [浅色](designs/zhihu/preview.html) · [深色](designs/zhihu/preview-dark.html) |
+| **哔哩哔哩** | 青蓝主色配粉橙点缀的活泼二次元视频社区 | 主色已核实 | [浅色](designs/bilibili/preview.html) · [深色](designs/bilibili/preview-dark.html) |
+| **抖音** | 暗色优先的沉浸式短视频：近黑画布、单一品红强调、文字只用白色 alpha 分级 | 主色已核实 | [浅色](designs/douyin/preview.html) · [深色](designs/douyin/preview-dark.html) |
+| **快手** | 橙红点燃的沉浸式全屏短视频界面 | 主色已核实 | [浅色](designs/kuaishou/preview.html) · [深色](designs/kuaishou/preview-dark.html) |
+| **微博** | 灰底白卡之上只留一抹官方橙的信息流 | 主色已核实 | [浅色](designs/weibo/preview.html) · [深色](designs/weibo/preview-dark.html) |
+| **小红书** | 单一品牌红 + 透明中性色 + 大圆角 + 零阴影：把界面做成用户照片的画框 | 主色已核实 | [浅色](designs/xiaohongshu/preview.html) · [深色](designs/xiaohongshu/preview-dark.html) |
+| **知乎** | 近乎隐形的中性界面，只留一个可交互的蓝 | 主色已核实 | [浅色](designs/zhihu/preview.html) · [深色](designs/zhihu/preview-dark.html) |
 
 ### 电商与本地生活
 
@@ -111,10 +117,10 @@ IM 与熟人社交。列表优先、单一强调色、高信息密度。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **京东** | 京东红主导，价格与履约信息高对比的货架式界面 | 部分需人工复核 | [浅色](designs/jingdong/preview.html) · [深色](designs/jingdong/preview-dark.html) |
-| **美团** | 明黄 #FFD100 配黑字 #111925：街头效率感，一次点击解决一顿饭 | 部分需人工复核 | [浅色](designs/meituan/preview.html) · [深色](designs/meituan/preview-dark.html) |
-| **拼多多** | 正红 #E02E24 + 0.02rem 极小圆角：把促销密度做到物理极限 | 部分需人工复核 | [浅色](designs/pinduoduo/preview.html) · [深色](designs/pinduoduo/preview-dark.html) |
-| **淘宝** | 橙红主色驱动的大促式货架：价格即视觉，价格色就是主题色 | 部分需人工复核 | [浅色](designs/taobao/preview.html) · [深色](designs/taobao/preview-dark.html) |
+| **京东** | 京东红主导，价格与履约信息高对比的货架式界面 | 主色已核实 | [浅色](designs/jingdong/preview.html) · [深色](designs/jingdong/preview-dark.html) |
+| **美团** | 明黄 #FFD100 配黑字 #111925：街头效率感，一次点击解决一顿饭 | 主色已核实 | [浅色](designs/meituan/preview.html) · [深色](designs/meituan/preview-dark.html) |
+| **拼多多** | 正红 #E02E24 + 0.02rem 极小圆角：把促销密度做到物理极限 | 主色已核实 | [浅色](designs/pinduoduo/preview.html) · [深色](designs/pinduoduo/preview-dark.html) |
+| **淘宝** | 橙红主色驱动的大促式货架：价格即视觉，价格色就是主题色 | 主色已核实 | [浅色](designs/taobao/preview.html) · [深色](designs/taobao/preview-dark.html) |
 
 ### 工具与效率
 
@@ -122,8 +128,8 @@ B 端协作与办公。蓝白留白、紧凑列表、状态明确。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **钉钉** | 蓝白留白里以列表优先的 B 端效率界面 | 部分需人工复核 | [浅色](designs/dingtalk/preview.html) · [深色](designs/dingtalk/preview-dark.html) |
-| **飞书** | 蓝白秩序里为文档与协作留白的效率界面 | 部分需人工复核 | [浅色](designs/feishu/preview.html) · [深色](designs/feishu/preview-dark.html) |
+| **钉钉** | 蓝白留白里以列表优先的 B 端效率界面 | 主色已核实 | [浅色](designs/dingtalk/preview.html) · [深色](designs/dingtalk/preview-dark.html) |
+| **飞书** | 蓝白秩序里为文档与协作留白的效率界面 | 主色已核实 | [浅色](designs/feishu/preview.html) · [深色](designs/feishu/preview-dark.html) |
 
 ### 金融与支付
 
@@ -131,7 +137,7 @@ B 端协作与办公。蓝白留白、紧凑列表、状态明确。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **支付宝** | 克制可信的金融蓝，靠线与灰阶分层而非阴影 | 部分需人工复核 | [浅色](designs/alipay/preview.html) · [深色](designs/alipay/preview-dark.html) |
+| **支付宝** | 克制可信的金融蓝，靠线与灰阶分层而非阴影 | 主色已核实 | [浅色](designs/alipay/preview.html) · [深色](designs/alipay/preview-dark.html) |
 
 ### 地图与出行
 
@@ -139,7 +145,7 @@ B 端协作与办公。蓝白留白、紧凑列表、状态明确。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **高德地图** | 以蓝为方向感的地图优先工具界面 | 部分需人工复核 | [浅色](designs/amap/preview.html) · [深色](designs/amap/preview-dark.html) |
+| **高德地图** | 以官方蓝为方向感的地图优先工具界面 | 主色已核实 | [浅色](designs/amap/preview.html) · [深色](designs/amap/preview-dark.html) |
 
 ### 音乐与娱乐
 
@@ -147,7 +153,7 @@ B 端协作与办公。蓝白留白、紧凑列表、状态明确。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
-| **网易云音乐** | 黑胶红黑气质里，红色只留给播放键与关键强调 | 部分需人工复核 | [浅色](designs/netease-music/preview.html) · [深色](designs/netease-music/preview-dark.html) |
+| **网易云音乐** | 黑胶红黑气质里，红色只留给播放键与关键强调 | 主色已核实 | [浅色](designs/netease-music/preview.html) · [深色](designs/netease-music/preview-dark.html) |
 
 <!-- COLLECTION:END -->
 

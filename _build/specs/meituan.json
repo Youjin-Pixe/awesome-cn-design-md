@@ -10,8 +10,22 @@
       "形态语言是「小圆角 + 极轻阴影」。圆角集中在 `6px`（5 次）、`8px`（4 次）、`4px`（3 次）、`3px`（4 次）四档——这是三个品牌里圆角最克制的之一，接近直角。阴影也只有两档：`0 4px 12px 0 rgba(0,0,0,.1)` 与 `0 4px 10px 0 rgba(0,0,0,.08)`，另有特色的黄色 focus ring `0 0 0 2px rgba(255,209,0,.15)`。美团不做浮起感，它做的是「贴地」——卡片就是卡片，不需要飘起来。底部操作栏的阴影方向是负 Y 偏移（投影向上），因为光从上方来。",
       "排版是 rem 与 px 混用。官方 CSS 中 `font-size:.875rem`（13 次）、`1rem`（11 次）、`.75rem`（8 次）与 `16px`（7 次）、`14px`（7 次）、`18px`（6 次）并存。字体族以 `PingFang SC` 为主，但有两个关键例外：标题用自研的 `MTTiJ` / `MTTiF` 字体（美团自研拉丁/数字字体），以及官方把 **Ant Design Mobile 的状态色 token 直接搬了进来**——`--adm-color-warning:#ff8f1f`、`--adm-color-danger:#ff3141`、`--adm-color-success:#00b578` 都在美团官网 CSS 里原样出现，说明美团官网前端复用 antd-mobile 主题。字体栈里还包含 `Source Han Sans CN`（思源黑体），这是美团与淘宝、拼多多都不同的一点，也是它在无 PingFang 的 Linux / Android 环境下保持中文一致性的回退方案。官网 Hero 字号可达 52px 与 64px，但这两档在 App 内不使用。"
     ],
-    "keywords": ["明黄主色", "黑字高对比", "街头效率感", "小圆角", "极轻阴影", "可扫读", "MTTiJ 自研字体"],
-    "mood": ["高效", "直接", "街头感", "可靠", "烟火气"],
+    "keywords": [
+      "明黄主色",
+      "黑字高对比",
+      "街头效率感",
+      "小圆角",
+      "极轻阴影",
+      "可扫读",
+      "MTTiJ 自研字体"
+    ],
+    "mood": [
+      "高效",
+      "直接",
+      "街头感",
+      "可靠",
+      "烟火气"
+    ],
     "density": "中高。首页首屏容纳 15~25 个可点击元素：定位 + 搜索框 + 8~10 个品类金刚区图标 + 2~3 张横幅 + 3~4 个商家卡。商家卡内含 4~6 行信息（店名、评分、月售、配送费、送达时间、距离）。",
     "philosophy": [
       "黄底配黑字。`#FFD100` 底 + `#111925` 字是全站对比度最高的组合，只用在真正要用户点的地方。",
@@ -36,103 +50,517 @@
     ]
   },
   "palette": {
-    "intro": "全部色值取自美团官网 `https://www.meituan.com` 线上生产环境的官方 CSS：`https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css`（`s3plus.meituan.net` 为美团官方静态资源域），以及该页面 HTML 中的内联 SVG 填充色。**此前研究中「美团主色 `#FFC300` 来自第三方 colorarchive.org、非官方」的结论需要修正：`#FFD100` 是官方 CSS 中出现 12 次的主色，`#FFC300` 是官方 CSS 中以 `.text-[#FFC300]` 形式声明的文字黄，两者都是官方值。**",
+    "intro": "全部色值取自美团官网 `https://www.meituan.com` 线上生产环境的官方 CSS（`s3plus.meituan.net` 为美团官方静态资源域）。本次复核新增三个官方 CSS 文件（`a08b97a674bb24b3.css` / `80a228e99994b2b0.css` / `e3d5eba980b5d2b6.css`）与 `https://i.meituan.com` 的内联 CSS。**关键结论**：官网 CSS 的 `:root` 中 `--adm-color-primary` 被美团覆盖为 `#ffd100`（antd-mobile 默认是 `#1677ff`），而 `--adm-color-success/warning/danger` 与 antd-mobile 默认值**完全一致**（`#00b578` / `#ff8f1f` / `#ff3141`）——因此这三个状态色是**第三方库默认值经官方 CSS 携带**，不是美团品牌自定义值。`--adm-radius-s` 被美团从 antd 默认 `4px` 覆盖为 `6px`，`--adm-radius-m:8px`、`--adm-radius-l:12px` 与 antd 默认一致。**深色模式：官网 CSS 中不存在 dark 媒体查询或深色 token；`tech.meituan.com` 的 `[data-theme=dark]` 属于 VitePress 博客主题，不是美团产品 token，因此本文深色列全部为推导值。**",
     "groups": [
       {
         "title": "品牌与主色 Brand & Primary",
         "note": "美团有**两个官方黄**，按「做背景」还是「做文字」分工。选错是最常见的生成失误。",
         "colors": [
-          {"name": "Primary Yellow / 背景黄", "hex": "#FFD100", "role": "**官方主色**。主 CTA 背景、品牌标识、强调区块底色、选中态。CSS 中出现 12 次（`.bg-[#FFD100]`、`.border-[#FFD100]`），HTML 中 SVG `fill=\"#FFD100\"` 多次", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Text Yellow / 文字黄", "hex": "#FFC300", "role": "黄色**文字**专用。CSS 中以 `.text-[#FFC300]` 声明。**不要用它做背景**——黄底黄字不可读", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Pressed", "hex": "#D99100", "role": "主色深阶。CSS 中声明为 `.active:bg-[#d99100]:active`——**这是官方明确的按压态，语义已确认**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Hover", "hex": "#FFE366", "role": "主色浅阶。CSS 中声明为 `.hover:bg-[#ffe366]:hover`——**这是官方明确的 hover 态，语义已确认**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Alt", "hex": "#FFDD00", "role": "另一个黄变体。CSS 中以 `.bg-[#ffdd00]` 声明。角色未确认，**需人工复核**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Alt 2", "hex": "#FFD12A", "role": "黄变体。CSS 中以 `.bg-[#FFD12A]` 声明。角色未确认，**需人工复核**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Tint", "hex": "#FFFBE6", "role": "黄极浅底（CSS 中 `background-color:#fffbe6`）。用于黄色提示区、选中背景", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Tint 2", "hex": "#FFF8CC", "role": "黄浅底第二档（CSS 中 `background-color:#fff8cc`）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Yellow Ring", "hex": "rgba(255,209,0,.15)", "role": "黄色 focus ring。CSS 中 `box-shadow:0 0 0 2px rgba(255,209,0,.15)!important`（3 次）与不带 `!important` 的版本（1 次）。**美团独有的焦点样式**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"}
+          {
+            "name": "Primary Yellow / 背景黄",
+            "hex": "#FFD100",
+            "role": "**官方主色**。主 CTA 背景、品牌标识、强调区块底色、选中态。CSS 中出现 12 次（`.bg-[#FFD100]`、`.border-[#FFD100]`），HTML 中 SVG `fill=\"#FFD100\"` 多次",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Text Yellow / 文字黄",
+            "hex": "#FFC300",
+            "role": "黄色**文字**专用。CSS 中以 `.text-[#FFC300]` 声明。**不要用它做背景**——黄底黄字不可读",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Pressed",
+            "hex": "#D99100",
+            "role": "主色深阶。CSS 中声明为 `.active:bg-[#d99100]:active`——**这是官方明确的按压态，语义已确认**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Hover",
+            "hex": "#FFE366",
+            "role": "主色浅阶。CSS 中声明为 `.hover:bg-[#ffe366]:hover`——**这是官方明确的 hover 态，语义已确认**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Alt",
+            "hex": "#FFDD00",
+            "role": "另一个黄变体。CSS 中以 `.bg-[#ffdd00]` 声明。角色未确认，**需人工复核**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Alt 2",
+            "hex": "#FFD12A",
+            "role": "黄变体。CSS 中以 `.bg-[#FFD12A]` 声明。角色未确认，**需人工复核**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Tint",
+            "hex": "#FFFBE6",
+            "role": "黄极浅底（CSS 中 `background-color:#fffbe6`）。用于黄色提示区、选中背景",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Tint 2",
+            "hex": "#FFF8CC",
+            "role": "黄浅底第二档（CSS 中 `background-color:#fff8cc`）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Ring",
+            "hex": "rgba(255,209,0,.15)",
+            "role": "黄色 focus ring。CSS 中 `box-shadow:0 0 0 2px rgba(255,209,0,.15)!important`（3 次）与不带 `!important` 的版本（1 次）。**美团独有的焦点样式**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Yellow Alt 3",
+            "hex": "#FFA100",
+            "role": "黄变体。`/technology` 页官方 CSS `a08b97a674bb24b3.css` 中出现。角色未确认，**需人工复核**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/a08b97a674bb24b3.css"
+          }
         ]
       },
       {
         "title": "文字与深色 Text & Ink",
         "note": "美团的「黑」是 `#111925`，带冷蓝倾向。这让它在黄底上比纯黑更柔和，也让白底上的正文显得更克制。",
         "colors": [
-          {"name": "Ink / 深墨", "hex": "#111925", "role": "**主文字与深色底**。标题、正文、黄底上的文字。CSS 中 5 次（`.text-[#111925]`、`.text-[#111925a6]`），HTML 中 SVG `fill=\"#111925\"` 多次。**不是纯黑**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Ink Alpha", "hex": "#111925A6", "role": "深墨 65% 透明版。CSS 中以 `.text-[#111925a6]` 声明。用于次级文字", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Ink 2", "hex": "#343B45", "role": "次级深墨（CSS 中 `color:#343b45`）。用于副标题、商家信息", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Ink Weak", "hex": "#95989E", "role": "弱化文字（CSS 中以 `.text-[#95989e]` 声明）。用于月售、距离、辅助说明", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "White", "hex": "#FFFFFF", "role": "页面与卡片表面、黄色主色上的反白文字。CSS 中 1 次，HTML 中 6 次", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Pure Black", "hex": "#000000", "role": "HTML 中出现 14 次，但**主要用于 SVG 图标与遮罩**，不是文字色。CSS 中未作为文字色声明", "source": "https://www.meituan.com/"}
+          {
+            "name": "Ink / 深墨",
+            "hex": "#111925",
+            "role": "**主文字与深色底**。标题、正文、黄底上的文字。CSS 中 5 次（`.text-[#111925]`、`.text-[#111925a6]`），HTML 中 SVG `fill=\"#111925\"` 多次。**不是纯黑**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink Alpha",
+            "hex": "#111925A6",
+            "role": "深墨 65% 透明版。CSS 中以 `.text-[#111925a6]` 声明。用于次级文字",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink 2",
+            "hex": "#343B45",
+            "role": "次级深墨（CSS 中 `color:#343b45`）。用于副标题、商家信息",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink Weak",
+            "hex": "#95989E",
+            "role": "弱化文字（CSS 中以 `.text-[#95989e]` 声明）。用于月售、距离、辅助说明",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "role": "页面与卡片表面、黄色主色上的反白文字。CSS 中 1 次，HTML 中 6 次",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Pure Black",
+            "hex": "#000000",
+            "role": "HTML 中出现 14 次，但**主要用于 SVG 图标与遮罩**，不是文字色。CSS 中未作为文字色声明",
+            "source": "https://www.meituan.com/"
+          }
         ]
       },
       {
         "title": "背景与线条 Background & Line",
         "note": "美团的分割线主力是 `#E7E8E9`（6 次）。背景有四档极浅灰，用于区分页面 / 区块 / 卡片内侧。",
         "colors": [
-          {"name": "Line / 描边", "hex": "#E7E8E9", "role": "**描边与分割线主力**。CSS 中 6 次（`.md:bg-[#e7e8e9]`、`border-color:#e7e8e9`）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Line 2", "hex": "#EBEBEB", "role": "分割线第二档（CSS 中 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Line 3", "hex": "#E5E5E5", "role": "分割线第三档（CSS 中 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Line 4", "hex": "#E8E8EA", "role": "分割线第四档（CSS 中 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Bg 1", "hex": "#F7F8F9", "role": "页面底色（CSS 中 `.bg-[#F7F8F9]` 与 `.bg-[#f7f8f9]` 各 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Bg 2", "hex": "#F5F5F5", "role": "填充块底（CSS 中 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Bg 3", "hex": "#FAFAFA", "role": "最浅底（CSS 中 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Bg 4", "hex": "#F3F3F4", "role": "填充底（CSS 中 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Bg 5", "hex": "#F6F7F8", "role": "填充底（CSS 中 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Bg 6", "hex": "#F1F1F1", "role": "填充底（CSS 中 1 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"}
+          {
+            "name": "Line / 描边",
+            "hex": "#E7E8E9",
+            "role": "**描边与分割线主力**。CSS 中 6 次（`.md:bg-[#e7e8e9]`、`border-color:#e7e8e9`）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Line 2",
+            "hex": "#EBEBEB",
+            "role": "分割线第二档（CSS 中 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Line 3",
+            "hex": "#E5E5E5",
+            "role": "分割线第三档（CSS 中 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Line 4",
+            "hex": "#E8E8EA",
+            "role": "分割线第四档（CSS 中 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Bg 1",
+            "hex": "#F7F8F9",
+            "role": "页面底色（CSS 中 `.bg-[#F7F8F9]` 与 `.bg-[#f7f8f9]` 各 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Bg 2",
+            "hex": "#F5F5F5",
+            "role": "填充块底（CSS 中 2 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Bg 3",
+            "hex": "#FAFAFA",
+            "role": "最浅底（CSS 中 2 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Bg 4",
+            "hex": "#F3F3F4",
+            "role": "填充底（CSS 中 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Bg 5",
+            "hex": "#F6F7F8",
+            "role": "填充底（CSS 中 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Bg 6",
+            "hex": "#F1F1F1",
+            "role": "填充底（CSS 中 1 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          }
         ]
       },
       {
         "title": "状态与功能色 Semantic（部分直接复用 antd-mobile token）",
-        "note": "**重要发现**：美团官网 CSS 中原样包含 `--adm-color-warning:#ff8f1f`、`--adm-color-danger:#ff3141`、`--adm-color-success:#00b578` 三个 Ant Design Mobile token。这说明美团官网前端复用了 antd-mobile 主题体系。以下状态色的值是官方的，但**在美团产品内的实际使用场景未确认，需人工复核**。",
+        "note": "**本次复核修正**：官网 CSS 中 `--adm-color-warning:#ff8f1f`、`--adm-color-danger:#ff3141`、`--adm-color-success:#00b578` 与 antd-mobile 上游默认值**逐字相同**（已抓取上游 theme-default.less 比对）。因此这三个值应归类为「**第三方库默认值，经官方 CSS 携带**」，不能当作美团品牌自定义状态色。唯一被美团覆盖的是 `--adm-color-primary:#ffd100`（antd 默认 `#1677ff`）。美团产品内是否真的用这三个值做状态色**未确认，需人工复核**。",
         "colors": [
-          {"name": "Warning", "hex": "#FF8F1F", "role": "`--adm-color-warning`（antd-mobile token，美团官网 CSS 原样包含）。警告状态", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Danger", "hex": "#FF3141", "role": "`--adm-color-danger`。错误/危险状态", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Success", "hex": "#00B578", "role": "`--adm-color-success`。成功状态", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Info Blue", "hex": "#166FF7", "role": "信息蓝（CSS 中 `color:#166ff7`，同时是 tailwind `--tw-ring-color:rgba(22,111,247,.5)`）。链接、focus ring 蓝", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Info Blue 2", "hex": "#197FFE", "role": "信息蓝变体（CSS 中 `.bg-[#197FFE]`）。角色未确认，**需人工复核**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-          {"name": "Green", "hex": "#26C445", "role": "绿（HTML 中 SVG `fill=\"#26C445\"`）。与 antd 的 `#00B578` 不同，角色未确认，**需人工复核**", "source": "https://www.meituan.com/"},
-          {"name": "Red", "hex": "#E71F19", "role": "红（HTML 中 SVG `fill=\"#E71F19\"`）。角色未确认，**需人工复核**", "source": "https://www.meituan.com/"},
-          {"name": "Orange", "hex": "#FF6633", "role": "橙（HTML 中 SVG `fill=\"#FF6633\"`）。角色未确认，**需人工复核**", "source": "https://www.meituan.com/"},
-          {"name": "Amber", "hex": "#F5AA15", "role": "琥珀（HTML 中 SVG `fill=\"#F5AA15\"` 2 次）。角色未确认，**需人工复核**", "source": "https://www.meituan.com/"},
-          {"name": "Amber 2", "hex": "#FD9219", "role": "琥珀变体（HTML 中 1 次）。角色未确认，**需人工复核**", "source": "https://www.meituan.com/"}
+          {
+            "name": "Warning",
+            "hex": "#FF8F1F",
+            "role": "`--adm-color-warning`（antd-mobile token，美团官网 CSS 原样包含）。警告状态",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Danger",
+            "hex": "#FF3141",
+            "role": "`--adm-color-danger`。错误/危险状态",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Success",
+            "hex": "#00B578",
+            "role": "`--adm-color-success`。成功状态",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Info Blue",
+            "hex": "#166FF7",
+            "role": "信息蓝（CSS 中 `color:#166ff7`，同时是 tailwind `--tw-ring-color:rgba(22,111,247,.5)`）。链接、focus ring 蓝",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Info Blue 2",
+            "hex": "#197FFE",
+            "role": "信息蓝变体（CSS 中 `.bg-[#197FFE]`）。角色未确认，**需人工复核**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Green",
+            "hex": "#26C445",
+            "role": "绿（HTML 中 SVG `fill=\"#26C445\"`）。与 antd 的 `#00B578` 不同，角色未确认，**需人工复核**",
+            "source": "https://www.meituan.com/"
+          },
+          {
+            "name": "Red",
+            "hex": "#E71F19",
+            "role": "红（HTML 中 SVG `fill=\"#E71F19\"`）。角色未确认，**需人工复核**",
+            "source": "https://www.meituan.com/"
+          },
+          {
+            "name": "Orange",
+            "hex": "#FF6633",
+            "role": "橙（HTML 中 SVG `fill=\"#FF6633\"`）。角色未确认，**需人工复核**",
+            "source": "https://www.meituan.com/"
+          },
+          {
+            "name": "Amber",
+            "hex": "#F5AA15",
+            "role": "琥珀（HTML 中 SVG `fill=\"#F5AA15\"` 2 次）。角色未确认，**需人工复核**",
+            "source": "https://www.meituan.com/"
+          },
+          {
+            "name": "Amber 2",
+            "hex": "#FD9219",
+            "role": "琥珀变体（HTML 中 1 次）。角色未确认，**需人工复核**",
+            "source": "https://www.meituan.com/"
+          }
+        ]
+      },
+      {
+        "title": "官方 Alpha 文本与遮罩（官方 CSS 实测）",
+        "note": "官网 CSS 中美团定义了一整套基于深墨 `#111925` 的 alpha 文本/描边阶梯与黑色遮罩，以下全部为官方一手值。",
+        "colors": [
+          {
+            "name": "Ink 35",
+            "hex": "rgba(17,25,37,0.35)",
+            "role": "页脚弱化文字。官方 `.jv p{color:rgba(17,25,37,.35)}`、`.jw{color:rgba(17,25,37,.35)}`、`.text-black-35`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink 45",
+            "hex": "rgba(17,25,37,0.45)",
+            "role": "图片备注 / 次级说明。官方 `.mt-image-remark{color:rgba(17,25,37,.45)}`、`.lk{color:rgba(17,25,37,.45)}`、`.border-[rgba(17,25,37,0.45)]`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink 60",
+            "hex": "rgba(17,25,37,0.6)",
+            "role": "次级文字。官方 `.text-black\\/60{color:rgba(17,25,37,.6)}`（注意 `.text-black-60` 用的是 `rgba(15,25,37,.6)`，官方存在 17/15 两套基色，需人工复核）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink 65",
+            "hex": "rgba(17,25,37,0.65)",
+            "role": "引用块文字。官方 `.mt-rich-editor-view blockquote{color:rgba(17,25,37,.65)}`。**本文原「蒙层色 rgba(17,25,37,.65)」的推断得到官方印证：该值确实是官方声明值，但用途是引用块文字而非蒙层**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink 6 / 描边",
+            "hex": "rgba(17,25,37,0.06)",
+            "role": "细分割线。官方 `.mn{border-bottom:1px solid rgba(17,25,37,.06)}`、`.border-black-6`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Ink 20 / 描边",
+            "hex": "rgba(17,25,37,0.2)",
+            "role": "常规描边。官方 `.border-black-20{border-color:rgba(17,25,37,.2)}`（desktop 端 6 次）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Overlay Black 85",
+            "hex": "rgba(0,0,0,0.85)",
+            "role": "**全屏遮罩**。官方 `.S{backdrop-filter:blur(3px);background:rgba(0,0,0,.85)}`（fixed、z-index 10001）。本文原「蒙层色」推导值 `rgba(17,25,37,.65)` 与官方遮罩不一致，**已按官方补充此项**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Overlay Black 50",
+            "hex": "rgba(0,0,0,0.5)",
+            "role": "抽屉遮罩 / 视频播放按钮底。官方 `.kP{background-color:rgba(0,0,0,.5)}`、`.vjs-big-play-button{backdrop-filter:blur(5px);background:rgba(0,0,0,.35)}`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Header Blur White 85",
+            "hex": "hsla(0,0%,100%,0.85)",
+            "role": "吸顶导航毛玻璃底。官方 `@media (min-width:1024px){.header-light>.iM{background-color:hsla(0,0%,100%,.85)}}`（配 `backdrop-filter:blur(28px)`）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Header Dark 85",
+            "hex": "rgba(16,11,0,0.85)",
+            "role": "深色导航毛玻璃底。官方 `.header-dark>.iM{background-color:rgba(16,11,0,.85)}`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "On-Dark Text 65",
+            "hex": "hsla(0,0%,100%,0.65)",
+            "role": "深色区块次级文字。官方 `--dark-text-color:hsla(0,0%,100%,.65)`、`.text-white-65`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "On-Dark Text 45",
+            "hex": "hsla(0,0%,100%,0.45)",
+            "role": "深色区块弱化文字。官方 `.jf .jv a{color:hsla(0,0%,100%,.45)}`、`.la{color:hsla(0,0%,100%,.45)}`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "On-Dark Border 10",
+            "hex": "hsla(0,0%,100%,0.1)",
+            "role": "深色区块描边。官方 `--dark-border-color:hsla(0,0%,100%,.1)`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Body Bg",
+            "hex": "#F3F3F3",
+            "role": "页面 body 背景。官方 `body{background-color:#f3f3f3;color:#111925}`。**注意与 `.bg-[#F7F8F9]` 并存，官方两套底色**",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Section Bg",
+            "hex": "#F3F3F4",
+            "role": "区块背景。官方 `.je{background-color:#f3f3f4}`（`.je.jf` 为 `#000`）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Gray 30",
+            "hex": "#B8BABE",
+            "role": "弱化文字。官方 `.text-gray-30{color:rgb(184 186 190)}`、`.jA{color:rgb(184 186 190)}`",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          },
+          {
+            "name": "Gray Num",
+            "hex": "#656A72",
+            "role": "深色导航数字。官方 `.mz{color:rgb(101 106 114)}`（desktop）",
+            "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+          }
         ]
       }
     ],
     "dark": {
-      "note": "美团官方 CSS（`668dfb85b065198e.css` / `55bc25df599c39da.css`）**未声明深色模式**，抓取内容中不存在 dark 媒体查询或深色 token。`55bc25df599c39da.css` 中只有 `--tw-bg-opacity` / `--tw-text-opacity` 等 tailwind 透明度变量，无深色值。下表深色列为**推导值，非官方，需人工复核**。",
+      "note": "**本次复核确认：美团官网 CSS 中不存在深色模式**。已逐个检索 5 个官方 CSS 文件（668dfb85b065198e / 55bc25df599c39da / a08b97a674bb24b3 / 80a228e99994b2b0 / e3d5eba980b5d2b6），`prefers-color-scheme` 与 `[data-theme=dark]` 命中数均为 0。`tech.meituan.com/assets/style-BA0FsBoQ.css` 中确实有 `[data-theme=dark]{--vp-c-bg:#1b1b1f;--vp-c-text:rgb(235 235 245 / 86%)...}`，但那是 **VitePress 博客主题**的深色变量（`--vp-*` 命名空间），**不是美团产品 design token，不能采用**。下表深色列**全部为推导值，非官方，需人工复核**。",
       "pairs": [
-        {"name": "Surface", "light": "#FFFFFF", "dark": "#1A2028", "source": ""},
-        {"name": "Canvas", "light": "#F7F8F9", "dark": "#111925", "source": ""},
-        {"name": "Ink / 主文字", "light": "#111925", "dark": "#F7F8F9", "source": ""},
-        {"name": "Ink 2", "light": "#343B45", "dark": "#B8BEC6", "source": ""},
-        {"name": "Ink Weak", "light": "#95989E", "dark": "#6E7681", "source": ""},
-        {"name": "Primary Yellow", "light": "#FFD100", "dark": "#FFD100", "source": ""},
-        {"name": "Yellow Tint", "light": "#FFFBE6", "dark": "rgba(255,209,0,.14)", "source": ""},
-        {"name": "Line", "light": "#E7E8E9", "dark": "#2A323C", "source": ""},
-        {"name": "Info Blue", "light": "#166FF7", "dark": "#4A94FF", "source": ""}
+        {
+          "name": "Surface",
+          "light": "#FFFFFF",
+          "dark": "#1A2028",
+          "source": ""
+        },
+        {
+          "name": "Canvas",
+          "light": "#F7F8F9",
+          "dark": "#111925",
+          "source": ""
+        },
+        {
+          "name": "Ink / 主文字",
+          "light": "#111925",
+          "dark": "#F7F8F9",
+          "source": ""
+        },
+        {
+          "name": "Ink 2",
+          "light": "#343B45",
+          "dark": "#B8BEC6",
+          "source": ""
+        },
+        {
+          "name": "Ink Weak",
+          "light": "#95989E",
+          "dark": "#6E7681",
+          "source": ""
+        },
+        {
+          "name": "Primary Yellow",
+          "light": "#FFD100",
+          "dark": "#FFD100",
+          "source": ""
+        },
+        {
+          "name": "Yellow Tint",
+          "light": "#FFFBE6",
+          "dark": "rgba(255,209,0,.14)",
+          "source": ""
+        },
+        {
+          "name": "Line",
+          "light": "#E7E8E9",
+          "dark": "#2A323C",
+          "source": ""
+        },
+        {
+          "name": "Info Blue",
+          "light": "#166FF7",
+          "dark": "#4A94FF",
+          "source": ""
+        }
       ]
     },
     "flat": [
-      {"name": "Primary Yellow", "hex": "#FFD100", "role": "官方主色 / 主 CTA 背景 / 品牌"},
-      {"name": "Text Yellow", "hex": "#FFC300", "role": "黄色文字专用（勿做背景）"},
-      {"name": "Yellow Hover", "hex": "#FFE366", "role": "官方 hover 态"},
-      {"name": "Yellow Pressed", "hex": "#D99100", "role": "官方 active 态"},
-      {"name": "Yellow Tint", "hex": "#FFFBE6", "role": "黄极浅底 / 提示区"},
-      {"name": "Yellow Ring", "hex": "rgba(255,209,0,.15)", "role": "黄色 focus ring（美团独有）"},
-      {"name": "Ink", "hex": "#111925", "role": "主文字 / 深色底（冷蓝近黑）"},
-      {"name": "Ink 2", "hex": "#343B45", "role": "次级文字"},
-      {"name": "Ink Weak", "hex": "#95989E", "role": "弱化文字 / 月售 / 距离"},
-      {"name": "Info Blue", "hex": "#166FF7", "role": "链接 / 蓝色 focus ring"},
-      {"name": "Warning", "hex": "#FF8F1F", "role": "警告（antd-mobile token）"},
-      {"name": "Danger", "hex": "#FF3141", "role": "错误 / 危险（antd-mobile token）"},
-      {"name": "Success", "hex": "#00B578", "role": "成功（antd-mobile token）"},
-      {"name": "Green", "hex": "#26C445", "role": "绿（HTML SVG，角色未确认）"},
-      {"name": "Line", "hex": "#E7E8E9", "role": "描边 / 分割线主力"},
-      {"name": "White", "hex": "#FFFFFF", "role": "页面 / 卡片表面"},
-      {"name": "Bg 1", "hex": "#F7F8F9", "role": "页面底色"},
-      {"name": "Bg 2", "hex": "#F5F5F5", "role": "填充块底"},
-      {"name": "Bg 3", "hex": "#FAFAFA", "role": "最浅底"},
-      {"name": "Dark Canvas", "hex": "#111925", "role": "推导深色画布（需人工复核）"}
+      {
+        "name": "Primary Yellow",
+        "hex": "#FFD100",
+        "role": "官方主色 / 主 CTA 背景 / 品牌"
+      },
+      {
+        "name": "Text Yellow",
+        "hex": "#FFC300",
+        "role": "黄色文字专用（勿做背景）"
+      },
+      {
+        "name": "Yellow Hover",
+        "hex": "#FFE366",
+        "role": "官方 hover 态"
+      },
+      {
+        "name": "Yellow Pressed",
+        "hex": "#D99100",
+        "role": "官方 active 态"
+      },
+      {
+        "name": "Yellow Tint",
+        "hex": "#FFFBE6",
+        "role": "黄极浅底 / 提示区"
+      },
+      {
+        "name": "Yellow Ring",
+        "hex": "rgba(255,209,0,.15)",
+        "role": "黄色 focus ring（美团独有）"
+      },
+      {
+        "name": "Ink",
+        "hex": "#111925",
+        "role": "主文字 / 深色底（冷蓝近黑）"
+      },
+      {
+        "name": "Ink 2",
+        "hex": "#343B45",
+        "role": "次级文字"
+      },
+      {
+        "name": "Ink Weak",
+        "hex": "#95989E",
+        "role": "弱化文字 / 月售 / 距离"
+      },
+      {
+        "name": "Info Blue",
+        "hex": "#166FF7",
+        "role": "链接 / 蓝色 focus ring"
+      },
+      {
+        "name": "Warning",
+        "hex": "#FF8F1F",
+        "role": "警告（antd-mobile token）"
+      },
+      {
+        "name": "Danger",
+        "hex": "#FF3141",
+        "role": "错误 / 危险（antd-mobile token）"
+      },
+      {
+        "name": "Success",
+        "hex": "#00B578",
+        "role": "成功（antd-mobile token）"
+      },
+      {
+        "name": "Green",
+        "hex": "#26C445",
+        "role": "绿（HTML SVG，角色未确认）"
+      },
+      {
+        "name": "Line",
+        "hex": "#E7E8E9",
+        "role": "描边 / 分割线主力"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "页面 / 卡片表面"
+      },
+      {
+        "name": "Bg 1",
+        "hex": "#F7F8F9",
+        "role": "页面底色"
+      },
+      {
+        "name": "Bg 2",
+        "hex": "#F5F5F5",
+        "role": "填充块底"
+      },
+      {
+        "name": "Bg 3",
+        "hex": "#FAFAFA",
+        "role": "最浅底"
+      },
+      {
+        "name": "Dark Canvas",
+        "hex": "#111925",
+        "role": "推导深色画布（需人工复核）"
+      }
     ]
   },
   "typography": {
@@ -140,26 +568,166 @@
     "digits": "MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han Sans CN, sans-serif",
     "family_note": "官方 CSS 声明了多套字体栈。**正文主力**是 `PingFang SC,Microsoft YaHei UI,Microsoft YaHei,Source Han Sans CN,sans-serif,Helvetica Neue,Helvetica,Arial`（2 次）。**标题/数字用美团自研字体**：`MTTiJ,PingFang SC,Microsoft YaHei UI,Microsoft YaHei,Source Han Sans CN` 与 `MTTiF,PingFang SC,...` 各 1 次——`MTTiJ` / `MTTiF` 是美团（Meituan Typeface）自研字体，必须带完整 fallback 链。另有 `PingFangSC-Regular`（3 次，@font-face 别名）、`monospace`（1 次）以及一套完整的 tailwind 默认栈 `-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Ubuntu,Helvetica Neue,Helvetica,Arial,Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji`。**注意 `Source Han Sans CN`（思源黑体）出现在官方栈里**，这是美团与淘宝/拼多多都不同的一点。",
     "scale": [
-      {"token": "fs-10", "size": "10px", "weight": "需人工复核", "lh": "需人工复核", "usage": "角标 / 最小标签（CSS 中 `font-size:10px` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-12", "size": "12px", "weight": "400", "lh": "18px", "usage": "辅助说明、月售、距离（CSS 中 `12px` 出现 3 次、`.75rem` 出现 8 次；`line-height:18px` 出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-13", "size": "13px", "weight": "400", "lh": "需人工复核", "usage": "次级正文（CSS 中 `13px` 出现 3 次、`13px!important` 出现 4 次、`.875rem` 出现 13 次——**`.875rem` 是最高频字号**）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-14", "size": "14px", "weight": "400", "lh": "22px", "usage": "**主正文**。商家名、商品名、列表项（CSS 中 `14px` 出现 7 次；`line-height:22px` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-16", "size": "16px", "weight": "500", "lh": "24px", "usage": "区块标题、商家名强调（CSS 中 `16px` 出现 7 次、`1rem` 出现 11 次；`line-height:24px` 出现 5 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-18", "size": "18px", "weight": "500", "lh": "28px", "usage": "小标题、价格整数（CSS 中 `18px` 出现 6 次、`1.125rem` 出现 4 次；`line-height:28px` 出现 4 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-20", "size": "20px", "weight": "600", "lh": "需人工复核", "usage": "页面标题（CSS 中 `20px` 出现 2 次、`1.25rem` 出现 4 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-24", "size": "24px", "weight": "600", "lh": "需人工复核", "usage": "大标题（CSS 中 `24px` 出现 2 次、`1.5rem` 出现 5 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-28", "size": "28px", "weight": "700", "lh": "需人工复核", "usage": "区块大标题（CSS 中 `28px` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-32", "size": "32px", "weight": "700", "lh": "需人工复核", "usage": "页面主标题（CSS 中 `32px` 出现 2 次、`2rem` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-36", "size": "36px", "weight": "700", "lh": "需人工复核", "usage": "Hero 标题（CSS 中 `36px` 出现 2 次、`2.25rem` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-52", "size": "52px", "weight": "700", "lh": "56px", "usage": "官网 Hero 大字（CSS 中 `52px` 出现 2 次；`line-height:56px` 出现 2 次）。**官网专用，App 内不使用**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "fs-64", "size": "64px", "weight": "700", "lh": "72px", "usage": "官网 Hero 最大字（CSS 中 `4rem` 出现 2 次；`line-height:72px` 出现 2 次）。**官网专用**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "lh-115", "size": "—", "weight": "—", "lh": "1.15rem", "usage": "小字行高（CSS 中出现 2 次，配 `.875rem` / `.75rem`）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "lh-1375", "size": "—", "weight": "—", "lh": "1.375rem", "usage": "正文行高（CSS 中出现 4 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "lh-150", "size": "—", "weight": "—", "lh": "1.5rem", "usage": "大正文行高（CSS 中出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "weight-500", "size": "—", "weight": "500", "lh": "—", "usage": "**主力字重**。`font-weight:500` 出现 9 次", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "weight-400", "size": "—", "weight": "400", "lh": "—", "usage": "常规字重（出现 6 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "weight-600", "size": "—", "weight": "600", "lh": "—", "usage": "半粗字重（出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "weight-700", "size": "—", "weight": "700", "lh": "—", "usage": "粗字重（出现 2 次），主要用于官网 Hero", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"}
+      {
+        "token": "fs-10",
+        "size": "10px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "角标 / 最小标签（CSS 中 `font-size:10px` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-12",
+        "size": "12px",
+        "weight": "400",
+        "lh": "18px",
+        "usage": "辅助说明、月售、距离（CSS 中 `12px` 出现 3 次、`.75rem` 出现 8 次；`line-height:18px` 出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-13",
+        "size": "13px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "次级正文（CSS 中 `13px` 出现 3 次、`13px!important` 出现 4 次、`.875rem` 出现 13 次——**`.875rem` 是最高频字号**）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-14",
+        "size": "14px",
+        "weight": "400",
+        "lh": "22px",
+        "usage": "**主正文**。商家名、商品名、列表项（CSS 中 `14px` 出现 7 次；`line-height:22px` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-16",
+        "size": "16px",
+        "weight": "500",
+        "lh": "24px",
+        "usage": "区块标题、商家名强调（CSS 中 `16px` 出现 7 次、`1rem` 出现 11 次；`line-height:24px` 出现 5 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-18",
+        "size": "18px",
+        "weight": "500",
+        "lh": "28px",
+        "usage": "小标题、价格整数（CSS 中 `18px` 出现 6 次、`1.125rem` 出现 4 次；`line-height:28px` 出现 4 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-20",
+        "size": "20px",
+        "weight": "600",
+        "lh": "需人工复核",
+        "usage": "页面标题（CSS 中 `20px` 出现 2 次、`1.25rem` 出现 4 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-24",
+        "size": "24px",
+        "weight": "600",
+        "lh": "需人工复核",
+        "usage": "大标题（CSS 中 `24px` 出现 2 次、`1.5rem` 出现 5 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-28",
+        "size": "28px",
+        "weight": "700",
+        "lh": "需人工复核",
+        "usage": "区块大标题（CSS 中 `28px` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-32",
+        "size": "32px",
+        "weight": "700",
+        "lh": "需人工复核",
+        "usage": "页面主标题（CSS 中 `32px` 出现 2 次、`2rem` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-36",
+        "size": "36px",
+        "weight": "700",
+        "lh": "需人工复核",
+        "usage": "Hero 标题（CSS 中 `36px` 出现 2 次、`2.25rem` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-52",
+        "size": "52px",
+        "weight": "700",
+        "lh": "56px",
+        "usage": "官网 Hero 大字（CSS 中 `52px` 出现 2 次；`line-height:56px` 出现 2 次）。**官网专用，App 内不使用**",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "fs-64",
+        "size": "64px",
+        "weight": "700",
+        "lh": "72px",
+        "usage": "官网 Hero 最大字（CSS 中 `4rem` 出现 2 次；`line-height:72px` 出现 2 次）。**官网专用**",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "lh-115",
+        "size": "—",
+        "weight": "—",
+        "lh": "1.15rem",
+        "usage": "小字行高（CSS 中出现 2 次，配 `.875rem` / `.75rem`）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "lh-1375",
+        "size": "—",
+        "weight": "—",
+        "lh": "1.375rem",
+        "usage": "正文行高（CSS 中出现 4 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "lh-150",
+        "size": "—",
+        "weight": "—",
+        "lh": "1.5rem",
+        "usage": "大正文行高（CSS 中出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "weight-500",
+        "size": "—",
+        "weight": "500",
+        "lh": "—",
+        "usage": "**主力字重**。`font-weight:500` 出现 9 次",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "weight-400",
+        "size": "—",
+        "weight": "400",
+        "lh": "—",
+        "usage": "常规字重（出现 6 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "weight-600",
+        "size": "—",
+        "weight": "600",
+        "lh": "—",
+        "usage": "半粗字重（出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "weight-700",
+        "size": "—",
+        "weight": "700",
+        "lh": "—",
+        "usage": "粗字重（出现 2 次），主要用于官网 Hero",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      }
     ],
     "principles": [
       "**rem 与 px 混用。** 官方 CSS 中 `.875rem`（13 次）/ `1rem`（11 次）/ `.75rem`（8 次）与 `16px`（7 次）/ `14px`（7 次）/ `18px`（6 次）并存——这是 Next.js + tailwind 项目常见的混合写法。写美团风格时，标题用 px、正文可用 rem。",
@@ -175,13 +743,34 @@
       "title": "按钮 Button",
       "intro": "美团按钮是**黄底黑字**——这是三个品牌里唯一用「深色字配亮色底」做主按钮的。对比度极高，是效率感的来源。",
       "states": [
-        {"state": "primary default", "desc": "背景 `#FFD100`，文字 `#111925`（深墨，不是纯黑），圆角 `6px`，字号 16px / 字重 500"},
-        {"state": "primary hover", "desc": "背景 `#FFE366`。**官方明确声明**：CSS 中 `.hover:bg-[#ffe366]:hover`。语义已确认"},
-        {"state": "primary active", "desc": "背景 `#D99100`。**官方明确声明**：CSS 中 `.active:bg-[#d99100]:active`。语义已确认"},
-        {"state": "primary focus", "desc": "`box-shadow: 0 0 0 2px rgba(255,209,0,.15)`。**官方明确声明**（带 `!important`，3 次）。美团独有的黄色 focus ring，不用蓝色 outline"},
-        {"state": "primary disabled", "desc": "官方未公开 disabled 色值。推荐背景 `#F5F5F5`、文字 `#95989E`，**需人工复核**"},
-        {"state": "secondary", "desc": "背景 `#FFFFFF`，边框 `1px solid #E7E8E9`，文字 `#111925`，圆角 `6px`。官方未声明次级按钮 token，此为按官方描边色推导，**需人工复核**"},
-        {"state": "ink / 深色按钮", "desc": "背景 `#111925`，文字 `#FFFFFF`，圆角 `6px`。用于与黄底形成反差的次级主操作"}
+        {
+          "state": "primary default",
+          "desc": "背景 `#FFD100`，文字 `#111925`（深墨，不是纯黑），圆角 `6px`，字号 16px / 字重 500"
+        },
+        {
+          "state": "primary hover",
+          "desc": "背景 `#FFE366`。**官方明确声明**：CSS 中 `.hover:bg-[#ffe366]:hover`。语义已确认"
+        },
+        {
+          "state": "primary active",
+          "desc": "背景 `#D99100`。**官方明确声明**：CSS 中 `.active:bg-[#d99100]:active`。语义已确认"
+        },
+        {
+          "state": "primary focus",
+          "desc": "`box-shadow: 0 0 0 2px rgba(255,209,0,.15)`。**官方明确声明**（带 `!important`，3 次）。美团独有的黄色 focus ring，不用蓝色 outline"
+        },
+        {
+          "state": "primary disabled",
+          "desc": "官方未公开 disabled 色值。推荐背景 `#F5F5F5`、文字 `#95989E`，**需人工复核**"
+        },
+        {
+          "state": "secondary",
+          "desc": "背景 `#FFFFFF`，边框 `1px solid #E7E8E9`，文字 `#111925`，圆角 `6px`。官方未声明次级按钮 token，此为按官方描边色推导，**需人工复核**"
+        },
+        {
+          "state": "ink / 深色按钮",
+          "desc": "背景 `#111925`，文字 `#FFFFFF`，圆角 `6px`。用于与黄底形成反差的次级主操作"
+        }
       ],
       "css": ".mt-btn-primary{\n  background:#FFD100; color:#111925;\n  border:0; border-radius:6px;\n  height:44px; padding:0 20px;\n  font-family:'PingFang SC','Microsoft YaHei UI','Microsoft YaHei','Source Han Sans CN',sans-serif;\n  font-size:16px; font-weight:500; line-height:24px;\n}\n.mt-btn-primary:hover{ background:#FFE366; }   /* 官方确认 */\n.mt-btn-primary:active{ background:#D99100; }  /* 官方确认 */\n.mt-btn-primary:focus-visible{\n  box-shadow:0 0 0 2px rgba(255,209,0,.15);   /* 官方确认 */\n  outline:none;\n}\n.mt-btn-primary:disabled{ background:#F5F5F5; color:#95989E; cursor:not-allowed; }  /* 推断 */\n.mt-btn-secondary{\n  background:#FFFFFF; color:#111925;\n  border:1px solid #E7E8E9; border-radius:6px;\n}\n.mt-btn-ink{ background:#111925; color:#FFFFFF; border:0; border-radius:6px; }",
       "bullets": [
@@ -194,10 +783,22 @@
       "title": "商家卡片 Merchant Card",
       "intro": "美团商家卡是全站最高频组件，承载「店名 / 评分 / 月售 / 配送费 / 送达时间 / 距离」六项决策信息。",
       "states": [
-        {"state": "default", "desc": "背景 `#FFFFFF`，圆角 `8px`，无阴影；左侧 80×80px 商家图（圆角 `6px`），右侧信息区"},
-        {"state": "bordered", "desc": "边框 `1px solid #E7E8E9`（官方描边主力，CSS 中 6 次）"},
-        {"state": "hover（PC）", "desc": "官方未公开卡片 hover token。推荐 `box-shadow: 0 4px 12px 0 rgba(0,0,0,.1)`（官方 CSS 中的实际阴影值，原始使用场景未确认为卡片 hover），**需人工复核**"},
-        {"state": "休息中 / 不可点", "desc": "图片上叠 `rgba(17,25,37,.65)` 蒙层 + `#FFFFFF` 文字。蒙层色为推荐值，**需人工复核**"}
+        {
+          "state": "default",
+          "desc": "背景 `#FFFFFF`，圆角 `8px`，无阴影；左侧 80×80px 商家图（圆角 `6px`），右侧信息区"
+        },
+        {
+          "state": "bordered",
+          "desc": "边框 `1px solid #E7E8E9`（官方描边主力，CSS 中 6 次）"
+        },
+        {
+          "state": "hover（PC）",
+          "desc": "官方未公开卡片 hover token。推荐 `box-shadow: 0 4px 12px 0 rgba(0,0,0,.1)`（官方 CSS 中的实际阴影值，原始使用场景未确认为卡片 hover），**需人工复核**"
+        },
+        {
+          "state": "休息中 / 不可点",
+          "desc": "图片上叠 `rgba(17,25,37,.65)` 蒙层 + `#FFFFFF` 文字。蒙层色为推荐值，**需人工复核**"
+        }
       ],
       "css": ".mt-merchant{\n  display:flex; gap:12px; padding:12px;\n  background:#FFFFFF; border-radius:8px; box-shadow:none;\n}\n.mt-merchant--bordered{ border:1px solid #E7E8E9; }\n.mt-merchant__img{ width:80px; height:80px; border-radius:6px; flex:none; object-fit:cover; }\n.mt-merchant__body{ flex:1; min-width:0; }\n.mt-merchant__name{ font-size:16px; font-weight:500; line-height:24px; color:#111925; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }\n.mt-merchant__meta{ font-size:13px; color:#95989E; margin-top:4px; }\n.mt-merchant__tags{ display:flex; gap:4px; margin-top:8px; }\n.mt-merchant:hover{ box-shadow:0 4px 12px 0 rgba(0,0,0,.1); }  /* 推断 */",
       "bullets": [
@@ -210,10 +811,22 @@
       "title": "搜索框 Search",
       "intro": "美团搜索框是全站第一入口，白底 + `6px` 圆角 + 左侧定位 + 右侧搜索按钮。",
       "states": [
-        {"state": "default", "desc": "背景 `#FFFFFF`，边框 `1px solid #E7E8E9`，圆角 `6px`，文字 `#111925`，占位符 `#95989E`"},
-        {"state": "focus", "desc": "官方未公开 focus 边框色。推荐 `border-color: #FFD100` + `box-shadow: 0 0 0 2px rgba(255,209,0,.15)`（后者是官方确认的 focus ring 值），**边框色需人工复核**"},
-        {"state": "with 按钮", "desc": "右侧黄底黑字按钮 `background:#FFD100; color:#111925; border-radius:6px; font-size:14px; font-weight:500`"},
-        {"state": "disabled", "desc": "官方未公开。推荐背景 `#F5F5F5`、文字 `#95989E`，**需人工复核**"}
+        {
+          "state": "default",
+          "desc": "背景 `#FFFFFF`，边框 `1px solid #E7E8E9`，圆角 `6px`，文字 `#111925`，占位符 `#95989E`"
+        },
+        {
+          "state": "focus",
+          "desc": "官方未公开 focus 边框色。推荐 `border-color: #FFD100` + `box-shadow: 0 0 0 2px rgba(255,209,0,.15)`（后者是官方确认的 focus ring 值），**边框色需人工复核**"
+        },
+        {
+          "state": "with 按钮",
+          "desc": "右侧黄底黑字按钮 `background:#FFD100; color:#111925; border-radius:6px; font-size:14px; font-weight:500`"
+        },
+        {
+          "state": "disabled",
+          "desc": "官方未公开。推荐背景 `#F5F5F5`、文字 `#95989E`，**需人工复核**"
+        }
       ],
       "css": ".mt-search{\n  display:flex; align-items:center;\n  background:#FFFFFF; border:1px solid #E7E8E9; border-radius:6px;\n  height:40px; padding-left:12px; overflow:hidden;\n}\n.mt-search__input{\n  flex:1; border:0; outline:0; background:transparent;\n  font-size:14px; line-height:22px; color:#111925;\n}\n.mt-search__input::placeholder{ color:#95989E; }\n.mt-search__btn{\n  height:32px; padding:0 16px;\n  background:#FFD100; color:#111925; border:0; border-radius:6px;\n  font-size:14px; font-weight:500;\n}\n.mt-search:focus-within{\n  border-color:#FFD100;                              /* 推断，需人工复核 */\n  box-shadow:0 0 0 2px rgba(255,209,0,.15);          /* 官方确认 */\n}",
       "bullets": [
@@ -225,10 +838,22 @@
       "title": "品类金刚区 Category Grid",
       "intro": "美团的品类入口：8~10 个图标 + 文字，是首屏的第二决策层。",
       "states": [
-        {"state": "default", "desc": "图标约 48×48px（圆角 `12px` 或圆形），文字 `12px` `#343B45`，每行 5 个"},
-        {"state": "active / 选中", "desc": "图标底色 `#FFFBE6`（官方黄极浅底），文字 `#111925` 字重提到 500。**官方未声明金刚区选中态，此为推荐，需人工复核**"},
-        {"state": "badge", "desc": "图标右上角红色角标 `#FF3141`（官方 danger token）+ `#FFFFFF` 文字，圆形，最小 16×16px"},
-        {"state": "hover（PC）", "desc": "官方未公开。推荐图标底色 `#F7F8F9`，**需人工复核**"}
+        {
+          "state": "default",
+          "desc": "图标约 48×48px（圆角 `12px` 或圆形），文字 `12px` `#343B45`，每行 5 个"
+        },
+        {
+          "state": "active / 选中",
+          "desc": "图标底色 `#FFFBE6`（官方黄极浅底），文字 `#111925` 字重提到 500。**官方未声明金刚区选中态，此为推荐，需人工复核**"
+        },
+        {
+          "state": "badge",
+          "desc": "图标右上角红色角标 `#FF3141`（官方 danger token）+ `#FFFFFF` 文字，圆形，最小 16×16px"
+        },
+        {
+          "state": "hover（PC）",
+          "desc": "官方未公开。推荐图标底色 `#F7F8F9`，**需人工复核**"
+        }
       ],
       "css": ".mt-cat{ display:flex; flex-direction:column; align-items:center; gap:6px; }\n.mt-cat__icon{ width:48px; height:48px; border-radius:12px; background:#F7F8F9; }\n.mt-cat__label{ font-size:12px; line-height:18px; color:#343B45; }\n.mt-cat.is-active .mt-cat__icon{ background:#FFFBE6; }\n.mt-cat.is-active .mt-cat__label{ color:#111925; font-weight:500; }\n.mt-cat__badge{\n  position:absolute; top:-4px; right:-4px;\n  min-width:16px; height:16px; border-radius:50%;\n  background:#FF3141; color:#FFFFFF; font-size:10px; font-weight:500;\n}",
       "bullets": [
@@ -240,12 +865,30 @@
       "title": "标签与角标 Tags & Badges",
       "intro": "美团的标签分三类：黄色促销标签、深墨信息标签、描边保障标签。",
       "states": [
-        {"state": "promo / 黄色标签", "desc": "背景 `#FFD100`，文字 `#111925`，圆角 `4px`，`padding: 2px 6px`，字号 12px / 字重 500"},
-        {"state": "tint / 黄浅底标签", "desc": "背景 `#FFFBE6`（官方 `background-color:#fffbe6`），文字 `#111925`，圆角 `4px`"},
-        {"state": "ink / 深墨标签", "desc": "背景 `#111925`，文字 `#FFFFFF`，圆角 `4px`。用于「准时达」「品质商家」这类信任标签"},
-        {"state": "line / 描边标签", "desc": "背景透明，边框 `1px solid #E7E8E9`，文字 `#343B45`，圆角 `4px`。用于配送费、起送价等中性信息"},
-        {"state": "numeric badge", "desc": "背景 `#FF3141`（官方 danger token），文字 `#FFFFFF`，圆角 `50%`，最小 16×16px，字号 10px"},
-        {"state": "delivery time tag", "desc": "背景 `#FFD100`，文字 `#111925`，圆角 `4px`，字号 12px / 字重 500。用于「30 分钟送达」——**这是美团最关键的决策标签**"}
+        {
+          "state": "promo / 黄色标签",
+          "desc": "背景 `#FFD100`，文字 `#111925`，圆角 `4px`，`padding: 2px 6px`，字号 12px / 字重 500"
+        },
+        {
+          "state": "tint / 黄浅底标签",
+          "desc": "背景 `#FFFBE6`（官方 `background-color:#fffbe6`），文字 `#111925`，圆角 `4px`"
+        },
+        {
+          "state": "ink / 深墨标签",
+          "desc": "背景 `#111925`，文字 `#FFFFFF`，圆角 `4px`。用于「准时达」「品质商家」这类信任标签"
+        },
+        {
+          "state": "line / 描边标签",
+          "desc": "背景透明，边框 `1px solid #E7E8E9`，文字 `#343B45`，圆角 `4px`。用于配送费、起送价等中性信息"
+        },
+        {
+          "state": "numeric badge",
+          "desc": "背景 `#FF3141`（官方 danger token），文字 `#FFFFFF`，圆角 `50%`，最小 16×16px，字号 10px"
+        },
+        {
+          "state": "delivery time tag",
+          "desc": "背景 `#FFD100`，文字 `#111925`，圆角 `4px`，字号 12px / 字重 500。用于「30 分钟送达」——**这是美团最关键的决策标签**"
+        }
       ],
       "css": ".mt-tag{ display:inline-flex; align-items:center; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500; line-height:18px; }\n.mt-tag--promo{ background:#FFD100; color:#111925; }\n.mt-tag--tint{ background:#FFFBE6; color:#111925; }\n.mt-tag--ink{ background:#111925; color:#FFFFFF; }\n.mt-tag--line{ background:transparent; color:#343B45; border:1px solid #E7E8E9; }\n.mt-badge{ min-width:16px; height:16px; padding:0 4px; border-radius:50%; background:#FF3141; color:#FFFFFF; font-size:10px; font-weight:500; display:inline-flex; align-items:center; justify-content:center; }",
       "bullets": [
@@ -257,9 +900,18 @@
       "title": "底部操作栏 / Tab Bar",
       "intro": "美团 App 的底部导航与结算栏。",
       "states": [
-        {"state": "tab bar", "desc": "背景 `#FFFFFF`，上边线 `1px solid #E7E8E9`，高 50px；4~5 个 tab，图标 24px + 文字 10px；激活项 `#FFD100`（图标与文字）或 `#111925`"},
-        {"state": "checkout bar", "desc": "背景 `#FFFFFF`，上边线 `1px solid #E7E8E9`，高 56px；左侧合计金额（`18px` / 700 / `#111925`）+ 配送费说明（`12px` `#95989E`）；右侧黄底黑字结算按钮 `background:#FFD100; color:#111925; border-radius:6px; height:40px`"},
-        {"state": "disabled", "desc": "结算按钮不可点时背景 `#F5F5F5`、文字 `#95989E`。**推荐值，需人工复核**"}
+        {
+          "state": "tab bar",
+          "desc": "背景 `#FFFFFF`，上边线 `1px solid #E7E8E9`，高 50px；4~5 个 tab，图标 24px + 文字 10px；激活项 `#FFD100`（图标与文字）或 `#111925`"
+        },
+        {
+          "state": "checkout bar",
+          "desc": "背景 `#FFFFFF`，上边线 `1px solid #E7E8E9`，高 56px；左侧合计金额（`18px` / 700 / `#111925`）+ 配送费说明（`12px` `#95989E`）；右侧黄底黑字结算按钮 `background:#FFD100; color:#111925; border-radius:6px; height:40px`"
+        },
+        {
+          "state": "disabled",
+          "desc": "结算按钮不可点时背景 `#F5F5F5`、文字 `#95989E`。**推荐值，需人工复核**"
+        }
       ],
       "css": ".mt-tabbar{ display:flex; height:50px; background:#FFFFFF; border-top:1px solid #E7E8E9; }\n.mt-tab{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:10px; color:#95989E; }\n.mt-tab.is-active{ color:#111925; }\n.mt-tab.is-active .mt-tab__icon{ color:#FFD100; }\n.mt-checkout{ display:flex; align-items:center; height:56px; padding:0 12px; background:#FFFFFF; border-top:1px solid #E7E8E9; }\n.mt-checkout__total{ font-size:18px; font-weight:700; color:#111925; }\n.mt-checkout__fee{ font-size:12px; color:#95989E; }\n.mt-checkout__btn{ height:40px; padding:0 24px; background:#FFD100; color:#111925; border:0; border-radius:6px; font-size:16px; font-weight:500; }",
       "bullets": [
@@ -271,11 +923,26 @@
       "title": "浮层 / 弹窗 Popover & Modal",
       "intro": "美团的浮层是三个品牌里最轻的——单层淡影，贴地感强。",
       "states": [
-        {"state": "popover", "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 4px 12px 0 rgba(0,0,0,.1)`（官方 CSS 原文，3 次）"},
-        {"state": "soft popover", "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 4px 10px 0 rgba(0,0,0,.08)`（官方 CSS 原文，1 次）。更轻一档"},
-        {"state": "bottom bar（底部浮层）", "desc": "背景 `#FFFFFF`，上边线 `1px solid #E7E8E9`，阴影 `0 -2px 10px 0 rgba(0,0,0,.1)`（官方 CSS 原文，1 次——**注意这是负 Y 偏移的向上投影**）"},
-        {"state": "focus ring", "desc": "`box-shadow: 0 0 0 2px rgba(255,209,0,.15)`（官方 CSS 原文，带 `!important`）。用于所有可聚焦元素的黄色焦点环"},
-        {"state": "scrim", "desc": "官方未声明蒙层 token。推荐 `rgba(17,25,37,.65)`（复用深墨 `#111925` 的透明版），**需人工复核**"}
+        {
+          "state": "popover",
+          "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 4px 12px 0 rgba(0,0,0,.1)`（官方 CSS 原文，3 次）"
+        },
+        {
+          "state": "soft popover",
+          "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 4px 10px 0 rgba(0,0,0,.08)`（官方 CSS 原文，1 次）。更轻一档"
+        },
+        {
+          "state": "bottom bar（底部浮层）",
+          "desc": "背景 `#FFFFFF`，上边线 `1px solid #E7E8E9`，阴影 `0 -2px 10px 0 rgba(0,0,0,.1)`（官方 CSS 原文，1 次——**注意这是负 Y 偏移的向上投影**）"
+        },
+        {
+          "state": "focus ring",
+          "desc": "`box-shadow: 0 0 0 2px rgba(255,209,0,.15)`（官方 CSS 原文，带 `!important`）。用于所有可聚焦元素的黄色焦点环"
+        },
+        {
+          "state": "scrim",
+          "desc": "官方未声明蒙层 token。推荐 `rgba(17,25,37,.65)`（复用深墨 `#111925` 的透明版），**需人工复核**"
+        }
       ],
       "css": ".mt-popover{\n  background:#FFFFFF; border-radius:8px;\n  box-shadow:0 4px 12px 0 rgba(0,0,0,.1);\n}\n.mt-popover--soft{\n  background:#FFFFFF; border-radius:8px;\n  box-shadow:0 4px 10px 0 rgba(0,0,0,.08);\n}\n.mt-bottombar{\n  background:#FFFFFF; border-top:1px solid #E7E8E9;\n  box-shadow:0 -2px 10px 0 rgba(0,0,0,.1);\n}\n.mt-focus-ring{ box-shadow:0 0 0 2px rgba(255,209,0,.15); outline:none; }\n.mt-scrim{ background:rgba(17,25,37,.65); }  /* 推断，需人工复核 */",
       "bullets": [
@@ -290,14 +957,54 @@
       "官方 CSS 中 padding/margin 用 tailwind 的 rem 刻度（`.25rem` / `.375rem` / `.5rem` / `.75rem` / `1rem` / `1.5rem`）与 px 混用。圆角集中在 `6px` / `8px` / `4px` / `3px` 四档。以下间距为按官方 CSS 中出现的 padding/radius 量级归纳的推荐值，**官方未公开布局 token，需人工复核**。"
     ],
     "spacing": [
-      {"token": "2xs", "value": "3px", "usage": "最小圆角档位（官方 `border-radius:3px` 出现 4 次）。标签内最小 padding", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "xs", "value": "4px", "usage": "标签内 padding、图标与文字间距（官方 `border-radius:4px` 出现 3 次、`.25rem` 出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "sm", "value": "6px", "usage": "**主圆角档位**。按钮、搜索框、商家图（官方 `border-radius:6px` 出现 5 次、`.375rem` 出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "md", "value": "8px", "usage": "卡片圆角、卡片内小间距（官方 `border-radius:8px` 出现 4 次、`.5rem` 出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "lg", "value": "12px", "usage": "卡片内 padding、商家图与信息区间距（官方 `.75rem` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "xl", "value": "16px", "usage": "区块内间距、列表项间距（官方 `1rem` 出现 11 次作为字号，`16px` 出现 7 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "2xl", "value": "24px", "usage": "区块间距（官方 `1.5rem` 出现 5 次作为字号，`24px` 出现 2 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"token": "section", "value": "32px / 40px", "usage": "页面级区块间距（官方 `2rem` 出现 2 次、`2.5rem` 出现 3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"}
+      {
+        "token": "2xs",
+        "value": "3px",
+        "usage": "最小圆角档位（官方 `border-radius:3px` 出现 4 次）。标签内最小 padding",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "xs",
+        "value": "4px",
+        "usage": "标签内 padding、图标与文字间距（官方 `border-radius:4px` 出现 3 次、`.25rem` 出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "sm",
+        "value": "6px",
+        "usage": "**主圆角档位**。按钮、搜索框、商家图（官方 `border-radius:6px` 出现 5 次、`.375rem` 出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "md",
+        "value": "8px",
+        "usage": "卡片圆角、卡片内小间距（官方 `border-radius:8px` 出现 4 次、`.5rem` 出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "lg",
+        "value": "12px",
+        "usage": "卡片内 padding、商家图与信息区间距（官方 `.75rem` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "xl",
+        "value": "16px",
+        "usage": "区块内间距、列表项间距（官方 `1rem` 出现 11 次作为字号，`16px` 出现 7 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "2xl",
+        "value": "24px",
+        "usage": "区块间距（官方 `1.5rem` 出现 5 次作为字号，`24px` 出现 2 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "token": "section",
+        "value": "32px / 40px",
+        "usage": "页面级区块间距（官方 `2rem` 出现 2 次、`2.5rem` 出现 3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      }
     ],
     "grid": [
       "商家列表：单列，卡片高约 104px（80px 图 + 12px×2 padding），卡片间距 8px。**具体数值为推荐，官方未公开栅格 token，需人工复核**",
@@ -322,13 +1029,48 @@
       "这个选择与美团的产品定位一致：它做的是「贴地」而不是「浮起」。卡片就是卡片，躺在列表里；只有弹层和底部栏才抬起一点。值得注意的是美团的 focus ring 用的是**品牌黄而不是通用蓝**——这是把品牌色带进可访问性样式的做法，在三个品牌里是独有的。"
     ],
     "levels": [
-      {"level": "Flat (0)", "treatment": "none", "use": "默认——商家卡、标签、按钮、列表项、品类图标", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"level": "Hairline", "treatment": "border: 1px solid #E7E8E9", "use": "列表分割、输入框边框、卡片描边。替代阴影的主要分隔手段（`#E7E8E9` 出现 6 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"level": "Soft (1)", "treatment": "0 4px 10px 0 rgba(0,0,0,.08)", "use": "轻浮层、气泡。官方 CSS 原文", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"level": "Popover (2)", "treatment": "0 4px 12px 0 rgba(0,0,0,.1)", "use": "标准浮层、下拉、弹窗。官方 CSS 原文，最常用一档（3 次）", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"level": "Bottom Bar", "treatment": "0 -2px 10px 0 rgba(0,0,0,.1)", "use": "底部操作栏 / 结算栏。**负 Y 偏移，投影向上**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"level": "Focus Ring", "treatment": "0 0 0 2px rgba(255,209,0,.15)", "use": "所有可聚焦元素的黄色焦点环。官方 CSS 原文（带 `!important`），**美团独有**", "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"},
-      {"level": "Scrim", "treatment": "rgba(17,25,37,.65)", "use": "弹窗蒙层。复用深墨 `#111925` 透明版，**推荐值，需人工复核**", "source": ""}
+      {
+        "level": "Flat (0)",
+        "treatment": "none",
+        "use": "默认——商家卡、标签、按钮、列表项、品类图标",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "level": "Hairline",
+        "treatment": "border: 1px solid #E7E8E9",
+        "use": "列表分割、输入框边框、卡片描边。替代阴影的主要分隔手段（`#E7E8E9` 出现 6 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "level": "Soft (1)",
+        "treatment": "0 4px 10px 0 rgba(0,0,0,.08)",
+        "use": "轻浮层、气泡。官方 CSS 原文",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "level": "Popover (2)",
+        "treatment": "0 4px 12px 0 rgba(0,0,0,.1)",
+        "use": "标准浮层、下拉、弹窗。官方 CSS 原文，最常用一档（3 次）",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "level": "Bottom Bar",
+        "treatment": "0 -2px 10px 0 rgba(0,0,0,.1)",
+        "use": "底部操作栏 / 结算栏。**负 Y 偏移，投影向上**",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "level": "Focus Ring",
+        "treatment": "0 0 0 2px rgba(255,209,0,.15)",
+        "use": "所有可聚焦元素的黄色焦点环。官方 CSS 原文（带 `!important`），**美团独有**",
+        "source": "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"
+      },
+      {
+        "level": "Scrim",
+        "treatment": "rgba(17,25,37,.65)",
+        "use": "弹窗蒙层。复用深墨 `#111925` 透明版，**推荐值，需人工复核**",
+        "source": ""
+      }
     ]
   },
   "dos": [
@@ -359,10 +1101,30 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "官方未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "美团官网 CSS（668dfb85b065198e.css）中**未发现显式断点 token**。官方使用 tailwind 的 `md:` 前缀（如 `.md:bg-[#e7e8e9]`），说明采用 tailwind 默认断点体系（md=768px），但未在 CSS 中显式声明"},
-      {"name": "Mobile（App 为主）", "width": "< 768px", "layout": "单列商家列表，5 图标/行金刚区，底部 tab 栏", "notes": "美团主体产品是移动 App。768px 为 tailwind `md:` 默认值，**需人工复核**"},
-      {"name": "Tablet / 官网", "width": "≥ 768px", "layout": "官网营销站布局，Hero 大字 52px / 64px", "notes": "官网 `https://www.meituan.com` 是 Next.js + tailwind 营销站，与 App 栅格不同"},
-      {"name": "官网断点", "width": "需人工复核", "layout": "需人工复核", "notes": "官网 CSS 中存在 `.md:bg-[#e7e8e9]` 等 `md:` 前缀类，证实使用 tailwind 响应式前缀，但具体断点值未在 CSS 中声明"}
+      {
+        "name": "官方未公开",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "美团官网 CSS（668dfb85b065198e.css）中**未发现显式断点 token**。官方使用 tailwind 的 `md:` 前缀（如 `.md:bg-[#e7e8e9]`），说明采用 tailwind 默认断点体系（md=768px），但未在 CSS 中显式声明"
+      },
+      {
+        "name": "Mobile（App 为主）",
+        "width": "< 768px",
+        "layout": "单列商家列表，5 图标/行金刚区，底部 tab 栏",
+        "notes": "美团主体产品是移动 App。768px 为 tailwind `md:` 默认值，**需人工复核**"
+      },
+      {
+        "name": "Tablet / 官网",
+        "width": "≥ 768px",
+        "layout": "官网营销站布局，Hero 大字 52px / 64px",
+        "notes": "官网 `https://www.meituan.com` 是 Next.js + tailwind 营销站，与 App 栅格不同"
+      },
+      {
+        "name": "官网断点",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "官网 CSS 中存在 `.md:bg-[#e7e8e9]` 等 `md:` 前缀类，证实使用 tailwind 响应式前缀，但具体断点值未在 CSS 中声明"
+      }
     ],
     "touch": [
       "移动端最小触控目标 44×44px。主按钮高 44px（推荐值，官方未公开，**需人工复核**）。",
@@ -381,26 +1143,106 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--primary", "value": "#FFD100", "role": "官方主色（背景黄）/ 主 CTA"},
-      {"var": "--primary-text", "value": "#FFC300", "role": "文字黄（勿做背景）"},
-      {"var": "--primary-hover", "value": "#FFE366", "role": "官方 hover 态"},
-      {"var": "--primary-active", "value": "#D99100", "role": "官方 active 态"},
-      {"var": "--primary-tint", "value": "#FFFBE6", "role": "黄极浅底 / 提示区"},
-      {"var": "--primary-ring", "value": "rgba(255,209,0,.15)", "role": "黄色 focus ring（美团独有）"},
-      {"var": "--ink", "value": "#111925", "role": "主文字 / 深色底（冷蓝近黑）"},
-      {"var": "--ink-2", "value": "#343B45", "role": "次级文字"},
-      {"var": "--ink-weak", "value": "#95989E", "role": "弱化 / 月售 / 距离"},
-      {"var": "--info", "value": "#166FF7", "role": "链接 / 蓝色 focus ring"},
-      {"var": "--warning", "value": "#FF8F1F", "role": "警告（antd-mobile token）"},
-      {"var": "--danger", "value": "#FF3141", "role": "错误 / 角标（antd-mobile token）"},
-      {"var": "--success", "value": "#00B578", "role": "成功（antd-mobile token）"},
-      {"var": "--line", "value": "#E7E8E9", "role": "描边 / 分割线主力"},
-      {"var": "--surface", "value": "#FFFFFF", "role": "卡片 / 弹窗"},
-      {"var": "--bg", "value": "#F7F8F9", "role": "页面底色"},
-      {"var": "--fill", "value": "#F5F5F5", "role": "填充块底"},
-      {"var": "--radius-btn", "value": "6px", "role": "按钮 / 搜索框 / 商家图圆角"},
-      {"var": "--radius-card", "value": "8px", "role": "卡片 / 浮层圆角"},
-      {"var": "--radius-tag", "value": "4px", "role": "标签圆角"}
+      {
+        "var": "--primary",
+        "value": "#FFD100",
+        "role": "官方主色（背景黄）/ 主 CTA"
+      },
+      {
+        "var": "--primary-text",
+        "value": "#FFC300",
+        "role": "文字黄（勿做背景）"
+      },
+      {
+        "var": "--primary-hover",
+        "value": "#FFE366",
+        "role": "官方 hover 态"
+      },
+      {
+        "var": "--primary-active",
+        "value": "#D99100",
+        "role": "官方 active 态"
+      },
+      {
+        "var": "--primary-tint",
+        "value": "#FFFBE6",
+        "role": "黄极浅底 / 提示区"
+      },
+      {
+        "var": "--primary-ring",
+        "value": "rgba(255,209,0,.15)",
+        "role": "黄色 focus ring（美团独有）"
+      },
+      {
+        "var": "--ink",
+        "value": "#111925",
+        "role": "主文字 / 深色底（冷蓝近黑）"
+      },
+      {
+        "var": "--ink-2",
+        "value": "#343B45",
+        "role": "次级文字"
+      },
+      {
+        "var": "--ink-weak",
+        "value": "#95989E",
+        "role": "弱化 / 月售 / 距离"
+      },
+      {
+        "var": "--info",
+        "value": "#166FF7",
+        "role": "链接 / 蓝色 focus ring"
+      },
+      {
+        "var": "--warning",
+        "value": "#FF8F1F",
+        "role": "警告（antd-mobile token）"
+      },
+      {
+        "var": "--danger",
+        "value": "#FF3141",
+        "role": "错误 / 角标（antd-mobile token）"
+      },
+      {
+        "var": "--success",
+        "value": "#00B578",
+        "role": "成功（antd-mobile token）"
+      },
+      {
+        "var": "--line",
+        "value": "#E7E8E9",
+        "role": "描边 / 分割线主力"
+      },
+      {
+        "var": "--surface",
+        "value": "#FFFFFF",
+        "role": "卡片 / 弹窗"
+      },
+      {
+        "var": "--bg",
+        "value": "#F7F8F9",
+        "role": "页面底色"
+      },
+      {
+        "var": "--fill",
+        "value": "#F5F5F5",
+        "role": "填充块底"
+      },
+      {
+        "var": "--radius-btn",
+        "value": "6px",
+        "role": "按钮 / 搜索框 / 商家图圆角"
+      },
+      {
+        "var": "--radius-card",
+        "value": "8px",
+        "role": "卡片 / 浮层圆角"
+      },
+      {
+        "var": "--radius-tag",
+        "value": "4px",
+        "role": "标签圆角"
+      }
     ],
     "quick_type": [
       "正文：`PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han Sans CN, Helvetica Neue, Helvetica, Arial, sans-serif`",
@@ -415,22 +1257,70 @@
       "字重四档：400（6 次）/ 500（9 次，**主力**）/ 600（3 次）/ 700（2 次，官网 Hero）"
     ],
     "oneliners": [
-      {"name": "主按钮（黄底黑字）", "css": "background:#FFD100; color:#111925; border:0; border-radius:6px; height:44px; padding:0 20px; font-size:16px; font-weight:500;"},
-      {"name": "主按钮 hover / active", "css": "hover{background:#FFE366} active{background:#D99100}  /* 官方明确声明 */"},
-      {"name": "黄色 focus ring", "css": "box-shadow:0 0 0 2px rgba(255,209,0,.15); outline:none;  /* 官方确认，美团独有 */"},
-      {"name": "次级按钮", "css": "background:#FFFFFF; color:#111925; border:1px solid #E7E8E9; border-radius:6px;"},
-      {"name": "深墨按钮", "css": "background:#111925; color:#FFFFFF; border:0; border-radius:6px;"},
-      {"name": "商家卡片", "css": "display:flex; gap:12px; padding:12px; background:#FFFFFF; border-radius:8px; box-shadow:none;  /* 图 80x80 圆角 6px */"},
-      {"name": "商家名", "css": "font-size:16px; font-weight:500; line-height:24px; color:#111925; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"},
-      {"name": "商家元数据", "css": "font-size:13px; color:#95989E; margin-top:4px;  /* 月售 / 距离 */"},
-      {"name": "送达时间标签", "css": "background:#FFD100; color:#111925; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"},
-      {"name": "促销标签", "css": "background:#FFD100; color:#111925; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"},
-      {"name": "描边标签", "css": "background:transparent; color:#343B45; border:1px solid #E7E8E9; border-radius:4px; padding:2px 6px; font-size:12px;"},
-      {"name": "数字角标", "css": "min-width:16px; height:16px; border-radius:50%; background:#FF3141; color:#FFFFFF; font-size:10px; font-weight:500;"},
-      {"name": "搜索框", "css": "background:#FFFFFF; border:1px solid #E7E8E9; border-radius:6px; height:40px;  /* 按钮 #FFD100 底 #111925 字 */"},
-      {"name": "浮层", "css": "background:#FFFFFF; border-radius:8px; box-shadow:0 4px 12px 0 rgba(0,0,0,.1);"},
-      {"name": "底部栏", "css": "background:#FFFFFF; border-top:1px solid #E7E8E9; box-shadow:0 -2px 10px 0 rgba(0,0,0,.1);"},
-      {"name": "页面画布", "css": "background:#F7F8F9; color:#111925; font-family:'PingFang SC','Microsoft YaHei','Source Han Sans CN',sans-serif; font-size:14px; line-height:22px;"}
+      {
+        "name": "主按钮（黄底黑字）",
+        "css": "background:#FFD100; color:#111925; border:0; border-radius:6px; height:44px; padding:0 20px; font-size:16px; font-weight:500;"
+      },
+      {
+        "name": "主按钮 hover / active",
+        "css": "hover{background:#FFE366} active{background:#D99100}  /* 官方明确声明 */"
+      },
+      {
+        "name": "黄色 focus ring",
+        "css": "box-shadow:0 0 0 2px rgba(255,209,0,.15); outline:none;  /* 官方确认，美团独有 */"
+      },
+      {
+        "name": "次级按钮",
+        "css": "background:#FFFFFF; color:#111925; border:1px solid #E7E8E9; border-radius:6px;"
+      },
+      {
+        "name": "深墨按钮",
+        "css": "background:#111925; color:#FFFFFF; border:0; border-radius:6px;"
+      },
+      {
+        "name": "商家卡片",
+        "css": "display:flex; gap:12px; padding:12px; background:#FFFFFF; border-radius:8px; box-shadow:none;  /* 图 80x80 圆角 6px */"
+      },
+      {
+        "name": "商家名",
+        "css": "font-size:16px; font-weight:500; line-height:24px; color:#111925; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+      },
+      {
+        "name": "商家元数据",
+        "css": "font-size:13px; color:#95989E; margin-top:4px;  /* 月售 / 距离 */"
+      },
+      {
+        "name": "送达时间标签",
+        "css": "background:#FFD100; color:#111925; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"
+      },
+      {
+        "name": "促销标签",
+        "css": "background:#FFD100; color:#111925; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"
+      },
+      {
+        "name": "描边标签",
+        "css": "background:transparent; color:#343B45; border:1px solid #E7E8E9; border-radius:4px; padding:2px 6px; font-size:12px;"
+      },
+      {
+        "name": "数字角标",
+        "css": "min-width:16px; height:16px; border-radius:50%; background:#FF3141; color:#FFFFFF; font-size:10px; font-weight:500;"
+      },
+      {
+        "name": "搜索框",
+        "css": "background:#FFFFFF; border:1px solid #E7E8E9; border-radius:6px; height:40px;  /* 按钮 #FFD100 底 #111925 字 */"
+      },
+      {
+        "name": "浮层",
+        "css": "background:#FFFFFF; border-radius:8px; box-shadow:0 4px 12px 0 rgba(0,0,0,.1);"
+      },
+      {
+        "name": "底部栏",
+        "css": "background:#FFFFFF; border-top:1px solid #E7E8E9; box-shadow:0 -2px 10px 0 rgba(0,0,0,.1);"
+      },
+      {
+        "name": "页面画布",
+        "css": "background:#F7F8F9; color:#111925; font-family:'PingFang SC','Microsoft YaHei','Source Han Sans CN',sans-serif; font-size:14px; line-height:22px;"
+      }
     ],
     "prompts": [
       "做一个美团风格的商家列表页：页面底色 `#F7F8F9`，单列商家卡间距 8px；每张卡 `background:#FFFFFF; border-radius:8px; box-shadow:none; padding:12px; display:flex; gap:12px`（无阴影，分隔靠页面底色差）；左侧 80×80px 商家图圆角 `6px`；右侧店名 `16px/500/24px` `#111925` 单行省略；评分行 `13px` `#343B45`；月售与距离 `13px` `#95989E`；下方标签行：送达时间用黄底黑字 `background:#FFD100; color:#111925; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500`（**黄底上绝不能用白字**），配送费与起送价用描边标签 `border:1px solid #E7E8E9; color:#343B45`。全页只有黄色一个饱和色。",
@@ -441,39 +1331,43 @@
     ]
   },
   "verify": [
-    "**按钮 hover / active 语义已确认**：`#FFE366`（`.hover:bg-[#ffe366]:hover`）与 `#D99100`（`.active:bg-[#d99100]:active`）在官方 CSS 中带明确伪类前缀声明。这是三个品牌里唯一 hover/active 语义完全确认的。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
-    "**按钮 disabled 色值**：官方未公开。本文 `background:#F5F5F5; color:#95989E` 为推荐值，**需人工复核**。",
-    "**按钮高度 / 搜索框高度 / tab 栏高度 / 结算栏高度**：44px / 40px / 50px / 56px 均为推荐值，官方未公开组件尺寸 token，**需人工复核**。",
-    "**`#FFDD00` 与 `#FFD12A` 的角色**：官方 CSS 中以 `.bg-[#ffdd00]` 与 `.bg-[#FFD12A]` 声明，但**具体使用场景未确认**，与主色 `#FFD100` 的关系不明，**需人工复核**。",
-    "**`#FFC300` 与 `#FFD100` 的分工**：本文按「`#FFC300` 是文字黄（CSS 中以 `.text-[#FFC300]` 声明）、`#FFD100` 是背景黄（以 `.bg-[#FFD100]` / `.border-[#FFD100]` 声明）」归纳，**这个分工是本文的推断，需人工复核**。",
-    "**状态色在美团产品内的实际使用场景**：`#FF8F1F` / `#FF3141` / `#00B578` 在官方 CSS 中以 antd-mobile token（`--adm-color-warning` / `--adm-color-danger` / `--adm-color-success`）形式原样存在，**值是官方的，但美团产品内是否真的用它们做状态色未确认，需人工复核**。",
-    "**`#26C445` / `#E71F19` / `#FF6633` / `#F5AA15` / `#FD9219` 的角色**：这五个色只出现在 `meituan.com` HTML 的内联 SVG `fill` 属性中（图标填充），**语义未确认**，本文仅列为「角色未确认」，**需人工复核**。",
-    "**`#197FFE` 的角色**：官方 CSS 中以 `.bg-[#197FFE]` 声明，与 `#166FF7` 的关系不明，**需人工复核**。",
-    "**字重与行高的配对**：官方 CSS 中 `font-size` / `font-weight` / `line-height` 是独立声明，**未发现成对字阶 token 表**。本文的「14px 配 22px」「16px 配 24px」等配对是按出现频次归纳，**需人工复核**。",
-    "**`10px` / `13px` 档位的字重与行高**：官方 CSS 中未找到完整配对声明，本文部分写 `需人工复核`。",
-    "**圆角档位的语义**：`6px`（5 次）/ `8px`（4 次）/ `3px`（4 次）/ `4px`（3 次）是官方实际声明频次，但**「哪个档位用于按钮、哪个用于卡片、哪个用于标签」是本文的归纳**，**需人工复核**。",
-    "**间距刻度**：`layout.spacing` 的 rem/px 值中，`3px` / `4px` / `6px` / `8px` / `.25rem` / `.375rem` / `.5rem` / `.75rem` 均有官方 CSS 中的实际声明支撑（来源列已填），但**「哪个档位用于哪个场景」是本文的归纳**，**需人工复核**。",
-    "**栅格与组件尺寸**：单列商家列表、卡片高 104px、卡片间距 8px、金刚区 5 图标/行、图标 48px、商家图 80px 均为推荐值，**官方未公开，需人工复核**。",
-    "**响应式断点**：官方 CSS 中**未发现显式断点 token**。官方使用 tailwind 的 `md:` 前缀（如 `.md:bg-[#e7e8e9]`），说明采用 tailwind 默认断点体系（md=768px），但**具体断点值未在 CSS 中声明，需人工复核**。",
-    "**触控目标尺寸**：44×44px 下限为行业通用基准，官方未公开，**需人工复核**。",
-    "**输入框 focus 边框色**：官方未公开。`border-color:#FFD100` 为推荐值（focus ring 值 `rgba(255,209,0,.15)` 是官方确认的），**边框色需人工复核**。",
-    "**卡片 hover 阴影**：本文用 `0 4px 12px 0 rgba(0,0,0,.1)`（官方 CSS 中的实际阴影值）作为卡片 hover，但**该阴影在官方 CSS 中的原始使用场景未确认为卡片 hover**，**需人工复核**。",
-    "**蒙层色**：`rgba(17,25,37,.65)` 是复用深墨 `#111925` 透明版的推断，官方未声明蒙层 token，**需人工复核**。",
-    "**金刚区选中态**：`#FFFBE6` 图标底 + `#111925` / 500 文字为推荐值，官方未声明，**需人工复核**。",
-    "**阴影的使用场景**：官方 CSS 中 4 条实质性阴影声明的**原始使用场景未确认**，本文在 `depth.levels` 中按「轻浮层 / 标准浮层 / 底部栏 / focus ring」归类，**需人工复核**。",
-    "**深色模式**：`palette.dark.pairs` 的深色列与 `preview.dark` 的 17 个键**全部为推导值，非官方，需人工复核**。官方 CSS 中不存在 dark 媒体查询或深色 token（`55bc25df599c39da.css` 中只有 `--tw-bg-opacity` / `--tw-text-opacity` 等 tailwind 透明度变量）。",
-    "**preview 色板为推导值，非官方，需人工复核**：`preview.light` / `preview.dark` 的 17 个键中，`primary` (`#FFD100`)、`primary_hover` (`#FFE366`)、`primary_active` (`#D99100`)、`text` (`#111925`)、`text2` (`#343B45`)、`text3` (`#95989E`)、`line` (`#E7E8E9`)、`bg` (`#F7F8F9`)、`surface` (`#FFFFFF`)、`fill` (`#F5F5F5`)、`primary_tint` (`#FFFBE6`) 取自官方 CSS；`on_primary` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及全部 dark 键为推导值，**需人工复核**。",
-    "**此前研究前提需要修正**：`_research/tokens-a.json` 中「美团主色 `#FFC300` 来自第三方 colorarchive.org、非官方」的结论**需要修正**。`#FFC300` 确实在官方 CSS 中以 `.text-[#FFC300]` 形式出现（是官方值），但**官方主色是 `#FFD100`**（CSS 中出现 12 次，以 `.bg-[#FFD100]` / `.border-[#FFD100]` 声明，HTML 中 SVG `fill=\"#FFD100\"` 多次）。建议同步修正 `_research/tokens-a.json`。",
-    "**美团官网与美团 App 的差异**：本次抓取的是**官网** `https://www.meituan.com` 的 CSS（Next.js + tailwind 营销站）。官网的 Hero 字号（52px / 64px）、`4rem` 大标题等**不适用于美团 App**。美团 App 的 design token 体系（见学术论文《Design and Implementation of the Meituan Design System Tool Based on Design Token》）**未公开数值**，本文的 App 相关组件与布局数值均为按官网 CSS 量级归纳的推荐值，**需人工复核**。"
+    "**按钮 hover / active 语义已确认**：`#FFE366`（`.hover:bg-[#ffe366]:hover`）与 `#D99100`（`.active:bg-[#d99100]:active`）在官方 CSS 中带明确伪类前缀声明。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**状态色归类需修正** —— 官方 CSS 中 `--adm-color-success:#00b578` / `--adm-color-warning:#ff8f1f` / `--adm-color-danger:#ff3141` 与 antd-mobile 上游 `theme-default.less` 的默认值**逐字相同**（本次已抓取上游比对）。因此这三者是「**第三方库默认值经官方 CSS 携带**」，不是美团品牌自定义值。唯一被美团覆盖的是 `--adm-color-primary:#ffd100`（antd 默认 `#1677ff`）。美团产品内是否真的用这三个值做状态色**未确认，需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css 与 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less",
+    "**圆角 token 部分已核实** —— 官方 `:root` 中 `--adm-radius-s:6px`（**美团覆盖了 antd 默认的 4px**）、`--adm-radius-m:8px`、`--adm-radius-l:12px`（后两者与 antd 默认一致）。另有 `.ant-input-affix-wrapper{border-radius:6px!important}`、`.ant-select-selector{border-radius:6px!important}`、`.tippy-box{border-radius:6px}`、`.k8{border-radius:8px}`、`.lh .ant-modal-content{border-radius:16px}`。「哪个档位用于按钮/卡片/标签」仍是本文归纳，**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**字阶 token 已核实** —— 官方 `:root` 中 `--adm-font-size-1:9px` 至 `--adm-font-size-10:18px` 完整 10 档，`--adm-font-size-main: var(--adm-font-size-5)`（即 13px）。**字重与行高的配对仍无官方成对 token 表**，本文配对为按出现频次归纳，**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**字体栈已核实** —— 官方 `body{font-family:PingFang SC,Microsoft YaHei UI,Microsoft YaHei,Source Han Sans CN,sans-serif,Helvetica Neue,Helvetica,Arial}`；`--adm-font-family:\"PingFang SC\",\"Microsoft YaHei\",\"Helvetica Neue\",\"Helvetica\",\"Arial\",\"Heiti SC\",\"Hiragino Sans GB\",\"Sans-serif\"`；英文/数字专用字体 `MTTiJ`（woff2，`https://s3plus.meituan.net/smart/meituan-type-daily-words.woff2`）。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**断点已核实** —— 官方 CSS 的 `.container` 断点为 `640px / 768px / 1024px / 1280px / 1536px`（tailwind 默认），另有自定义 `@media (min-width:1080px / 1180px / 1320px)`。原「未发现显式断点 token」的结论**需修正**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**遮罩色已更正** —— 原推导值 `rgba(17,25,37,.65)` 在官方 CSS 中确实存在，但用途是**引用块文字**（`.mt-rich-editor-view blockquote{color:rgba(17,25,37,.65)}`），不是蒙层。官方真正的全屏遮罩是 `rgba(0,0,0,.85)` + `backdrop-filter:blur(3px)`（`.S`），抽屉遮罩 `rgba(0,0,0,.5)`（`.kP`）。**已按官方补充 Overlay Black 85 / 50 两项**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**深色模式确认无官方值** —— 已检索 5 个官方 CSS，`prefers-color-scheme` 与 `[data-theme=dark]` 命中数均为 0。`tech.meituan.com` 的 `[data-theme=dark]{--vp-c-bg:#1b1b1f...}` 是 **VitePress 博客主题**变量（`--vp-*`），**不是美团产品 token，不可采用**。`palette.dark.pairs` 与 `preview.dark` 的 17 个键**全部为推导值，需人工复核**。来源：https://tech.meituan.com/assets/style-BA0FsBoQ.css",
+    "**`#FFC300` 的官方性已二次确认** —— 除官网 CSS 的 `.text-[#FFC300]` 外，`https://i.meituan.com` 内联 CSS 中`.header{border-bottom:3px solid #FFC300}` 也使用该值。**但官方主色仍是 `#FFD100`**（CSS 12 次 + `--adm-color-primary`）。「`#FFC300` 是文字黄、`#FFD100` 是背景黄」的分工是本文推断，**需人工复核**。来源：https://i.meituan.com",
+    "**`#FFDD00` / `#FFD12A` / `#FFA100` 的角色** —— 三者分别出现在官方 CSS 的 `.bg-[#ffdd00]`、`.bg-[#FFD12A]` 与 `a08b97a674bb24b3.css`，**具体使用场景未确认，需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css 与 https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/a08b97a674bb24b3.css",
+    "**`#26C445` / `#E71F19` / `#FF6633` / `#F5AA15` / `#FD9219` 的角色** —— 这五个色只出现在 `meituan.com` HTML 的内联 SVG `fill` 属性中（图标填充），**语义未确认，需人工复核**。其中 `#FF6633` 另在 `i.meituan.com` 的 `.dpHeader` （大众点评主题）中使用。来源：https://www.meituan.com/ 与 https://i.meituan.com",
+    "**`#197FFE` 与 `#166FF7` 的关系** —— `#166FF7` 已确认为官方链接色（`.mt-rich-editor-view a{color:#166ff7}`），`#197FFE` 仅以 `.bg-[#197FFE]` 出现，角色未确认，**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**按钮 disabled 色值** —— 官方 CSS 中**未找到** disabled 背景色声明。本文 `background:#F5F5F5; color:#95989E` 为推荐值，**需人工复核**。",
+    "**按钮高度 / 搜索框高度 / tab 栏高度 / 结算栏高度** —— 44px / 40px / 50px / 56px 均为推荐值，官方未公开组件尺寸 token，**需人工复核**。",
+    "**间距刻度** —— `3px` / `4px` / `6px` / `8px` / `.25rem` / `.375rem` / `.5rem` / `.75rem` 均有官方 CSS 实际声明支撑，但「哪个档位用于哪个场景」是本文归纳，**需人工复核**。",
+    "**栅格与组件尺寸** —— 单列商家列表、卡片高 104px、卡片间距 8px、金刚区 5 图标/行、图标 48px、商家图 80px 均为推荐值，**官方未公开，需人工复核**。",
+    "**触控目标尺寸** —— 44×44px 下限为行业通用基准，官方未公开，**需人工复核**。",
+    "**输入框 focus 边框色** —— 官方已确认 `border-color:#ffd100!important` + `box-shadow:0 0 0 2px rgba(255,209,0,.15)!important`（`.ant-input:focus` / `.ant-select-focused` / `.ant-btn:hover` 共 6 处）。**原「边框色需人工复核」的结论需修正：边框色就是 #FFD100，官方已声明**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**卡片 hover 阴影** —— 官方 CSS 中 `0 4px 12px 0 rgba(0,0,0,.1)`（3 次，用于 `.k8` / `.ms` / `.mN .mO` 下拉菜单）、`0 4px 10px 0 rgba(0,0,0,.08)`（`.box-s` / `.with-filter-background>.iM` 吸顶导航）、`0 -2px 10px 0 rgba(0,0,0,.1)`（tippy 气泡）、`0 4px 20px rgba(0,0,0,.08)`（`.lg:hover:shadow-...` 卡片 hover）。**原「卡片 hover 用 0 4px 12px」的归纳需修正：官方卡片 hover 是 `0 4px 20px rgba(0,0,0,.08)`**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**金刚区选中态** —— `#FFFBE6` 图标底 + `#111925` / 500 文字为推荐值。官方 `#FFFBE6` 的实际用途是 `.ant-select-item-option-active{background-color:#fffbe6}`（下拉 hover），`#FFF8CC` 是 `.ant-select-item-option-selected`（下拉选中）。**需人工复核**。来源：https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
+    "**preview 色板** —— `preview.light` 的 `primary` / `primary_hover` / `primary_active` / `text` / `text2` / `text3` / `line` / `bg` / `surface` / `fill` / `primary_tint` 取自官方 CSS；`on_primary` / `fill_hover` / `fill_active` / `input_bg` / `elev1` / `elev2` 及**全部 dark 键为推导值，需人工复核**。",
+    "**美团官网与美团 App 的差异** —— 本次抓取的是官网（Next.js + tailwind 营销站）。官网 Hero 字号（52px / 64px）、`4rem` 大标题**不适用于美团 App**。美团 App 的 design token 体系（学术论文《Design and Implementation of the Meituan Design System Tool Based on Design Token》）**未公开数值**；本次检索 GitHub（`meituan design token` / `meituan design system` / `org:meituan design`）**全部返回 total_count=0**，未找到美团官方开源设计系统仓库。App 相关组件与布局数值均为推荐值，**需人工复核**。",
+    "**此前研究前提需要修正** —— `_research/tokens-a.json` 中「美团主色 `#FFC300` 来自第三方 colorarchive.org、非官方」的结论**需要修正**。`#FFC300` 确实在官方 CSS 中以 `.text-[#FFC300]` 形式出现（是官方值），但**官方主色是 `#FFD100`**（CSS 中 12 次 + `--adm-color-primary:#ffd100` + HTML 中 SVG `fill=\"#FFD100\"` 多次）。建议同步修正 `_research/tokens-a.json`。",
+    "**抓取失败记录** —— `https://open.meituan.com` 返回 HTTP 200 但内容是 OpenResty 默认页（\"Welcome to OpenResty!\"），无任何 token；`https://i.meituan.com` 返回 HTTP 200 但是**验证码页**（yoda 验证中心），仅有少量内联 CSS；`https://open.kuaishou.com` HTTP 200 但页面由 JS 渲染，HTML 中无 hex 与 CSS 链接。`https://www.kuaishou.com`（HTTP 200）HTML 中仅 2 个 hex（`#171820` / `#222A4D`，用于登录横幅渐变）。"
   ],
   "sources": [
     "https://www.meituan.com/",
     "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css",
     "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/55bc25df599c39da.css",
+    "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/a08b97a674bb24b3.css",
+    "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/80a228e99994b2b0.css",
+    "https://tech.meituan.com/assets/style-BA0FsBoQ.css",
+    "https://i.meituan.com",
     "https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less"
   ],
   "preview": {
-    "color_source": "美团官网 meituan.com 线上生产 CSS（s3plus.meituan.net 的 _next/static/css/668dfb85b065198e.css 与 55bc25df599c39da.css）+ 页面内联 SVG fill。disabled/fill/dark 等派生键为推导值，需人工复核。",
+    "color_source": "美团官网 meituan.com 线上生产 CSS（s3plus.meituan.net 的 5 个 _next/static/css 文件）+ 页面内联 SVG fill + i.meituan.com 内联 CSS。深色版全部键为推导值（官方无深色 token）。",
     "metrics": {
       "stack": "PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han Sans CN, Helvetica Neue, Helvetica, Arial, sans-serif",
       "h1": "20px",
@@ -535,12 +1429,34 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "老王牛肉面 · 4.8 分", "text": "黄底黑字是全站对比度最高的组合。", "foot": "30 分钟送达"},
-      {"title": "月售 9999+ · 配送费 ¥3", "text": "六项决策信息必须在 104px 内全部可见。", "foot": "1.2km"},
-      {"title": "准时达 · 品质商家", "text": "深墨标签 #111925 用于信任类信息。", "foot": "保障"}
+      {
+        "title": "老王牛肉面 · 4.8 分",
+        "text": "黄底黑字是全站对比度最高的组合。",
+        "foot": "30 分钟送达"
+      },
+      {
+        "title": "月售 9999+ · 配送费 ¥3",
+        "text": "六项决策信息必须在 104px 内全部可见。",
+        "foot": "1.2km"
+      },
+      {
+        "title": "准时达 · 品质商家",
+        "text": "深墨标签 #111925 用于信任类信息。",
+        "foot": "保障"
+      }
     ],
-    "tabs": ["首页", "附近", "订单", "我的"],
-    "tags": ["外卖", "到店", "酒店", "买菜"],
+    "tabs": [
+      "首页",
+      "附近",
+      "订单",
+      "我的"
+    ],
+    "tags": [
+      "外卖",
+      "到店",
+      "酒店",
+      "买菜"
+    ],
     "nav_title": "美团",
     "primary_label": "去结算",
     "secondary_label": "加入购物车",

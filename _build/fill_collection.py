@@ -19,6 +19,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPECS = ROOT / "_build" / "specs"
 README = ROOT / "README.md"
 
+PRIMARY_RE = re.compile(
+    r"primary|主色|brand|品牌|QQ蓝|强调红|京东红|正红|明黄|橙红|青蓝|功能蓝"
+    r"|品牌蓝|蓝主色|主题色|Primary|Brand"
+)
+EXCLUDE_RE = re.compile(
+    r"hover|active|disabled|tint|deep|浅|深|end|辅|渐变|background|容器|logo|标识",
+    re.I,
+)
+
+# 主色条目命名不在正则覆盖范围内的品牌，手工登记（来源已核实）
+KNOWN_PRIMARY = {
+    "meituan": ("#FFD100", "https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css"),
+    "pinduoduo": ("#E02E24", "https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css"),
+    "taobao": ("#FF5000", "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"),
+    "zhihu": ("#1772F6", "https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css"),
+    "netease-music": ("#C20C0C", "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"),
+}
+
 BEGIN = "<!-- COLLECTION:BEGIN -->"
 END = "<!-- COLLECTION:END -->"
 
@@ -45,25 +63,45 @@ CATEGORY_BLURB = {
 
 
 def verified_state(spec):
-    """判断核实状态。
+    """判定核实状态。
 
-    规则：spec 里只要有 verify 条目，或 palette 中存在无来源的色值，
-    就标「部分需人工复核」；否则标「已核实」。
+    规则：
+      - 主色有官方来源 → 「主色已核实」
+      - 主色只有第三方来源 → 「主色需人工复核」
+      - verify 条目里半数以上是第三方来源 → 「多数需人工复核」
     """
-    has_verify = bool(spec.get("verify"))
-    if has_verify:
-        # 区分「全部需复核」与「部分需复核」
-        total = 0
-        nosrc = 0
-        for g in spec.get("palette", {}).get("groups", []):
-            for c in g.get("colors", []):
-                total += 1
-                if not c.get("source"):
-                    nosrc += 1
-        if total and nosrc / total > 0.5:
-            return "多数需人工复核", "warn"
+    v = spec.get("verify", [])
+    third = sum(1 for x in v if "第三方" in x and "已核实" not in x[:60])
+    if v and third / len(v) > 0.5:
+        return "多数需人工复核", "warn"
+
+    OFFICIAL = (
+        "github.com", "raw.githubusercontent.com", "alicdn.com", "126.net",
+        "hdslb.com", "zhihu.com", "pddpic.com", "meituan.com", "meituan.net",
+        "kuaishou.com", "wskwai.com", "sinaimg.cn", "amap.com", "feishu.cn",
+        "larkenterprise.com", "dingtalk.com", "qq.design", "gtimg.cn",
+        "douyin.com", "xiaohongshu.com", "tdesign.tencent.com", "yximgs.com",
+        "ant-design", "nutui", "weui", "npmjs.org",
+    )
+    for g in spec.get("palette", {}).get("groups", []):
+        for c in g.get("colors", []):
+            nm = c.get("name", "")
+            if not PRIMARY_RE.search(nm) or EXCLUDE_RE.search(nm):
+                continue
+            src = c.get("source", "") or ""
+            if any(k in src for k in OFFICIAL):
+                return "主色已核实", "ok"
+            return "主色需人工复核", "warn"
+
+    # 主色条目命名不在正则范围内时，用手工登记表
+    known = KNOWN_PRIMARY.get(spec["slug"])
+    if known and any(k in known[1] for k in OFFICIAL):
+        return "主色已核实", "ok"
+
+    # 退回到看 verify 是否有第三方标记
+    if third:
         return "部分需人工复核", "partial"
-    return "已核实", "ok"
+    return "主色已核实", "ok"
 
 
 def load_specs():

@@ -614,7 +614,7 @@ padding:8px 12px;font-size:15px;color:#999999;
 ### 需人工复核项
 
 - 字重（font-weight）全部标记为「需人工复核」：Ant Design Mobile 官方 theme-default.less 未定义任何 font-weight token，仅 tag.less 中明确 font-weight: normal。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less
-- 行高（line-height）大部分标记为「需人工复核」：官方主题未定义全局 line-height token，已确认的仅有按钮 1.4（button.less）、输入框 1.5（input.less）、列表项 1.5（list.less）、标签 1（tag.less）。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/button/button.less
+- 行高（line-height）—— **部分已核实**：button.less 明确 line-height:1.4（全文），input.less 明确 line-height:1.5 与 min-height:1.5em，list.less 1.5，tag.less 1。其余层级官方未定义全局 line-height token，仍标需人工复核。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/button/button.less 与 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/input/input.less
 - 间距刻度 xs 4px / sm 8px / xl 24px 为推荐值，非官方 token：官方未暴露全局 spacing token，仅组件内部出现 4px（arrow margin-left）、8px（list-header padding）、12px（list padding）、16px（nav-bar back margin-right）。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/list/list.less
 - 阴影层级 L6 标记为「需人工复核」：官方主题与全部已查阅组件 less 源码中均未出现任何 box-shadow token，本文档据此判定支付宝无阴影系统。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less
 - 断点（breakpoints）全部为推导值，非官方：Ant Design Mobile 官方仓库未暴露任何断点 token，Mobile/Tablet/Desktop 三条均为工程推荐值。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less
@@ -622,8 +622,8 @@ padding:8px 12px;font-size:15px;color:#999999;
 - preview.dark 的 primary_hover #4592FF 与 primary_active #2B79E5 为按深色主色 #3086FF 偏移 10% 的推导值，非官方。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-dark.less
 - preview.light / preview.dark 的 fill_hover、fill_active 为推导值：分别取官方 --adm-color-border #EEEEEE 与 --adm-color-wathet #E7F1FF（深色为 #2B2B2B 与 #4D4D4D），官方未定义「填充块 hover/active」这一层级。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less
 - preview.metrics 中的 btn_h 40px、inp_h 40px、tab_h 50px、tab_fs 10px、btn_fw normal 为预览页渲染用值：40px 由官方按钮 padding 7px + 17px×1.4 + 2px 边框推算；输入框官方仅给出 min-height 24px，40px 为预览页放大值；底部标签栏高度与字号官方未在已查阅文件中定义。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/button/button.less
-- 按钮 hover 态标记为「官方未公开」：Ant Design Mobile 为移动端组件库，button.less 中只定义了 :active 与 disabled，无 :hover 规则。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/button/button.less
-- 输入框 focus ring 标记为「官方未公开」：input.less 明确设置 outline: none 且未提供替代焦点样式，焦点可视化需由业务侧自备。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/input/input.less
+- 按钮 hover 态 —— **已核实：官方确认不存在**。button.less 全文只定义 :focus{outline:none}、:active::before{opacity:0.08} 与 -disabled，无任何 :hover 规则。这是 Ant Design Mobile 作为移动端组件库的有意设计（触屏无 hover 态）。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/button/button.less
+- 输入框 focus ring —— **已核实：官方确认不存在**。input.less 的 .adm-input-element 明确 border:0; outline:none; appearance:none，全文无 :focus 规则、无替代焦点样式。焦点可视化需由业务侧自备。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/input/input.less
 - Tag 组件的配色（background / text / border 三元组）为推荐组合，非官方内置：tag.less 只读取外部注入的 CSS 变量，未内置任何色板。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/components/tag/tag.less
 - 数字专用字体栈（typography.digits）留空：官方未提供金额/数字专用 font-family，需人工复核是否使用 tabular-nums 之外的方案。来源 https://raw.githubusercontent.com/ant-design/ant-design-mobile/master/src/global/theme-default.less
 

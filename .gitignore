@@ -11,3 +11,9 @@ node_modules/
 
 # æ¸²æŸ“æ ¡éªŒæˆªå›¾ï¼ˆå¯ç”± _build/render_check.py é‡æ–°ç”Ÿæˆï¼‰
 _build/shots/
+
+# agent ×¥È¡»º´æ£¨Ô­Ê¼ÏìÓ¦×Ö½Ú£¬¿ÉÖØĞÂ×¥È¡£©
+_build/_fetch/
+_build/_verify_pending.json
+_build/*.bak*
+

@@ -157,10 +157,57 @@ def render_design_md(s):
             A(comp["css"])
             A("```")
             A("")
+        # B 阶段扩展：HTML 结构
+        if comp.get("html"):
+            A("**HTML 结构：**")
+            A("")
+            A("```html")
+            A(comp["html"])
+            A("```")
+            A("")
+        # B 阶段扩展：框架组件代码
+        if comp.get("frameworks"):
+            for fw in comp["frameworks"]:
+                A(f"**{fw['name']}：**")
+                A("")
+                A(f"```{fw.get('lang', 'jsx')}")
+                A(fw["code"])
+                A("```")
+                A("")
         for b in comp.get("bullets", []):
             A(f"- {b}")
         if comp.get("bullets"):
             A("")
+
+    # B 阶段扩展：宿主环境规范（小程序 / WebView 约束）
+    host = s.get("host_env")
+    if host:
+        A("### 宿主环境规范")
+        A("")
+        if host.get("intro"):
+            A(host["intro"])
+            A("")
+        for block in host.get("blocks", []):
+            A(f"#### {block['title']}")
+            A("")
+            if block.get("note"):
+                A(block["note"])
+                A("")
+            if block.get("rows"):
+                A("| 项 | 值 | 说明 |")
+                A("|---|---|---|")
+                for row in block["rows"]:
+                    A(f"| {row['key']} | `{row['value']}` | {row['desc']} |")
+                A("")
+            if block.get("css"):
+                A("```css")
+                A(block["css"])
+                A("```")
+                A("")
+            if block.get("bullets"):
+                for b in block["bullets"]:
+                    A(f"- {b}")
+                A("")
 
     # 5
     A(f"## {CHAPTERS[4]}")
@@ -202,6 +249,27 @@ def render_design_md(s):
         A(f"| {lv['level']} | `{lv['treatment']}` | {lv['use']} | {src} |")
     A("")
 
+    # B 阶段扩展：深色模式实现
+    dark_impl = s.get("dark_implementation")
+    if dark_impl:
+        A("### 深色模式实现")
+        A("")
+        if dark_impl.get("intro"):
+            A(dark_impl["intro"])
+            A("")
+        if dark_impl.get("strategy"):
+            A(f"**切换策略：** {dark_impl['strategy']}")
+            A("")
+        if dark_impl.get("css"):
+            A("```css")
+            A(dark_impl["css"])
+            A("```")
+            A("")
+        if dark_impl.get("bullets"):
+            for b in dark_impl["bullets"]:
+                A(f"- {b}")
+            A("")
+
     # 7
     A(f"## {CHAPTERS[6]}")
     A("")
@@ -215,6 +283,36 @@ def render_design_md(s):
     for d in s["donts"]:
         A(f"- ❌ {d}")
     A("")
+
+    # B 阶段扩展：正反例对比
+    contrast = s.get("contrast_examples")
+    if contrast:
+        A("### 正反例对比")
+        A("")
+        if contrast.get("intro"):
+            A(contrast["intro"])
+            A("")
+        for ex in contrast.get("items", []):
+            A(f"#### {ex['title']}")
+            A("")
+            if ex.get("note"):
+                A(ex["note"])
+                A("")
+            A("**✅ 正确：**")
+            A("")
+            A("```css")
+            A(ex["good"])
+            A("```")
+            A("")
+            A("**❌ 错误：**")
+            A("")
+            A("```css")
+            A(ex["bad"])
+            A("```")
+            A("")
+            if ex.get("why"):
+                A(f"**为什么：** {ex['why']}")
+                A("")
 
     # 8
     A(f"## {CHAPTERS[7]}")

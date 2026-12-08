@@ -3,7 +3,7 @@
 > 中文产品生态的设计系统知识包。把微信、支付宝、抖音、淘宝、小红书的设计语言写成 `DESIGN.md`，丢进你的项目，让 AI 直接生成同款中文界面。
 
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
-[![Count](https://img.shields.io/badge/brands-17-07C160?style=flat-square)](#collection)
+[![Count](https://img.shields.io/badge/brands-21-07C160?style=flat-square)](#collection)
 [![Last Update](https://img.shields.io/badge/updated-2026--11-576B95?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -121,6 +121,7 @@ IM 与熟人社交。列表优先、单一强调色、高信息密度。
 | **美团** | 明黄 #FFD100 配黑字 #111925：街头效率感，一次点击解决一顿饭 | 主色已核实 | [浅色](designs/meituan/preview.html) · [深色](designs/meituan/preview-dark.html) |
 | **拼多多** | 正红 #E02E24 + 0.02rem 极小圆角：把促销密度做到物理极限 | 主色已核实 | [浅色](designs/pinduoduo/preview.html) · [深色](designs/pinduoduo/preview-dark.html) |
 | **淘宝** | 橙红主色驱动的大促式货架：价格即视觉，价格色就是主题色 | 主色已核实 | [浅色](designs/taobao/preview.html) · [深色](designs/taobao/preview-dark.html) |
+| **有赞 Vant** | 移动电商的促销密度：#EE0A24 红、4px 圆角、14px 正文、88px 商品图 | 主色已核实 | [浅色](designs/vant/preview.html) · [深色](designs/vant/preview-dark.html) |
 
 ### 工具与效率
 
@@ -128,8 +129,11 @@ B 端协作与办公。蓝白留白、紧凑列表、状态明确。
 
 | 品牌 | 设计特征 | 核实状态 | 预览 |
 |---|---|---|---|
+| **Ant Design 桌面版** | seed token + 派生算法：14px 基准、6px 圆角、32px 控件高度的蓝色中后台 | 主色已核实 | [浅色](designs/ant-design/preview.html) · [深色](designs/ant-design/preview-dark.html) |
+| **字节 Arco Design** | B 端中后台的秩序感：#165DFF 蓝、2px 圆角、14px 正文、三级灰阶容器 | 主色已核实 | [浅色](designs/arco-design/preview.html) · [深色](designs/arco-design/preview-dark.html) |
 | **钉钉** | 蓝白留白里以列表优先的 B 端效率界面 | 主色已核实 | [浅色](designs/dingtalk/preview.html) · [深色](designs/dingtalk/preview-dark.html) |
 | **飞书** | 蓝白秩序里为文档与协作留白的效率界面 | 主色已核实 | [浅色](designs/feishu/preview.html) · [深色](designs/feishu/preview-dark.html) |
+| **腾讯 TDesign 移动端** | 圆润、年轻、移动优先：10px 起步字阶 + 6px 默认圆角 + 8px 间距基准 | 主色已核实 | [浅色](designs/tdesign-mobile/preview.html) · [深色](designs/tdesign-mobile/preview-dark.html) |
 
 ### 金融与支付
 

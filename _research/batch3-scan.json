@@ -1,0 +1,1594 @@
+{
+  "scanned_at": "2026-12-08",
+  "results": [
+    {
+      "slug": "arco-design",
+      "name_zh": "字节 Arco Design",
+      "group": "A",
+      "official_repo": "arco-design/arco-design-vue",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/arco-design/arco-design-vue/git/trees/main?recursive=1",
+        "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+        "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less",
+        "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/css-variables.less"
+      ],
+      "hex_count": 62,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#165DFF",
+      "token_file": "packages/web-vue/components/style/theme/global.less",
+      "token_url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+      "hex_unique": 41,
+      "primary_source": "colors.less 中 @arcoblue-6: #165dff；global.less 的 @color-primary-1..10 全部指向 arcoblue 色阶，即品牌主色",
+      "token_file_bytes": 7934,
+      "candidate_token_files": [
+        "packages/web-vue/components/style/theme/css-variables.less",
+        "packages/web-vue/components/style/color/css-variables.less",
+        "packages/web-vue/components/color-picker/style/token.less",
+        "packages/web-vue/components/verification-code/style/token.less",
+        "packages/web-vue/components/upload/style/token.less",
+        "packages/web-vue/components/typography/style/token.less"
+      ],
+      "verdict": "推荐收录",
+      "reason": "官方开源 token 文件可抓取（3 个文件，40237 字节）：唯一 hex 41 个（出现 62 次），-- 变量 0 个，字阶 True / 圆角 True / 阴影 True，主色 #165DFF",
+      "note": "字节 Arco Design 官方开源仓库（arco-design 组织）",
+      "token_files": [
+        "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+        "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less",
+        "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/css-variables.less"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+          "status": 200,
+          "bytes": 14336
+        },
+        {
+          "url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less",
+          "status": 200,
+          "bytes": 17964
+        },
+        {
+          "url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/css-variables.less",
+          "status": 200,
+          "bytes": 7934
+        }
+      ],
+      "token_bytes": 40237,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "semi-design",
+      "name_zh": "字节 Semi Design",
+      "group": "A",
+      "official_repo": "DouyinFE/semi-design",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/DouyinFE/semi-design/git/trees/main?recursive=1",
+        "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+        "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/global.scss",
+        "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/variables.scss"
+      ],
+      "hex_count": 0,
+      "css_var_count": 682,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#0064FA",
+      "token_file": "packages/semi-theme-default/scss/_palette.scss",
+      "token_url": "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+      "hex_unique": 0,
+      "primary_source": "global.scss 中 --semi-color-primary 指向 --semi-blue-5，_palette.scss 给出 rgb(0,100,250)",
+      "token_file_bytes": 4802,
+      "candidate_token_files": [
+        "packages/semi-theme-default/scss/variables.scss",
+        "packages/semi-foundation/colorPicker/variables.scss",
+        "packages/semi-icons/src/styles/variables.scss",
+        "packages/semi-icons-lab/src/styles/variables.scss",
+        "packages/semi-foundation/videoPlayer/variables.scss",
+        "packages/semi-foundation/userGuide/variables.scss"
+      ],
+      "verdict": "可考虑",
+      "reason": "官方来源可用但 token 稀疏：唯一 hex 0，-- 变量 682，字阶 True，圆角 True；官方 token 以 rgb() 分量形式给出（--semi-blue-5: 0,100,250），未以 hex 书写，故 hex 计数为 0",
+      "note": "抖音前端团队官方开源仓库",
+      "token_files": [
+        "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+        "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/global.scss",
+        "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/variables.scss"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+          "status": 200,
+          "bytes": 18586
+        },
+        {
+          "url": "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/global.scss",
+          "status": 200,
+          "bytes": 18842
+        },
+        {
+          "url": "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/variables.scss",
+          "status": 200,
+          "bytes": 2516
+        }
+      ],
+      "token_bytes": 39947,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "vant",
+      "name_zh": "有赞 Vant",
+      "group": "A",
+      "official_repo": "youzan/vant",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/youzan/vant/git/trees/main?recursive=1",
+        "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less",
+        "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/var.less"
+      ],
+      "hex_count": 28,
+      "css_var_count": 66,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": false,
+      "primary": "#EE0A24",
+      "token_file": "packages/vant/src/style/css-variables.less",
+      "token_url": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less",
+      "hex_unique": 25,
+      "primary_source": "css-variables.less 中 --van-primary-color 对应 @van-primary-color: #ee0a24",
+      "token_file_bytes": 2453,
+      "candidate_token_files": [
+        "packages/vant/src/style/css-variables.less"
+      ],
+      "verdict": "推荐收录",
+      "reason": "官方开源 token 文件可抓取（1 个文件，2454 字节）：唯一 hex 25 个（出现 28 次），-- 变量 66 个，字阶 True / 圆角 True / 阴影 False，主色 #EE0A24",
+      "note": "有赞官方开源组件库",
+      "token_files": [
+        "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less",
+          "status": 200,
+          "bytes": 2453
+        },
+        {
+          "url": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/var.less",
+          "status": 404,
+          "bytes": 0
+        }
+      ],
+      "token_bytes": 2454,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "tdesign-mobile",
+      "name_zh": "腾讯 TDesign 移动端",
+      "group": "A",
+      "official_repo": "Tencent/tdesign-common",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/Tencent/tdesign-common/git/trees/main?recursive=1",
+        "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less",
+        "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/theme/_index.less"
+      ],
+      "hex_count": 65,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#0052D9",
+      "token_file": "style/mobile/_variables.less",
+      "token_url": "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less",
+      "hex_unique": 63,
+      "primary_source": "_variables.less 中 @primary-color: @primary-color-8，而 @primary-color-8: #0052D9",
+      "token_file_bytes": 1637,
+      "candidate_token_files": [
+        "src/hooks/useVariables.ts",
+        "src/color-picker/style/index.js",
+        "src/color-picker/style/css.js",
+        "src/color-picker/type.ts",
+        "src/color-picker/props.ts",
+        "src/color-picker/index.ts"
+      ],
+      "verdict": "推荐收录",
+      "reason": "官方开源 token 文件可抓取（1 个文件，4543 字节）：唯一 hex 63 个（出现 65 次），-- 变量 0 个，字阶 True / 圆角 True / 阴影 True，主色 #0052D9",
+      "note": "腾讯 TDesign 官方共享 token 仓库（tdesign-mobile-vue 依赖它）",
+      "token_files": [
+        "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less",
+          "status": 200,
+          "bytes": 4542
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/theme/_index.less",
+          "status": 200,
+          "bytes": 0
+        }
+      ],
+      "token_bytes": 4543,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "dingdesign",
+      "name_zh": "阿里 Fusion Design / 钉钉 DingDesign",
+      "group": "A",
+      "official_repo": "alibaba-fusion/next",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/alibaba-fusion/next/git/trees/master?recursive=1",
+        "https://raw.githubusercontent.com/alibaba-fusion/next/master/variables.scss",
+        "https://raw.githubusercontent.com/alibaba-fusion/next/master/components/core/style/_color.scss"
+      ],
+      "hex_count": 51,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": true,
+      "primary": "#5584FF",
+      "note": "阿里 Fusion Design 官方开源仓库；任务指示已部分采集，此处仅记录",
+      "token_file": "variables.scss",
+      "token_url": "https://raw.githubusercontent.com/alibaba-fusion/next/master/variables.scss",
+      "hex_unique": 48,
+      "primary_source": "components/core/style/_color.scss 中 $color-brand1-6: #5584FF，注释标注「品牌主色 / 常规」",
+      "token_file_bytes": 5569,
+      "candidate_token_files": [
+        "variables.scss",
+        "components/core/style/_color.scss",
+        "scripts/docs/export-variables.js",
+        "tools/build/docs/export-variables.js",
+        "scripts/server/middlewares/get-variables.js",
+        "scripts/preview/middlewares/get-variables.js"
+      ],
+      "verdict": "可考虑",
+      "reason": "官方来源可用但 token 稀疏：唯一 hex 48，-- 变量 0，字阶 False，圆角 False",
+      "token_files": [
+        "https://raw.githubusercontent.com/alibaba-fusion/next/master/variables.scss",
+        "https://raw.githubusercontent.com/alibaba-fusion/next/master/components/core/style/_color.scss"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/alibaba-fusion/next/master/variables.scss",
+          "status": 200,
+          "bytes": 2953
+        },
+        {
+          "url": "https://raw.githubusercontent.com/alibaba-fusion/next/master/components/core/style/_color.scss",
+          "status": 200,
+          "bytes": 5569
+        }
+      ],
+      "token_bytes": 8524,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "nutui-react",
+      "name_zh": "京东 NutUI React",
+      "group": "A",
+      "official_repo": "jd-opensource/nutui-react",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/jd-opensource/nutui-react/git/trees/main?recursive=1"
+      ],
+      "hex_count": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "note": "任务指示跳过（已收 NutUI）；仓库 tree API 返回 404",
+      "token_file": "src/styles/mixins/semi-transparent-colors.scss",
+      "token_url": "https://raw.githubusercontent.com/jd-opensource/nutui/master/src/styles/mixins/semi-transparent-colors.scss",
+      "hex_unique": 0,
+      "primary_source": null,
+      "token_file_bytes": 274,
+      "candidate_token_files": [
+        "src/styles/mixins/semi-transparent-colors.scss"
+      ],
+      "verdict": "不推荐",
+      "reason": "任务指示跳过（已收 NutUI）。jd-opensource/nutui-react 的 main/master/next 分支 tree API 均返回 404，未抓到 token 文件",
+      "token_files": [],
+      "per_file": [],
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "harmonyos",
+      "name_zh": "华为 HarmonyOS 设计规范",
+      "group": "A",
+      "official_repo": "openharmony/docs",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/openharmony/docs/git/trees/master?recursive=1"
+      ],
+      "hex_count": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "note": "HarmonyOS 设计规范托管在 developer.huawei.com 文档站，无官方开源 token 仓库；GitHub openharmony/docs 树中无 token 文件",
+      "verdict": "不推荐",
+      "reason": "HarmonyOS 设计规范托管在 developer.huawei.com 文档站，无官方开源 token 仓库；GitHub openharmony/docs 树中无 token 文件",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "hyperos",
+      "name_zh": "小米 MIUI / HyperOS 设计规范",
+      "group": "A",
+      "official_repo": "MiCode/XiaoMi",
+      "http_status": 404,
+      "tried_urls": [
+        "https://api.github.com/repos/MiCode/XiaoMi/git/trees/master?recursive=1",
+        "https://api.github.com/repos/miui/miui/git/trees/master?recursive=1"
+      ],
+      "hex_count": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "note": "MIUI/HyperOS 无官方开源设计 token 仓库（MiCode/XiaoMi、miui/miui tree API 均 404）",
+      "verdict": "不推荐",
+      "reason": "MIUI/HyperOS 无官方开源设计 token 仓库（MiCode/XiaoMi、miui/miui tree API 均 404）",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "ant-design",
+      "name_zh": "蚂蚁 Ant Design 桌面版",
+      "group": "A",
+      "official_repo": "ant-design/ant-design",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/ant-design/ant-design/git/trees/master?recursive=1",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genRadius.ts",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      ],
+      "hex_count": 21,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#1677FF",
+      "token_file": "components/theme/themes/seed.ts",
+      "token_url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+      "hex_unique": 15,
+      "primary_source": "themes/seed.ts 中 colorPrimary: '#1677ff'",
+      "token_file_bytes": 3712,
+      "candidate_token_files": [
+        "components/theme/useToken.ts",
+        "components/theme/getDesignToken.ts",
+        ".dumi/theme/builtins/versionToken.ts",
+        "components/theme/themes/shared/genSizeMapToken.ts",
+        "components/theme/themes/shared/genFontMapToken.ts",
+        "components/theme/themes/shared/genCommonMapToken.ts"
+      ],
+      "verdict": "推荐收录",
+      "reason": "官方开源 token 文件可抓取（4 个文件，5845 字节）：唯一 hex 15 个（出现 21 次），-- 变量 0 个，字阶 True / 圆角 True / 阴影 True，主色 #1677FF",
+      "note": "蚂蚁官方开源仓库，桌面版（区别于已收 ant-design-mobile）",
+      "token_files": [
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genRadius.ts",
+        "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+          "status": 200,
+          "bytes": 1967
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts",
+          "status": 200,
+          "bytes": 1918
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genRadius.ts",
+          "status": 200,
+          "bytes": 1371
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts",
+          "status": 200,
+          "bytes": 585
+        }
+      ],
+      "token_bytes": 5845,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "taro",
+      "name_zh": "字节 Taro",
+      "group": "A",
+      "official_repo": "NervJS/taro",
+      "http_status": 200,
+      "tried_urls": [
+        "https://api.github.com/repos/NervJS/taro/git/trees/main?recursive=1",
+        "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+        "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/variable/color.scss"
+      ],
+      "hex_count": 126,
+      "css_var_count": 149,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": "#07C160",
+      "token_file": "packages/taro-components/src/styles/base/theme/vars/light.scss",
+      "token_url": "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+      "hex_unique": 104,
+      "primary_source": "light.scss 中 --weui-BRAND: #07c160；Taro base 样式复用 WeUI token",
+      "token_file_bytes": 5404,
+      "candidate_token_files": [
+        "packages/taro-runner-utils/__tests__/styles/variables.scss",
+        "examples/mini-program-example/src/styles/variables.scss",
+        "packages/taro-components/src/styles/base/variable/color.scss",
+        "packages/taro-components/src/styles/base/theme/index.scss",
+        "packages/taro-components/src/styles/base/theme/fn.scss",
+        "packages/taro-components/src/styles/base/theme/vars/light.scss"
+      ],
+      "verdict": "可考虑",
+      "reason": "官方来源可用但 token 稀疏：唯一 hex 104，-- 变量 149，字阶 False，圆角 False",
+      "note": "字节 Taro 官方仓库；其 base 样式直接复用 WeUI token",
+      "token_files": [
+        "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+        "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/variable/color.scss"
+      ],
+      "per_file": [
+        {
+          "url": "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+          "status": 200,
+          "bytes": 5404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/variable/color.scss",
+          "status": 200,
+          "bytes": 851
+        }
+      ],
+      "token_bytes": 6257,
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "tencent-video",
+      "name_zh": "腾讯视频",
+      "group": "B",
+      "site": "https://v.qq.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://v.qq.com/",
+        "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/vendor-common-D4KFWr25.css",
+        "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/vendor-common-D4KFWr25.css",
+        "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/index-CdtIRx1r.css",
+        "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/index-CdtIRx1r.css"
+      ],
+      "hex_count": 672,
+      "hex_unique": 48,
+      "css_var_count": 246,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#02BFBF",
+      "stylesheet_links": 4,
+      "inline_style_blocks": 1,
+      "css_files": [
+        {
+          "url": "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/vendor-common-D4KFWr25.css",
+          "status": 200,
+          "bytes": 5186
+        },
+        {
+          "url": "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/vendor-common-D4KFWr25.css",
+          "status": 200,
+          "bytes": 5186
+        },
+        {
+          "url": "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/index-CdtIRx1r.css",
+          "status": 200,
+          "bytes": 321225
+        },
+        {
+          "url": "https://vfiles.gtimg.cn/tvideo2/channel-vue/assets/index-CdtIRx1r.css",
+          "status": 200,
+          "bytes": 321225
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 690248,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（4 个 stylesheet + 1 个内联块，共 690248 字节）：唯一 hex 48 个（出现 672 次），-- 变量 246 个，主色 #02BFBF",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "iqiyi",
+      "name_zh": "爱奇艺",
+      "group": "B",
+      "site": "https://www.iqiyi.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.iqiyi.com/",
+        "https://www.iqiyi.com/static/css/qysdk_536eaa00.658c5bea.css",
+        "https://www.iqiyi.com/static/css/common-channel_43dd7041.65949a5c.css",
+        "https://www.iqiyi.com/static/css/common-channel_315ae690.5fd74c6c.css",
+        "https://www.iqiyi.com/static/css/common-channel_31743c5a.be4c5dc6.css",
+        "https://www.iqiyi.com/static/css/common-channel_aa14f5eb.3f5a687a.css"
+      ],
+      "hex_count": 5175,
+      "hex_unique": 1075,
+      "css_var_count": 1718,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#00DA5A",
+      "stylesheet_links": 5,
+      "inline_style_blocks": 1,
+      "css_files": [
+        {
+          "url": "https://www.iqiyi.com/static/css/qysdk_536eaa00.658c5bea.css",
+          "status": 200,
+          "bytes": 410447
+        },
+        {
+          "url": "https://www.iqiyi.com/static/css/common-channel_43dd7041.65949a5c.css",
+          "status": 200,
+          "bytes": 335841
+        },
+        {
+          "url": "https://www.iqiyi.com/static/css/common-channel_315ae690.5fd74c6c.css",
+          "status": 200,
+          "bytes": 299664
+        },
+        {
+          "url": "https://www.iqiyi.com/static/css/common-channel_31743c5a.be4c5dc6.css",
+          "status": 200,
+          "bytes": 427452
+        },
+        {
+          "url": "https://www.iqiyi.com/static/css/common-channel_aa14f5eb.3f5a687a.css",
+          "status": 200,
+          "bytes": 387707
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 1861974,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（5 个 stylesheet + 1 个内联块，共 1861974 字节）：唯一 hex 1075 个（出现 5175 次），-- 变量 1718 个，主色 #00DA5A",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "mgtv",
+      "name_zh": "芒果TV",
+      "group": "B",
+      "site": "https://www.mgtv.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.mgtv.com/",
+        "https://static.hitv.com/pc2/css/pcuicore.f586a68.css",
+        "https://static.hitv.com/pc2/css/vplayer.f586a68.css",
+        "https://static.hitv.com/pc2/css/swiper.f586a68.css",
+        "https://static.hitv.com/pc2/css/hitv.f586a68.css",
+        "https://static.hitv.com/pc2/css/app.f586a68.css"
+      ],
+      "hex_count": 1878,
+      "hex_unique": 287,
+      "css_var_count": 297,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#FF5F00",
+      "stylesheet_links": 5,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://static.hitv.com/pc2/css/pcuicore.f586a68.css",
+          "status": 200,
+          "bytes": 789612
+        },
+        {
+          "url": "https://static.hitv.com/pc2/css/vplayer.f586a68.css",
+          "status": 200,
+          "bytes": 163536
+        },
+        {
+          "url": "https://static.hitv.com/pc2/css/swiper.f586a68.css",
+          "status": 200,
+          "bytes": 13355
+        },
+        {
+          "url": "https://static.hitv.com/pc2/css/hitv.f586a68.css",
+          "status": 200,
+          "bytes": 62687
+        },
+        {
+          "url": "https://static.hitv.com/pc2/css/app.f586a68.css",
+          "status": 200,
+          "bytes": 222879
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 1252074,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（5 个 stylesheet + 0 个内联块，共 1252074 字节）：唯一 hex 287 个（出现 1878 次），-- 变量 297 个，主色 #FF5F00",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "yanxuan",
+      "name_zh": "网易严选",
+      "group": "B",
+      "site": "https://www.yanxuan.com/",
+      "http_status": 0,
+      "tried_urls": [
+        "https://www.yanxuan.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "verdict": "不推荐",
+      "reason": "首页抓取失败（http_status=0，ERR:URLError），无可解析 CSS",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "freshippo",
+      "name_zh": "盒马",
+      "group": "B",
+      "site": "https://www.freshippo.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.freshippo.com/",
+        "https://g.alicdn.com/ha/hippo-home-assets/1.1.27/css/main.css",
+        "https://g.alicdn.com/ha/hippo-home-assets/1.1.27/css/p_index-layout.css",
+        "https://g.alicdn.com/ha/hippo-home-assets/1.1.27/css/p_index-index.css"
+      ],
+      "hex_count": 3161,
+      "hex_unique": 78,
+      "css_var_count": 57,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#00AFEC",
+      "stylesheet_links": 3,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://g.alicdn.com/ha/hippo-home-assets/1.1.27/css/main.css",
+          "status": 200,
+          "bytes": 1021190
+        },
+        {
+          "url": "https://g.alicdn.com/ha/hippo-home-assets/1.1.27/css/p_index-layout.css",
+          "status": 200,
+          "bytes": 16211
+        },
+        {
+          "url": "https://g.alicdn.com/ha/hippo-home-assets/1.1.27/css/p_index-index.css",
+          "status": 200,
+          "bytes": 7559
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 1044963,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（3 个 stylesheet + 0 个内联块，共 1044963 字节）：唯一 hex 78 个（出现 3161 次），-- 变量 57 个，主色 #00AFEC",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "eleme",
+      "name_zh": "饿了么",
+      "group": "B",
+      "site": "https://www.ele.me/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.ele.me/",
+        "https://www.ele.me/fonts.css",
+        "https://www.ele.me/css/main.css"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "stylesheet_links": 2,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://www.ele.me/fonts.css",
+          "status": 200,
+          "bytes": 1626
+        },
+        {
+          "url": "https://www.ele.me/css/main.css",
+          "status": 200,
+          "bytes": 1626
+        }
+      ],
+      "primary_source": null,
+      "css_bytes": 3254,
+      "verdict": "不推荐",
+      "reason": "官网 CSS 仅提取到 0 个唯一 hex，-- 变量 0 个，主色无法定位",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "ctrip",
+      "name_zh": "携程",
+      "group": "B",
+      "site": "https://www.ctrip.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.ctrip.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "verdict": "不推荐",
+      "reason": "首页返回验证码/安全验证页，无可解析 CSS",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "fliggy",
+      "name_zh": "飞猪",
+      "group": "B",
+      "site": "https://www.fliggy.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.fliggy.com/",
+        "https://g.alicdn.com/trip/h5-lazada-pc-fliggy-home-ssr/1.0.52/h5-lazada-pc-fliggy-home-ssr-commons.css",
+        "https://g.alicdn.com/trip/h5-lazada-pc-fliggy-home-ssr/1.0.52/pages/home/index.css"
+      ],
+      "hex_count": 3,
+      "hex_unique": 2,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": false,
+      "primary": null,
+      "stylesheet_links": 2,
+      "inline_style_blocks": 2,
+      "css_files": [
+        {
+          "url": "https://g.alicdn.com/trip/h5-lazada-pc-fliggy-home-ssr/1.0.52/h5-lazada-pc-fliggy-home-ssr-commons.css",
+          "status": 200,
+          "bytes": 453
+        },
+        {
+          "url": "https://g.alicdn.com/trip/h5-lazada-pc-fliggy-home-ssr/1.0.52/pages/home/index.css",
+          "status": 200,
+          "bytes": 115
+        }
+      ],
+      "primary_source": null,
+      "css_bytes": 842,
+      "verdict": "不推荐",
+      "reason": "官网 CSS 仅提取到 2 个唯一 hex，-- 变量 0 个，主色无法定位",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "didiglobal",
+      "name_zh": "滴滴",
+      "group": "B",
+      "site": "https://www.didiglobal.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.didiglobal.com/",
+        "https://website.didiglobal.com/swiper4/swiper.min.css",
+        "https://website.didiglobal.com/dist/css/main.fd9d6e6c.css"
+      ],
+      "hex_count": 1061,
+      "hex_unique": 127,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#FC9153",
+      "stylesheet_links": 2,
+      "inline_style_blocks": 2,
+      "css_files": [
+        {
+          "url": "https://website.didiglobal.com/swiper4/swiper.min.css",
+          "status": 200,
+          "bytes": 19772
+        },
+        {
+          "url": "https://website.didiglobal.com/dist/css/main.fd9d6e6c.css",
+          "status": 200,
+          "bytes": 582128
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 603486,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（2 个 stylesheet + 2 个内联块，共 603486 字节）：唯一 hex 127 个（出现 1061 次），-- 变量 0 个，主色 #FC9153",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "sf-express",
+      "name_zh": "顺丰",
+      "group": "B",
+      "site": "https://www.sf-express.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.sf-express.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "stylesheet_links": 0,
+      "inline_style_blocks": 0,
+      "css_files": [],
+      "verdict": "不推荐",
+      "reason": "首页 HTML 无内联 <style> 且无 stylesheet 链接（0 个 link 标签均非 stylesheet），判定为 JS 渲染壳",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "cainiao",
+      "name_zh": "菜鸟",
+      "group": "B",
+      "site": "https://www.cainiao.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.cainiao.com/",
+        "https://cn.alicdn.com/lib/cn-ui/cn-ui/0.11.16/dist/cn-ui.css",
+        "https://cn.alicdn.com/lib/cn-ui/cn-ui-m/0.12.42/dist/cn-ui-m.css",
+        "https://cn.alicdn.com/mcn/cainiao-website/5.14.0/css/index.css"
+      ],
+      "hex_count": 4337,
+      "hex_unique": 131,
+      "css_var_count": 582,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#284CC0",
+      "stylesheet_links": 3,
+      "inline_style_blocks": 1,
+      "css_files": [
+        {
+          "url": "https://cn.alicdn.com/lib/cn-ui/cn-ui/0.11.16/dist/cn-ui.css",
+          "status": 200,
+          "bytes": 1036937
+        },
+        {
+          "url": "https://cn.alicdn.com/lib/cn-ui/cn-ui-m/0.12.42/dist/cn-ui-m.css",
+          "status": 200,
+          "bytes": 205656
+        },
+        {
+          "url": "https://cn.alicdn.com/mcn/cainiao-website/5.14.0/css/index.css",
+          "status": 200,
+          "bytes": 65643
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 1308929,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（3 个 stylesheet + 1 个内联块，共 1308929 字节）：唯一 hex 131 个（出现 4337 次），-- 变量 582 个，主色 #284CC0",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "goofish",
+      "name_zh": "闲鱼",
+      "group": "B",
+      "site": "https://www.goofish.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.goofish.com/",
+        "https://g.alicdn.com/idle-pc/xy-site/0.0.189/css/main.css",
+        "https://g.alicdn.com/idle-pc/xy-site/0.0.189/css/p_layout.css",
+        "https://g.alicdn.com/idle-pc/xy-site/0.0.189/css/p_index.css"
+      ],
+      "hex_count": 130,
+      "hex_unique": 29,
+      "css_var_count": 45,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#3178F6",
+      "stylesheet_links": 3,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://g.alicdn.com/idle-pc/xy-site/0.0.189/css/main.css",
+          "status": 200,
+          "bytes": 2755
+        },
+        {
+          "url": "https://g.alicdn.com/idle-pc/xy-site/0.0.189/css/p_layout.css",
+          "status": 200,
+          "bytes": 20964
+        },
+        {
+          "url": "https://g.alicdn.com/idle-pc/xy-site/0.0.189/css/p_index.css",
+          "status": 200,
+          "bytes": 18840
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 42562,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（3 个 stylesheet + 0 个内联块，共 42562 字节）：唯一 hex 29 个（出现 130 次），-- 变量 45 个，主色 #3178F6",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "ke",
+      "name_zh": "贝壳找房",
+      "group": "B",
+      "site": "https://www.ke.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.ke.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "verdict": "不推荐",
+      "reason": "首页返回验证码/安全验证页，无可解析 CSS",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "cmbchina",
+      "name_zh": "招行",
+      "group": "B",
+      "site": "https://www.cmbchina.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.cmbchina.com/",
+        "https://s3gw.cmbimg.cn/srd-8a9a06d2f2814d72-1255000101/css/common.css"
+      ],
+      "hex_count": 67,
+      "hex_unique": 18,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#A30030",
+      "stylesheet_links": 1,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://s3gw.cmbimg.cn/srd-8a9a06d2f2814d72-1255000101/css/common.css",
+          "status": 200,
+          "bytes": 19140
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 19141,
+      "verdict": "可考虑",
+      "reason": "官网 CSS 可抓取但 token 稀疏：唯一 hex 18 个，-- 变量 0 个，主色 #A30030",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "pingan",
+      "name_zh": "平安",
+      "group": "B",
+      "site": "https://www.pingan.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.pingan.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "verdict": "不推荐",
+      "reason": "首页返回验证码/安全验证页，无可解析 CSS",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "10jqka",
+      "name_zh": "同花顺",
+      "group": "B",
+      "site": "https://www.10jqka.com.cn/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.10jqka.com.cn/",
+        "https://s.thsi.cn/cd/news-p-fe-app-news-flow-home/home/_next/static/css/eda4c113902e7b9c.css",
+        "https://s.thsi.cn/cd/news-p-fe-app-news-flow-home/home/_next/static/css/56c20378b57b54da.css"
+      ],
+      "hex_count": 133,
+      "hex_unique": 69,
+      "css_var_count": 319,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#FF2436",
+      "stylesheet_links": 2,
+      "inline_style_blocks": 1,
+      "css_files": [
+        {
+          "url": "https://s.thsi.cn/cd/news-p-fe-app-news-flow-home/home/_next/static/css/eda4c113902e7b9c.css",
+          "status": 200,
+          "bytes": 72189
+        },
+        {
+          "url": "https://s.thsi.cn/cd/news-p-fe-app-news-flow-home/home/_next/static/css/56c20378b57b54da.css",
+          "status": 200,
+          "bytes": 8000
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 80253,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（2 个 stylesheet + 1 个内联块，共 80253 字节）：唯一 hex 69 个（出现 133 次），-- 变量 319 个，主色 #FF2436",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "eastmoney",
+      "name_zh": "东方财富",
+      "group": "B",
+      "site": "https://www.eastmoney.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.eastmoney.com/"
+      ],
+      "hex_count": 224,
+      "hex_unique": 59,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#EA5404",
+      "stylesheet_links": 0,
+      "inline_style_blocks": 1,
+      "css_files": [],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 83454,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（0 个 stylesheet + 1 个内联块，共 83454 字节）：唯一 hex 59 个（出现 224 次），-- 变量 0 个，主色 #EA5404",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "xueqiu",
+      "name_zh": "雪球",
+      "group": "B",
+      "site": "https://xueqiu.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://xueqiu.com/",
+        "https://assets.imedao.com/ugc/css/main.4e266ad295.css",
+        "https://assets.imedao.com/ugc/css/home.07908ce982.css"
+      ],
+      "hex_count": 552,
+      "hex_unique": 101,
+      "css_var_count": 224,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#3F45FF",
+      "stylesheet_links": 2,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://assets.imedao.com/ugc/css/main.4e266ad295.css",
+          "status": 200,
+          "bytes": 158956
+        },
+        {
+          "url": "https://assets.imedao.com/ugc/css/home.07908ce982.css",
+          "status": 200,
+          "bytes": 244155
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 403113,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（2 个 stylesheet + 0 个内联块，共 403113 字节）：唯一 hex 101 个（出现 552 次），-- 变量 224 个，主色 #3F45FF",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "douban",
+      "name_zh": "豆瓣",
+      "group": "B",
+      "site": "https://www.douban.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.douban.com/",
+        "https://asset.doubanio.com/cuphead/vendors/css/ui/dialog.9555696fa4ab.css",
+        "https://asset.doubanio.com/cuphead/vendors/css/core/_init_.b9d6b2b075f8.css",
+        "https://asset.doubanio.com/cuphead/sns-static/anony-home/css/index.bd71e.css",
+        "https://asset.doubanio.com/cuphead/sns-static/common/hot_topics/style.38f5b.css",
+        "https://asset.doubanio.com/cuphead/sns-static/legacy/doulist/css/list.bb587.css"
+      ],
+      "hex_count": 386,
+      "hex_unique": 135,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#E09015",
+      "stylesheet_links": 5,
+      "inline_style_blocks": 1,
+      "css_files": [
+        {
+          "url": "https://asset.doubanio.com/cuphead/vendors/css/ui/dialog.9555696fa4ab.css",
+          "status": 200,
+          "bytes": 2199
+        },
+        {
+          "url": "https://asset.doubanio.com/cuphead/vendors/css/core/_init_.b9d6b2b075f8.css",
+          "status": 200,
+          "bytes": 32255
+        },
+        {
+          "url": "https://asset.doubanio.com/cuphead/sns-static/anony-home/css/index.bd71e.css",
+          "status": 200,
+          "bytes": 173875
+        },
+        {
+          "url": "https://asset.doubanio.com/cuphead/sns-static/common/hot_topics/style.38f5b.css",
+          "status": 200,
+          "bytes": 2129
+        },
+        {
+          "url": "https://asset.doubanio.com/cuphead/sns-static/legacy/doulist/css/list.bb587.css",
+          "status": 200,
+          "bytes": 14632
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 225236,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（5 个 stylesheet + 1 个内联块，共 225236 字节）：唯一 hex 135 个（出现 386 次），-- 变量 0 个，主色 #E09015",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "weread",
+      "name_zh": "微信读书",
+      "group": "B",
+      "site": "https://weread.qq.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://weread.qq.com/",
+        "https://cdn.weread.qq.com/web/wrweb-next/_nuxt/entry.CsvC2-Lo.css",
+        "https://cdn.weread.qq.com/web/wrweb-next/_nuxt/Query.D9WDHKH_.css"
+      ],
+      "hex_count": 652,
+      "hex_unique": 124,
+      "css_var_count": 580,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#1B88EE",
+      "stylesheet_links": 2,
+      "inline_style_blocks": 28,
+      "css_files": [
+        {
+          "url": "https://cdn.weread.qq.com/web/wrweb-next/_nuxt/entry.CsvC2-Lo.css",
+          "status": 200,
+          "bytes": 35922
+        },
+        {
+          "url": "https://cdn.weread.qq.com/web/wrweb-next/_nuxt/Query.D9WDHKH_.css",
+          "status": 200,
+          "bytes": 17281
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 168818,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（2 个 stylesheet + 28 个内联块，共 168818 字节）：唯一 hex 124 个（出现 652 次），-- 变量 580 个，主色 #1B88EE",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "keep",
+      "name_zh": "Keep",
+      "group": "C",
+      "site": "https://www.gotokeep.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.gotokeep.com/",
+        "https://staticweb.keepcdn.com/staticShow/vendors/webfont/css/keep_icon-645549d368.css",
+        "https://staticweb.keepcdn.com/staticShow/css/common/common-a8e27b56c1.css",
+        "https://www.gotokeep.com/..https:/staticweb.keepcdn.com/staticShow/css/common/lib/animate-06ae486e30.css",
+        "https://staticweb.keepcdn.com/staticShow/css/home-8659945043.css"
+      ],
+      "hex_count": 118,
+      "hex_unique": 27,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#24C789",
+      "stylesheet_links": 4,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://staticweb.keepcdn.com/staticShow/vendors/webfont/css/keep_icon-645549d368.css",
+          "status": 200,
+          "bytes": 4146
+        },
+        {
+          "url": "https://staticweb.keepcdn.com/staticShow/css/common/common-a8e27b56c1.css",
+          "status": 200,
+          "bytes": 27179
+        },
+        {
+          "url": "https://www.gotokeep.com/..https:/staticweb.keepcdn.com/staticShow/css/common/lib/animate-06ae486e30.css",
+          "status": 200,
+          "bytes": 69956
+        },
+        {
+          "url": "https://staticweb.keepcdn.com/staticShow/css/home-8659945043.css",
+          "status": 200,
+          "bytes": 20799
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 122084,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（4 个 stylesheet + 0 个内联块，共 122084 字节）：唯一 hex 27 个（出现 118 次），-- 变量 0 个，主色 #24C789",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "yuepaoquan",
+      "name_zh": "悦跑圈",
+      "group": "C",
+      "site": "https://www.thejoyrun.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.thejoyrun.com/",
+        "https://www.thejoyrun.com/css/reset.css",
+        "https://www.thejoyrun.com/css/index.css",
+        "https://www.thejoyrun.com/css/recruit.css",
+        "https://www.thejoyrun.com/css/rundnd.css",
+        "https://www.thejoyrun.com/css/common.css?v=1"
+      ],
+      "hex_count": 33,
+      "hex_unique": 15,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": false,
+      "primary": "#BA3450",
+      "stylesheet_links": 5,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://www.thejoyrun.com/css/reset.css",
+          "status": 200,
+          "bytes": 1578
+        },
+        {
+          "url": "https://www.thejoyrun.com/css/index.css",
+          "status": 200,
+          "bytes": 15009
+        },
+        {
+          "url": "https://www.thejoyrun.com/css/recruit.css",
+          "status": 200,
+          "bytes": 2991
+        },
+        {
+          "url": "https://www.thejoyrun.com/css/rundnd.css",
+          "status": 200,
+          "bytes": 12801
+        },
+        {
+          "url": "https://www.thejoyrun.com/css/common.css?v=1",
+          "status": 200,
+          "bytes": 5436
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 37820,
+      "verdict": "可考虑",
+      "reason": "官网 CSS 可抓取但 token 稀疏：唯一 hex 15 个，-- 变量 0 个，主色 #BA3450",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "dedao",
+      "name_zh": "得到",
+      "group": "C",
+      "site": "https://www.dedao.cn/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.dedao.cn/",
+        "https://imgcdn.umiwi.com/fe-static/prod/igetWeb/css/igetWeb.f116b1a6.css"
+      ],
+      "hex_count": 54,
+      "hex_unique": 24,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": false,
+      "primary": "#FF6B00",
+      "stylesheet_links": 1,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://imgcdn.umiwi.com/fe-static/prod/igetWeb/css/igetWeb.f116b1a6.css",
+          "status": 200,
+          "bytes": 15357
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 15358,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（1 个 stylesheet + 0 个内联块，共 15358 字节）：唯一 hex 24 个（出现 54 次），-- 变量 0 个，主色 #FF6B00",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "ximalaya",
+      "name_zh": "喜马拉雅",
+      "group": "C",
+      "site": "https://www.ximalaya.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.ximalaya.com/",
+        "https://s1.xmcdn.com/yx/ximalaya-web-static/last/dist/styles/90f15.css",
+        "https://s1.xmcdn.com/yx/ximalaya-web-static/last/dist/styles/54bb50.css"
+      ],
+      "hex_count": 1624,
+      "hex_unique": 125,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#F86442",
+      "stylesheet_links": 2,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://s1.xmcdn.com/yx/ximalaya-web-static/last/dist/styles/90f15.css",
+          "status": 200,
+          "bytes": 383420
+        },
+        {
+          "url": "https://s1.xmcdn.com/yx/ximalaya-web-static/last/dist/styles/54bb50.css",
+          "status": 200,
+          "bytes": 56116
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 439538,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（2 个 stylesheet + 0 个内联块，共 439538 字节）：唯一 hex 125 个（出现 1624 次），-- 变量 0 个，主色 #F86442",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "fandeng",
+      "name_zh": "樊登读书",
+      "group": "C",
+      "site": "https://www.fanshu.cn/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.fanshu.cn/",
+        "https://www.fanshu.cn/vendor/static-card/dplayer@v1.25.0/dplayer.min.css",
+        "https://www.fanshu.cn/_next/static/css/901efc133df4e778.css",
+        "https://www.fanshu.cn/_next/static/css/af756748ddc98c08.css"
+      ],
+      "hex_count": 104,
+      "hex_unique": 18,
+      "css_var_count": 234,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#007AFF",
+      "stylesheet_links": 3,
+      "inline_style_blocks": 96,
+      "css_files": [
+        {
+          "url": "https://www.fanshu.cn/vendor/static-card/dplayer@v1.25.0/dplayer.min.css",
+          "status": 200,
+          "bytes": 45249
+        },
+        {
+          "url": "https://www.fanshu.cn/_next/static/css/901efc133df4e778.css",
+          "status": 200,
+          "bytes": 1536
+        },
+        {
+          "url": "https://www.fanshu.cn/_next/static/css/af756748ddc98c08.css",
+          "status": 200,
+          "bytes": 5558
+        }
+      ],
+      "primary_source": "token key match",
+      "css_bytes": 90885,
+      "verdict": "可考虑",
+      "reason": "官网 CSS 可抓取但 token 稀疏：唯一 hex 18 个，-- 变量 234 个，主色 #007AFF",
+      "primary_confidence": "official-token"
+    },
+    {
+      "slug": "dxy",
+      "name_zh": "丁香医生",
+      "group": "C",
+      "site": "https://www.dxy.cn/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.dxy.cn/",
+        "https://at.alicdn.com/t/font_1964637_bngl9mjsjw.css",
+        "https://www.dxy.cn/_static_site/_next/static/css/1da3e73cf17465fd.css",
+        "https://www.dxy.cn/_static_site/_next/static/css/bb6de63f43bb0a7e.css"
+      ],
+      "hex_count": 138,
+      "hex_unique": 18,
+      "css_var_count": 15,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#7753FF",
+      "stylesheet_links": 3,
+      "inline_style_blocks": 1,
+      "css_files": [
+        {
+          "url": "https://at.alicdn.com/t/font_1964637_bngl9mjsjw.css",
+          "status": 200,
+          "bytes": 1916
+        },
+        {
+          "url": "https://www.dxy.cn/_static_site/_next/static/css/1da3e73cf17465fd.css",
+          "status": 200,
+          "bytes": 5221
+        },
+        {
+          "url": "https://www.dxy.cn/_static_site/_next/static/css/bb6de63f43bb0a7e.css",
+          "status": 200,
+          "bytes": 24888
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 32428,
+      "verdict": "可考虑",
+      "reason": "官网 CSS 可抓取但 token 稀疏：唯一 hex 18 个，-- 变量 15 个，主色 #7753FF",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "pingan-haoyisheng",
+      "name_zh": "平安好医生",
+      "group": "C",
+      "site": "https://www.paht.com/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.paht.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "stylesheet_links": 0,
+      "inline_style_blocks": 0,
+      "css_files": [],
+      "verdict": "不推荐",
+      "reason": "首页 HTML 无内联 <style> 且无 stylesheet 链接（0 个 link 标签均非 stylesheet），判定为 JS 渲染壳",
+      "primary_confidence": "none"
+    },
+    {
+      "slug": "tuhu",
+      "name_zh": "途虎养车",
+      "group": "C",
+      "site": "https://www.tuhu.cn/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.tuhu.cn/",
+        "https://cdn.tuhu.org/ext-web-cl-www-com/prod/20261124190326/static/css/styles.8a20a0a4.css"
+      ],
+      "hex_count": 170,
+      "hex_unique": 25,
+      "css_var_count": 6,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#E60012",
+      "stylesheet_links": 1,
+      "inline_style_blocks": 0,
+      "css_files": [
+        {
+          "url": "https://cdn.tuhu.org/ext-web-cl-www-com/prod/20261124190326/static/css/styles.8a20a0a4.css",
+          "status": 200,
+          "bytes": 132114
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 132115,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（1 个 stylesheet + 0 个内联块，共 132115 字节）：唯一 hex 25 个（出现 170 次），-- 变量 6 个，主色 #E60012",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "huolala",
+      "name_zh": "货拉拉",
+      "group": "C",
+      "site": "https://www.huolala.cn/",
+      "http_status": 200,
+      "tried_urls": [
+        "https://www.huolala.cn/",
+        "https://static.huolala.cn/huolala/1048954/rs/js/swiper/swiper.min.css",
+        "https://static.huolala.cn/huolala/1048954/_next/static/css/9deaf71871e6aad2.css"
+      ],
+      "hex_count": 137,
+      "hex_unique": 28,
+      "css_var_count": 0,
+      "has_type_scale": true,
+      "has_radius": true,
+      "has_shadow": true,
+      "primary": "#F16622",
+      "stylesheet_links": 2,
+      "inline_style_blocks": 6,
+      "css_files": [
+        {
+          "url": "https://static.huolala.cn/huolala/1048954/rs/js/swiper/swiper.min.css",
+          "status": 200,
+          "bytes": 17754
+        },
+        {
+          "url": "https://static.huolala.cn/huolala/1048954/_next/static/css/9deaf71871e6aad2.css",
+          "status": 200,
+          "bytes": 18072
+        }
+      ],
+      "primary_source": "most frequent saturated hex",
+      "css_bytes": 59838,
+      "verdict": "推荐收录",
+      "reason": "官网生产 CSS 可抓取（2 个 stylesheet + 6 个内联块，共 59838 字节）：唯一 hex 28 个（出现 137 次），-- 变量 0 个，主色 #F16622",
+      "primary_confidence": "heuristic"
+    },
+    {
+      "slug": "hellobike",
+      "name_zh": "哈啰",
+      "group": "C",
+      "site": "https://www.hellobike.com/",
+      "http_status": 0,
+      "tried_urls": [
+        "https://www.hellobike.com/"
+      ],
+      "hex_count": 0,
+      "hex_unique": 0,
+      "css_var_count": 0,
+      "has_type_scale": false,
+      "has_radius": false,
+      "has_shadow": false,
+      "primary": null,
+      "verdict": "不推荐",
+      "reason": "首页抓取失败（http_status=0，ERR:URLError），无可解析 CSS",
+      "primary_confidence": "none"
+    }
+  ],
+  "summary": {
+    "total": 40,
+    "推荐收录": 21,
+    "可考虑": 7,
+    "不推荐": 12
+  },
+  "method": {
+    "fetch": "Python urllib (bundle python) + curl.exe 8.22.0 备用；UA 为 Chrome 120；超时 30-40s",
+    "hex_count": "正则 #[0-9a-fA-F]{3,8} 在抓到的原始字节上计数（出现次数），hex_unique 为去重后数量",
+    "css_var_count": "正则 --name: 计数（出现次数）",
+    "primary": "优先匹配含 primary/brand/theme/main 的 token 键后的 hex；否则取出现次数最多的高饱和 hex",
+    "cache_dir": "D:\\WorkBuddy\\spaces\\2026_11_20_18-55-34\\awesome-cn-design-md\\_research\\batch3-cache",
+    "scripts": [
+      "D:\\WorkBuddy\\spaces\\2026_11_20_18-55-34\\awesome-cn-design-md\\_research\\batch3_scan.py",
+      "D:\\WorkBuddy\\spaces\\2026_11_20_18-55-34\\awesome-cn-design-md\\_research\\batch3_a_fix.py",
+      "D:\\WorkBuddy\\spaces\\2026_11_20_18-55-34\\awesome-cn-design-md\\_research\\batch3_finalize.py"
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有赞 Vant · 深色预览</title>
+<style>
+:root{
+--bg:#000000;--surface:#1C1C1E;--text:#F5F5F5;--text2:#707070;--text3:#4D4D4D;
+--line:#3A3A3C;--fill:#3A3A3C;--fill-hover:rgba(255,255,255,0.08);--fill-active:rgba(255,255,255,0.12);
+--primary:#1989FA;--primary-hover:#1989FA;--primary-active:#1989FA;
+--on-primary:#FFFFFF;--primary-tint:rgba(25,137,250,0.2);--input-bg:#1C1C1E;
+--elev-1:none;--elev-2:none}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Segoe UI,Arial,Roboto,'PingFang SC',miui,'Hiragino Sans GB','Microsoft Yahei',sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:20px;font-weight:600;line-height:1.25}
+.sub{color:var(--text2);font-size:14px;margin-top:8px}
+.sec{margin-top:40px}
+.sec>h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.sw{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .chip{height:72px}
+.sw .meta{padding:10px 12px}
+.sw .nm{font-size:13px;font-weight:500}
+.sw .hx{font-size:12px;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;
+  margin-top:2px;word-break:break-all;line-height:1.35}
+.sw .rl{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4;
+  word-break:break-word}
+.types{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--surface)}
+.ty{display:flex;align-items:baseline;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ty:last-child{border-bottom:0}
+.ty .tk{width:112px;flex:none;font-size:11px;color:var(--text3);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.ty .sp{width:118px;flex:none;font-size:11px;color:var(--text2)}
+.ty .sm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:44px;padding:0 15px;border-radius:4px;border:0;
+  font-size:16px;font-weight:400;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary[disabled]{background:var(--fill);color:var(--text3);cursor:not-allowed}
+.btn-secondary{background:var(--fill);color:var(--text)}
+.btn-secondary:hover{background:var(--fill-hover)}
+.btn-secondary:active{background:var(--fill-active)}
+.btn-secondary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-ghost[disabled]{color:var(--text3);border-color:var(--line);cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.card{background:var(--surface);border-radius:8px;border:0;}
+.card .ph{height:120px;background:var(--fill);border-radius:8px 8px 0 0}
+.card .bd{padding:16px}
+.card .ti{font-size:16px;font-weight:500;line-height:1.4}
+.card .tx{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px}
+.card .ft{display:flex;align-items:center;gap:8px;padding:0 16px 16px;
+  font-size:12px;color:var(--text3)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--primary-tint);flex:none}
+.inp{width:100%;height:44px;border-radius:4px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;
+  padding:0 16px}
+.inp::placeholder{color:var(--text3)}
+.inp:focus{outline:2px solid var(--primary);outline-offset:1px}
+.nav{display:flex;align-items:center;justify-content:center;height:46px;
+  background:var(--surface);border-bottom:1px solid var(--line);position:relative;
+  border-radius:8px 8px 0 0}
+.nav .t{font-size:17px;font-weight:500}
+.nav .l{position:absolute;left:16px;font-size:17px;color:var(--text2)}
+.nav .r{position:absolute;right:16px;font-size:17px;color:var(--text2)}
+.tabbar{display:flex;height:50px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:0 0 8px 8px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:12px;color:var(--text3)}
+.tab .ic{width:24px;height:24px;border-radius:6px;background:currentColor;opacity:.55}
+.tab.on{color:var(--primary)}
+.tab.on .ic{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 12px;border-radius:999px;font-size:12px;background:var(--fill);color:var(--text2)}
+.tag.on{background:var(--primary);color:var(--on-primary)}
+.note{font-size:12px;color:var(--text3);line-height:1.6;margin-top:16px}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text2)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text3);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>有赞 Vant 设计系统预览</h1>
+  <div class="sub">移动电商的促销密度：#EE0A24 红、4px 圆角、14px 正文、88px 商品图</div>
+  <div class="sub">当前：<strong>深色</strong> · 切换到 <a href="preview.html" style="color:var(--primary)">浅色版</a> · 返回 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a></div>
+
+  <div class="sec">
+    <h2>Color Palette · 色板</h2>
+    <div class="swatches">
+<div class="sw"><div class="chip" style="background:#EE0A24"></div><div class="meta"><div class="nm">Red</div><div class="hx">#EE0A24</div><div class="rl">品牌红 / 危险 / 促销 / 必填星号</div></div></div>
+<div class="sw"><div class="chip" style="background:#1989FA"></div><div class="meta"><div class="nm">Blue</div><div class="hx">#1989FA</div><div class="rl">默认主色 / 主按钮 / 导航图标</div></div></div>
+<div class="sw"><div class="chip" style="background:#07C160"></div><div class="meta"><div class="nm">Green</div><div class="hx">#07C160</div><div class="rl">成功态</div></div></div>
+<div class="sw"><div class="chip" style="background:#FF976A"></div><div class="meta"><div class="nm">Orange</div><div class="hx">#FF976A</div><div class="rl">警示态</div></div></div>
+<div class="sw"><div class="chip" style="background:#ED6A0C"></div><div class="meta"><div class="nm">Orange Dark</div><div class="hx">#ED6A0C</div><div class="rl">橙色加深档</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFBE8"></div><div class="meta"><div class="nm">Orange Light</div><div class="hx">#FFFBE8</div><div class="rl">橙色浅底</div></div></div>
+<div class="sw"><div class="chip" style="background:#F7F8FA"></div><div class="meta"><div class="nm">Gray-1</div><div class="hx">#F7F8FA</div><div class="rl">页面背景 / 商品卡背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#F2F3F5"></div><div class="meta"><div class="nm">Gray-2</div><div class="hx">#F2F3F5</div><div class="rl">按压态背景</div></div></div>
+<div class="sw"><div class="chip" style="background:#EBEDF0"></div><div class="meta"><div class="nm">Gray-3</div><div class="hx">#EBEDF0</div><div class="rl">hairline 分割线</div></div></div>
+<div class="sw"><div class="chip" style="background:#DCDEE0"></div><div class="meta"><div class="nm">Gray-4</div><div class="hx">#DCDEE0</div><div class="rl">默认按钮描边</div></div></div>
+<div class="sw"><div class="chip" style="background:#C8C9CC"></div><div class="meta"><div class="nm">Gray-5</div><div class="hx">#C8C9CC</div><div class="rl">禁用文字 / 关闭图标</div></div></div>
+<div class="sw"><div class="chip" style="background:#969799"></div><div class="meta"><div class="nm">Gray-6</div><div class="hx">#969799</div><div class="rl">辅助文字 / default 标签</div></div></div>
+<div class="sw"><div class="chip" style="background:#646566"></div><div class="meta"><div class="nm">Gray-7</div><div class="hx">#646566</div><div class="rl">对话框正文 / 字数统计</div></div></div>
+<div class="sw"><div class="chip" style="background:#323233"></div><div class="meta"><div class="nm">Gray-8</div><div class="hx">#323233</div><div class="rl">主文字 / 标题</div></div></div>
+<div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="nm">White</div><div class="hx">#FFFFFF</div><div class="rl">容器表面 / 主按钮文字</div></div></div>
+<div class="sw"><div class="chip" style="background:#000000"></div><div class="meta"><div class="nm">Black</div><div class="hx">#000000</div><div class="rl">按压遮罩基色 / 深色背景</div></div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(to right,#FF6034,#EE0A24)"></div><div class="meta"><div class="nm">Grad Red</div><div class="hx">linear-gradient(to right,#FF6034,#EE0A24)</div><div class="rl">促销渐变</div></div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(to right,#FFD01E,#FF8917)"></div><div class="meta"><div class="nm">Grad Orange</div><div class="hx">linear-gradient(to right,#FFD01E,#FF8917)</div><div class="rl">活动渐变</div></div></div>
+<div class="sw"><div class="chip" style="background:#1C1C1E"></div><div class="meta"><div class="nm">Dark BG</div><div class="hx">#1C1C1E</div><div class="rl">深色模式一级容器</div></div></div>
+<div class="sw"><div class="chip" style="background:#37363B"></div><div class="meta"><div class="nm">Dark BG-3</div><div class="hx">#37363B</div><div class="rl">深色模式三级容器</div></div></div>
+    </div>
+    <div class="note">色值来自：youzan/vant `packages/vant/src/style/css-variables.less`（`:root` 与 `.van-theme-dark`）+ 各组件 `index.less`（MIT）</div>
+  </div>
+
+  <div class="sec">
+    <h2>Typography · 字阶</h2>
+    <div class="types">
+<div class="ty"><div class="tk">van-font-size-lg</div><div class="sp">16px / 需人工复核 / 22px</div><div class="sm" style="font-size:16px;font-weight:需人工复核;line-height:22px">设计系统 Design System 大号文字：default 按钮、导航栏标题、对话框标题、Cell large 标题、商品卡价格整数位</div></div>
+<div class="ty"><div class="tk">van-font-size-md</div><div class="sp">14px / 需人工复核 / 20px</div><div class="sm" style="font-size:14px;font-weight:需人工复核;line-height:20px">设计系统 Design System 全局正文基准：单元格文字、normal 按钮、输入框、导航左右文字、对话框正文</div></div>
+<div class="ty"><div class="tk">van-font-size-sm</div><div class="sp">12px / 需人工复核 / 18px</div><div class="sm" style="font-size:12px;font-weight:需人工复核;line-height:18px">设计系统 Design System 辅助文字：Cell label、small 按钮、标签、商品卡标题、划线原价以外的小字</div></div>
+<div class="ty"><div class="tk">van-font-size-xs</div><div class="sp">10px / 需人工复核 / 14px</div><div class="sm" style="font-size:10px;font-weight:需人工复核;line-height:14px">设计系统 Design System 极小文字：mini 按钮、划线原价</div></div>
+<div class="ty"><div class="tk">van-cell 标题</div><div class="sp">14px / 需人工复核 / 24px</div><div class="sm" style="font-size:14px;font-weight:需人工复核;line-height:24px">设计系统 Design System Cell 标题（`--van-cell-line-height: 24px` 独立于全局行高档）</div></div>
+<div class="ty"><div class="tk">van-cell label</div><div class="sp">12px / 需人工复核 / 18px</div><div class="sm" style="font-size:12px;font-weight:需人工复核;line-height:18px">设计系统 Design System Cell 说明文字（`--van-cell-label-line-height`）</div></div>
+<div class="ty"><div class="tk">van-cell large 标题</div><div class="sp">16px / 需人工复核 / 24px</div><div class="sm" style="font-size:16px;font-weight:需人工复核;line-height:24px">设计系统 Design System Cell large 变体标题（`--van-cell-large-title-font-size`）</div></div>
+<div class="ty"><div class="tk">van-nav-bar 标题</div><div class="sp">16px / 600 / 22px</div><div class="sm" style="font-size:16px;font-weight:600;line-height:22px">设计系统 Design System 导航栏标题（`--van-font-bold: 600`）</div></div>
+<div class="ty"><div class="tk">van-card 标题</div><div class="sp">12px / 600 / 16px</div><div class="sm" style="font-size:12px;font-weight:600;line-height:16px">设计系统 Design System 商品卡标题（`--van-card-title-line-height: 16px`，最多两行 32px）</div></div>
+<div class="ty"><div class="tk">van-card 价格整数位</div><div class="sp">16px / 600 / 20px</div><div class="sm" style="font-size:16px;font-weight:600;line-height:20px">设计系统 Design System 商品卡价格整数部分（`--van-card-price-integer-font-size`，字体 `--van-price-font`）</div></div>
+<div class="ty"><div class="tk">van-card 划线原价</div><div class="sp">10px / 需人工复核 / 20px</div><div class="sm" style="font-size:10px;font-weight:需人工复核;line-height:20px">设计系统 Design System 划线原价（`--van-card-origin-price-font-size: var(--van-font-size-xs)`）</div></div>
+<div class="ty"><div class="tk">van-dialog 标题</div><div class="sp">16px / 600 / 24px</div><div class="sm" style="font-size:16px;font-weight:600;line-height:24px">设计系统 Design System 对话框标题（`--van-dialog-header-line-height: 24px`）</div></div>
+<div class="ty"><div class="tk">van-dialog 正文</div><div class="sp">14px / 需人工复核 / 20px</div><div class="sm" style="font-size:14px;font-weight:需人工复核;line-height:20px">设计系统 Design System 对话框正文（`--van-dialog-message-font-size` / `--van-line-height-md`）</div></div>
+<div class="ty"><div class="tk">van-tag 文字</div><div class="sp">12px / 需人工复核 / 16px</div><div class="sm" style="font-size:12px;font-weight:需人工复核;line-height:16px">设计系统 Design System 标签文字（large 档为 14px）</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Buttons · 按钮各状态</h2>
+    <div class="row">
+      <button class="btn btn-primary">加入购物车</button>
+      <button class="btn btn-primary" style="background:var(--primary-hover)">hover</button>
+      <button class="btn btn-primary" style="background:var(--primary-active)">active</button>
+      <button class="btn btn-primary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-secondary">立即购买</button>
+      <button class="btn btn-secondary" style="background:var(--fill-hover)">hover</button>
+      <button class="btn btn-secondary" style="background:var(--fill-active)">active</button>
+      <button class="btn btn-secondary" disabled>disabled</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost">查看详情</button>
+      <button class="btn btn-ghost" style="background:var(--primary-tint)">hover</button>
+      <button class="btn btn-ghost" disabled>disabled</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Cards · 卡片</h2>
+    <div class="cards">
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">商品卡片</div><div class="tx">缩略图 88px / 圆角 8px，标题 12px 最多两行。</div></div><div class="ft"><div class="av"></div><span>商品卡</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">订单信息</div><div class="tx">Cell 行高 24px + 上下 10px padding，hairline 分隔。</div></div><div class="ft"><div class="av"></div><span>单元格</span></div></div>
+<div class="card"><div class="ph"></div><div class="bd"><div class="ti">促销标签</div><div class="tx">12px / 行高 16px / 圆角 2px，红底白字。</div></div><div class="ft"><div class="av"></div><span>标签</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Input · 输入框</h2>
+    <div style="max-width:420px">
+      <input class="inp" placeholder="搜索商品">
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tags · 标签</h2>
+    <div class="tags">
+<span class="tag on">热销</span>
+<span class="tag">新品</span>
+<span class="tag">限时</span>
+<span class="tag">包邮</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Navigation · 导航条与标签栏</h2>
+    <div style="max-width:420px;border:1px solid var(--line);border-radius:8px">
+      <div class="nav"><span class="l">‹</span><span class="t">Vant</span><span class="r">···</span></div>
+      <div class="tabbar">
+<div class="tab on"><div class="ic"></div>首页</div>
+<div class="tab"><div class="ic"></div>分类</div>
+<div class="tab"><div class="ic"></div>购物车</div>
+<div class="tab"><div class="ic"></div>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>本页为深色版：仅替换表面色与文本色，结构、间距、组件与浅色版完全一致。</div>
+    <div>本页由 <code>scripts/check.py</code> 校验结构，色值与字号来源见 <a href="DESIGN.md" style="color:var(--primary)">DESIGN.md</a>。</div>
+    <div>设计特征归属 有赞 Vant 原作者，本仓库仅作研究整理。</div>
+  </div>
+</div>
+</body>
+</html>

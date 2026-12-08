@@ -1,0 +1,362 @@
+{
+  "arco-design": {
+    "official_repo": "arco-design/arco-design-vue",
+    "branch": "main",
+    "token_files": [
+      "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+      "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less",
+      "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/css-variables.less"
+    ],
+    "per_file": [
+      {
+        "url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+        "status": 200,
+        "bytes": 14336,
+        "hex_unique": 10
+      },
+      {
+        "url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less",
+        "status": 200,
+        "bytes": 17964,
+        "hex_unique": 33
+      },
+      {
+        "url": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/css-variables.less",
+        "status": 200,
+        "bytes": 7934,
+        "hex_unique": 0
+      }
+    ],
+    "tried_urls": [
+      "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less",
+      "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less",
+      "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/css-variables.less"
+    ],
+    "hex_count": 62,
+    "hex_unique": 41,
+    "css_var_count": 0,
+    "has_type_scale": true,
+    "has_radius": true,
+    "has_shadow": true,
+    "primary": "#3491FA",
+    "primary_source": "token key match",
+    "hexes_sample": [
+      "#000000",
+      "#00B42A",
+      "#14C9C9",
+      "#165DFF",
+      "#17171A",
+      "#1D2129",
+      "#232324",
+      "#272E3B",
+      "#2A2A2B",
+      "#2E2E30",
+      "#313132",
+      "#333335",
+      "#3491FA",
+      "#373739",
+      "#484849",
+      "#4E5969",
+      "#5F5F60",
+      "#6B7785",
+      "#722ED1",
+      "#78787A",
+      "#86909C",
+      "#929293",
+      "#9FDB1D",
+      "#A9AEB8",
+      "#ABABAC",
+      "#C5C5C5",
+      "#C9CDD4",
+      "#D91AD9",
+      "#DFDFDF",
+      "#E5E6EB",
+      "#F2F3F5",
+      "#F5319D",
+      "#F53F3F",
+      "#F6F6F6",
+      "#F77234",
+      "#F7BA1E",
+      "#F7F8FA",
+      "#FADC19",
+      "#FF7D00",
+      "#FFF"
+    ]
+  },
+  "semi-design": {
+    "official_repo": "DouyinFE/semi-design",
+    "branch": "main",
+    "token_files": [
+      "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+      "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/variables.scss"
+    ],
+    "per_file": [
+      {
+        "url": "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+        "status": 200,
+        "bytes": 18586,
+        "hex_unique": 0
+      },
+      {
+        "url": "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/variables.scss",
+        "status": 200,
+        "bytes": 2516,
+        "hex_unique": 0
+      }
+    ],
+    "tried_urls": [
+      "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/_palette.scss",
+      "https://raw.githubusercontent.com/DouyinFE/semi-design/main/packages/semi-theme-default/scss/variables.scss"
+    ],
+    "hex_count": 0,
+    "hex_unique": 0,
+    "css_var_count": 444,
+    "has_type_scale": true,
+    "has_radius": false,
+    "has_shadow": false,
+    "primary": null,
+    "primary_source": null,
+    "hexes_sample": []
+  },
+  "tdesign-mobile": {
+    "official_repo": "Tencent/tdesign-common",
+    "branch": "main",
+    "token_files": [
+      "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less"
+    ],
+    "per_file": [
+      {
+        "url": "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less",
+        "status": 200,
+        "bytes": 4542,
+        "hex_unique": 63
+      }
+    ],
+    "tried_urls": [
+      "https://raw.githubusercontent.com/Tencent/tdesign-common/main/style/mobile/_variables.less"
+    ],
+    "hex_count": 65,
+    "hex_unique": 63,
+    "css_var_count": 0,
+    "has_type_scale": true,
+    "has_radius": true,
+    "has_shadow": true,
+    "primary": "#DFEFFF",
+    "primary_source": "token key match",
+    "hexes_sample": [
+      "#0026A1",
+      "#003CBE",
+      "#004114",
+      "#0052D9",
+      "#005426",
+      "#006937",
+      "#007E4A",
+      "#00935D",
+      "#00A870",
+      "#181818",
+      "#206AE1",
+      "#242424",
+      "#272B30",
+      "#2C2C2C",
+      "#30BF8B",
+      "#383838",
+      "#3881E8",
+      "#444444",
+      "#4B4B4B",
+      "#5C99EB",
+      "#5E5E5E",
+      "#691F00",
+      "#69D5AB",
+      "#730021",
+      "#777777",
+      "#7BAFED",
+      "#872D00",
+      "#8B8B8B",
+      "#960022",
+      "#9BC5F2",
+      "#A23C00",
+      "#A6A6A6",
+      "#A9E8CD",
+      "#B01531",
+      "#BFDBF7",
+      "#C24C08",
+      "#C5C5C5",
+      "#C93043",
+      "#CCCCCC",
+      "#D6621C"
+    ]
+  },
+  "ant-design": {
+    "official_repo": "ant-design/ant-design",
+    "branch": "master",
+    "token_files": [
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts",
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genRadius.ts",
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+    ],
+    "per_file": [
+      {
+        "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+        "status": 200,
+        "bytes": 1967,
+        "hex_unique": 16
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts",
+        "status": 200,
+        "bytes": 1918,
+        "hex_unique": 2
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genRadius.ts",
+        "status": 200,
+        "bytes": 1371,
+        "hex_unique": 0
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts",
+        "status": 200,
+        "bytes": 585,
+        "hex_unique": 0
+      }
+    ],
+    "tried_urls": [
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts",
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts",
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genRadius.ts",
+      "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+    ],
+    "hex_count": 21,
+    "hex_unique": 15,
+    "css_var_count": 0,
+    "has_type_scale": true,
+    "has_radius": true,
+    "has_shadow": true,
+    "primary": "#1677FF",
+    "primary_source": "token key match",
+    "hexes_sample": [
+      "#000",
+      "#13C2C2",
+      "#1677FF",
+      "#2F54EB",
+      "#52C41A",
+      "#722ED1",
+      "#A0D911",
+      "#EB2F96",
+      "#F5222D",
+      "#FA541C",
+      "#FA8C16",
+      "#FAAD14",
+      "#FADB14",
+      "#FF4D4F",
+      "#FFF"
+    ]
+  },
+  "taro": {
+    "official_repo": "NervJS/taro",
+    "branch": "main",
+    "token_files": [
+      "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+      "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/variable/color.scss"
+    ],
+    "per_file": [
+      {
+        "url": "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+        "status": 200,
+        "bytes": 5404,
+        "hex_unique": 93
+      },
+      {
+        "url": "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/variable/color.scss",
+        "status": 200,
+        "bytes": 851,
+        "hex_unique": 12
+      }
+    ],
+    "tried_urls": [
+      "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/theme/vars/light.scss",
+      "https://raw.githubusercontent.com/NervJS/taro/main/packages/taro-components/src/styles/base/variable/color.scss"
+    ],
+    "hex_count": 126,
+    "hex_unique": 104,
+    "css_var_count": 149,
+    "has_type_scale": false,
+    "has_radius": false,
+    "has_shadow": false,
+    "primary": "#07C160",
+    "primary_source": "token key match",
+    "hexes_sample": [
+      "#000",
+      "#000000",
+      "#002666",
+      "#059A4C",
+      "#06AE56",
+      "#07C160",
+      "#0C8BCC",
+      "#0E9CE6",
+      "#106ABE",
+      "#10AEFF",
+      "#1277D6",
+      "#1485EE",
+      "#1AAD19",
+      "#259C5C",
+      "#266AAB",
+      "#2AAE67",
+      "#2B77BF",
+      "#2C2C2C",
+      "#38CD7F",
+      "#3EB575",
+      "#3F84C5",
+      "#3FBEFF",
+      "#4095CB",
+      "#439DF1",
+      "#455577",
+      "#48A6E2",
+      "#4C4C4C",
+      "#4E6085",
+      "#5052C0",
+      "#576B95",
+      "#586C94",
+      "#595CD7",
+      "#5AAFE4",
+      "#5C5EA7",
+      "#6467F0",
+      "#66B956",
+      "#6769BA",
+      "#69C694",
+      "#6BA0D2",
+      "#72CF60"
+    ]
+  },
+  "nutui-react": {
+    "official_repo": "jd-opensource/nutui-react",
+    "branch": "main",
+    "token_files": [],
+    "per_file": [
+      {
+        "url": "https://raw.githubusercontent.com/jd-opensource/nutui-react/main/src/styles/variables.scss",
+        "status": 404,
+        "bytes": 0
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jd-opensource/nutui-react/main/src/styles/theme-default.scss",
+        "status": 404,
+        "bytes": 0
+      }
+    ],
+    "tried_urls": [
+      "https://raw.githubusercontent.com/jd-opensource/nutui-react/main/src/styles/variables.scss",
+      "https://raw.githubusercontent.com/jd-opensource/nutui-react/main/src/styles/theme-default.scss"
+    ],
+    "hex_count": 0,
+    "hex_unique": 0,
+    "css_var_count": 0,
+    "has_type_scale": false,
+    "has_radius": false,
+    "has_shadow": false,
+    "primary": null,
+    "primary_source": null,
+    "hexes_sample": []
+  }
+}

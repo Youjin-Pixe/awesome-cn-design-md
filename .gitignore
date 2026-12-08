@@ -17,3 +17,8 @@ _build/_fetch/
 _build/_verify_pending.json
 _build/*.bak*
 
+
+# 扫描缓存与一次性脚本（batch3 报告 batch3-scan.json 保留）
+_research/batch3-cache/
+_research/batch3_*.py
+

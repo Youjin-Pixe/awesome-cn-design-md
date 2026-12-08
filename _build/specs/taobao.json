@@ -10,8 +10,22 @@
       "形态语言是「中等圆角 + 大促级的强阴影」。圆角档位集中在 `8px`（出现 45 次）与 `12px`（30 次），标签走 `4px`（20 次）；`border-radius:1000px` 虽出现 5 次但**全部在 `::-webkit-scrollbar-thumb` / `::-webkit-scrollbar-track` 上，不是按钮圆角**。阴影不克制，卡片浮层直接用 `0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)` 这种双层投影。淘宝不追求扁平感——促销场景需要层级，需要「这张券浮在商品上面」的物理感。值得注意的是官方阴影用了两种墨色：一套纯黑，一套带蓝紫倾向的 `rgba(31,31,51,*)`，后者在暖色页面上不会显脏。",
       "字体族以 `PingFang SC` 为绝对主力（CSS 中出现 27 次），拉丁与数字混排处用 `Inter V`，标题展示字用阿里自研的 `AlibabaSans102v1TaoBao-Bold`。字阶极窄：实际只用到 `10 / 12 / 14 / 16 / 18 / 20px` 六档，14px 是绝对主字号（出现 65 次）。这是一个为高密度货架优化的排版系统，不是一个为阅读优化的排版系统。行高以 px 硬编码为主（22px 出现 47 次、24px 出现 18 次），相对行高 `1.5` 只出现 1 次——复刻淘宝时不要假设会继承宽松行高。"
     ],
-    "keywords": ["橙红主题色", "价格即视觉", "大促氛围", "alpha 中性色", "中圆角", "强阴影", "高密度货架"],
-    "mood": ["热闹", "促销", "紧迫", "货架感", "可信"],
+    "keywords": [
+      "橙红主题色",
+      "价格即视觉",
+      "大促氛围",
+      "alpha 中性色",
+      "中圆角",
+      "强阴影",
+      "高密度货架"
+    ],
+    "mood": [
+      "热闹",
+      "促销",
+      "紧迫",
+      "货架感",
+      "可信"
+    ],
     "density": "极高。首页首屏通常容纳 20~30 个可点击元素：搜索栏 + 10 个金刚区图标 + 轮播 banner + 4~6 张商品卡 + 3~5 个促销标签；商品卡内含 5~7 行文字信息（标题、卖点、价格、划线价、销量、标签）。",
     "philosophy": [
       "主色就是价格色。`#FF5000` 出现的地方，要么是钱，要么是让人掏钱的按钮。",
@@ -41,89 +55,347 @@
         "title": "品牌与主题色 Brand & Theme",
         "note": "淘宝只有一个饱和色。它被复用为按钮色、价格色、促销标签色、倒计时色——这是刻意的，不是失误。",
         "colors": [
-          {"name": "Primary Theme", "hex": "#FF5000", "role": "`--tbpc-primary-theme-color`。主 CTA、价格数字、促销标签底色、购物车角标。全站唯一的主强调色", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Secondary Theme", "hex": "#FF5000", "role": "`--tbpc-secondary-theme-color`。与 primary 同值——官方并未区分主次主题色", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Theme Tint / 主题浅底", "hex": "#FFF1EB", "role": "`--tbpc-background-theme--color`。促销区底色、价格标签浅底、选中态背景", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Theme Border / 主题描边", "hex": "#FFD5C2", "role": "`--tbpc-border-theme-color`。主题色描边按钮、促销卡片边框", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Theme Alpha", "hex": "#FF500015", "role": "`--tbpc-primary-theme-alpha-color`（8 位 hex，约 8% 不透明度）。极淡的主题底，用于 hover/选中底纹", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Gold / 金色", "hex": "#B88449", "role": "`--tbpc-gold-theme-color`。会员（88VIP）、品质好物、高端频道专用。与橙红严格隔离", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"}
+          {
+            "name": "Primary Theme",
+            "hex": "#FF5000",
+            "role": "`--tbpc-primary-theme-color`。主 CTA、价格数字、促销标签底色、购物车角标。全站唯一的主强调色",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Secondary Theme",
+            "hex": "#FF5000",
+            "role": "`--tbpc-secondary-theme-color`。与 primary 同值——官方并未区分主次主题色",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Theme Tint / 主题浅底",
+            "hex": "#FFF1EB",
+            "role": "`--tbpc-background-theme--color`。促销区底色、价格标签浅底、选中态背景",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Theme Border / 主题描边",
+            "hex": "#FFD5C2",
+            "role": "`--tbpc-border-theme-color`。主题色描边按钮、促销卡片边框",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Theme Alpha",
+            "hex": "#FF500015",
+            "role": "`--tbpc-primary-theme-alpha-color`（8 位 hex，约 8% 不透明度）。极淡的主题底，用于 hover/选中底纹",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Gold / 金色",
+            "hex": "#B88449",
+            "role": "`--tbpc-gold-theme-color`。会员（88VIP）、品质好物、高端频道专用。与橙红严格隔离",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          }
         ]
       },
       {
         "title": "文字与线条 Text & Line",
         "note": "每个文字色都同时提供实色 token 与 alpha token。**在带底色的容器里必须用 alpha 版**，否则灰度会被底色染脏。",
         "colors": [
-          {"name": "Primary Text", "hex": "#1F1F1F", "role": "`--tbpc-primary-color`。标题与正文主文字。对应 alpha `rgba(0,0,0,.88)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Secondary Text", "hex": "#7A7A7A", "role": "`--tbpc-secondary-color`。副标题、商品卖点、次要说明。对应 alpha `rgba(0,0,0,.52)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Tertiary Text", "hex": "#999999", "role": "`--tbpc-tertiary-color`。销量、已售、辅助元数据。对应 alpha `rgba(0,0,0,.4)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Disabled Text", "hex": "#CCCCCC", "role": "`--tbpc-disable-color`。禁用文字与占位符", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Disabled Alpha", "hex": "rgba(108,20,20,.2)", "role": "`--tbpc-disable-alpha-color`。带暖调的禁用底色（红棕墨色 20%），用于禁用按钮背景，使禁用态在暖色页面里不显脏", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Border", "hex": "#D6D6D6", "role": "`--tbpc-border-color`。输入框、卡片描边。对应 alpha `rgba(0,0,0,.16)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Divider", "hex": "#EBEBEB", "role": "`--tbpc-divider-color`。分割线、列表项下边线。对应 alpha `rgba(0,0,0,.08)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"}
+          {
+            "name": "Primary Text",
+            "hex": "#1F1F1F",
+            "role": "`--tbpc-primary-color`。标题与正文主文字。对应 alpha `rgba(0,0,0,.88)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Secondary Text",
+            "hex": "#7A7A7A",
+            "role": "`--tbpc-secondary-color`。副标题、商品卖点、次要说明。对应 alpha `rgba(0,0,0,.52)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Tertiary Text",
+            "hex": "#999999",
+            "role": "`--tbpc-tertiary-color`。销量、已售、辅助元数据。对应 alpha `rgba(0,0,0,.4)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Disabled Text",
+            "hex": "#CCCCCC",
+            "role": "`--tbpc-disable-color`。禁用文字与占位符",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Disabled Alpha",
+            "hex": "rgba(108,20,20,.2)",
+            "role": "`--tbpc-disable-alpha-color`。带暖调的禁用底色（红棕墨色 20%），用于禁用按钮背景，使禁用态在暖色页面里不显脏",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Border",
+            "hex": "#D6D6D6",
+            "role": "`--tbpc-border-color`。输入框、卡片描边。对应 alpha `rgba(0,0,0,.16)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Divider",
+            "hex": "#EBEBEB",
+            "role": "`--tbpc-divider-color`。分割线、列表项下边线。对应 alpha `rgba(0,0,0,.08)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          }
         ]
       },
       {
         "title": "背景与表面 Background & Surface",
         "note": "三档极浅的暖灰背景，彼此只差 1~2 个亮度台阶，用于区分「页面 / 区块 / 卡片内侧」三层。",
         "colors": [
-          {"name": "White", "hex": "#FFFFFF", "role": "`--tbpc-white-color`。卡片、弹窗、输入框表面", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Bg 1", "hex": "#F5F5F5", "role": "`--tbpc-bg1-color`。页面底色、填充块。对应 alpha `rgba(0,0,0,.04)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Bg 2", "hex": "#F7F7F7", "role": "`--tbpc-bg2-color`。区块底色、卡片内分区。对应 alpha `rgba(0,0,0,.03)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Bg 3", "hex": "#FAFAFA", "role": "`--tbpc-bg3-color`。最浅一级，用于列表 hover 底。对应 alpha `rgba(0,0,0,.02)`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"},
-          {"name": "Warm Canvas", "hex": "#FAF8F5", "role": "暖调画布底（`543.css` 中的实色声明）。用于内容频道页，避免纯灰的冷感", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"}
+          {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "role": "`--tbpc-white-color`。卡片、弹窗、输入框表面",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Bg 1",
+            "hex": "#F5F5F5",
+            "role": "`--tbpc-bg1-color`。页面底色、填充块。对应 alpha `rgba(0,0,0,.04)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Bg 2",
+            "hex": "#F7F7F7",
+            "role": "`--tbpc-bg2-color`。区块底色、卡片内分区。对应 alpha `rgba(0,0,0,.03)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Bg 3",
+            "hex": "#FAFAFA",
+            "role": "`--tbpc-bg3-color`。最浅一级，用于列表 hover 底。对应 alpha `rgba(0,0,0,.02)`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/main.css"
+          },
+          {
+            "name": "Warm Canvas",
+            "hex": "#FAF8F5",
+            "role": "暖调画布底（`543.css` 中的实色声明）。用于内容频道页，避免纯灰的冷感",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          }
         ]
       },
       {
         "title": "状态色 Semantic（部分来自通用色板，非 tbpc 命名空间）",
         "note": "以下状态色全部在官方 `543.css` 中找到了**具体选择器**，语义已核实（2026-11 复核实抓）。`#4CAF50` / `#F44336` 不是 Material 遗留色，而是 `.follow-shop-btn` 的成功/失败终态；`#FF4D4F` / `#FF2626` 是校验提示文字色，不是按钮底色。",
         "colors": [
-          {"name": "Theme Hover", "hex": "#FF6633", "role": "**官方 hover 值，已核实**：`.my-follow-empty-btn:hover{background-color:#f63}`（`#f63` 即 `#FF6633`）。用于主题色实底按钮的 hover 态", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Theme Pressed", "hex": "#E64500", "role": "**官方按压值，已核实**：`.my-follow-empty-btn:active{background-color:#e64500}` 与 `.follow-shop-btn:hover{background:#e64500}`。官方把它同时用作 active 态与第二类按钮的 hover 态", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Theme Disabled", "hex": "rgba(255,80,0,.5)", "role": "**官方禁用值，已核实**：`.follow-shop-btn:disabled{background:rgba(255,80,0,.5);cursor:not-allowed}`。注意：这是主色 50% alpha，不是 `--tbpc-disable-alpha-color`", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Success Solid", "hex": "#4CAF50", "role": "**官方成功态，已核实**：`.follow-shop-btn-success{background:#4caf50;cursor:default}`（关注成功的终态底色）。此前记为「Material 遗留色」有误——它有明确选择器", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Error Solid", "hex": "#F44336", "role": "**官方错误态，已核实**：`.follow-shop-btn-error{background:#f44336;cursor:default}`（关注失败的终态底色）。此前记为「Material 遗留色」有误——它有明确选择器", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Danger / 必填星号", "hex": "#FF4D4F", "role": "**已核实为提示文字色**：`.QuestionTitle .star{color:#ff4d4f}`（必填星号）与 `.MultipleChoiceQuestion .tips{color:#ff4d4f}`（错误提示）。**不是按钮底色**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Danger Strong / 校验提示", "hex": "#FF2626", "role": "**已核实为校验提示文字色**：`.longTextQuestionWrapper .tips{color:#ff2626}` 与 `.imgUploadQuestionWrapper .tips{color:#ff2626}`。**不是按钮按压态**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-          {"name": "Tmall Red", "hex": "#FF0036", "role": "天猫红（`taobao.com` HTML 中出现 4 次）。**不是淘宝主色**，仅用于天猫相关入口", "source": "https://www.taobao.com/"}
+          {
+            "name": "Theme Hover",
+            "hex": "#FF6633",
+            "role": "**官方 hover 值，已核实**：`.my-follow-empty-btn:hover{background-color:#f63}`（`#f63` 即 `#FF6633`）。用于主题色实底按钮的 hover 态",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Theme Pressed",
+            "hex": "#E64500",
+            "role": "**官方按压值，已核实**：`.my-follow-empty-btn:active{background-color:#e64500}` 与 `.follow-shop-btn:hover{background:#e64500}`。官方把它同时用作 active 态与第二类按钮的 hover 态",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Theme Disabled",
+            "hex": "rgba(255,80,0,.5)",
+            "role": "**官方禁用值，已核实**：`.follow-shop-btn:disabled{background:rgba(255,80,0,.5);cursor:not-allowed}`。注意：这是主色 50% alpha，不是 `--tbpc-disable-alpha-color`",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Success Solid",
+            "hex": "#4CAF50",
+            "role": "**官方成功态，已核实**：`.follow-shop-btn-success{background:#4caf50;cursor:default}`（关注成功的终态底色）。此前记为「Material 遗留色」有误——它有明确选择器",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Error Solid",
+            "hex": "#F44336",
+            "role": "**官方错误态，已核实**：`.follow-shop-btn-error{background:#f44336;cursor:default}`（关注失败的终态底色）。此前记为「Material 遗留色」有误——它有明确选择器",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Danger / 必填星号",
+            "hex": "#FF4D4F",
+            "role": "**已核实为提示文字色**：`.QuestionTitle .star{color:#ff4d4f}`（必填星号）与 `.MultipleChoiceQuestion .tips{color:#ff4d4f}`（错误提示）。**不是按钮底色**",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Danger Strong / 校验提示",
+            "hex": "#FF2626",
+            "role": "**已核实为校验提示文字色**：`.longTextQuestionWrapper .tips{color:#ff2626}` 与 `.imgUploadQuestionWrapper .tips{color:#ff2626}`。**不是按钮按压态**",
+            "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+          },
+          {
+            "name": "Tmall Red",
+            "hex": "#FF0036",
+            "role": "天猫红（`taobao.com` HTML 中出现 4 次）。**不是淘宝主色**，仅用于天猫相关入口",
+            "source": "https://www.taobao.com/"
+          }
         ]
       }
     ],
     "dark": {
       "note": "淘宝官方 PC 主题（`--tbpc-*`）**未声明深色模式**，本次抓取的 CSS 中不存在 dark 媒体查询或深色 token。淘宝 App 存在深色模式但未公开 token。下表深色列为**推导值，非官方，需人工复核**。",
       "pairs": [
-        {"name": "Surface", "light": "#FFFFFF", "dark": "#1F1F1F", "source": ""},
-        {"name": "Canvas", "light": "#F5F5F5", "dark": "#141414", "source": ""},
-        {"name": "Primary Text", "light": "#1F1F1F", "dark": "rgba(255,255,255,.88)", "source": ""},
-        {"name": "Secondary Text", "light": "#7A7A7A", "dark": "rgba(255,255,255,.52)", "source": ""},
-        {"name": "Tertiary Text", "light": "#999999", "dark": "rgba(255,255,255,.40)", "source": ""},
-        {"name": "Primary Theme", "light": "#FF5000", "dark": "#FF5000", "source": ""},
-        {"name": "Theme Tint", "light": "#FFF1EB", "dark": "rgba(255,80,0,.16)", "source": ""},
-        {"name": "Divider", "light": "#EBEBEB", "dark": "rgba(255,255,255,.08)", "source": ""}
+        {
+          "name": "Surface",
+          "light": "#FFFFFF",
+          "dark": "#1F1F1F",
+          "source": ""
+        },
+        {
+          "name": "Canvas",
+          "light": "#F5F5F5",
+          "dark": "#141414",
+          "source": ""
+        },
+        {
+          "name": "Primary Text",
+          "light": "#1F1F1F",
+          "dark": "rgba(255,255,255,.88)",
+          "source": ""
+        },
+        {
+          "name": "Secondary Text",
+          "light": "#7A7A7A",
+          "dark": "rgba(255,255,255,.52)",
+          "source": ""
+        },
+        {
+          "name": "Tertiary Text",
+          "light": "#999999",
+          "dark": "rgba(255,255,255,.40)",
+          "source": ""
+        },
+        {
+          "name": "Primary Theme",
+          "light": "#FF5000",
+          "dark": "#FF5000",
+          "source": ""
+        },
+        {
+          "name": "Theme Tint",
+          "light": "#FFF1EB",
+          "dark": "rgba(255,80,0,.16)",
+          "source": ""
+        },
+        {
+          "name": "Divider",
+          "light": "#EBEBEB",
+          "dark": "rgba(255,255,255,.08)",
+          "source": ""
+        }
       ]
     },
     "flat": [
-      {"name": "Primary Theme", "hex": "#FF5000", "role": "主 CTA / 价格 / 促销标签"},
-      {"name": "Theme Pressed", "hex": "#E64500", "role": "官方 active / 第二类按钮 hover（已核实）"},
-      {"name": "Theme Hover", "hex": "#FF6633", "role": "官方 hover（已核实，#f63）"},
-      {"name": "Theme Disabled", "hex": "rgba(255,80,0,.5)", "role": "官方 disabled（已核实）"},
-      {"name": "Theme Tint", "hex": "#FFF1EB", "role": "主题浅底 / 选中背景"},
-      {"name": "Theme Border", "hex": "#FFD5C2", "role": "主题描边"},
-      {"name": "Theme Alpha", "hex": "#FF500015", "role": "极淡主题底纹"},
-      {"name": "Gold", "hex": "#B88449", "role": "会员 / 品质场景"},
-      {"name": "Danger Text", "hex": "#FF4D4F", "role": "必填星号 / 错误提示文字（已核实）"},
-      {"name": "Success Solid", "hex": "#4CAF50", "role": "官方成功终态底色（已核实）"},
-      {"name": "Error Solid", "hex": "#F44336", "role": "官方失败终态底色（已核实）"},
-      {"name": "Tmall Red", "hex": "#FF0036", "role": "天猫入口专用，非淘宝主色"},
-      {"name": "Primary Text", "hex": "#1F1F1F", "role": "标题与正文"},
-      {"name": "Secondary Text", "hex": "#7A7A7A", "role": "副标题 / 卖点"},
-      {"name": "Tertiary Text", "hex": "#999999", "role": "销量 / 元数据"},
-      {"name": "Disabled Text", "hex": "#CCCCCC", "role": "禁用 / 占位符"},
-      {"name": "Border", "hex": "#D6D6D6", "role": "描边"},
-      {"name": "Divider", "hex": "#EBEBEB", "role": "分割线"},
-      {"name": "White", "hex": "#FFFFFF", "role": "卡片 / 弹窗表面"},
-      {"name": "Bg 1", "hex": "#F5F5F5", "role": "页面底色"},
-      {"name": "Bg 2", "hex": "#F7F7F7", "role": "区块底色"},
-      {"name": "Warm Canvas", "hex": "#FAF8F5", "role": "暖调内容页画布"}
+      {
+        "name": "Primary Theme",
+        "hex": "#FF5000",
+        "role": "主 CTA / 价格 / 促销标签"
+      },
+      {
+        "name": "Theme Pressed",
+        "hex": "#E64500",
+        "role": "官方 active / 第二类按钮 hover（已核实）"
+      },
+      {
+        "name": "Theme Hover",
+        "hex": "#FF6633",
+        "role": "官方 hover（已核实，#f63）"
+      },
+      {
+        "name": "Theme Disabled",
+        "hex": "rgba(255,80,0,.5)",
+        "role": "官方 disabled（已核实）"
+      },
+      {
+        "name": "Theme Tint",
+        "hex": "#FFF1EB",
+        "role": "主题浅底 / 选中背景"
+      },
+      {
+        "name": "Theme Border",
+        "hex": "#FFD5C2",
+        "role": "主题描边"
+      },
+      {
+        "name": "Theme Alpha",
+        "hex": "#FF500015",
+        "role": "极淡主题底纹"
+      },
+      {
+        "name": "Gold",
+        "hex": "#B88449",
+        "role": "会员 / 品质场景"
+      },
+      {
+        "name": "Danger Text",
+        "hex": "#FF4D4F",
+        "role": "必填星号 / 错误提示文字（已核实）"
+      },
+      {
+        "name": "Success Solid",
+        "hex": "#4CAF50",
+        "role": "官方成功终态底色（已核实）"
+      },
+      {
+        "name": "Error Solid",
+        "hex": "#F44336",
+        "role": "官方失败终态底色（已核实）"
+      },
+      {
+        "name": "Tmall Red",
+        "hex": "#FF0036",
+        "role": "天猫入口专用，非淘宝主色"
+      },
+      {
+        "name": "Primary Text",
+        "hex": "#1F1F1F",
+        "role": "标题与正文"
+      },
+      {
+        "name": "Secondary Text",
+        "hex": "#7A7A7A",
+        "role": "副标题 / 卖点"
+      },
+      {
+        "name": "Tertiary Text",
+        "hex": "#999999",
+        "role": "销量 / 元数据"
+      },
+      {
+        "name": "Disabled Text",
+        "hex": "#CCCCCC",
+        "role": "禁用 / 占位符"
+      },
+      {
+        "name": "Border",
+        "hex": "#D6D6D6",
+        "role": "描边"
+      },
+      {
+        "name": "Divider",
+        "hex": "#EBEBEB",
+        "role": "分割线"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "卡片 / 弹窗表面"
+      },
+      {
+        "name": "Bg 1",
+        "hex": "#F5F5F5",
+        "role": "页面底色"
+      },
+      {
+        "name": "Bg 2",
+        "hex": "#F7F7F7",
+        "role": "区块底色"
+      },
+      {
+        "name": "Warm Canvas",
+        "hex": "#FAF8F5",
+        "role": "暖调内容页画布"
+      }
     ]
   },
   "typography": {
@@ -131,18 +403,102 @@
     "digits": "Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif",
     "family_note": "`PingFang SC` 是绝对主力，在官方 `543.css` 中以 `font-family:PingFang SC` 出现 27 次。拉丁与数字混排处使用 `Inter V`（出现 4 次，完整栈为 `Inter V,Inter,-apple-system,BlinkMacSystemFont,sans-serif`），另有 `SF Pro Display` 出现 1 次。标题展示字使用阿里自研的 `AlibabaSans102v1TaoBao-Bold`（在 `main.css` 中以 `font-family:AlibabaSans102v1TaoBao-Bold,sans-serif` 声明）——**这是私有字体，生成代码时必须保留 fallback 到 sans-serif**，终端用户没装它。图标使用 `iconfont` 字体族。`--placeholder-style-font-family` 是一个变量引用，说明占位符字体可被主题覆盖。",
     "scale": [
-      {"token": "fs-8", "size": "8px", "weight": "需人工复核", "lh": "需人工复核", "usage": "极小角标（`543.css` 出现 3 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-10", "size": "10px", "weight": "需人工复核", "lh": "需人工复核", "usage": "角标 / 最小标签（出现 1 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-12", "size": "12px", "weight": "400", "lh": "16px", "usage": "辅助说明、销量、已售、划线价（出现 30 次；行高 16px 出现 19 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-12-loose", "size": "12px", "weight": "400", "lh": "18px", "usage": "多行辅助说明（行高 18px 出现 7 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-14", "size": "14px", "weight": "400", "lh": "22px", "usage": "**主字号**。商品标题、正文、列表项（出现 65 次；行高 22px 出现 47 次，是全站最常用配对）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-14-strong", "size": "14px", "weight": "500", "lh": "22px", "usage": "强调正文、按钮文字、选中态（`font-weight:500` 出现 28 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-16", "size": "16px", "weight": "500", "lh": "24px", "usage": "区块标题、商品详情小标题（出现 26 次；行高 24px 出现 18 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-18", "size": "18px", "weight": "600", "lh": "28px", "usage": "频道标题、大号价格（出现 3 次；行高 28px 出现 5 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "fs-20", "size": "20px", "weight": "600", "lh": "32px", "usage": "页面主标题、大促主视觉文字（出现 9 次；行高 32px 出现 4 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "lh-tight", "size": "—", "weight": "—", "lh": "14px", "usage": "单行紧凑排布（行高 14px 出现 9 次，多配 10~12px 字号）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "lh-base", "size": "—", "weight": "—", "lh": "1.5", "usage": "相对行高基准（`line-height:1.5` 与 `150%` 各出现 1 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "weight-bold", "size": "—", "weight": "700", "lh": "—", "usage": "大促主视觉与价格数字（`font-weight:700` 出现 7 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"}
+      {
+        "token": "fs-8",
+        "size": "8px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "极小角标（`543.css` 出现 3 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-10",
+        "size": "10px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "角标 / 最小标签（出现 1 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-12",
+        "size": "12px",
+        "weight": "400",
+        "lh": "16px",
+        "usage": "辅助说明、销量、已售、划线价（出现 30 次；行高 16px 出现 19 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-12-loose",
+        "size": "12px",
+        "weight": "400",
+        "lh": "18px",
+        "usage": "多行辅助说明（行高 18px 出现 7 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-14",
+        "size": "14px",
+        "weight": "400",
+        "lh": "22px",
+        "usage": "**主字号**。商品标题、正文、列表项（出现 65 次；行高 22px 出现 47 次，是全站最常用配对）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-14-strong",
+        "size": "14px",
+        "weight": "500",
+        "lh": "22px",
+        "usage": "强调正文、按钮文字、选中态（`font-weight:500` 出现 28 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-16",
+        "size": "16px",
+        "weight": "500",
+        "lh": "24px",
+        "usage": "区块标题、商品详情小标题（出现 26 次；行高 24px 出现 18 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-18",
+        "size": "18px",
+        "weight": "600",
+        "lh": "28px",
+        "usage": "频道标题、大号价格（出现 3 次；行高 28px 出现 5 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "fs-20",
+        "size": "20px",
+        "weight": "600",
+        "lh": "32px",
+        "usage": "页面主标题、大促主视觉文字（出现 9 次；行高 32px 出现 4 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "lh-tight",
+        "size": "—",
+        "weight": "—",
+        "lh": "14px",
+        "usage": "单行紧凑排布（行高 14px 出现 9 次，多配 10~12px 字号）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "lh-base",
+        "size": "—",
+        "weight": "—",
+        "lh": "1.5",
+        "usage": "相对行高基准（`line-height:1.5` 与 `150%` 各出现 1 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "weight-bold",
+        "size": "—",
+        "weight": "700",
+        "lh": "—",
+        "usage": "大促主视觉与价格数字（`font-weight:700` 出现 7 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      }
     ],
     "principles": [
       "**字阶极窄。** 实际只用到 10 / 12 / 14 / 16 / 18 / 20px 六档，8px 是角标特例。没有 32px 以上的英雄字号——货架不需要英雄字号。",
@@ -158,108 +514,247 @@
       "title": "按钮 Button",
       "intro": "淘宝主按钮是**主题色实底 + 8px 圆角**（官方实测：`.my-follow-empty-btn{border-radius:8px}`、`.follow-shop-btn{border-radius:8px}`）。注意：官方 `border-radius:1000px` 只出现在滚动条（`::-webkit-scrollbar-thumb`）上，**按钮不是胶囊**。",
       "states": [
-        {"state": "primary default", "desc": "背景 `#FF5000`，文字 `#FFFFFF`，圆角 `8px`（官方实测），字号 14px / 字重 500，padding `5px 12px`（官方 `.my-follow-empty-btn` 原文）"},
-        {"state": "primary hover", "desc": "**官方值，已核实**：`#FF6633`（`#f63`）—— `.my-follow-empty-btn:hover{background-color:#f63}`"},
-        {"state": "primary pressed", "desc": "**官方值，已核实**：`#E64500` —— `.my-follow-empty-btn:active{background-color:#e64500}`"},
-        {"state": "primary disabled", "desc": "**官方值，已核实**：`rgba(255,80,0,.5)` —— `.follow-shop-btn:disabled{background:rgba(255,80,0,.5);cursor:not-allowed}`。注意不是 `--tbpc-disable-alpha-color`"},
-        {"state": "secondary hover（关注按钮）", "desc": "**官方值，已核实**：`.follow-shop-btn:hover{background:#e64500}` —— 官方对第二类按钮直接用深阶做 hover，不做变亮"},
-        {"state": "success / error 终态", "desc": "**官方值，已核实**：`.follow-shop-btn-success{background:#4caf50}`、`.follow-shop-btn-error{background:#f44336}`，均带 `cursor:default`（不可再点）"},
-        {"state": "ghost / 主题描边", "desc": "背景 `#FFFFFF`，边框 `1px solid #FFD5C2`（`--tbpc-border-theme-color`），文字 `#FF5000`"},
-        {"state": "tint / 主题浅底", "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`。用于次级促销操作"}
+        {
+          "state": "primary default",
+          "desc": "背景 `#FF5000`，文字 `#FFFFFF`，圆角 `8px`（官方实测），字号 14px / 字重 500，padding `5px 12px`（官方 `.my-follow-empty-btn` 原文）"
+        },
+        {
+          "state": "primary hover",
+          "desc": "**官方值，已核实**：`#FF6633`（`#f63`）—— `.my-follow-empty-btn:hover{background-color:#f63}`"
+        },
+        {
+          "state": "primary pressed",
+          "desc": "**官方值，已核实**：`#E64500` —— `.my-follow-empty-btn:active{background-color:#e64500}`"
+        },
+        {
+          "state": "primary disabled",
+          "desc": "**官方值，已核实**：`rgba(255,80,0,.5)` —— `.follow-shop-btn:disabled{background:rgba(255,80,0,.5);cursor:not-allowed}`。注意不是 `--tbpc-disable-alpha-color`"
+        },
+        {
+          "state": "secondary hover（关注按钮）",
+          "desc": "**官方值，已核实**：`.follow-shop-btn:hover{background:#e64500}` —— 官方对第二类按钮直接用深阶做 hover，不做变亮"
+        },
+        {
+          "state": "success / error 终态",
+          "desc": "**官方值，已核实**：`.follow-shop-btn-success{background:#4caf50}`、`.follow-shop-btn-error{background:#f44336}`，均带 `cursor:default`（不可再点）"
+        },
+        {
+          "state": "ghost / 主题描边",
+          "desc": "背景 `#FFFFFF`，边框 `1px solid #FFD5C2`（`--tbpc-border-theme-color`），文字 `#FF5000`"
+        },
+        {
+          "state": "tint / 主题浅底",
+          "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`。用于次级促销操作"
+        }
       ],
       "css": ".tb-btn-primary{\n  background:#FF5000; color:#FFFFFF;\n  border:0; border-radius:8px;\n  padding:5px 12px;\n  font-family:'PingFang SC',sans-serif;\n  font-size:14px; font-weight:500; line-height:22px;\n  box-shadow:none; transition:all .2s;\n}\n.tb-btn-primary:hover{ background:#FF6633; }  /* 官方 #f63 */\n.tb-btn-primary:active{ background:#E64500; } /* 官方 */\n.tb-btn-primary:disabled{\n  background:rgba(255,80,0,.5); cursor:not-allowed;\n}\n.tb-btn-primary.is-success{ background:#4CAF50; cursor:default; }\n.tb-btn-primary.is-error{ background:#F44336; cursor:default; }\n.tb-btn-ghost{\n  background:#FFFFFF; color:#FF5000;\n  border:1px solid #FFD5C2; border-radius:8px;\n}\n.tb-btn-tint{\n  background:#FFF1EB; color:#FF5000; border:0; border-radius:8px;\n}",
       "bullets": [
         "**按钮圆角是 8px，不是胶囊。** 官方 `border-radius:1000px` 仅用于 `::-webkit-scrollbar-thumb`（5 处全部是滚动条），本文此前把它当按钮圆角是错误的，已更正。",
         "**disabled 用主色 50% alpha**（`rgba(255,80,0,.5)`），不是 `rgba(108,20,20,.2)`——后者是 `--tbpc-disable-alpha-color` token，本次抓取中未在任何按钮选择器上出现。",
         "按钮高度官方未在 token 层暴露；官方 `.follow-shop-btn` 实测 `height:32px; padding:8px 12px; line-height:16px`，可作为参考。**36px / 40px 仍为推荐值，需人工复核**。"
+      ],
+      "html": "<div class=\"tb-btn-area\" role=\"group\" aria-label=\"商品操作\">\n  <button type=\"button\" class=\"tb-btn tb-btn-primary\" aria-label=\"加入购物车\">\n    加入购物车\n  </button>\n  <button type=\"button\" class=\"tb-btn tb-btn-ghost\" aria-label=\"收藏宝贝\">\n    收藏宝贝\n  </button>\n  <button type=\"button\" class=\"tb-btn tb-btn-tint\" aria-label=\"领券立减\">\n    领券立减\n  </button>\n  <button type=\"button\" class=\"tb-btn tb-btn-primary\" disabled aria-disabled=\"true\">\n    已售罄\n  </button>\n  <button type=\"button\" class=\"tb-btn tb-btn-primary is-success\"\n          aria-live=\"polite\" aria-label=\"关注店铺成功\">\n    关注成功\n  </button>\n  <button type=\"button\" class=\"tb-btn tb-btn-primary is-error\"\n          aria-live=\"assertive\" aria-label=\"关注店铺失败\">\n    关注失败\n  </button>\n</div>\n<div class=\"tb-btn-row\" role=\"group\" aria-label=\"结算操作\">\n  <button type=\"button\" class=\"tb-btn tb-btn-primary\" aria-busy=\"true\">\n    <span class=\"tb-btn__spinner\" aria-hidden=\"true\"></span>\n    <span class=\"tb-btn__label\">正在提交订单</span>\n  </button>\n  <a href=\"/cart\" class=\"tb-btn tb-btn-ghost\" role=\"button\">查看购物车</a>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const btnCss = `\n.tb-btn{\n  display:inline-flex; align-items:center; justify-content:center;\n  border:0; border-radius:8px; padding:5px 12px;\n  font-family:'PingFang SC',sans-serif;\n  font-size:14px; font-weight:500; line-height:22px;\n  color:var(--tbpc-white-color); background:var(--tbpc-primary-theme-color);\n  box-shadow:none; transition:all .2s;\n}\n.tb-btn-primary{ background:var(--tbpc-primary-theme-color); color:var(--tbpc-white-color); }\n.tb-btn-primary:hover{ background:var(--tbpc-theme-hover-color); }\n.tb-btn-primary:active{ background:var(--tbpc-theme-pressed-color); }\n.tb-btn-primary:disabled{ background:var(--tbpc-theme-disabled-color); cursor:not-allowed; }\n.tb-btn-primary.is-success{ background:var(--tbpc-success-color); cursor:default; }\n.tb-btn-primary.is-error{ background:var(--tbpc-error-color); cursor:default; }\n.tb-btn-ghost{\n  background:var(--tbpc-white-color); color:var(--tbpc-primary-theme-color);\n  border:1px solid var(--tbpc-border-theme-color);\n}\n.tb-btn-tint{ background:var(--tbpc-background-theme--color); color:var(--tbpc-primary-theme-color); }\n.tb-btn_loading{ pointer-events:none; }\n.tb-btn__spinner{\n  width:12px; height:12px; margin-right:6px; border-radius:50%;\n  border:2px solid var(--tbpc-white-color); border-top-color:transparent;\n  animation:tb-spin .8s linear infinite;\n}\n@keyframes tb-spin{ to{ transform:rotate(360deg); } }\n`;\n\nexport function TbButton({\n  variant = 'primary', loading = false, disabled = false,\n  status, children, onClick, ...rest\n}) {\n  const cls = [\n    'tb-btn', `tb-btn-${variant}`,\n    status && `is-${status}`,\n    loading && 'tb-btn_loading',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{btnCss}</style>\n      <button\n        type=\"button\"\n        className={cls}\n        disabled={disabled || loading}\n        aria-busy={loading || undefined}\n        aria-disabled={disabled || undefined}\n        onClick={disabled || loading ? undefined : onClick}\n        {...rest}\n      >\n        {loading && <span className=\"tb-btn__spinner\" aria-hidden=\"true\" />}\n        <span className=\"tb-btn__label\">{children}</span>\n      </button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  variant: { type: String, default: 'primary' },\n  status: { type: String, default: '' },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button\n    type=\"button\"\n    class=\"tb-btn\"\n    :class=\"[\n      `tb-btn-${variant}`,\n      status && `is-${status}`,\n      loading && 'tb-btn_loading'\n    ]\"\n    :disabled=\"disabled || loading\"\n    :aria-busy=\"loading || undefined\"\n    :aria-disabled=\"disabled || undefined\"\n    @click=\"onClick\"\n  >\n    <span v-if=\"loading\" class=\"tb-btn__spinner\" aria-hidden=\"true\"></span>\n    <span class=\"tb-btn__label\"><slot>加入购物车</slot></span>\n  </button>\n</template>\n\n<style scoped>\n.tb-btn{\n  display:inline-flex; align-items:center; justify-content:center;\n  border:0; border-radius:8px; padding:5px 12px;\n  font-family:'PingFang SC',sans-serif;\n  font-size:14px; font-weight:500; line-height:22px;\n  color:var(--tbpc-white-color); background:var(--tbpc-primary-theme-color);\n  box-shadow:none; transition:all .2s;\n}\n.tb-btn-primary{ background:var(--tbpc-primary-theme-color); color:var(--tbpc-white-color); }\n.tb-btn-primary:hover{ background:var(--tbpc-theme-hover-color); }\n.tb-btn-primary:active{ background:var(--tbpc-theme-pressed-color); }\n.tb-btn-primary:disabled{ background:var(--tbpc-theme-disabled-color); cursor:not-allowed; }\n.tb-btn-primary.is-success{ background:var(--tbpc-success-color); cursor:default; }\n.tb-btn-primary.is-error{ background:var(--tbpc-error-color); cursor:default; }\n.tb-btn-ghost{\n  background:var(--tbpc-white-color); color:var(--tbpc-primary-theme-color);\n  border:1px solid var(--tbpc-border-theme-color);\n}\n.tb-btn-tint{ background:var(--tbpc-background-theme--color); color:var(--tbpc-primary-theme-color); }\n.tb-btn_loading{ pointer-events:none; }\n.tb-btn__spinner{\n  width:12px; height:12px; margin-right:6px; border-radius:50%;\n  border:2px solid var(--tbpc-white-color); border-top-color:transparent;\n  animation:tb-spin .8s linear infinite;\n}\n@keyframes tb-spin{ to{ transform:rotate(360deg); } }\n</style>"
+        }
       ]
     },
     {
       "title": "价格 Price（淘宝最高辨识度组件）",
       "intro": "价格是淘宝唯一允许用 700 字重 + 主题色 + 大字号三重强调的元素。",
       "states": [
-        {"state": "整数部分", "desc": "`font-size: 20px`、`font-weight: 700`、`color: #FF5000`（`--tbpc-price-color`）"},
-        {"state": "小数部分 / 货币符号", "desc": "`font-size: 12px`、`font-weight: 700`、`color: #FF5000`，基线对齐整数部分"},
-        {"state": "划线原价", "desc": "`font-size: 12px`、`color: #999999`（`--tbpc-tertiary-color`）、`text-decoration: line-through`"},
-        {"state": "价格底纹标签", "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`，圆角 4px。用于「到手价」小标签"},
-        {"state": "价格 alpha 底", "desc": "`#FF500015`（`--tbpc-price-alpha-color`）作为极淡价格区底纹，叠加在商品图上时用"}
+        {
+          "state": "整数部分",
+          "desc": "`font-size: 20px`、`font-weight: 700`、`color: #FF5000`（`--tbpc-price-color`）"
+        },
+        {
+          "state": "小数部分 / 货币符号",
+          "desc": "`font-size: 12px`、`font-weight: 700`、`color: #FF5000`，基线对齐整数部分"
+        },
+        {
+          "state": "划线原价",
+          "desc": "`font-size: 12px`、`color: #999999`（`--tbpc-tertiary-color`）、`text-decoration: line-through`"
+        },
+        {
+          "state": "价格底纹标签",
+          "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`，圆角 4px。用于「到手价」小标签"
+        },
+        {
+          "state": "价格 alpha 底",
+          "desc": "`#FF500015`（`--tbpc-price-alpha-color`）作为极淡价格区底纹，叠加在商品图上时用"
+        }
       ],
       "css": ".tb-price{ font-family:'Inter V','PingFang SC',sans-serif; color:#FF5000; font-weight:700; }\n.tb-price__int{ font-size:20px; line-height:28px; }\n.tb-price__dec{ font-size:12px; line-height:28px; }\n.tb-price__origin{ font-size:12px; font-weight:400; color:#999999; text-decoration:line-through; }\n.tb-price__tag{ background:#FFF1EB; color:#FF5000; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500; }",
       "bullets": [
         "价格 token 与主题 token **同值**：`--tbpc-price-color:#ff5000` 与 `--tbpc-primary-theme-color` 完全一致。这是官方刻意的复用。",
         "价格数字优先用 `Inter V` 字体族，避免 PingFang 非等宽数字导致的位数跳动。"
+      ],
+      "html": "<div class=\"tb-price\" role=\"group\" aria-label=\"到手价 128.50 元\">\n  <span class=\"tb-price__tag\">到手价</span>\n  <span class=\"tb-price__sym\" aria-hidden=\"true\">¥</span>\n  <span class=\"tb-price__int\">128</span>\n  <span class=\"tb-price__dec\">.50</span>\n  <del class=\"tb-price__origin\" aria-label=\"原价 199 元\">¥199.00</del>\n</div>\n<p class=\"tb-price-note\">\n  <span class=\"tb-price__tag\">官方立减</span>\n  <span class=\"tb-price__desc\">跨店满 300 减 50，上不封顶</span>\n</p>\n<ul class=\"tb-price-list\" role=\"list\" aria-label=\"规格价格\">\n  <li class=\"tb-price-list__item\" role=\"listitem\">\n    <span class=\"tb-price__int\">89</span><span class=\"tb-price__dec\">.00</span>\n    <span class=\"tb-price__desc\">标准装 500g</span>\n  </li>\n  <li class=\"tb-price-list__item\" role=\"listitem\">\n    <span class=\"tb-price__int\">149</span><span class=\"tb-price__dec\">.00</span>\n    <span class=\"tb-price__desc\">家庭装 1kg</span>\n  </li>\n</ul>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const priceCss = `\n.tb-price{\n  display:inline-flex; align-items:baseline; gap:2px;\n  font-family:'Inter V','PingFang SC',sans-serif;\n  color:var(--tbpc-price-color); font-weight:700;\n}\n.tb-price__int{ font-size:20px; line-height:28px; }\n.tb-price__dec{ font-size:12px; line-height:28px; }\n.tb-price__sym{ font-size:12px; line-height:28px; }\n.tb-price__origin{\n  margin-left:4px; font-size:12px; font-weight:400;\n  color:var(--tbpc-tertiary-color); text-decoration:line-through;\n}\n.tb-price__tag{\n  margin-right:4px; padding:2px 6px; border-radius:4px;\n  background:var(--tbpc-background-theme--color); color:var(--tbpc-price-color);\n  font-size:12px; font-weight:500;\n}\n.tb-price_loading{ opacity:.4; }\n`;\n\nexport function TbPrice({\n  int = '0', dec = '00', origin, tag, loading = false, currency = '¥', ...rest\n}) {\n  return (\n    <>\n      <style>{priceCss}</style>\n      <span\n        className={loading ? 'tb-price tb-price_loading' : 'tb-price'}\n        role=\"group\"\n        aria-label={`到手价 ${int}.${dec} 元`}\n        aria-busy={loading || undefined}\n        {...rest}\n      >\n        {tag && <span className=\"tb-price__tag\">{tag}</span>}\n        <span className=\"tb-price__sym\" aria-hidden=\"true\">{currency}</span>\n        <span className=\"tb-price__int\">{int}</span>\n        <span className=\"tb-price__dec\">.{dec}</span>\n        {origin && (\n          <del className=\"tb-price__origin\" aria-label={`原价 ${origin} 元`}>\n            {currency}{origin}\n          </del>\n        )}\n      </span>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  int: { type: String, default: '0' },\n  dec: { type: String, default: '00' },\n  origin: { type: String, default: '' },\n  tag: { type: String, default: '' },\n  currency: { type: String, default: '¥' },\n  loading: { type: Boolean, default: false }\n}), {})\n</script>\n\n<template>\n  <span\n    class=\"tb-price\"\n    :class=\"{ 'tb-price_loading': loading }\"\n    role=\"group\"\n    :aria-label=\"`到手价 ${int}.${dec} 元`\"\n    :aria-busy=\"loading || undefined\"\n  >\n    <span v-if=\"tag\" class=\"tb-price__tag\">{{ tag }}</span>\n    <span class=\"tb-price__sym\" aria-hidden=\"true\">{{ currency }}</span>\n    <span class=\"tb-price__int\">{{ int }}</span>\n    <span class=\"tb-price__dec\">.{{ dec }}</span>\n    <del v-if=\"origin\" class=\"tb-price__origin\" :aria-label=\"`原价 ${origin} 元`\">\n      {{ currency }}{{ origin }}\n    </del>\n  </span>\n</template>\n\n<style scoped>\n.tb-price{\n  display:inline-flex; align-items:baseline; gap:2px;\n  font-family:'Inter V','PingFang SC',sans-serif;\n  color:var(--tbpc-price-color); font-weight:700;\n}\n.tb-price__int{ font-size:20px; line-height:28px; }\n.tb-price__dec{ font-size:12px; line-height:28px; }\n.tb-price__sym{ font-size:12px; line-height:28px; }\n.tb-price__origin{\n  margin-left:4px; font-size:12px; font-weight:400;\n  color:var(--tbpc-tertiary-color); text-decoration:line-through;\n}\n.tb-price__tag{\n  margin-right:4px; padding:2px 6px; border-radius:4px;\n  background:var(--tbpc-background-theme--color); color:var(--tbpc-price-color);\n  font-size:12px; font-weight:500;\n}\n.tb-price_loading{ opacity:.4; }\n</style>"
+        }
       ]
     },
     {
       "title": "商品卡片 Product Card",
       "intro": "白底卡片坐在 `#F5F5F5` 页面底上，圆角 8px，是淘宝货架的基本单元。",
       "states": [
-        {"state": "default", "desc": "背景 `#FFFFFF`，圆角 `8px`，无边框，无阴影。图片顶到卡片上边缘，只裁切上方两角"},
-        {"state": "hover（PC）", "desc": "**官方实测，已核实**：`.tb-pick-feeds-container .card-container[data-type=item]:hover{border-radius:20px;box-shadow:0 12px 36px 0 rgba(31,31,51,.12)}`——卡片 hover 同时把圆角从 8px 提到 20px 并挂蓝紫墨阴影"},
-        {"state": "售罄 / 失效", "desc": "图片上叠蒙层 + `#FFFFFF` 文字。官方图片蒙层实测为 `rgba(0,0,0,.08)`（`.img-mask`），售罄样式本身为推荐，**需人工复核**"}
+        {
+          "state": "default",
+          "desc": "背景 `#FFFFFF`，圆角 `8px`，无边框，无阴影。图片顶到卡片上边缘，只裁切上方两角"
+        },
+        {
+          "state": "hover（PC）",
+          "desc": "**官方实测，已核实**：`.tb-pick-feeds-container .card-container[data-type=item]:hover{border-radius:20px;box-shadow:0 12px 36px 0 rgba(31,31,51,.12)}`——卡片 hover 同时把圆角从 8px 提到 20px 并挂蓝紫墨阴影"
+        },
+        {
+          "state": "售罄 / 失效",
+          "desc": "图片上叠蒙层 + `#FFFFFF` 文字。官方图片蒙层实测为 `rgba(0,0,0,.08)`（`.img-mask`），售罄样式本身为推荐，**需人工复核**"
+        }
       ],
       "css": ".tb-card{\n  background:#FFFFFF; border-radius:8px; border:0; box-shadow:none;\n}\n.tb-card__img{ display:block; width:100%; border-radius:8px 8px 0 0; }\n.tb-card__body{ padding:12px; }\n.tb-card__title{\n  font-size:14px; line-height:22px; font-weight:400; color:#1F1F1F;\n  display:-webkit-box; -webkit-line-clamp:2; overflow:hidden;\n}\n.tb-card__meta{ font-size:12px; line-height:16px; color:#999999; margin-top:4px; }\n.tb-card__tags{ display:flex; gap:4px; margin-top:8px; }\n.tb-card:hover{ border-radius:20px; box-shadow:0 12px 36px 0 rgba(31,31,51,.12); }  /* 官方实测 */",
       "bullets": [
         "卡片内信息层级固定为五层：图 → 标题（14/22）→ 卖点/标签 → 价格（20/700 橙红）→ 销量（12/16 `#999`）。",
         "卡片之间的分隔来自页面底色 `#F5F5F5`，不是边框也不是阴影。"
+      ],
+      "html": "<article class=\"tb-card\" aria-labelledby=\"tb-card-title-1\">\n  <a class=\"tb-card__link\" href=\"/item/7429183\" aria-label=\"查看商品详情\">\n    <img class=\"tb-card__img\" src=\"/img/7429183.jpg\"\n         alt=\"新疆阿克苏冰糖心苹果 5 斤装\" width=\"220\" height=\"220\">\n    <div class=\"tb-card__body\">\n      <h3 class=\"tb-card__title\" id=\"tb-card-title-1\">\n        新疆阿克苏冰糖心苹果 5 斤装 当季现摘\n      </h3>\n      <div class=\"tb-card__tags\" role=\"list\" aria-label=\"促销标签\">\n        <span class=\"tb-tag tb-tag--solid\" role=\"listitem\">满减</span>\n        <span class=\"tb-tag tb-tag--tint\" role=\"listitem\">官方补贴</span>\n      </div>\n      <div class=\"tb-price\" aria-label=\"现价 39.90 元\">\n        <span class=\"tb-price__sym\" aria-hidden=\"true\">¥</span>\n        <span class=\"tb-price__int\">39</span>\n        <span class=\"tb-price__dec\">.90</span>\n        <del class=\"tb-price__origin\">¥69.00</del>\n      </div>\n      <p class=\"tb-card__meta\">已售 10 万+ · 浙江杭州</p>\n    </div>\n  </a>\n</article>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const cardCss = `\n.tb-card{\n  background:var(--tbpc-white-color); border-radius:8px;\n  border:0; box-shadow:none; overflow:hidden;\n  transition:border-radius .2s, box-shadow .2s;\n}\n.tb-card:hover{\n  border-radius:20px;\n  box-shadow:0 12px 36px 0 rgba(31,31,51,.12);\n}\n.tb-card__img{ display:block; width:100%; border-radius:8px 8px 0 0; }\n.tb-card__body{ padding:12px; }\n.tb-card__title{\n  margin:0; font-size:14px; line-height:22px; font-weight:400;\n  color:var(--tbpc-primary-color);\n  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;\n  overflow:hidden;\n}\n.tb-card__meta{\n  margin:4px 0 0; font-size:12px; line-height:16px;\n  color:var(--tbpc-tertiary-color);\n}\n.tb-card__tags{ display:flex; gap:4px; margin-top:8px; }\n.tb-card_disabled{ opacity:.5; pointer-events:none; }\n`;\n\nexport function TbProductCard({\n  title, img, priceInt, priceDec, meta = '', tags = [], href, disabled = false,\n}) {\n  return (\n    <>\n      <style>{cardCss}</style>\n      <article className={disabled ? 'tb-card tb-card_disabled' : 'tb-card'}>\n        <a className=\"tb-card__link\" href={disabled ? undefined : href}\n           aria-disabled={disabled || undefined} aria-label={`查看商品详情：${title}`}>\n          <img className=\"tb-card__img\" src={img} alt={title} />\n          <div className=\"tb-card__body\">\n            <h3 className=\"tb-card__title\">{title}</h3>\n            <div className=\"tb-card__tags\">\n              {tags.map((t) => (\n                <span key={t.label} className={`tb-tag tb-tag--${t.type || 'solid'}`}>\n                  {t.label}\n                </span>\n              ))}\n            </div>\n            <div className=\"tb-price\" aria-label={`现价 ${priceInt}.${priceDec} 元`}>\n              <span className=\"tb-price__int\">{priceInt}</span>\n              <span className=\"tb-price__dec\">.{priceDec}</span>\n            </div>\n            <p className=\"tb-card__meta\">{meta}</p>\n          </div>\n        </a>\n      </article>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  title: { type: String, default: '' },\n  img: { type: String, default: '' },\n  priceInt: { type: String, default: '0' },\n  priceDec: { type: String, default: '00' },\n  meta: { type: String, default: '' },\n  tags: { type: Array, default: () => [] },\n  href: { type: String, default: '' },\n  disabled: { type: Boolean, default: false }\n}), {})\n</script>\n\n<template>\n  <article class=\"tb-card\" :class=\"{ 'tb-card_disabled': disabled }\">\n    <a class=\"tb-card__link\" :href=\"disabled ? undefined : href\"\n       :aria-disabled=\"disabled || undefined\"\n       :aria-label=\"`查看商品详情：${title}`\">\n      <img class=\"tb-card__img\" :src=\"img\" :alt=\"title\">\n      <div class=\"tb-card__body\">\n        <h3 class=\"tb-card__title\">{{ title }}</h3>\n        <div class=\"tb-card__tags\">\n          <span v-for=\"t in tags\" :key=\"t.label\"\n                class=\"tb-tag\" :class=\"`tb-tag--${t.type || 'solid'}`\">\n            {{ t.label }}\n          </span>\n        </div>\n        <div class=\"tb-price\" :aria-label=\"`现价 ${priceInt}.${priceDec} 元`\">\n          <span class=\"tb-price__int\">{{ priceInt }}</span>\n          <span class=\"tb-price__dec\">.{{ priceDec }}</span>\n        </div>\n        <p class=\"tb-card__meta\">{{ meta }}</p>\n      </div>\n    </a>\n  </article>\n</template>\n\n<style scoped>\n.tb-card{\n  background:var(--tbpc-white-color); border-radius:8px;\n  border:0; box-shadow:none; overflow:hidden;\n  transition:border-radius .2s, box-shadow .2s;\n}\n.tb-card:hover{\n  border-radius:20px;\n  box-shadow:0 12px 36px 0 rgba(31,31,51,.12);\n}\n.tb-card__img{ display:block; width:100%; border-radius:8px 8px 0 0; }\n.tb-card__body{ padding:12px; }\n.tb-card__title{\n  margin:0; font-size:14px; line-height:22px; font-weight:400;\n  color:var(--tbpc-primary-color);\n  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;\n  overflow:hidden;\n}\n.tb-card__meta{\n  margin:4px 0 0; font-size:12px; line-height:16px;\n  color:var(--tbpc-tertiary-color);\n}\n.tb-card__tags{ display:flex; gap:4px; margin-top:8px; }\n.tb-card_disabled{ opacity:.5; pointer-events:none; }\n</style>"
+        }
       ]
     },
     {
       "title": "输入框 / 搜索框 Input & Search",
       "intro": "淘宝的搜索框是全站最高频入口，圆角 8px，白底 + `#D6D6D6` 描边，右侧主题色搜索按钮（圆角同为 8px）。",
       "states": [
-        {"state": "default", "desc": "背景 `#FFFFFF`，边框 `1px solid #D6D6D6`（`--tbpc-border-color`），圆角 `8px`，文字 `#1F1F1F`，占位符 `#CCCCCC`（`--tbpc-disable-color`）"},
-        {"state": "focus", "desc": "官方未公开 focus 边框色。推荐 `border-color: #FF5000`（主题色），**需人工复核**"},
-        {"state": "hover", "desc": "官方未公开。推荐 `border-color: rgba(0,0,0,.16)`（`--tbpc-border-alpha-color`），**需人工复核**"},
-        {"state": "disabled", "desc": "背景 `#F5F5F5`（`--tbpc-bg1-color`），文字 `#CCCCCC`，边框 `#EBEBEB`（`--tbpc-divider-color`）。**配对为推荐，需人工复核**"}
+        {
+          "state": "default",
+          "desc": "背景 `#FFFFFF`，边框 `1px solid #D6D6D6`（`--tbpc-border-color`），圆角 `8px`，文字 `#1F1F1F`，占位符 `#CCCCCC`（`--tbpc-disable-color`）"
+        },
+        {
+          "state": "focus",
+          "desc": "官方未公开 focus 边框色。推荐 `border-color: #FF5000`（主题色），**需人工复核**"
+        },
+        {
+          "state": "hover",
+          "desc": "官方未公开。推荐 `border-color: rgba(0,0,0,.16)`（`--tbpc-border-alpha-color`），**需人工复核**"
+        },
+        {
+          "state": "disabled",
+          "desc": "背景 `#F5F5F5`（`--tbpc-bg1-color`），文字 `#CCCCCC`，边框 `#EBEBEB`（`--tbpc-divider-color`）。**配对为推荐，需人工复核**"
+        }
       ],
       "css": ".tb-search{\n  display:flex; align-items:center;\n  background:#FFFFFF; border:1px solid #D6D6D6; border-radius:8px;\n  height:40px; padding-left:12px; overflow:hidden;\n}\n.tb-search__input{\n  flex:1; border:0; outline:0; background:transparent;\n  font-size:14px; line-height:22px; color:#1F1F1F;\n}\n.tb-search__input::placeholder{ color:#CCCCCC; }\n.tb-search__btn{\n  height:32px; margin:0 4px; padding:0 20px;\n  background:#FF5000; color:#FFFFFF; border:0; border-radius:8px;\n  font-size:14px; font-weight:500;\n}\n.tb-search:focus-within{ border-color:#FF5000; }  /* 推断，需人工复核 */",
       "bullets": [
         "搜索按钮圆角与输入框一致（`8px`），不做胶囊——官方 `1000px` 只用于滚动条。",
         "搜索框高度官方未公开 token，40px 为推荐值，**需人工复核**。"
-      ]
+      ],
+      "html": "<form class=\"tb-search\" role=\"search\" aria-label=\"站内搜索\">\n  <label class=\"tb-search__label\" for=\"tb-search-input\">搜索淘宝商品</label>\n  <input class=\"tb-search__input\" id=\"tb-search-input\" type=\"search\"\n         name=\"q\" placeholder=\"搜索你想要的商品\"\n         autocomplete=\"off\" aria-describedby=\"tb-search-hint\">\n  <button type=\"submit\" class=\"tb-search__btn\" aria-label=\"搜索\">搜索</button>\n</form>\n<p class=\"tb-search__hint\" id=\"tb-search-hint\">\n  热门：连衣裙 · 蓝牙耳机 · 猫粮\n</p>\n<ul class=\"tb-search__sug\" role=\"listbox\" aria-label=\"搜索建议\">\n  <li class=\"tb-search__sug-item\" role=\"option\" aria-selected=\"false\">\n    连衣裙 2026 春季新款\n  </li>\n  <li class=\"tb-search__sug-item\" role=\"option\" aria-selected=\"true\">\n    蓝牙耳机 降噪 长续航\n  </li>\n</ul>\n<input class=\"tb-search__input\" type=\"text\" value=\"已下单的收货地址\"\n       disabled aria-disabled=\"true\" aria-label=\"收货地址（不可编辑）\">"
     },
     {
       "title": "促销标签 Promo Tag / 角标 Badge",
       "intro": "淘宝的促销标签是主题色的高密度复用区：满减、券、限时、官方补贴。",
       "states": [
-        {"state": "实底标签", "desc": "背景 `#FF5000`，文字 `#FFFFFF`，圆角 `4px`，`padding: 2px 6px`，字号 12px / 字重 500"},
-        {"state": "浅底标签", "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`，圆角 4px"},
-        {"state": "描边标签", "desc": "背景透明，边框 `1px solid #FFD5C2`（`--tbpc-border-theme-color`），文字 `#FF5000`，圆角 4px"},
-        {"state": "金色标签", "desc": "背景透明，边框 `1px solid #B88449`，文字 `#B88449`。仅限会员/品质场景，与橙红标签严格隔离"},
-        {"state": "数字角标", "desc": "背景 `#FF5000`，文字 `#FFFFFF`，最小 16×16px，圆角 `10px`（官方 `.client-home-taocoin-enter-info-icon-span{border-radius:10px;height:20px;font-size:14px;font-weight:600;padding:0 6px}`），字号 12px / 字重 600"}
+        {
+          "state": "实底标签",
+          "desc": "背景 `#FF5000`，文字 `#FFFFFF`，圆角 `4px`，`padding: 2px 6px`，字号 12px / 字重 500"
+        },
+        {
+          "state": "浅底标签",
+          "desc": "背景 `#FFF1EB`（`--tbpc-background-theme--color`），文字 `#FF5000`，圆角 4px"
+        },
+        {
+          "state": "描边标签",
+          "desc": "背景透明，边框 `1px solid #FFD5C2`（`--tbpc-border-theme-color`），文字 `#FF5000`，圆角 4px"
+        },
+        {
+          "state": "金色标签",
+          "desc": "背景透明，边框 `1px solid #B88449`，文字 `#B88449`。仅限会员/品质场景，与橙红标签严格隔离"
+        },
+        {
+          "state": "数字角标",
+          "desc": "背景 `#FF5000`，文字 `#FFFFFF`，最小 16×16px，圆角 `10px`（官方 `.client-home-taocoin-enter-info-icon-span{border-radius:10px;height:20px;font-size:14px;font-weight:600;padding:0 6px}`），字号 12px / 字重 600"
+        }
       ],
       "css": ".tb-tag{ display:inline-flex; align-items:center; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500; line-height:16px; }\n.tb-tag--solid{ background:#FF5000; color:#FFFFFF; }\n.tb-tag--tint{ background:#FFF1EB; color:#FF5000; }\n.tb-tag--line{ background:transparent; color:#FF5000; border:1px solid #FFD5C2; }\n.tb-tag--gold{ background:transparent; color:#B88449; border:1px solid #B88449; }\n.tb-badge{ min-width:16px; height:16px; padding:0 6px; border-radius:10px; background:#FF5000; color:#FFFFFF; font-size:12px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }",
       "bullets": [
         "标签圆角用 `4px`（官方 `543.css` 中出现 20 次），不要用胶囊——官方 `1000px` 只用于滚动条。",
         "角标圆角 `10px`（官方实测），比标签更圆但不是全胶囊。一屏内实底标签最多 2 个，其余用浅底或描边，否则主题色会失去焦点。"
-      ]
+      ],
+      "html": "<div class=\"tb-tag-row\" role=\"list\" aria-label=\"促销标签\">\n  <span class=\"tb-tag tb-tag--solid\" role=\"listitem\">跨店满减</span>\n  <span class=\"tb-tag tb-tag--tint\" role=\"listitem\">官方补贴</span>\n  <span class=\"tb-tag tb-tag--line\" role=\"listitem\">限时</span>\n  <span class=\"tb-tag tb-tag--gold\" role=\"listitem\">88VIP 专享</span>\n</div>\n<a class=\"tb-cart-entry\" href=\"/cart\" aria-label=\"购物车，已加入 3 件商品\">\n  <span class=\"tb-cart-entry__icon\" aria-hidden=\"true\"></span>\n  <span class=\"tb-badge\" aria-hidden=\"true\">3</span>\n  <span class=\"tb-badge\" role=\"status\" aria-label=\"购物车有 128 件商品\">128</span>\n</a>\n<div class=\"tb-tag-row\" role=\"list\" aria-label=\"频道标签\">\n  <span class=\"tb-tag tb-tag--solid\" role=\"listitem\">新品</span>\n  <span class=\"tb-tag tb-tag--tint\" role=\"listitem\">包邮</span>\n  <span class=\"tb-tag tb-tag--line\" role=\"listitem\">7 天无理由</span>\n  <span class=\"tb-tag tb-tag--gold\" role=\"listitem\">品质好物</span>\n</div>"
     },
     {
       "title": "浮层 / 弹窗 Popover & Modal",
       "intro": "淘宝是这三个品牌里阴影最重的。浮层用双层投影制造物理抬升感。",
       "states": [
-        {"state": "popover / 下拉浮层", "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 8px 32px 0 rgba(10,10,51,.12),0 0 16px 0 rgba(0,0,0,.04)`（官方 `543.css` 原文）"},
-        {"state": "modal / 大弹窗", "desc": "背景 `#FFFFFF`，圆角 `12px`，阴影 `0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)`（官方 `543.css` 原文，双层投影）"},
-        {"state": "卡片抬升", "desc": "阴影 `0 12px 36px 0 rgba(31,31,51,.12)`（官方 `543.css` 原文），带蓝紫倾向的墨色而非纯黑"},
-        {"state": "蒙层 scrim", "desc": "**官方实测**：`rgba(0,0,0,.75)`（`.dislike-reason-overlay`，全屏反馈浮层，圆角 12px，padding 16px）。图片 hover 蒙层为 `rgba(0,0,0,.08)`；直播卡底部渐变 `linear-gradient(180deg,transparent,rgba(0,0,0,.4))` 高 30px。弹窗 scrim（`.hyper-mask`）只声明定位未给背景色，**需人工复核**"}
+        {
+          "state": "popover / 下拉浮层",
+          "desc": "背景 `#FFFFFF`，圆角 `8px`，阴影 `0 8px 32px 0 rgba(10,10,51,.12),0 0 16px 0 rgba(0,0,0,.04)`（官方 `543.css` 原文）"
+        },
+        {
+          "state": "modal / 大弹窗",
+          "desc": "背景 `#FFFFFF`，圆角 `12px`，阴影 `0 20px 40px 0 rgba(0,0,0,.08),0 12px 24px 0 rgba(0,0,0,.2)`（官方 `543.css` 原文，双层投影）"
+        },
+        {
+          "state": "卡片抬升",
+          "desc": "阴影 `0 12px 36px 0 rgba(31,31,51,.12)`（官方 `543.css` 原文），带蓝紫倾向的墨色而非纯黑"
+        },
+        {
+          "state": "蒙层 scrim",
+          "desc": "**官方实测**：`rgba(0,0,0,.75)`（`.dislike-reason-overlay`，全屏反馈浮层，圆角 12px，padding 16px）。图片 hover 蒙层为 `rgba(0,0,0,.08)`；直播卡底部渐变 `linear-gradient(180deg,transparent,rgba(0,0,0,.4))` 高 30px。弹窗 scrim（`.hyper-mask`）只声明定位未给背景色，**需人工复核**"
+        }
       ],
       "css": ".tb-popover{\n  background:#FFFFFF; border-radius:8px;\n  box-shadow:0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04);\n}\n.tb-modal{\n  background:#FFFFFF; border-radius:12px;\n  box-shadow:0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2);\n}\n.tb-elev-card{ box-shadow:0 12px 36px 0 rgba(31,31,51,.12); }\n.tb-scrim{ background:rgba(0,0,0,.75); }  /* 官方 .dislike-reason-overlay */\n.tb-img-mask{ background:rgba(0,0,0,.08); } /* 官方 .img-mask */",
       "bullets": [
         "**注意两套阴影的墨色不同**：一套用纯黑 `rgba(0,0,0,*)`，另一套用蓝紫墨 `rgba(31,31,51,*)` 与 `rgba(10,10,51,*)`。复刻时按原文照抄，不要统一成纯黑。",
         "淘宝的浮层圆角是 `8px`（popover）与 `12px`（modal），底部抽屉官方 `main.css` 中为 `18px 18px 0 0`。"
-      ]
+      ],
+      "html": "<div class=\"tb-scrim\" aria-hidden=\"true\"></div>\n<div class=\"tb-modal\" role=\"dialog\" aria-modal=\"true\"\n     aria-labelledby=\"tb-modal-title\" aria-describedby=\"tb-modal-desc\">\n  <h2 class=\"tb-modal__title\" id=\"tb-modal-title\">确认删除收货地址</h2>\n  <p class=\"tb-modal__desc\" id=\"tb-modal-desc\">\n    删除后该地址将无法恢复，订单将无法使用该地址。\n  </p>\n  <div class=\"tb-modal__foot\" role=\"group\" aria-label=\"弹窗操作\">\n    <button type=\"button\" class=\"tb-btn tb-btn-ghost\" data-action=\"cancel\">\n      取消\n    </button>\n    <button type=\"button\" class=\"tb-btn tb-btn-primary\" data-action=\"ok\">\n      确认删除\n    </button>\n  </div>\n</div>\n<div class=\"tb-popover\" role=\"tooltip\" id=\"tb-pop-price\">\n  <p class=\"tb-popover__row\">满 300 减 50 · 上不封顶</p>\n  <p class=\"tb-popover__row\">88VIP 再享 95 折</p>\n</div>"
     },
     {
       "title": "底部抽屉 Bottom Sheet",
       "intro": "移动端淘宝的次级操作用底部抽屉，圆角 18px。",
       "states": [
-        {"state": "default", "desc": "背景 `#FFFFFF`，圆角 `18px 18px 0 0`（官方 `main.css` 中 `border-radius:18px 18px 0 0` 出现 2 次），叠在 `rgba(0,0,0,.75)` 蒙层上（官方 `.dislike-reason-overlay` 实测值）"},
-        {"state": "左侧抽屉", "desc": "官方 `main.css` 中另有 `border-radius:0 0 0 18px`，说明存在左侧滑出面板形态"},
-        {"state": "drag handle", "desc": "官方未公开 handle 尺寸。推荐 `4px × 36px`、色 `#D6D6D6`（`--tbpc-border-color`）、居中，**需人工复核**"}
+        {
+          "state": "default",
+          "desc": "背景 `#FFFFFF`，圆角 `18px 18px 0 0`（官方 `main.css` 中 `border-radius:18px 18px 0 0` 出现 2 次），叠在 `rgba(0,0,0,.75)` 蒙层上（官方 `.dislike-reason-overlay` 实测值）"
+        },
+        {
+          "state": "左侧抽屉",
+          "desc": "官方 `main.css` 中另有 `border-radius:0 0 0 18px`，说明存在左侧滑出面板形态"
+        },
+        {
+          "state": "drag handle",
+          "desc": "官方未公开 handle 尺寸。推荐 `4px × 36px`、色 `#D6D6D6`（`--tbpc-border-color`）、居中，**需人工复核**"
+        }
       ],
       "css": ".tb-sheet{ background:#FFFFFF; border-radius:18px 18px 0 0; box-shadow:none; }\n.tb-sheet__handle{ width:36px; height:4px; border-radius:2px; background:#D6D6D6; margin:8px auto 0; }\n.tb-sheet--left{ border-radius:0 0 0 18px; }",
-      "bullets": []
+      "bullets": [],
+      "html": "<div class=\"tb-scrim\" aria-hidden=\"true\"></div>\n<section class=\"tb-sheet\" role=\"dialog\" aria-modal=\"true\"\n         aria-labelledby=\"tb-sheet-title\">\n  <span class=\"tb-sheet__handle\" aria-hidden=\"true\"></span>\n  <h2 class=\"tb-sheet__title\" id=\"tb-sheet-title\">选择规格</h2>\n  <ul class=\"tb-sheet__list\" role=\"radiogroup\" aria-label=\"商品规格\">\n    <li class=\"tb-sheet__item\" role=\"radio\" aria-checked=\"true\" tabindex=\"0\">\n      标准装 500g · ¥89.00\n    </li>\n    <li class=\"tb-sheet__item\" role=\"radio\" aria-checked=\"false\" tabindex=\"-1\">\n      家庭装 1kg · ¥149.00\n    </li>\n  </ul>\n  <div class=\"tb-sheet__foot\" role=\"group\" aria-label=\"抽屉操作\">\n    <button type=\"button\" class=\"tb-btn tb-btn-primary\" aria-label=\"确定\">\n      确定\n    </button>\n    <button type=\"button\" class=\"tb-btn tb-btn-ghost\" aria-label=\"关闭抽屉\">\n      关闭\n    </button>\n  </div>\n</section>\n<aside class=\"tb-sheet tb-sheet--left\" role=\"dialog\" aria-label=\"分类导航\">\n  <nav class=\"tb-sheet__nav\" aria-label=\"商品分类\">\n    <a class=\"tb-sheet__link\" href=\"/c/1\" aria-current=\"page\">女装</a>\n    <a class=\"tb-sheet__link\" href=\"/c/2\">男装</a>\n  </nav>\n</aside>"
     }
   ],
   "layout": {
@@ -268,14 +763,54 @@
       "淘宝 PC 首页主容器上限 `max-width:1264px`（官方声明），另有 `min-width:1120px` / `min-width:1200px` / `min-width:912px` 三档下限；内容区栅格列数官方未公开。移动端为双列瀑布流或等高双列网格，列间距 8px，外边距 12px。以下具体数值为按官方 CSS 中出现的 padding/radius 量级归纳的推荐值，**官方未公开布局 token，需人工复核**。"
     ],
     "spacing": [
-      {"token": "xs", "value": "4px", "usage": "标签内纵向 padding、角标偏移、标签间距（官方 `padding:4px` 2 次、`gap:4px` 5 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "sm", "value": "8px", "usage": "卡片列间距、图标与文字间距（官方 `gap:8px` 3 次、`padding:8px 12px` 9 次、`border-radius:8px` 45 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "md", "value": "12px", "usage": "卡片内 padding、卡片圆角大档位（官方 `padding:12px` 3 次、`gap:12px` 4 次、`padding:5px 12px` 3 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "lg", "value": "16px", "usage": "区块内间距、列表项左右 padding（官方 `padding:16px` 3 次、`padding:0 16px` 3 次、`gap:16px` 3 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "xl", "value": "20px", "usage": "区块间距（官方 `padding:20px` 1 次、`gap:20px` 2 次、`padding:40px 20px` 1 次）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"token": "2xl", "value": "24px", "usage": "大区块间距。**官方 CSS 中未找到 padding/gap 声明，为推荐值，需人工复核**", "source": ""},
-      {"token": "3xl", "value": "32px", "usage": "频道区块间距。**官方 CSS 中未找到 padding/gap 声明，为推荐值，需人工复核**", "source": ""},
-      {"token": "section", "value": "48px", "usage": "页面级区块间距。**官方 CSS 中未找到 padding/gap 声明，为推荐值，需人工复核**", "source": ""}
+      {
+        "token": "xs",
+        "value": "4px",
+        "usage": "标签内纵向 padding、角标偏移、标签间距（官方 `padding:4px` 2 次、`gap:4px` 5 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "sm",
+        "value": "8px",
+        "usage": "卡片列间距、图标与文字间距（官方 `gap:8px` 3 次、`padding:8px 12px` 9 次、`border-radius:8px` 45 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "md",
+        "value": "12px",
+        "usage": "卡片内 padding、卡片圆角大档位（官方 `padding:12px` 3 次、`gap:12px` 4 次、`padding:5px 12px` 3 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "lg",
+        "value": "16px",
+        "usage": "区块内间距、列表项左右 padding（官方 `padding:16px` 3 次、`padding:0 16px` 3 次、`gap:16px` 3 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "xl",
+        "value": "20px",
+        "usage": "区块间距（官方 `padding:20px` 1 次、`gap:20px` 2 次、`padding:40px 20px` 1 次）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "token": "2xl",
+        "value": "24px",
+        "usage": "大区块间距。**官方 CSS 中未找到 padding/gap 声明，为推荐值，需人工复核**",
+        "source": ""
+      },
+      {
+        "token": "3xl",
+        "value": "32px",
+        "usage": "频道区块间距。**官方 CSS 中未找到 padding/gap 声明，为推荐值，需人工复核**",
+        "source": ""
+      },
+      {
+        "token": "section",
+        "value": "48px",
+        "usage": "页面级区块间距。**官方 CSS 中未找到 padding/gap 声明，为推荐值，需人工复核**",
+        "source": ""
+      }
     ],
     "grid": [
       "PC 首页主容器上限 `max-width:1264px`（**官方声明，已核实**）；同时存在 `min-width:1120px` / `min-width:1200px` / `min-width:912px` 三档下限。**栅格列数（24 列 / 四列）官方未公开，需人工复核**",
@@ -300,13 +835,48 @@
       "值得注意的是官方阴影用了**两种墨色**：一套是纯黑 `rgba(0,0,0,*)`，另一套是带蓝紫倾向的 `rgba(31,31,51,*)` 与 `rgba(10,10,51,*)`。蓝紫墨阴影在暖色（橙红）页面上不会显得脏，这是淘宝在暖色主色系统里处理阴影的做法。默认态的卡片仍然是无阴影的，阴影只在浮层和抬升态出现。"
     ],
     "levels": [
-      {"level": "Flat (0)", "treatment": "none", "use": "默认态——商品卡、标签、按钮、列表项", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"level": "Raised (1)", "treatment": "0 12px 36px 0 rgba(31,31,51,.12)", "use": "卡片抬升态（蓝紫墨阴影）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"level": "Popover (2)", "treatment": "0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04)", "use": "下拉浮层、tooltip、气泡（双层投影）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"level": "Modal (3)", "treatment": "0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2)", "use": "居中大弹窗、大促会场浮层（最重一级）", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"level": "Scrim（全屏蒙层）", "treatment": "rgba(0,0,0,.75)", "use": "**官方实测**：`.dislike-reason-overlay{background:rgba(0,0,0,.75);border-radius:12px;padding:16px}`。弹窗 scrim（`.hyper-mask`）只声明定位未给背景色，**需人工复核**", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"level": "Img Mask（图片蒙层）", "treatment": "rgba(0,0,0,.08)", "use": "**官方实测**：`.img-mask` / `.resource-img-mask` / `.resource2-img-mask` 的 hover 蒙层", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"},
-      {"level": "Cover Gradient（封面渐变）", "treatment": "linear-gradient(180deg,transparent,rgba(0,0,0,.4))", "use": "**官方实测**：`.business-entry-live-card-inner-mask`，高 30px，直播卡底部渐变", "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"}
+      {
+        "level": "Flat (0)",
+        "treatment": "none",
+        "use": "默认态——商品卡、标签、按钮、列表项",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "level": "Raised (1)",
+        "treatment": "0 12px 36px 0 rgba(31,31,51,.12)",
+        "use": "卡片抬升态（蓝紫墨阴影）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "level": "Popover (2)",
+        "treatment": "0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04)",
+        "use": "下拉浮层、tooltip、气泡（双层投影）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "level": "Modal (3)",
+        "treatment": "0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2)",
+        "use": "居中大弹窗、大促会场浮层（最重一级）",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "level": "Scrim（全屏蒙层）",
+        "treatment": "rgba(0,0,0,.75)",
+        "use": "**官方实测**：`.dislike-reason-overlay{background:rgba(0,0,0,.75);border-radius:12px;padding:16px}`。弹窗 scrim（`.hyper-mask`）只声明定位未给背景色，**需人工复核**",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "level": "Img Mask（图片蒙层）",
+        "treatment": "rgba(0,0,0,.08)",
+        "use": "**官方实测**：`.img-mask` / `.resource-img-mask` / `.resource2-img-mask` 的 hover 蒙层",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      },
+      {
+        "level": "Cover Gradient（封面渐变）",
+        "treatment": "linear-gradient(180deg,transparent,rgba(0,0,0,.4))",
+        "use": "**官方实测**：`.business-entry-live-card-inner-mask`，高 30px，直播卡底部渐变",
+        "source": "https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css"
+      }
     ]
   },
   "dos": [
@@ -338,11 +908,36 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "Small PC", "width": "912px ~ 1119px", "layout": "主容器收窄，侧栏折叠", "notes": "**官方声明，已核实**：`@media screen and (min-width:912px)`"},
-      {"name": "Laptop", "width": "1120px ~ 1199px", "layout": "主容器 1120px 起", "notes": "**官方声明，已核实**：`min-width:1120px`"},
-      {"name": "Desktop", "width": "1200px ~ 1264px", "layout": "主容器 1200px 起，1264px 封顶", "notes": "**官方声明，已核实**：`min-width:1200px`、`max-width:1264px`、`@media screen and (max-width:1200px)`、`@media screen and (max-width:1264px)`"},
-      {"name": "矮屏", "width": "视口高度 < 999px", "layout": "首屏元素收紧", "notes": "**官方声明，已核实**：`@media screen and (max-height:999px)`"},
-      {"name": "Mobile", "width": "< 750px", "layout": "单列，双列商品网格，金刚区 5 图标/行", "notes": "750px 为淘宝设计稿通用基准，**官方 PC CSS 中不存在，需人工复核**"}
+      {
+        "name": "Small PC",
+        "width": "912px ~ 1119px",
+        "layout": "主容器收窄，侧栏折叠",
+        "notes": "**官方声明，已核实**：`@media screen and (min-width:912px)`"
+      },
+      {
+        "name": "Laptop",
+        "width": "1120px ~ 1199px",
+        "layout": "主容器 1120px 起",
+        "notes": "**官方声明，已核实**：`min-width:1120px`"
+      },
+      {
+        "name": "Desktop",
+        "width": "1200px ~ 1264px",
+        "layout": "主容器 1200px 起，1264px 封顶",
+        "notes": "**官方声明，已核实**：`min-width:1200px`、`max-width:1264px`、`@media screen and (max-width:1200px)`、`@media screen and (max-width:1264px)`"
+      },
+      {
+        "name": "矮屏",
+        "width": "视口高度 < 999px",
+        "layout": "首屏元素收紧",
+        "notes": "**官方声明，已核实**：`@media screen and (max-height:999px)`"
+      },
+      {
+        "name": "Mobile",
+        "width": "< 750px",
+        "layout": "单列，双列商品网格，金刚区 5 图标/行",
+        "notes": "750px 为淘宝设计稿通用基准，**官方 PC CSS 中不存在，需人工复核**"
+      }
     ],
     "touch": [
       "移动端最小触控目标 44×44px；金刚区图标 48px 视觉 + 48px 热区。",
@@ -360,29 +955,121 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--primary", "value": "#FF5000", "role": "主题色 / 主 CTA / 价格"},
-      {"var": "--primary-hover", "value": "#FF6633", "role": "官方 hover（已核实，#f63）"},
-      {"var": "--primary-active", "value": "#E64500", "role": "官方 active（已核实）"},
-      {"var": "--primary-disabled", "value": "rgba(255,80,0,.5)", "role": "官方 disabled（已核实）"},
-      {"var": "--primary-tint", "value": "#FFF1EB", "role": "主题浅底 / 选中背景"},
-      {"var": "--primary-border", "value": "#FFD5C2", "role": "主题描边"},
-      {"var": "--primary-alpha", "value": "#FF500015", "role": "极淡主题底纹（约 8% alpha）"},
-      {"var": "--gold", "value": "#B88449", "role": "会员 / 品质场景"},
-      {"var": "--text-1", "value": "#1F1F1F", "role": "标题与正文（alpha: rgba(0,0,0,.88)）"},
-      {"var": "--text-2", "value": "#7A7A7A", "role": "副标题（alpha: rgba(0,0,0,.52)）"},
-      {"var": "--text-3", "value": "#999999", "role": "元数据（alpha: rgba(0,0,0,.40)）"},
-      {"var": "--text-disabled", "value": "#CCCCCC", "role": "禁用 / 占位符"},
-      {"var": "--bg-disabled", "value": "rgba(108,20,20,.2)", "role": "暖调禁用底"},
-      {"var": "--border", "value": "#D6D6D6", "role": "描边（alpha: rgba(0,0,0,.16)）"},
-      {"var": "--divider", "value": "#EBEBEB", "role": "分割线（alpha: rgba(0,0,0,.08)）"},
-      {"var": "--bg-1", "value": "#F5F5F5", "role": "页面底色"},
-      {"var": "--bg-2", "value": "#F7F7F7", "role": "区块底色"},
-      {"var": "--bg-3", "value": "#FAFAFA", "role": "最浅 hover 底"},
-      {"var": "--surface", "value": "#FFFFFF", "role": "卡片 / 弹窗"},
-      {"var": "--danger", "value": "#FF4D4F", "role": "必填星号 / 错误提示文字（已核实）"},
-      {"var": "--success", "value": "#4CAF50", "role": "官方成功终态底色（已核实）"},
-      {"var": "--error", "value": "#F44336", "role": "官方失败终态底色（已核实）"},
-      {"var": "--tmall-red", "value": "#FF0036", "role": "天猫入口专用，非淘宝主色"}
+      {
+        "var": "--primary",
+        "value": "#FF5000",
+        "role": "主题色 / 主 CTA / 价格"
+      },
+      {
+        "var": "--primary-hover",
+        "value": "#FF6633",
+        "role": "官方 hover（已核实，#f63）"
+      },
+      {
+        "var": "--primary-active",
+        "value": "#E64500",
+        "role": "官方 active（已核实）"
+      },
+      {
+        "var": "--primary-disabled",
+        "value": "rgba(255,80,0,.5)",
+        "role": "官方 disabled（已核实）"
+      },
+      {
+        "var": "--primary-tint",
+        "value": "#FFF1EB",
+        "role": "主题浅底 / 选中背景"
+      },
+      {
+        "var": "--primary-border",
+        "value": "#FFD5C2",
+        "role": "主题描边"
+      },
+      {
+        "var": "--primary-alpha",
+        "value": "#FF500015",
+        "role": "极淡主题底纹（约 8% alpha）"
+      },
+      {
+        "var": "--gold",
+        "value": "#B88449",
+        "role": "会员 / 品质场景"
+      },
+      {
+        "var": "--text-1",
+        "value": "#1F1F1F",
+        "role": "标题与正文（alpha: rgba(0,0,0,.88)）"
+      },
+      {
+        "var": "--text-2",
+        "value": "#7A7A7A",
+        "role": "副标题（alpha: rgba(0,0,0,.52)）"
+      },
+      {
+        "var": "--text-3",
+        "value": "#999999",
+        "role": "元数据（alpha: rgba(0,0,0,.40)）"
+      },
+      {
+        "var": "--text-disabled",
+        "value": "#CCCCCC",
+        "role": "禁用 / 占位符"
+      },
+      {
+        "var": "--bg-disabled",
+        "value": "rgba(108,20,20,.2)",
+        "role": "暖调禁用底"
+      },
+      {
+        "var": "--border",
+        "value": "#D6D6D6",
+        "role": "描边（alpha: rgba(0,0,0,.16)）"
+      },
+      {
+        "var": "--divider",
+        "value": "#EBEBEB",
+        "role": "分割线（alpha: rgba(0,0,0,.08)）"
+      },
+      {
+        "var": "--bg-1",
+        "value": "#F5F5F5",
+        "role": "页面底色"
+      },
+      {
+        "var": "--bg-2",
+        "value": "#F7F7F7",
+        "role": "区块底色"
+      },
+      {
+        "var": "--bg-3",
+        "value": "#FAFAFA",
+        "role": "最浅 hover 底"
+      },
+      {
+        "var": "--surface",
+        "value": "#FFFFFF",
+        "role": "卡片 / 弹窗"
+      },
+      {
+        "var": "--danger",
+        "value": "#FF4D4F",
+        "role": "必填星号 / 错误提示文字（已核实）"
+      },
+      {
+        "var": "--success",
+        "value": "#4CAF50",
+        "role": "官方成功终态底色（已核实）"
+      },
+      {
+        "var": "--error",
+        "value": "#F44336",
+        "role": "官方失败终态底色（已核实）"
+      },
+      {
+        "var": "--tmall-red",
+        "value": "#FF0036",
+        "role": "天猫入口专用，非淘宝主色"
+      }
     ],
     "quick_type": [
       "字体：`PingFang SC, Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif`",
@@ -397,21 +1084,66 @@
       "字重四档：400 / 500 / 600 / 700（700 仅大促与价格）"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "background:#FF5000; color:#FFFFFF; border:0; border-radius:8px; padding:5px 12px; font-size:14px; font-weight:500; line-height:22px;"},
-      {"name": "主题描边按钮", "css": "background:#FFFFFF; color:#FF5000; border:1px solid #FFD5C2; border-radius:8px;"},
-      {"name": "主题浅底按钮", "css": "background:#FFF1EB; color:#FF5000; border:0; border-radius:8px;"},
-      {"name": "禁用按钮", "css": "background:rgba(255,80,0,.5); cursor:not-allowed;"},
-      {"name": "价格（整数 + 小数）", "css": "color:#FF5000; font-weight:700; font-family:'Inter V','PingFang SC',sans-serif;  /* 整数 20px/28px，小数 12px/28px */"},
-      {"name": "划线原价", "css": "font-size:12px; font-weight:400; color:#999999; text-decoration:line-through;"},
-      {"name": "商品卡片", "css": "background:#FFFFFF; border-radius:8px; border:0; box-shadow:none;  /* 页面底 #F5F5F5 提供分隔 */"},
-      {"name": "促销标签（实底）", "css": "background:#FF5000; color:#FFFFFF; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"},
-      {"name": "促销标签（浅底）", "css": "background:#FFF1EB; color:#FF5000; border-radius:4px; padding:2px 6px; font-size:12px;"},
-      {"name": "数字角标", "css": "min-width:16px; height:16px; border-radius:1000px; background:#FF5000; color:#FFFFFF; font-size:10px; font-weight:700;"},
-      {"name": "搜索框", "css": "background:#FFFFFF; border:1px solid #D6D6D6; border-radius:8px; height:40px;  /* 内部按钮 #FF5000 圆角 8px */"},
-      {"name": "浮层", "css": "background:#FFFFFF; border-radius:8px; box-shadow:0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04);"},
-      {"name": "大弹窗", "css": "background:#FFFFFF; border-radius:12px; box-shadow:0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2);"},
-      {"name": "底部抽屉", "css": "background:#FFFFFF; border-radius:18px 18px 0 0; box-shadow:none;"},
-      {"name": "页面画布", "css": "background:#F5F5F5; color:#1F1F1F; font-family:'PingFang SC',sans-serif; font-size:14px; line-height:22px;"}
+      {
+        "name": "主按钮",
+        "css": "background:#FF5000; color:#FFFFFF; border:0; border-radius:8px; padding:5px 12px; font-size:14px; font-weight:500; line-height:22px;"
+      },
+      {
+        "name": "主题描边按钮",
+        "css": "background:#FFFFFF; color:#FF5000; border:1px solid #FFD5C2; border-radius:8px;"
+      },
+      {
+        "name": "主题浅底按钮",
+        "css": "background:#FFF1EB; color:#FF5000; border:0; border-radius:8px;"
+      },
+      {
+        "name": "禁用按钮",
+        "css": "background:rgba(255,80,0,.5); cursor:not-allowed;"
+      },
+      {
+        "name": "价格（整数 + 小数）",
+        "css": "color:#FF5000; font-weight:700; font-family:'Inter V','PingFang SC',sans-serif;  /* 整数 20px/28px，小数 12px/28px */"
+      },
+      {
+        "name": "划线原价",
+        "css": "font-size:12px; font-weight:400; color:#999999; text-decoration:line-through;"
+      },
+      {
+        "name": "商品卡片",
+        "css": "background:#FFFFFF; border-radius:8px; border:0; box-shadow:none;  /* 页面底 #F5F5F5 提供分隔 */"
+      },
+      {
+        "name": "促销标签（实底）",
+        "css": "background:#FF5000; color:#FFFFFF; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500;"
+      },
+      {
+        "name": "促销标签（浅底）",
+        "css": "background:#FFF1EB; color:#FF5000; border-radius:4px; padding:2px 6px; font-size:12px;"
+      },
+      {
+        "name": "数字角标",
+        "css": "min-width:16px; height:16px; border-radius:1000px; background:#FF5000; color:#FFFFFF; font-size:10px; font-weight:700;"
+      },
+      {
+        "name": "搜索框",
+        "css": "background:#FFFFFF; border:1px solid #D6D6D6; border-radius:8px; height:40px;  /* 内部按钮 #FF5000 圆角 8px */"
+      },
+      {
+        "name": "浮层",
+        "css": "background:#FFFFFF; border-radius:8px; box-shadow:0 8px 32px 0 rgba(10,10,51,.12), 0 0 16px 0 rgba(0,0,0,.04);"
+      },
+      {
+        "name": "大弹窗",
+        "css": "background:#FFFFFF; border-radius:12px; box-shadow:0 20px 40px 0 rgba(0,0,0,.08), 0 12px 24px 0 rgba(0,0,0,.2);"
+      },
+      {
+        "name": "底部抽屉",
+        "css": "background:#FFFFFF; border-radius:18px 18px 0 0; box-shadow:none;"
+      },
+      {
+        "name": "页面画布",
+        "css": "background:#F5F5F5; color:#1F1F1F; font-family:'PingFang SC',sans-serif; font-size:14px; line-height:22px;"
+      }
     ],
     "prompts": [
       "做一个淘宝风格的双列商品流页面：页面底色 `#F5F5F5`，卡片 `#FFFFFF`、圆角 8px、无阴影无边框，列间距 8px、外边距 12px；卡片图片顶到上边缘只裁上方两角，卡片内 padding 12px；标题 `14px/400/22px` `#1F1F1F` 最多两行；促销标签浅底 `#FFF1EB` 文字 `#FF5000` 圆角 4px `padding:2px 6px` `12px/500`；价格整数 `20px/700` `#FF5000`、小数 `12px/700` 同色、划线原价 `12px/400` `#999999` `line-through`；销量 `12px/16px` `#999999`。全页只有 `#FF5000` 一个饱和色。",
@@ -512,16 +1244,194 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "限时秒杀 · 限量 500 件", "text": "价格用 700 字重主题色，是全页最重的文字。", "foot": "促销"},
-      {"title": "满 300 减 50 · 跨店可用", "text": "促销区允许零留白，标签与价格紧贴。", "foot": "大促"},
-      {"title": "88VIP 专享 · 品质好物", "text": "金色 #B88449 只属于会员场景，与橙红隔离。", "foot": "会员"}
+      {
+        "title": "限时秒杀 · 限量 500 件",
+        "text": "价格用 700 字重主题色，是全页最重的文字。",
+        "foot": "促销"
+      },
+      {
+        "title": "满 300 减 50 · 跨店可用",
+        "text": "促销区允许零留白，标签与价格紧贴。",
+        "foot": "大促"
+      },
+      {
+        "title": "88VIP 专享 · 品质好物",
+        "text": "金色 #B88449 只属于会员场景，与橙红隔离。",
+        "foot": "会员"
+      }
     ],
-    "tabs": ["首页", "逛逛", "消息", "购物车", "我的"],
-    "tags": ["推荐", "限时秒杀", "满减", "官方补贴"],
+    "tabs": [
+      "首页",
+      "逛逛",
+      "消息",
+      "购物车",
+      "我的"
+    ],
+    "tags": [
+      "推荐",
+      "限时秒杀",
+      "满减",
+      "官方补贴"
+    ],
     "nav_title": "淘宝",
     "primary_label": "立即购买",
     "secondary_label": "加入购物车",
     "ghost_label": "领券",
     "placeholder": "搜索商品、品牌、店铺"
+  },
+  "host_env": {
+    "intro": "淘宝的官方 token 全部来自 **PC 官网**（`--tbpc-*` 命名空间）。落到小程序与移动端 Web 宿主时，尺寸体系、导航栏与容器上限都会被宿主层重写——下面把「官方可核实」与「宿主约定、需人工复核」严格分开。",
+    "blocks": [
+      {
+        "title": "淘宝小程序（宿主环境约定）",
+        "note": "本块的数值属于小程序宿主层约定，淘宝官方 PC CSS（`--tbpc-*`）未声明，**需人工复核**；官方可核实的值在下一块。",
+        "rows": [
+          {
+            "key": "设计稿宽度",
+            "value": "750rpx",
+            "desc": "小程序通用约定以 750rpx 为设计稿基准；淘宝官方 CSS 中不存在 rpx 声明，**需人工复核**"
+          },
+          {
+            "key": "rpx 换算",
+            "value": "1rpx = 屏宽 / 750",
+            "desc": "在 375px 宽设备上 2rpx = 1px，因此 PC 端 14px 主字号对应 28rpx。宿主约定，**需人工复核**"
+          },
+          {
+            "key": "rem 方案",
+            "value": "lib-flexible / amfe-flexible",
+            "desc": "移动端 Web 侧官方常用 flex.js 动态设定 `html{font-size}`，PC 官方 CSS 中不存在，**需人工复核**"
+          },
+          {
+            "key": "自定义导航栏",
+            "value": "需人工复核",
+            "desc": "淘宝小程序导航栏高度、状态栏叠加方式与右上角胶囊尺寸未在本 spec 的来源中记录；应通过 `my.getSystemInfo()` / `my.getMenuButtonBoundingClientRect()` 实测后写入 CSS 变量，不要硬编码"
+          },
+          {
+            "key": "底部安全区",
+            "value": "env(safe-area-inset-bottom)",
+            "desc": "全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；官方 PC CSS 未声明，属宿主约定，**需人工复核**"
+          }
+        ],
+        "css": "/* 宿主层：状态栏 + 导航栏 + 底部安全区合成（数值需人工复核） */\n.tb-page{\n  --tb-status-bar: 0px;  /* 由 my.getSystemInfo().statusBarHeight 注入 */\n  --tb-nav-height: 44px; /* 宿主约定，需人工复核 */\n  padding-top: var(--tb-status-bar);\n  background: var(--tbpc-bg1-color);\n}\n.tb-navbar-custom{\n  height: calc(var(--tb-nav-height) + var(--tb-status-bar));\n  padding-top: var(--tb-status-bar);\n  background: var(--tbpc-white-color);\n  border-bottom: 1px solid var(--tbpc-divider-color);\n}\n.tb-tabbar{\n  height: 50px;                      /* 需人工复核 */\n  padding-bottom: env(safe-area-inset-bottom, 0px);\n  background: var(--tbpc-white-color);\n}\n.tb-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }",
+        "bullets": [
+          "小程序端不要直接照抄 PC 的 px 值：先用 750rpx 换算，14px 主字号 → 28rpx，22px 行高 → 44rpx。",
+          "自定义导航栏必须同时容纳状态栏与右上角胶囊，用 `my.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。",
+          "底部固定元素（tabBar、底部抽屉、Toast）一律叠加 `env(safe-area-inset-bottom)`。",
+          "官方 PC 的 8px 按钮圆角在小程序端保持不变——`border-radius:1000px` 只属于 `::-webkit-scrollbar-thumb`，不要在小程序里用胶囊圆角。"
+        ]
+      },
+      {
+        "title": "淘宝 PC 官网 / 移动端 Web（官方可核实）",
+        "note": "以下数值全部来自淘宝官方线上 CSS（`@ali/pegasus-project-tbhome-2024@1.11.41` 的 `main.css` / `543.css` / `fdabd03d.css`），可直接引用。",
+        "rows": [
+          {
+            "key": "主容器上限",
+            "value": "1264px",
+            "desc": "**官方声明，已核实**：`max-width:1264px` 与 `@media screen and (max-width:1264px)`"
+          },
+          {
+            "key": "媒体查询（宽度）",
+            "value": "min-width:912 / 1120 / 1200px",
+            "desc": "**官方声明，已核实**：3 条 `min-width` 断点（Small PC / Laptop / Desktop）"
+          },
+          {
+            "key": "媒体查询（宽度上限）",
+            "value": "max-width:1200 / 1264px",
+            "desc": "**官方声明，已核实**：2 条 `max-width` 断点"
+          },
+          {
+            "key": "媒体查询（高度）",
+            "value": "max-height:999px",
+            "desc": "**官方声明，已核实**：`@media screen and (max-height:999px)`，矮屏首屏元素收紧"
+          },
+          {
+            "key": "主字号 / 行高",
+            "value": "14px / 22px",
+            "desc": "**官方声明，已核实**：`font-size:14px` 出现 65 次、`line-height:22px` 出现 47 次，是全站最常用配对"
+          },
+          {
+            "key": "主按钮圆角 / padding",
+            "value": "8px / 5px 12px",
+            "desc": "**官方声明，已核实**：`.my-follow-empty-btn{border-radius:8px;padding:5px 12px}`"
+          },
+          {
+            "key": "第二类按钮高度",
+            "value": "32px",
+            "desc": "**官方声明，已核实**：`.follow-shop-btn{height:32px;padding:8px 12px;font-size:12px;font-weight:500;line-height:16px}`"
+          },
+          {
+            "key": "移动端断点",
+            "value": "750px",
+            "desc": "淘宝移动端设计稿通用基准，**官方 PC CSS 中不存在，需人工复核**"
+          },
+          {
+            "key": "栅格列数",
+            "value": "需人工复核",
+            "desc": "24 列 / 四列商品网格为归纳结论，官方 CSS 未公开列数"
+          }
+        ],
+        "css": "/* 官方 4 条媒体查询（宽度 3 条 + 高度 1 条），原文照抄 */\n.tb-container{ width:100%; margin:0 auto; background:var(--tbpc-bg1-color); }\n@media screen and (min-width:912px){ .tb-container{ width:912px; } }\n@media screen and (min-width:1120px){ .tb-container{ width:1120px; } }\n@media screen and (min-width:1200px){ .tb-container{ width:1200px; } }\n@media screen and (max-width:1264px){ .tb-container{ max-width:1264px; } }\n@media screen and (max-width:1200px){ .tb-container{ max-width:1200px; } }\n@media screen and (max-height:999px){ .tb-hero{ padding-top:8px; } }",
+        "bullets": [
+          "官方共 4 类媒体查询条件、6 条规则：`min-width:912px` / `1120px` / `1200px`、`max-width:1200px` / `1264px`、`max-height:999px`。",
+          "主容器上限是 **1264px**（官方声明），不是此前推断的 1190px。",
+          "750px 移动端断点在官方 PC CSS 中不存在，不要把它当成官方断点写进规范。",
+          "桌面端只用外层限宽 + 上述 4 类断点，官方未定义 24 列栅格 token。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "按钮圆角是 8px，不是胶囊",
+        "note": "官方 `border-radius:1000px` 的 5 处声明**全部**在 `::-webkit-scrollbar-thumb` / `::-webkit-scrollbar-track` 上。",
+        "good": ".tb-btn-primary{\n  background:var(--tbpc-primary-theme-color);\n  color:var(--tbpc-white-color);\n  border-radius:8px;            /* 官方 .my-follow-empty-btn */\n  padding:5px 12px;\n}",
+        "bad": ".tb-btn-primary{\n  background:var(--tbpc-primary-theme-color);\n  color:var(--tbpc-white-color);\n  border-radius:9999px;         /* 淘宝没有胶囊按钮 */\n  padding:5px 20px;\n}",
+        "why": "官方主按钮 `.my-follow-empty-btn` / `.follow-shop-btn` / `.suggestPop .rightButton` 均为 `border-radius:8px`。`1000px` 只服务于滚动条滑块，套到按钮上会把淘宝的货架感变成营销号的胶囊感，也会让搜索按钮与输入框的 8px 圆角对不齐。"
+      },
+      {
+        "title": "按钮状态色用官方实测值，不要推导",
+        "note": "hover `#FF6633`（`#f63`）、active `#E64500`、disabled `rgba(255,80,0,.5)` 都是官方 `543.css` 原文。",
+        "good": ".tb-btn-primary{ background:var(--tbpc-primary-theme-color); }\n.tb-btn-primary:hover{ background:var(--tbpc-theme-hover-color); }   /* #FF6633 */\n.tb-btn-primary:active{ background:var(--tbpc-theme-pressed-color); } /* #E64500 */\n.tb-btn-primary:disabled{\n  background:var(--tbpc-theme-disabled-color);                          /* rgba(255,80,0,.5) */\n  cursor:not-allowed;\n}",
+        "bad": ".tb-btn-primary:hover{ background:#FF6100; }        /* 官方 CSS 中实测 0 次 */\n.tb-btn-primary:active{ background:#D94800; }      /* 自行推导 */\n.tb-btn-primary:disabled{\n  background:rgba(108,20,20,.2);                     /* 是 token，不是按钮态 */\n}",
+        "why": "官方对 hover 用的是**变亮**（`#f63`），对 active 用的是**变深**（`#e64500`），方向相反，不能用一条亮度公式推导。disabled 用主色 50% alpha（`rgba(255,80,0,.5)`），而 `--tbpc-disable-alpha-color` 的 `rgba(108,20,20,.2)` 从未出现在任何按钮选择器上——用它会让禁用按钮在暖色页面里发灰发脏。"
+      },
+      {
+        "title": "成功 / 失败用官方语义色，不要用 Material 猜测值",
+        "note": "`#4CAF50` = `.follow-shop-btn-success`，`#F44336` = `.follow-shop-btn-error`，均有明确选择器。",
+        "good": ".tb-btn-primary.is-success{\n  background:var(--tbpc-success-color);   /* #4CAF50 */\n  cursor:default;\n}\n.tb-btn-primary.is-error{\n  background:var(--tbpc-error-color);     /* #F44336 */\n  cursor:default;\n}",
+        "bad": ".tb-btn-primary.is-success{ background:#33C900; }\n.tb-btn-primary.is-error{ background:#FF2626; }  /* 这是校验提示文字色 */",
+        "why": "`#4CAF50` / `#F44336` 数值上与 Material 相同，但在淘宝官方 CSS 中有具体选择器（关注操作的成功 / 失败终态），是**官方语义**而非遗留色。`#33C900` 在官方 CSS 中实测 0 次；`#FF2626` 只出现在 `.longTextQuestionWrapper .tips` / `.imgUploadQuestionWrapper .tips` 的**文字**上，不是按钮底色。"
+      },
+      {
+        "title": "价格色就是主题色，不要另起一个红",
+        "note": "官方 `--tbpc-price-color:#ff5000` 与 `--tbpc-primary-theme-color` 完全同值。",
+        "good": ".tb-price{\n  color:var(--tbpc-price-color);     /* #FF5000 */\n  font-weight:700;\n  font-family:'Inter V','PingFang SC',sans-serif;\n}\n.tb-price__int{ font-size:20px; line-height:28px; }\n.tb-price__dec{ font-size:12px; line-height:28px; }",
+        "bad": ".tb-price{\n  color:#FF0036;                    /* 天猫红，不属于淘宝 */\n  font-weight:700;\n}\n.tb-price__int{ font-size:32px; }  /* 淘宝字阶上限是 20px */",
+        "why": "价格 token 与主题 token 同值是官方刻意的复用——淘宝只有一个饱和色。引入天猫红 `#FF0036` 等于凭空制造第二个饱和色，会立刻把界面变成「天猫感」；32px 也超出官方字阶上限 20px（大促主视觉除外），会让货架密度崩掉。"
+      },
+      {
+        "title": "分隔靠页面底色，不靠描边",
+        "note": "卡片之间用 `#F5F5F5` 页面底色区分，卡片自身无边框无阴影。",
+        "good": ".tb-page{ background:var(--tbpc-bg1-color); }      /* #F5F5F5 */\n.tb-card{\n  background:var(--tbpc-white-color);                 /* #FFFFFF */\n  border:0; border-radius:8px; box-shadow:none;\n}",
+        "bad": ".tb-page{ background:var(--tbpc-white-color); }\n.tb-card{\n  background:var(--tbpc-white-color);\n  border:1px solid var(--tbpc-border-color);        /* #D6D6D6 */\n  border-radius:8px;\n}",
+        "why": "淘宝的信息层级靠「三档极浅暖灰背景」表达：`#F5F5F5` 页面 / `#F7F7F7` 区块 / `#FAFAFA` 列表 hover，台阶只差 1~2 个亮度。给每张卡加 1px 描边会让 4 列商品网格的视觉噪声线性叠加，一屏商品数下降，也破坏了「白卡浮在灰底上」的货架模型。卡片 hover 时的阴影是官方单独声明的 `0 12px 36px 0 rgba(31,31,51,.12)`，不是常态。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "**淘宝官方 `--tbpc-*` 主题未声明任何深色 token**，本次抓取的官方 CSS（`main.css` / `543.css` / `fdabd03d.css`）中不存在 dark 媒体查询或深色变量；淘宝 App 存在深色模式但未公开 token。**因此下面整套深色值全部是推导值，非官方，需人工复核。** 浅色列中标注「官方」的值来自官方 CSS 实测，可直接引用；标注「推导」的深色列由浅色值按 alpha 语义反推，不得当作淘宝官方深色规范。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；品牌主题色在两版不换档",
+    "css": "/* 1. 浅色默认 —— 标注「官方」的值来自官方 CSS 实测 */\n:root{\n  --tbpc-primary-theme-color:#FF5000;      /* 官方 */\n  --tbpc-price-color:#FF5000;              /* 官方 */\n  --tbpc-background-theme--color:#FFF1EB;  /* 官方 */\n  --tbpc-border-theme-color:#FFD5C2;       /* 官方 */\n  --tbpc-gold-theme-color:#B88449;         /* 官方 */\n  --tbpc-theme-hover-color:#FF6633;        /* 官方 #f63 */\n  --tbpc-theme-pressed-color:#E64500;      /* 官方 */\n  --tbpc-theme-disabled-color:rgba(255,80,0,.5); /* 官方 */\n  --tbpc-success-color:#4CAF50;            /* 官方 */\n  --tbpc-error-color:#F44336;              /* 官方 */\n  --tbpc-primary-color:#1F1F1F;            /* 官方 */\n  --tbpc-secondary-color:#7A7A7A;          /* 官方 */\n  --tbpc-tertiary-color:#999999;           /* 官方 */\n  --tbpc-border-color:#D6D6D6;             /* 官方 */\n  --tbpc-divider-color:#EBEBEB;            /* 官方 */\n  --tbpc-white-color:#FFFFFF;              /* 官方 */\n  --tbpc-bg1-color:#F5F5F5;                /* 官方 */\n}\n\n/* 2. 跟随系统深色 —— 全部为推导值，非官方，需人工复核 */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --tbpc-primary-theme-color:#FF5000;    /* 推导：品牌色不换档 */\n    --tbpc-price-color:#FF5000;            /* 推导：与主题同值 */\n    --tbpc-background-theme--color:rgba(255,80,0,.16); /* 推导 */\n    --tbpc-border-theme-color:rgba(255,80,0,.4);       /* 推导 */\n    --tbpc-gold-theme-color:#B88449;       /* 推导：保持不变 */\n    --tbpc-theme-hover-color:#FF6633;      /* 推导：沿用官方浅色值 */\n    --tbpc-theme-pressed-color:#E64500;    /* 推导：沿用官方浅色值 */\n    --tbpc-theme-disabled-color:rgba(255,80,0,.5);     /* 推导 */\n    --tbpc-success-color:#4CAF50;          /* 推导：保持不变 */\n    --tbpc-error-color:#F44336;            /* 推导：保持不变 */\n    --tbpc-primary-color:rgba(255,255,255,.88);  /* 推导：对应 rgba(0,0,0,.88) */\n    --tbpc-secondary-color:rgba(255,255,255,.52);/* 推导：对应 rgba(0,0,0,.52) */\n    --tbpc-tertiary-color:rgba(255,255,255,.40); /* 推导：对应 rgba(0,0,0,.4) */\n    --tbpc-border-color:rgba(255,255,255,.16);   /* 推导 */\n    --tbpc-divider-color:rgba(255,255,255,.08);  /* 推导 */\n    --tbpc-white-color:#1F1F1F;            /* 推导：卡片表面 */\n    --tbpc-bg1-color:#141414;              /* 推导：页面底 */\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='light']{\n  --tbpc-primary-color:#1F1F1F;\n  --tbpc-secondary-color:#7A7A7A;\n  --tbpc-tertiary-color:#999999;\n  --tbpc-border-color:#D6D6D6;\n  --tbpc-divider-color:#EBEBEB;\n  --tbpc-white-color:#FFFFFF;\n  --tbpc-bg1-color:#F5F5F5;\n  --tbpc-background-theme--color:#FFF1EB;\n}\n:root[data-theme='dark']{\n  --tbpc-primary-color:rgba(255,255,255,.88);\n  --tbpc-secondary-color:rgba(255,255,255,.52);\n  --tbpc-tertiary-color:rgba(255,255,255,.40);\n  --tbpc-border-color:rgba(255,255,255,.16);\n  --tbpc-divider-color:rgba(255,255,255,.08);\n  --tbpc-white-color:#1F1F1F;\n  --tbpc-bg1-color:#141414;\n  --tbpc-background-theme--color:rgba(255,80,0,.16);\n}\n\n/* 4. 组件只引用变量 */\nbody{ background:var(--tbpc-bg1-color); color:var(--tbpc-primary-color); }\n.tb-card{ background:var(--tbpc-white-color); }\n.tb-btn-primary{ background:var(--tbpc-primary-theme-color); color:#FFFFFF; }\n.tb-price{ color:var(--tbpc-price-color); }",
+    "bullets": [
+      "**深色整套为推导值，非官方，需人工复核。** 淘宝官方 `--tbpc-*` 未声明 dark token，官方 CSS 中不存在 `prefers-color-scheme` 媒体查询。",
+      "**来自官方实测、浅深两版都可直接引用**：`#FF5000`（主题色与价格色）、`#FF6633`（hover）、`#E64500`（active）、`rgba(255,80,0,.5)`（disabled）、`#4CAF50` / `#F44336`（成功 / 失败终态）、`#B88449`（金色）、`8px` 按钮圆角。",
+      "**仅浅色侧为官方值**：`#1F1F1F` / `#7A7A7A` / `#999999` 文字、`#D6D6D6` / `#EBEBEB` 线条、`#FFFFFF` / `#F5F5F5` / `#F7F7F7` / `#FAFAFA` 背景、`#FFF1EB` / `#FFD5C2` 主题浅底与描边。",
+      "**深色侧全部为推导**：`#141414` 页面底、`#1F1F1F` 卡片表面、`rgba(255,255,255,.88/.52/.40)` 三档文字（由官方 `rgba(0,0,0,.88/.52/.4)` 反推）、`rgba(255,255,255,.16/.08)` 线条、`rgba(255,80,0,.16)` 主题浅底。",
+      "**品牌色不换档**：主题橙红 `#FF5000`、成功绿 `#4CAF50`、失败红 `#F44336`、金色 `#B88449` 在深浅两版保持一致——它们已经是高饱和色，在近黑底上对比度充足。",
+      "组件 CSS 一律引用 `var(--tbpc-*)`，不出现字面 hex，这样切换主题不需要第二份样式表。",
+      "结构、间距、字号在两版完全一致；深色只改色值。`8px` 按钮圆角、`14px/22px` 排版在两版都不变。"
+    ]
   }
 }

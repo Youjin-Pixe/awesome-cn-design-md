@@ -10,8 +10,23 @@
       "形态语言偏「老派桌面 Web」：圆角极小——输入框 2px、表格与分页 2px、弹层 4px、Toast 6px，只有播放相关的按钮才放大到 18px / 24px / 36px 的胶囊与圆形（播放键 36×36px、进度条滑块 22×24px、头像 34×34px）。字号体系以 12px 为基准（body 默认 font-size:12px），向上是 14 / 15 / 16 / 18 / 20 / 24 / 30px 七级，标题用 f-fs3 18px 与 f-fs4 20px，区块大标题用 24px。信息密度高：歌曲列表用 1px #D9D9D9 表格边框 + 斑马纹（偶数行 #F7F7F7、奇数行 #ECECEC）+ 6px 10px 单元格内边距 + 18px 行高，一屏能放 15~20 行。",
       "层级机制是「靠色差 + 1px 线 + 少量阴影」而不是靠大圆角卡片。官方 core CSS 的阴影全部是黑底投影：卡片 0 2px 20px 0 rgba(0,0,0,0.14)、弹层 0 5px 16px rgba(0,0,0,0.3)、浮层 0 3px 10px rgba(0,0,0,0.4)、下拉 0 4px 7px #555、Toast 内阴影 inset 0 0 6px rgba(0,0,0,0.4)。链接色是 #0C73C2（.s-fc7）而不是红色——这是网易云音乐一个容易被忽略的关键：可点击的歌名/歌手名用蓝色 #0C73C2，只有播放与选中用红色。播放器是全局固定在底部的一条 53px 高的黑条（.m-playbar height:53px），内含 36px 播放键、493px 进度条（9px 高）、78px 音量条、34px 封面。"
     ],
-    "keywords": ["黑胶红黑", "播放器优先", "红色克制", "小圆角", "表格斑马纹", "中性灰阶", "蓝色链接", "底部播放条"],
-    "mood": ["克制", "热烈", "沉浸", "怀旧", "专注"],
+    "keywords": [
+      "黑胶红黑",
+      "播放器优先",
+      "红色克制",
+      "小圆角",
+      "表格斑马纹",
+      "中性灰阶",
+      "蓝色链接",
+      "底部播放条"
+    ],
+    "mood": [
+      "克制",
+      "热烈",
+      "沉浸",
+      "怀旧",
+      "专注"
+    ],
     "density": "高密度列表优先：歌曲表格一屏 15~20 行（单元格 6px 10px 内边距 + 18px 行高 + 38px 表头），评论区每条 15px 上下内边距 + 20px 行高；全局底部固定 53px 播放条，页面主体 .g-bd 宽 982px、底部预留 126px 给播放条。",
     "philosophy": [
       "红色是语义不是主题：#C20C0C 只标记「正在播放 / 当前选中 / 出错」，不做背景铺色。",
@@ -42,121 +57,511 @@
         "title": "品牌与强调色（三档红 + 链接蓝）",
         "note": "网易云音乐的红色分三档且严格分工：#C20C0C 是语义强调（选中/播放/错误），#FF5A4C→#FF1D12 渐变是行动按钮，#FF3A3A 是描边次级。可点击的歌名/歌手名不用红色而用蓝色 #0C73C2。",
         "colors": [
-          {"name": "accent-red", "hex": "#C20C0C", "role": "语义强调红（.s-fc6）：标题 2px 底边线、Tab 选中文字、导航小红点、未读角标、输入框错误文字", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "btn-gradient-start", "hex": "#FF5A4C", "role": "行动按钮渐变起点（.button / .btn-open-client 统一用 linear-gradient 90deg）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "btn-gradient-end", "hex": "#FF1D12", "role": "行动按钮渐变终点", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "outline-red", "hex": "#FF3A3A", "role": "次级描边红：歌单「添加」按钮 1px 边框 + 36px 圆角胶囊、引导条 24px 圆角实底按钮", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-          {"name": "deep-red", "hex": "#C10D0C", "role": "文章描述标题左侧 3px×14px 竖条装饰色", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-          {"name": "subnav-border-red", "hex": "#A40011", "role": "红色子导航条 .m-subnav 的 1px 底边（比 #C20C0C 更暗一档）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "page-active-red", "hex": "#A2161B", "role": "分页选中页码的 1px 边框色（div.u-page a.js-selected border-color）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "link-blue", "hex": "#0C73C2", "role": "链接与可点击标题（.s-fc7）：歌名、歌手名、标题栏菜单项", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "link-blue-soft", "hex": "#507DAF", "role": "弱化链接蓝：折叠条文字、页脚链接", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-          {"name": "link-blue-dark", "hex": "#3D74BF", "role": "下载弹层浅蓝按钮 #D7E4F9 上的文字色", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"}
+          {
+            "name": "accent-red",
+            "hex": "#C20C0C",
+            "role": "语义强调红（.s-fc6）：标题 2px 底边线、Tab 选中文字、导航小红点、未读角标、输入框错误文字",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "btn-gradient-start",
+            "hex": "#FF5A4C",
+            "role": "行动按钮渐变起点（.button / .btn-open-client 统一用 linear-gradient 90deg）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "btn-gradient-end",
+            "hex": "#FF1D12",
+            "role": "行动按钮渐变终点",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "outline-red",
+            "hex": "#FF3A3A",
+            "role": "次级描边红：歌单「添加」按钮 1px 边框 + 36px 圆角胶囊、引导条 24px 圆角实底按钮",
+            "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+          },
+          {
+            "name": "deep-red",
+            "hex": "#C10D0C",
+            "role": "文章描述标题左侧 3px×14px 竖条装饰色",
+            "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+          },
+          {
+            "name": "subnav-border-red",
+            "hex": "#A40011",
+            "role": "红色子导航条 .m-subnav 的 1px 底边（比 #C20C0C 更暗一档）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "page-active-red",
+            "hex": "#A2161B",
+            "role": "分页选中页码的 1px 边框色（div.u-page a.js-selected border-color）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "link-blue",
+            "hex": "#0C73C2",
+            "role": "链接与可点击标题（.s-fc7）：歌名、歌手名、标题栏菜单项",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "link-blue-soft",
+            "hex": "#507DAF",
+            "role": "弱化链接蓝：折叠条文字、页脚链接",
+            "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+          },
+          {
+            "name": "link-blue-dark",
+            "hex": "#3D74BF",
+            "role": "下载弹层浅蓝按钮 #D7E4F9 上的文字色",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          }
         ]
       },
       {
         "title": "内容区中性色（浅色世界）",
         "note": "内容区是纯中性灰阶，没有任何彩色参与。body 默认 color:#333、font-size:12px，背景 #F5F5F5。",
         "colors": [
-          {"name": "bg-page", "hex": "#F5F5F5", "role": "页面灰底（pt_frame body background；core 中另有 #F7F7F7 作表格/弹层底）", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-          {"name": "bg-container", "hex": "#FFFFFF", "role": "容器白：弹层内容区、分页页码底、输入框底", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-primary", "hex": "#333333", "role": "正文主色（body 默认 color:#333、a 默认色、.s-fc1）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-secondary", "hex": "#666666", "role": "次要文字（.s-fc4、表格表头 color、弹层提示 .u-tip）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-tertiary", "hex": "#999999", "role": "三级文字（.s-fc3）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-quaternary", "hex": "#888888", "role": "四级文字（.s-fc15）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-disabled", "hex": "#AEAEAE", "role": "弱化文字（.s-fc8）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-disabled-alt", "hex": "#BEBEBE", "role": "禁用按钮文字（.u-btn2-dis、.u-btni-play-dis）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "text-muted", "hex": "#C2C2C2", "role": "更弱文字（.s-fc11）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "border-input", "hex": "#CDCDCD", "role": "输入框描边（.u-txt border 1px）与下拉描边", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "divider", "hex": "#D9D9D9", "role": "分割线与表格外框（.m-table border 1px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "border-strong", "hex": "#BEBEBE", "role": "浮层描边（.u-lstlay border 1px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"}
+          {
+            "name": "bg-page",
+            "hex": "#F5F5F5",
+            "role": "页面灰底（pt_frame body background；core 中另有 #F7F7F7 作表格/弹层底）",
+            "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+          },
+          {
+            "name": "bg-container",
+            "hex": "#FFFFFF",
+            "role": "容器白：弹层内容区、分页页码底、输入框底",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-primary",
+            "hex": "#333333",
+            "role": "正文主色（body 默认 color:#333、a 默认色、.s-fc1）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-secondary",
+            "hex": "#666666",
+            "role": "次要文字（.s-fc4、表格表头 color、弹层提示 .u-tip）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-tertiary",
+            "hex": "#999999",
+            "role": "三级文字（.s-fc3）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-quaternary",
+            "hex": "#888888",
+            "role": "四级文字（.s-fc15）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-disabled",
+            "hex": "#AEAEAE",
+            "role": "弱化文字（.s-fc8）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-disabled-alt",
+            "hex": "#BEBEBE",
+            "role": "禁用按钮文字（.u-btn2-dis、.u-btni-play-dis）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "text-muted",
+            "hex": "#C2C2C2",
+            "role": "更弱文字（.s-fc11）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "border-input",
+            "hex": "#CDCDCD",
+            "role": "输入框描边（.u-txt border 1px）与下拉描边",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "divider",
+            "hex": "#D9D9D9",
+            "role": "分割线与表格外框（.m-table border 1px）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "border-strong",
+            "hex": "#BEBEBE",
+            "role": "浮层描边（.u-lstlay border 1px）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          }
         ]
       },
       {
         "title": "播放器与深色世界（实测值）",
         "note": "这一组是网易云音乐「黑胶」气质的来源，全部为官方 CSS 实测值，可直接用于深色界面。",
         "colors": [
-          {"name": "topbar-bg", "hex": "#242424", "role": "顶部导航条背景（.m-top background，高 70px，底边 1px #000）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "topbar-text", "hex": "#CCCCCC", "role": "顶部导航默认文字（.m-nav a color:#ccc）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "topbar-text-muted", "hex": "#ADADAD", "role": "顶栏登录入口与用户名（.m-top-1 a.login / .m-tophead .name）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "topbar-active-bg", "hex": "#000000", "role": "导航选中态背景（.m-nav a.z-slt background:#000，文字 #fff）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "player-lyric", "hex": "#E8E8E8", "role": "播放条歌名文字（.m-playbar .words color:#e8e8e8，text-shadow:0 1px 0 #171717）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "player-lyric-muted", "hex": "#9B9B9B", "role": "播放条歌手名与列表项文字（.m-playbar .words .by / .col a）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "playlist-mask", "hex": "#121212", "role": "播放列表遮罩（.m-playbar .msk background:#121212 opacity .5）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "playlist-row-selected", "hex": "rgba(0,0,0,0.3)", "role": "播放列表选中行（.m-playbar .list li.z-sel）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "playlist-row-hover", "hex": "rgba(0,0,0,0.4)", "role": "播放列表悬停行（.m-playbar .list li:hover）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "lyric-inactive", "hex": "#989898", "role": "歌词非当前句（.m-playbar .listlyric p color:#989898）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "layer-titlebar", "hex": "#2D2D2D", "role": "弹层标题栏背景（.m-layer .zbar background:#2d2d2d，底边 1px #191919）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "dark-page", "hex": "#282828", "role": "深色页面底（.g-bd9 background-color:#282828）", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"}
+          {
+            "name": "topbar-bg",
+            "hex": "#242424",
+            "role": "顶部导航条背景（.m-top background，高 70px，底边 1px #000）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "topbar-text",
+            "hex": "#CCCCCC",
+            "role": "顶部导航默认文字（.m-nav a color:#ccc）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "topbar-text-muted",
+            "hex": "#ADADAD",
+            "role": "顶栏登录入口与用户名（.m-top-1 a.login / .m-tophead .name）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "topbar-active-bg",
+            "hex": "#000000",
+            "role": "导航选中态背景（.m-nav a.z-slt background:#000，文字 #fff）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "player-lyric",
+            "hex": "#E8E8E8",
+            "role": "播放条歌名文字（.m-playbar .words color:#e8e8e8，text-shadow:0 1px 0 #171717）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "player-lyric-muted",
+            "hex": "#9B9B9B",
+            "role": "播放条歌手名与列表项文字（.m-playbar .words .by / .col a）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "playlist-mask",
+            "hex": "#121212",
+            "role": "播放列表遮罩（.m-playbar .msk background:#121212 opacity .5）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "playlist-row-selected",
+            "hex": "rgba(0,0,0,0.3)",
+            "role": "播放列表选中行（.m-playbar .list li.z-sel）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "playlist-row-hover",
+            "hex": "rgba(0,0,0,0.4)",
+            "role": "播放列表悬停行（.m-playbar .list li:hover）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "lyric-inactive",
+            "hex": "#989898",
+            "role": "歌词非当前句（.m-playbar .listlyric p color:#989898）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "layer-titlebar",
+            "hex": "#2D2D2D",
+            "role": "弹层标题栏背景（.m-layer .zbar background:#2d2d2d，底边 1px #191919）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "dark-page",
+            "hex": "#282828",
+            "role": "深色页面底（.g-bd9 background-color:#282828）",
+            "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+          }
         ]
       },
       {
         "title": "状态与辅助色",
         "note": "错误态有两套红：表单内联错误用 #E33232，输入框错误描边用 #F08B8B + 文字 #C20C0C。成功态官方 CSS 未出现绿色，标为需人工复核。",
         "colors": [
-          {"name": "error-inline", "hex": "#E33232", "role": "内联错误文字（.u-err、弹层 .retel span.err）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "error-border", "hex": "#F08B8B", "role": "输入框错误描边（.u-txt-err border-color）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "error-bg", "hex": "#FFEAEA", "role": "弹层内警示条背景（div.m-layer .alert background:#ffeaea，描边 1px #F7AFAF）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "warn-red", "hex": "#BB2128", "role": "警示红（.s-fc9）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "warn-red-2", "hex": "#D33A31", "role": "警示红第二档（.s-fc10）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "hover-red-bg", "hex": "#FBEEEE", "role": "红色按钮 hover 背景（a.u-type-red:hover background:#fbeeee）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "orange-accent", "hex": "#FE672E", "role": "橙色强调（.s-fc13）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "info-blue-bg", "hex": "#D7E4F9", "role": "下载弹层浅蓝按钮背景（配文字 #3D74BF）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "toast-bg", "hex": "rgba(0,0,0,0.6)", "role": "顶部 Toast 背景（.m-weblogin-toast-top，圆角 15px、高 30px）", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-          {"name": "success-green", "hex": "需人工复核", "role": "成功/完成态绿色：官方两份 CSS 中未出现绿色状态色，需人工复核", "source": ""}
+          {
+            "name": "error-inline",
+            "hex": "#E33232",
+            "role": "内联错误文字（.u-err、弹层 .retel span.err）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "error-border",
+            "hex": "#F08B8B",
+            "role": "输入框错误描边（.u-txt-err border-color）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "error-bg",
+            "hex": "#FFEAEA",
+            "role": "弹层内警示条背景（div.m-layer .alert background:#ffeaea，描边 1px #F7AFAF）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "warn-red",
+            "hex": "#BB2128",
+            "role": "警示红（.s-fc9）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "warn-red-2",
+            "hex": "#D33A31",
+            "role": "警示红第二档（.s-fc10）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "hover-red-bg",
+            "hex": "#FBEEEE",
+            "role": "红色按钮 hover 背景（a.u-type-red:hover background:#fbeeee）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "orange-accent",
+            "hex": "#FE672E",
+            "role": "橙色强调（.s-fc13）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "info-blue-bg",
+            "hex": "#D7E4F9",
+            "role": "下载弹层浅蓝按钮背景（配文字 #3D74BF）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "toast-bg",
+            "hex": "rgba(0,0,0,0.6)",
+            "role": "顶部 Toast 背景（.m-weblogin-toast-top，圆角 15px、高 30px）",
+            "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+          },
+          {
+            "name": "success-green",
+            "hex": "需人工复核",
+            "role": "成功/完成态绿色：官方两份 CSS 中未出现绿色状态色，需人工复核",
+            "source": ""
+          }
         ]
       },
       {
         "title": "表格与列表底色（斑马纹）",
         "note": "歌曲列表是网易云音乐最高频的界面，斑马纹是它的核心层级手段。",
         "colors": [
-          {"name": "table-header", "hex": "#F7F7F7", "role": "表头与偶数行底（.m-table th / .m-table .even td background-color:#f7f7f7）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "table-odd", "hex": "#ECECEC", "role": "奇数行底（.m-table .odd td background-color:#ececec）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "table-disabled-text", "hex": "#BBBBBB", "role": "禁用行文字（.m-table .js-dis * color:#bbb）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "hover-fill", "hex": "#EAEAEA", "role": "下拉项 hover 背景（.u-slt ul a:hover background:#eaeaea）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "subtle-surface", "hex": "#F8F8F8", "role": "次级容器底（.m-dynamic .dbox / .m-quk .iner background:#f8f8f8）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-          {"name": "surface-border-light", "hex": "#FCFCFC", "role": "次级容器内描边（box-shadow:inset 0 0 0 1px #fcfcfc）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"}
+          {
+            "name": "table-header",
+            "hex": "#F7F7F7",
+            "role": "表头与偶数行底（.m-table th / .m-table .even td background-color:#f7f7f7）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "table-odd",
+            "hex": "#ECECEC",
+            "role": "奇数行底（.m-table .odd td background-color:#ececec）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "table-disabled-text",
+            "hex": "#BBBBBB",
+            "role": "禁用行文字（.m-table .js-dis * color:#bbb）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "hover-fill",
+            "hex": "#EAEAEA",
+            "role": "下拉项 hover 背景（.u-slt ul a:hover background:#eaeaea）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "subtle-surface",
+            "hex": "#F8F8F8",
+            "role": "次级容器底（.m-dynamic .dbox / .m-quk .iner background:#f8f8f8）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          },
+          {
+            "name": "surface-border-light",
+            "hex": "#FCFCFC",
+            "role": "次级容器内描边（box-shadow:inset 0 0 0 1px #fcfcfc）",
+            "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+          }
         ]
       }
     ],
     "dark": {
       "note": "官方未公开独立深色模式 token 表。但播放条与顶栏的深色值是官方 CSS 实测值（#242424 / #2D2D2D / #121212 / #202020 / #282828 / #E8E8E8 / #989898 / #9B9B9B / #CCCCCC / #ADADAD），可直接作为深色界面的基础。下表前 6 行为实测值，后 6 行为按实测值推导的完整深色体系，非官方，需人工复核。",
       "pairs": [
-        {"name": "页面背景", "light": "#F5F5F5", "dark": "#282828", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-        {"name": "导航栏背景", "light": "#FFFFFF", "dark": "#242424", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-        {"name": "弹层标题栏", "light": "#F7F7F7", "dark": "#2D2D2D", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-        {"name": "正文文字", "light": "#333333", "dark": "#E8E8E8", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-        {"name": "次要文字", "light": "#666666", "dark": "#9B9B9B", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-        {"name": "弱化文字", "light": "#AEAEAE", "dark": "#989898", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-        {"name": "容器表面", "light": "#FFFFFF", "dark": "#1F1F1F", "source": ""},
-        {"name": "分割线", "light": "#D9D9D9", "dark": "#333333", "source": ""},
-        {"name": "输入框描边", "light": "#CDCDCD", "dark": "#404040", "source": ""},
-        {"name": "强调红", "light": "#C20C0C", "dark": "#E33232", "source": ""},
-        {"name": "链接蓝", "light": "#0C73C2", "dark": "#5FA8DC", "source": ""},
-        {"name": "列表 hover", "light": "#EAEAEA", "dark": "rgba(0,0,0,0.4)", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"}
+        {
+          "name": "页面背景",
+          "light": "#F5F5F5",
+          "dark": "#282828",
+          "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+        },
+        {
+          "name": "导航栏背景",
+          "light": "#FFFFFF",
+          "dark": "#242424",
+          "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+        },
+        {
+          "name": "弹层标题栏",
+          "light": "#F7F7F7",
+          "dark": "#2D2D2D",
+          "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+        },
+        {
+          "name": "正文文字",
+          "light": "#333333",
+          "dark": "#E8E8E8",
+          "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+        },
+        {
+          "name": "次要文字",
+          "light": "#666666",
+          "dark": "#9B9B9B",
+          "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+        },
+        {
+          "name": "弱化文字",
+          "light": "#AEAEAE",
+          "dark": "#989898",
+          "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+        },
+        {
+          "name": "容器表面",
+          "light": "#FFFFFF",
+          "dark": "#1F1F1F",
+          "source": ""
+        },
+        {
+          "name": "分割线",
+          "light": "#D9D9D9",
+          "dark": "#333333",
+          "source": ""
+        },
+        {
+          "name": "输入框描边",
+          "light": "#CDCDCD",
+          "dark": "#404040",
+          "source": ""
+        },
+        {
+          "name": "强调红",
+          "light": "#C20C0C",
+          "dark": "#E33232",
+          "source": ""
+        },
+        {
+          "name": "链接蓝",
+          "light": "#0C73C2",
+          "dark": "#5FA8DC",
+          "source": ""
+        },
+        {
+          "name": "列表 hover",
+          "light": "#EAEAEA",
+          "dark": "rgba(0,0,0,0.4)",
+          "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+        }
       ]
     },
     "flat": [
-      {"name": "accent-red", "hex": "#C20C0C", "role": "语义强调红：选中/播放/错误"},
-      {"name": "btn-grad-start", "hex": "#FF5A4C", "role": "行动按钮渐变起点"},
-      {"name": "btn-grad-end", "hex": "#FF1D12", "role": "行动按钮渐变终点"},
-      {"name": "outline-red", "hex": "#FF3A3A", "role": "次级描边红胶囊"},
-      {"name": "subnav-red", "hex": "#A40011", "role": "红色子导航底边"},
-      {"name": "link-blue", "hex": "#0C73C2", "role": "链接与可点击标题"},
-      {"name": "link-blue-soft", "hex": "#507DAF", "role": "弱化链接蓝"},
-      {"name": "bg-page", "hex": "#F5F5F5", "role": "页面灰底"},
-      {"name": "bg-container", "hex": "#FFFFFF", "role": "容器白"},
-      {"name": "table-zebra", "hex": "#F7F7F7", "role": "表头与偶数行底"},
-      {"name": "table-odd", "hex": "#ECECEC", "role": "奇数行底"},
-      {"name": "text-primary", "hex": "#333333", "role": "正文主色"},
-      {"name": "text-secondary", "hex": "#666666", "role": "次要文字"},
-      {"name": "text-tertiary", "hex": "#999999", "role": "三级文字"},
-      {"name": "text-disabled", "hex": "#AEAEAE", "role": "弱化文字"},
-      {"name": "border-input", "hex": "#CDCDCD", "role": "输入框描边"},
-      {"name": "divider", "hex": "#D9D9D9", "role": "分割线与表格外框"},
-      {"name": "topbar-bg", "hex": "#242424", "role": "顶部导航黑"},
-      {"name": "player-lyric", "hex": "#E8E8E8", "role": "播放条歌名文字"},
-      {"name": "playlist-mask", "hex": "#121212", "role": "播放列表遮罩黑"}
+      {
+        "name": "accent-red",
+        "hex": "#C20C0C",
+        "role": "语义强调红：选中/播放/错误"
+      },
+      {
+        "name": "btn-grad-start",
+        "hex": "#FF5A4C",
+        "role": "行动按钮渐变起点"
+      },
+      {
+        "name": "btn-grad-end",
+        "hex": "#FF1D12",
+        "role": "行动按钮渐变终点"
+      },
+      {
+        "name": "outline-red",
+        "hex": "#FF3A3A",
+        "role": "次级描边红胶囊"
+      },
+      {
+        "name": "subnav-red",
+        "hex": "#A40011",
+        "role": "红色子导航底边"
+      },
+      {
+        "name": "link-blue",
+        "hex": "#0C73C2",
+        "role": "链接与可点击标题"
+      },
+      {
+        "name": "link-blue-soft",
+        "hex": "#507DAF",
+        "role": "弱化链接蓝"
+      },
+      {
+        "name": "bg-page",
+        "hex": "#F5F5F5",
+        "role": "页面灰底"
+      },
+      {
+        "name": "bg-container",
+        "hex": "#FFFFFF",
+        "role": "容器白"
+      },
+      {
+        "name": "table-zebra",
+        "hex": "#F7F7F7",
+        "role": "表头与偶数行底"
+      },
+      {
+        "name": "table-odd",
+        "hex": "#ECECEC",
+        "role": "奇数行底"
+      },
+      {
+        "name": "text-primary",
+        "hex": "#333333",
+        "role": "正文主色"
+      },
+      {
+        "name": "text-secondary",
+        "hex": "#666666",
+        "role": "次要文字"
+      },
+      {
+        "name": "text-tertiary",
+        "hex": "#999999",
+        "role": "三级文字"
+      },
+      {
+        "name": "text-disabled",
+        "hex": "#AEAEAE",
+        "role": "弱化文字"
+      },
+      {
+        "name": "border-input",
+        "hex": "#CDCDCD",
+        "role": "输入框描边"
+      },
+      {
+        "name": "divider",
+        "hex": "#D9D9D9",
+        "role": "分割线与表格外框"
+      },
+      {
+        "name": "topbar-bg",
+        "hex": "#242424",
+        "role": "顶部导航黑"
+      },
+      {
+        "name": "player-lyric",
+        "hex": "#E8E8E8",
+        "role": "播放条歌名文字"
+      },
+      {
+        "name": "playlist-mask",
+        "hex": "#121212",
+        "role": "播放列表遮罩黑"
+      }
     ]
   },
   "typography": {
@@ -164,17 +569,94 @@
     "digits": "",
     "family_note": "官方 core CSS 的 body 声明为 font-family:Arial, Helvetica, sans-serif（同时 body font-size:12px、color:#333），这是一个「拉丁优先、中文回落系统默认」的栈——中文实际渲染为系统默认中文字体（Windows 上为微软雅黑/宋体，macOS 上为苹方）。官方另提供三个工具类：.f-ff1 为 simsun 宋体、.f-ff2 为 \"Microsoft Yahei\", Arial, Helvetica, sans-serif、.f-ff3 为 Georgia 衬线；pt_frame 中另有 NotoSansHans-Regular 用于协议确认弹层按钮。数字与时间（播放进度 .m-pbar .time、日期 .u-date .bd 94px 大字）沿用 Arial 栈，官方未设独立数字字体。",
     "scale": [
-      {"token": "f-fs0 / body", "size": "12px", "weight": "400", "lh": "需人工复核", "usage": "默认正文（body font-size:12px）：列表项、表格单元格、标签、按钮文字", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-fs1", "size": "14px", "weight": "400", "lh": "需人工复核", "usage": "常规正文与次级标题：.u-bread 面包屑、弹层标题 .zttl、歌词当前句、播放列表标题", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-fs15", "size": "15px", "weight": "400", "lh": "需人工复核", "usage": "提示文字与 Toast 文案（.m-weblogin-toast .text font-size:15px line-height:30px）", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-      {"token": "f-fs2", "size": "16px", "weight": "400", "lh": "需人工复核", "usage": "小标题：引导按钮 .m-srch .u-showoff、下载弹层按钮文字", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-fs3", "size": "18px", "weight": "400", "lh": "需人工复核", "usage": "区块标题（.u-title-3 系列）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-fs4", "size": "20px", "weight": "400", "lh": "28px", "usage": "大标题（.u-title-1 h3 font-size:20px line-height:28px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "u-title h3", "size": "24px", "weight": "400", "lh": "需人工复核", "usage": "区块主标题（.u-title h3 font-size:24px font-weight:normal）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-fs9", "size": "30px", "weight": "400", "lh": "需人工复核", "usage": "展示标题（.f-fs9 font-size:30px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "u-title-3 h3", "size": "14px", "weight": "400", "lh": "34px", "usage": "紧凑区块标题（.u-title-3 h3 font-size:14px line-height:34px，容器高 34px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "u-title h3 / bold", "size": "14px", "weight": "700", "lh": "需人工复核", "usage": "面包屑标题（.u-bread font-size:14px font-weight:bold）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "u-date .bd", "size": "94px", "weight": "700", "lh": "102px", "usage": "日期页大数字（.u-date .bd font-size:94px line-height:102px color:#202020）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"}
+      {
+        "token": "f-fs0 / body",
+        "size": "12px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "默认正文（body font-size:12px）：列表项、表格单元格、标签、按钮文字",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-fs1",
+        "size": "14px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "常规正文与次级标题：.u-bread 面包屑、弹层标题 .zttl、歌词当前句、播放列表标题",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-fs15",
+        "size": "15px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "提示文字与 Toast 文案（.m-weblogin-toast .text font-size:15px line-height:30px）",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+      },
+      {
+        "token": "f-fs2",
+        "size": "16px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "小标题：引导按钮 .m-srch .u-showoff、下载弹层按钮文字",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-fs3",
+        "size": "18px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "区块标题（.u-title-3 系列）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-fs4",
+        "size": "20px",
+        "weight": "400",
+        "lh": "28px",
+        "usage": "大标题（.u-title-1 h3 font-size:20px line-height:28px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "u-title h3",
+        "size": "24px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "区块主标题（.u-title h3 font-size:24px font-weight:normal）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-fs9",
+        "size": "30px",
+        "weight": "400",
+        "lh": "需人工复核",
+        "usage": "展示标题（.f-fs9 font-size:30px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "u-title-3 h3",
+        "size": "14px",
+        "weight": "400",
+        "lh": "34px",
+        "usage": "紧凑区块标题（.u-title-3 h3 font-size:14px line-height:34px，容器高 34px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "u-title h3 / bold",
+        "size": "14px",
+        "weight": "700",
+        "lh": "需人工复核",
+        "usage": "面包屑标题（.u-bread font-size:14px font-weight:bold）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "u-date .bd",
+        "size": "94px",
+        "weight": "700",
+        "lh": "102px",
+        "usage": "日期页大数字（.u-date .bd font-size:94px line-height:102px color:#202020）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      }
     ],
     "principles": [
       "基准字号 12px：body 默认 font-size:12px，列表、表格、标签、按钮全部落在 12px，不要把正文抬到 14px。",
@@ -190,11 +672,26 @@
       "title": "行动按钮 Primary Button（渐变红）",
       "intro": "网易云音乐的主要操作按钮不是纯色红而是渐变红，官方 CSS 中所有「打开客户端 / 下载 / 查看更多」按钮共用同一套参数。",
       "states": [
-        {"state": "default", "desc": "background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%)；高 30px、圆角 18px、字号 12px、字色 #FFFFFF、居中；宽 120px（查看更多）或 283px（打开客户端）"},
-        {"state": "hover", "desc": "官方 CSS 未为渐变按钮声明 hover 变色，背景保持渐变，需人工复核"},
-        {"state": "active", "desc": "官方 CSS 未声明 active 态，需人工复核"},
-        {"state": "disabled", "desc": "官方渐变按钮未声明 disabled 态；同类描边按钮禁用态文字为 #BEBEBE（.u-btn2-dis），需人工复核"},
-        {"state": "次级描边变体", "desc": "歌单「添加」按钮：1px solid #FF3A3A + 文字 #FF3A3A + 高 36px + 圆角 36px + 字号 15px（.n-nmusic .addbtn）"}
+        {
+          "state": "default",
+          "desc": "background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%)；高 30px、圆角 18px、字号 12px、字色 #FFFFFF、居中；宽 120px（查看更多）或 283px（打开客户端）"
+        },
+        {
+          "state": "hover",
+          "desc": "官方 CSS 未为渐变按钮声明 hover 变色，背景保持渐变，需人工复核"
+        },
+        {
+          "state": "active",
+          "desc": "官方 CSS 未声明 active 态，需人工复核"
+        },
+        {
+          "state": "disabled",
+          "desc": "官方渐变按钮未声明 disabled 态；同类描边按钮禁用态文字为 #BEBEBE（.u-btn2-dis），需人工复核"
+        },
+        {
+          "state": "次级描边变体",
+          "desc": "歌单「添加」按钮：1px solid #FF3A3A + 文字 #FF3A3A + 高 36px + 圆角 36px + 字号 15px（.n-nmusic .addbtn）"
+        }
       ],
       "css": ".btn-primary{\n  width:120px;height:30px;line-height:30px;\n  border:0;border-radius:18px;\n  background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%);\n  color:#FFFFFF;font-size:12px;text-align:center;cursor:pointer;\n}\n.btn-primary.is-wide{width:283px}\n.btn-outline-red{\n  width:122px;height:36px;line-height:36px;\n  border:1px solid #FF3A3A;border-radius:36px;\n  background:transparent;color:#FF3A3A;font-size:15px;text-align:center;\n}",
       "bullets": [
@@ -202,17 +699,45 @@
         "圆角 18px 恰好等于高度 30px 的一半以上，视觉上是胶囊；次级描边版圆角 36px 等于高度，是完美胶囊。",
         "按钮字号 12px 与 body 一致，不要抬到 14px——这是网易云音乐与多数现代设计系统的关键差异。",
         "官方未声明 hover / active / disabled，需人工复核。"
+      ],
+      "html": "<div class=\"m-btns\" role=\"group\" aria-label=\"歌单操作\">\n  <button type=\"button\" class=\"u-btn u-btn_primary\" aria-label=\"播放全部歌曲\">\n    播放全部\n  </button>\n  <a href=\"/download\" class=\"u-btn u-btn_primary u-btn_wide\" role=\"button\">\n    打开客户端\n  </a>\n  <button type=\"button\" class=\"u-btn u-btn_outline\" aria-label=\"添加到我的歌单\">\n    添加\n  </button>\n  <button type=\"button\" class=\"u-btn u-btn_primary u-btn_disabled\"\n          disabled aria-disabled=\"true\">\n    歌曲已下架\n  </button>\n  <button type=\"button\" class=\"u-btn u-btn_primary u-btn_loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"u-btn__spinner\" aria-hidden=\"true\"></span>\n    <span class=\"u-btn__label\">正在加入歌单</span>\n  </button>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const css = `\n.u-btn{\n  height:30px; line-height:30px; padding:0 12px; border:0;\n  border-radius:18px; font-size:12px; text-align:center; cursor:pointer;\n  color:var(--nm-on-primary);\n  background-image:linear-gradient(90deg,var(--nm-grad-start) 0%,var(--nm-grad-end) 100%);\n}\n.u-btn_wide{ width:283px; }\n.u-btn_outline{\n  height:36px; line-height:36px; border-radius:36px; font-size:15px;\n  background-image:none; background:transparent;\n  border:1px solid var(--nm-outline-red); color:var(--nm-outline-red);\n}\n.u-btn_disabled{ color:var(--nm-text-disabled); pointer-events:none; }\n.u-btn_loading{ pointer-events:none; }\n`;\n\nexport function NmButton({\n  variant = 'primary', wide = false, loading = false, disabled = false,\n  children = '播放全部', onClick, ...rest\n}) {\n  const cls = ['u-btn', `u-btn_${variant}`, wide && 'u-btn_wide',\n    loading && 'u-btn_loading', disabled && 'u-btn_disabled'].filter(Boolean).join(' ');\n  return (\n    <>\n      <style>{css}</style>\n      <button type=\"button\" className={cls} disabled={disabled || loading}\n              aria-busy={loading || undefined} aria-disabled={disabled || undefined}\n              onClick={disabled || loading ? undefined : onClick} {...rest}>\n        {loading && <span className=\"u-btn__spinner\" aria-hidden=\"true\" />}\n        <span className=\"u-btn__label\">{children}</span>\n      </button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  variant: { type: String, default: 'primary' },\n  wide: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button type=\"button\" class=\"u-btn\"\n          :class=\"[`u-btn_${variant}`, wide && 'u-btn_wide', loading && 'u-btn_loading', disabled && 'u-btn_disabled']\"\n          :disabled=\"disabled || loading\"\n          :aria-busy=\"loading || undefined\"\n          :aria-disabled=\"disabled || undefined\"\n          @click=\"onClick\">\n    <span v-if=\"loading\" class=\"u-btn__spinner\" aria-hidden=\"true\"></span>\n    <span class=\"u-btn__label\"><slot>播放全部</slot></span>\n  </button>\n</template>\n\n<style scoped>\n.u-btn{\n  height:30px; line-height:30px; padding:0 12px; border:0;\n  border-radius:18px; font-size:12px; text-align:center; cursor:pointer;\n  color:var(--nm-on-primary);\n  background-image:linear-gradient(90deg,var(--nm-grad-start) 0%,var(--nm-grad-end) 100%);\n}\n.u-btn_wide{ width:283px; }\n.u-btn_outline{\n  height:36px; line-height:36px; border-radius:36px; font-size:15px;\n  background-image:none; background:transparent;\n  border:1px solid var(--nm-outline-red); color:var(--nm-outline-red);\n}\n.u-btn_disabled{ color:var(--nm-text-disabled); pointer-events:none; }\n</style>"
+        }
       ]
     },
     {
       "title": "区块标题 Section Title（红色 2px 底边线）",
       "intro": "这是网易云音乐最标志性的组件：标题本身是中性色，红色只出现在标题下方的 2px 线上。",
       "states": [
-        {"state": "默认（大标题）", "desc": "容器 .u-title 高 40px + border-bottom:2px solid #C20C0C；h3 字号 24px、font-weight:normal、float:left"},
-        {"state": "紧凑标题", "desc": ".u-title-3 容器高 34px，h3 字号 14px、line-height:34px"},
-        {"state": "中标题", "desc": ".u-title-1 容器高 33px，h3 字号 20px、line-height:28px"},
-        {"state": "Tab 选中", "desc": ".u-title .tab a.z-sel color:#C20C0C（选中项文字变红，未选中为 #666）"},
-        {"state": "无底线变体", "desc": ".u-title-2 border-bottom:none（用于不需要红线的区块）"}
+        {
+          "state": "默认（大标题）",
+          "desc": "容器 .u-title 高 40px + border-bottom:2px solid #C20C0C；h3 字号 24px、font-weight:normal、float:left"
+        },
+        {
+          "state": "紧凑标题",
+          "desc": ".u-title-3 容器高 34px，h3 字号 14px、line-height:34px"
+        },
+        {
+          "state": "中标题",
+          "desc": ".u-title-1 容器高 33px，h3 字号 20px、line-height:28px"
+        },
+        {
+          "state": "Tab 选中",
+          "desc": ".u-title .tab a.z-sel color:#C20C0C（选中项文字变红，未选中为 #666）"
+        },
+        {
+          "state": "无底线变体",
+          "desc": ".u-title-2 border-bottom:none（用于不需要红线的区块）"
+        }
       ],
       "css": ".u-title{height:40px;border-bottom:2px solid #C20C0C}\n.u-title h3{float:left;font-size:24px;font-weight:normal;color:#333333}\n.u-title .tab{margin:2px 0 0 12px;font-size:12px;font-weight:normal}\n.u-title .tab a{color:#666666}\n.u-title .tab a.z-sel{color:#C20C0C}\n.u-title .tab .line{margin:0 10px;color:#C7C7C7}",
       "bullets": [
@@ -220,19 +745,41 @@
         "标题文字是 #333 不加粗——官方明确 font-weight:normal，靠字号 24px 与红线建立层级。",
         "Tab 分隔符用 #C7C7C7 竖线（.u-title .tab .line），不要用红色。",
         "面包屑 .u-bread 是同一家族：高 27px + 2px #C20C0C 底边 + 14px bold。"
-      ]
+      ],
+      "html": "<div class=\"u-title\">\n  <h3>推荐歌单</h3>\n  <div class=\"tab\" role=\"tablist\" aria-label=\"推荐歌单分类\">\n    <a href=\"/discover/playlist\" role=\"tab\" aria-selected=\"true\"\n       class=\"z-sel\">全部</a>\n    <span class=\"line\" aria-hidden=\"true\">|</span>\n    <a href=\"/discover/playlist/huayu\" role=\"tab\" aria-selected=\"false\">华语</a>\n    <span class=\"line\" aria-hidden=\"true\">|</span>\n    <a href=\"/discover/playlist/rock\" role=\"tab\" aria-selected=\"false\">摇滚</a>\n  </div>\n  <a href=\"/discover/playlist\" class=\"more\" aria-label=\"查看全部推荐歌单\">查看全部</a>\n</div>\n<div class=\"u-title-1\">\n  <h3>最新音乐</h3>\n</div>\n<div class=\"u-title-3\">\n  <h3>热门评论</h3>\n</div>\n<div class=\"u-title u-title-2\">\n  <h3>不加红线的区块标题</h3>\n</div>"
     },
     {
       "title": "歌曲列表 Song Table（斑马纹）",
       "intro": "网易云音乐最高频的界面，官方 .m-table 的完整参数可直接复用。",
       "states": [
-        {"state": "表头", "desc": ".m-table th 高 38px、background-color:#F7F7F7、color:#666、font-weight:normal、text-align:left；.wp 内层高 18px line-height:18px padding:8px 10px"},
-        {"state": "偶数行", "desc": ".m-table .even td background-color:#F7F7F7"},
-        {"state": "奇数行", "desc": ".m-table .odd td background-color:#ECECEC"},
-        {"state": "普通单元格", "desc": "td padding:6px 10px、line-height:18px、text-align:left、font-size:12px、color:#333"},
-        {"state": "hover", "desc": "官方未为表格行声明 hover 背景，需人工复核"},
-        {"state": "禁用行", "desc": ".m-table .js-dis * color:#BBBBBB；播放图标 opacity:0.5"},
-        {"state": "播放图标", "desc": ".m-table .ply 17×17px；hover 切换 sprite 位置；选中态 .ply-z-slt 切换另一 sprite 位置"}
+        {
+          "state": "表头",
+          "desc": ".m-table th 高 38px、background-color:#F7F7F7、color:#666、font-weight:normal、text-align:left；.wp 内层高 18px line-height:18px padding:8px 10px"
+        },
+        {
+          "state": "偶数行",
+          "desc": ".m-table .even td background-color:#F7F7F7"
+        },
+        {
+          "state": "奇数行",
+          "desc": ".m-table .odd td background-color:#ECECEC"
+        },
+        {
+          "state": "普通单元格",
+          "desc": "td padding:6px 10px、line-height:18px、text-align:left、font-size:12px、color:#333"
+        },
+        {
+          "state": "hover",
+          "desc": "官方未为表格行声明 hover 背景，需人工复核"
+        },
+        {
+          "state": "禁用行",
+          "desc": ".m-table .js-dis * color:#BBBBBB；播放图标 opacity:0.5"
+        },
+        {
+          "state": "播放图标",
+          "desc": ".m-table .ply 17×17px；hover 切换 sprite 位置；选中态 .ply-z-slt 切换另一 sprite 位置"
+        }
       ],
       "css": ".m-table{width:100%;border:1px solid #D9D9D9;border-collapse:collapse;table-layout:fixed}\n.m-table th{height:38px;background-color:#F7F7F7;color:#666666;font-weight:normal;text-align:left;vertical-align:top}\n.m-table th .wp{height:18px;line-height:18px;padding:8px 10px}\n.m-table td{padding:6px 10px;line-height:18px;text-align:left;font-size:12px;color:#333333}\n.m-table .even td{background-color:#F7F7F7}\n.m-table .odd td{background-color:#ECECEC}\n.m-table .js-dis *{color:#BBBBBB}\n.m-table .ply{width:17px;height:17px;margin-right:8px;cursor:pointer}",
       "bullets": [
@@ -240,22 +787,65 @@
         "斑马纹是偶数 #F7F7F7 / 奇数 #ECECEC，注意奇数行比偶数行更深，不要写成反过来。",
         "表头文字 #666 且不加粗（font-weight:normal），与正文 #333 形成层级。",
         "单元格内边距 6px 10px + 行高 18px，单行总高约 30px，一屏可容纳 15~20 行。"
+      ],
+      "html": "<table class=\"m-table\" role=\"table\" aria-label=\"歌曲列表\">\n  <caption class=\"u-visually-hidden\">我喜欢的音乐，共 128 首</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\"><div class=\"wp\">歌曲标题</div></th>\n      <th scope=\"col\"><div class=\"wp\">时长</div></th>\n      <th scope=\"col\"><div class=\"wp\">歌手</div></th>\n      <th scope=\"col\"><div class=\"wp\">专辑</div></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr class=\"even\">\n      <td><span class=\"ply\" role=\"button\" aria-label=\"播放 起风了\"></span>起风了</td>\n      <td>04:28</td>\n      <td><a href=\"/artist/1\" class=\"s-fc7\">买辣椒也用券</a></td>\n      <td><a href=\"/album/1\" class=\"s-fc7\">起风了</a></td>\n    </tr>\n    <tr class=\"odd\">\n      <td><span class=\"ply\" role=\"button\" aria-label=\"播放 平凡之路\"></span>平凡之路</td>\n      <td>05:01</td>\n      <td><a href=\"/artist/2\" class=\"s-fc7\">朴树</a></td>\n      <td><a href=\"/album/2\" class=\"s-fc7\">猎户星座</a></td>\n    </tr>\n    <tr class=\"even js-dis\" aria-disabled=\"true\">\n      <td><span class=\"ply\" aria-hidden=\"true\"></span>已下架的歌曲</td>\n      <td>—</td>\n      <td>未知歌手</td>\n      <td>—</td>\n    </tr>\n  </tbody>\n</table>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const css = `\n.m-table{ width:100%; border:1px solid var(--nm-divider); border-collapse:collapse; table-layout:fixed; }\n.m-table th{ height:38px; background:var(--nm-table-even); color:var(--nm-text-2);\n  font-weight:normal; text-align:left; vertical-align:top; }\n.m-table td{ padding:6px 10px; line-height:18px; font-size:12px; color:var(--nm-text-1); }\n.m-table .even td{ background:var(--nm-table-even); }\n.m-table .odd td{ background:var(--nm-table-odd); }\n.m-table .js-dis *{ color:var(--nm-text-disabled); }\n`;\n\nexport function NmSongTable({\n  songs = [{ title: '起风了', duration: '04:28', artist: '买辣椒也用券', album: '起风了' }],\n  loading = false, disabled = false, onPlay\n}) {\n  const rows = loading ? [] : songs;\n  return (\n    <>\n      <style>{css}</style>\n      <table className=\"m-table\" aria-label=\"歌曲列表\" aria-busy={loading || undefined}>\n        <thead>\n          <tr><th scope=\"col\">歌曲标题</th><th scope=\"col\">时长</th><th scope=\"col\">歌手</th></tr>\n        </thead>\n        <tbody>\n          {rows.map((s, i) => (\n            <tr key={s.title} className={[i % 2 ? 'odd' : 'even', disabled && 'js-dis'].join(' ')}\n                aria-disabled={disabled || undefined}>\n              <td>\n                <button type=\"button\" className=\"ply\" disabled={disabled || loading}\n                        aria-label={`播放 ${s.title}`} onClick={() => onPlay?.(s)}>{s.title}</button>\n              </td>\n              <td>{s.duration}</td>\n              <td>{s.artist}</td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  songs: { type: Array, default: () => [{ title: '起风了', duration: '04:28', artist: '买辣椒也用券' }] },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['play'])\nfunction onPlay (song) {\n  if (props.disabled || props.loading) return\n  emit('play', song)\n}\n</script>\n\n<template>\n  <table class=\"m-table\" aria-label=\"歌曲列表\" :aria-busy=\"loading || undefined\">\n    <thead>\n      <tr><th scope=\"col\">歌曲标题</th><th scope=\"col\">时长</th><th scope=\"col\">歌手</th></tr>\n    </thead>\n    <tbody>\n      <tr v-for=\"(s, i) in loading ? [] : songs\" :key=\"s.title\"\n          :class=\"[i % 2 ? 'odd' : 'even', disabled && 'js-dis']\"\n          :aria-disabled=\"disabled || undefined\">\n        <td>\n          <button type=\"button\" class=\"ply\" :disabled=\"disabled || loading\"\n                  :aria-label=\"`播放 ${s.title}`\" @click=\"onPlay(s)\">{{ s.title }}</button>\n        </td>\n        <td>{{ s.duration }}</td>\n        <td>{{ s.artist }}</td>\n      </tr>\n    </tbody>\n  </table>\n</template>\n\n<style scoped>\n.m-table{ width:100%; border:1px solid var(--nm-divider); border-collapse:collapse; table-layout:fixed; }\n.m-table th{ height:38px; background:var(--nm-table-even); color:var(--nm-text-2);\n  font-weight:normal; text-align:left; vertical-align:top; }\n.m-table td{ padding:6px 10px; line-height:18px; font-size:12px; color:var(--nm-text-1); }\n.m-table .even td{ background:var(--nm-table-even); }\n.m-table .odd td{ background:var(--nm-table-odd); }\n.m-table .js-dis *{ color:var(--nm-text-disabled); }\n</style>"
+        }
       ]
     },
     {
       "title": "底部播放条 Playbar（黑胶核心）",
       "intro": "常驻页面底部的 53px 黑条，是网易云音乐「播放器优先」气质的最直接体现。全部尺寸为官方 CSS 实测值。",
       "states": [
-        {"state": "容器", "desc": ".m-playbar position:absolute、top:-53px、width:100%、height:53px；.bg 高 53px 横向平铺背景图"},
-        {"state": "播放键", "desc": ".m-playbar .btns .ply 36×36px（其余控制键 28×28px，margin-right:8px，margin-top:5px）"},
-        {"state": "封面", "desc": ".m-playbar .head 与 img 均 34×34px；.mask 遮罩 34×35px"},
-        {"state": "歌名", "desc": ".m-playbar .words 高 28px、line-height:28px、color:#E8E8E8、text-shadow:0 1px 0 #171717"},
-        {"state": "歌手名", "desc": ".m-playbar .words .by max-width:220px、margin-left:15px、color:#9B9B9B"},
-        {"state": "进度条", "desc": ".m-pbar 宽 493px；.barbg / .cur / .rdy 高 9px；滑块 .btn 22×24px、top:-7px、right:-13px"},
-        {"state": "音量条", "desc": ".m-pbar-vol 宽 78px（同 .barbg 高 9px）"},
-        {"state": "时间文字", "desc": ".m-pbar .time color:#797979、text-shadow:0 1px 0 #121212；em 内部 #A1A1A1"},
-        {"state": "播放列表展开", "desc": ".m-playbar .list 宽 986px、高 301px；.listhd 高 41px、.listbd 高 260px；遮罩 #121212 opacity .5；选中行 rgba(0,0,0,0.3)、hover 行 rgba(0,0,0,0.4)"},
-        {"state": "歌词", "desc": ".listlyric p color:#989898、line-height:32px、height:32px；当前句 .z-sel color:#FFFFFF font-size:14px"}
+        {
+          "state": "容器",
+          "desc": ".m-playbar position:absolute、top:-53px、width:100%、height:53px；.bg 高 53px 横向平铺背景图"
+        },
+        {
+          "state": "播放键",
+          "desc": ".m-playbar .btns .ply 36×36px（其余控制键 28×28px，margin-right:8px，margin-top:5px）"
+        },
+        {
+          "state": "封面",
+          "desc": ".m-playbar .head 与 img 均 34×34px；.mask 遮罩 34×35px"
+        },
+        {
+          "state": "歌名",
+          "desc": ".m-playbar .words 高 28px、line-height:28px、color:#E8E8E8、text-shadow:0 1px 0 #171717"
+        },
+        {
+          "state": "歌手名",
+          "desc": ".m-playbar .words .by max-width:220px、margin-left:15px、color:#9B9B9B"
+        },
+        {
+          "state": "进度条",
+          "desc": ".m-pbar 宽 493px；.barbg / .cur / .rdy 高 9px；滑块 .btn 22×24px、top:-7px、right:-13px"
+        },
+        {
+          "state": "音量条",
+          "desc": ".m-pbar-vol 宽 78px（同 .barbg 高 9px）"
+        },
+        {
+          "state": "时间文字",
+          "desc": ".m-pbar .time color:#797979、text-shadow:0 1px 0 #121212；em 内部 #A1A1A1"
+        },
+        {
+          "state": "播放列表展开",
+          "desc": ".m-playbar .list 宽 986px、高 301px；.listhd 高 41px、.listbd 高 260px；遮罩 #121212 opacity .5；选中行 rgba(0,0,0,0.3)、hover 行 rgba(0,0,0,0.4)"
+        },
+        {
+          "state": "歌词",
+          "desc": ".listlyric p color:#989898、line-height:32px、height:32px；当前句 .z-sel color:#FFFFFF font-size:14px"
+        }
       ],
       "css": ".m-playbar{position:fixed;left:0;bottom:0;width:100%;height:53px;background:#242424}\n.m-playbar .btns a{display:block;float:left;width:28px;height:28px;margin-right:8px;margin-top:5px}\n.m-playbar .btns .ply{width:36px;height:36px;margin-top:0}\n.m-playbar .head,.m-playbar .head img{width:34px;height:34px}\n.m-playbar .words{height:28px;line-height:28px;color:#E8E8E8;text-shadow:0 1px 0 #171717}\n.m-playbar .words .by{max-width:220px;margin-left:15px;color:#9B9B9B}\n.m-pbar,.m-pbar .barbg{width:493px}\n.m-pbar .barbg,.m-pbar .cur,.m-pbar .rdy{height:9px}\n.m-pbar .btn{position:absolute;top:-7px;right:-13px;width:22px;height:24px}\n.m-pbar .time{color:#797979;text-shadow:0 1px 0 #121212}",
       "bullets": [
@@ -263,17 +853,33 @@
         "进度条宽度 493px 是官方固定值，与 78px 音量条并列。",
         "歌名文字带 text-shadow:0 1px 0 #171717，这是深色底上提升可读性的官方手法。",
         "播放列表的选中/hover 用 rgba(0,0,0,0.3) / rgba(0,0,0,0.4) 叠加，而不是换实色。"
-      ]
+      ],
+      "html": "<div class=\"m-playbar\" role=\"region\" aria-label=\"播放器\">\n  <div class=\"btns\" role=\"group\" aria-label=\"播放控制\">\n    <button type=\"button\" class=\"prev\" aria-label=\"上一首\">上一首</button>\n    <button type=\"button\" class=\"ply\" aria-label=\"播放\" aria-pressed=\"false\">播放</button>\n    <button type=\"button\" class=\"next\" aria-label=\"下一首\">下一首</button>\n  </div>\n  <div class=\"head\">\n    <img src=\"/cover.jpg\" alt=\"当前播放歌曲封面\" width=\"34\" height=\"34\">\n  </div>\n  <div class=\"words\">\n    <a href=\"/song/1\" class=\"s-fc\">起风了</a>\n    <span class=\"by\"><a href=\"/artist/1\">买辣椒也用券</a></span>\n  </div>\n  <div class=\"m-pbar\" role=\"group\" aria-label=\"播放进度\">\n    <span class=\"time\"><em>01:12</em> / 04:28</span>\n    <div class=\"barbg\" role=\"slider\" tabindex=\"0\"\n         aria-label=\"播放进度\" aria-valuemin=\"0\" aria-valuemax=\"268\" aria-valuenow=\"72\">\n      <div class=\"rdy\"></div>\n      <div class=\"cur\"><span class=\"btn\"></span></div>\n    </div>\n  </div>\n  <div class=\"m-pbar-vol\" role=\"slider\" tabindex=\"0\"\n       aria-label=\"音量\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"60\"></div>\n  <button type=\"button\" class=\"list-btn\" aria-label=\"打开播放列表\"\n          aria-expanded=\"false\" aria-controls=\"m-playlist\">播放列表</button>\n  <ul id=\"m-playlist\" class=\"list\" aria-label=\"播放列表\">\n    <li class=\"z-sel\"><span class=\"col\">起风了</span><span class=\"col\">买辣椒也用券</span></li>\n    <li><span class=\"col\">平凡之路</span><span class=\"col\">朴树</span></li>\n  </ul>\n</div>"
     },
     {
       "title": "输入框 Input",
       "intro": "官方 .u-txt 的完整参数：2px 圆角、#CDCDCD 描边、content-box 盒模型。",
       "states": [
-        {"state": "default", "desc": "height:19px + padding:5px 6px 6px（content-box，实际占位约 32px）；border:1px solid #CDCDCD；border-radius:2px；line-height:19px；font-size:12px；color:#333"},
-        {"state": "focus", "desc": "官方全局声明 input:focus{outline:none}，未给 focus 描边变色，需人工复核"},
-        {"state": "error", "desc": ".u-txt-err border-color:#F08B8B、color:#C20C0C（背景为 sprite 图）"},
-        {"state": "disabled", "desc": "官方未声明 disabled 态，需人工复核"},
-        {"state": "搜索框变体", "desc": ".m-srch .srchbg 宽 158px、高 32px、background-color:#fff、border-radius:32px；输入文字 #333 line-height:16px；占位 label #9B9B9B"}
+        {
+          "state": "default",
+          "desc": "height:19px + padding:5px 6px 6px（content-box，实际占位约 32px）；border:1px solid #CDCDCD；border-radius:2px；line-height:19px；font-size:12px；color:#333"
+        },
+        {
+          "state": "focus",
+          "desc": "官方全局声明 input:focus{outline:none}，未给 focus 描边变色，需人工复核"
+        },
+        {
+          "state": "error",
+          "desc": ".u-txt-err border-color:#F08B8B、color:#C20C0C（背景为 sprite 图）"
+        },
+        {
+          "state": "disabled",
+          "desc": "官方未声明 disabled 态，需人工复核"
+        },
+        {
+          "state": "搜索框变体",
+          "desc": ".m-srch .srchbg 宽 158px、高 32px、background-color:#fff、border-radius:32px；输入文字 #333 line-height:16px；占位 label #9B9B9B"
+        }
       ],
       "css": ".u-txt{\n  height:19px;padding:5px 6px 6px;\n  border:1px solid #CDCDCD;border-radius:2px;\n  line-height:19px;font-size:12px;color:#333333;\n  box-sizing:content-box;background:#FFFFFF;\n}\n.u-txt-err{border-color:#F08B8B;color:#C20C0C}\n.u-txt::placeholder{color:#9B9B9B}\n.m-srch{width:158px;height:32px}\n.m-srch .srchbg{margin-top:19px;background-color:#FFFFFF;border-radius:32px}\n.m-srch .parent input{width:95%;background:transparent;color:#333333;line-height:16px}",
       "bullets": [
@@ -281,19 +887,53 @@
         "描边固定 #CDCDCD，错误态换成 #F08B8B（浅红）而不是直接换成品牌红。",
         "顶栏搜索框是例外：圆角 32px 的胶囊、白底、158×32px，挂在 70px 高的黑顶栏上。",
         "官方使用 box-sizing:content-box，输入框实际渲染高度约 32px（19+5+6+2），迁移到 border-box 时需注意。"
+      ],
+      "html": "<form class=\"m-srch\" role=\"search\" aria-label=\"站内搜索\">\n  <label class=\"u-visually-hidden\" for=\"nm-kw\">搜索歌曲、歌手、专辑</label>\n  <div class=\"srchbg\">\n    <span class=\"parent\">\n      <input id=\"nm-kw\" class=\"u-txt\" type=\"search\" placeholder=\"搜索歌曲、歌手、专辑\"\n             autocomplete=\"off\" aria-describedby=\"nm-kw-tip\">\n    </span>\n  </div>\n  <p id=\"nm-kw-tip\" class=\"u-tip\" role=\"status\" aria-live=\"polite\">\n    输入歌名或歌手名开始搜索\n  </p>\n</form>\n<label class=\"u-visually-hidden\" for=\"nm-nick\">昵称</label>\n<input id=\"nm-nick\" class=\"u-txt u-txt-err\" type=\"text\" value=\"我的名字超长了\"\n       aria-invalid=\"true\" aria-describedby=\"nm-nick-err\">\n<p id=\"nm-nick-err\" class=\"u-txt-err\" role=\"alert\">昵称不能超过 30 个字符</p>\n<input class=\"u-txt\" type=\"text\" value=\"不可编辑\" disabled aria-disabled=\"true\">",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const css = `\n.u-txt{\n  height:19px; padding:5px 6px 6px; box-sizing:content-box;\n  border:1px solid var(--nm-border-input); border-radius:2px;\n  line-height:19px; font-size:12px; color:var(--nm-text-1);\n  background:var(--nm-bg-container);\n}\n.u-txt::placeholder{ color:var(--nm-text-2); }\n.u-txt-err{ border-color:var(--nm-error-border); color:var(--nm-accent-red); }\n.u-txt:disabled{ color:var(--nm-text-disabled); }\n`;\n\nexport function NmInput({\n  value = '', placeholder = '搜索歌曲、歌手、专辑',\n  error = '', loading = false, disabled = false, onChange, ...rest\n}) {\n  const id = 'nm-' + placeholder.length;\n  return (\n    <>\n      <style>{css}</style>\n      <label className=\"u-visually-hidden\" htmlFor={id}>{placeholder}</label>\n      <input id={id} className={error ? 'u-txt u-txt-err' : 'u-txt'} type=\"search\"\n             value={value} placeholder={placeholder}\n             disabled={disabled || loading}\n             aria-invalid={error ? 'true' : undefined}\n             aria-busy={loading || undefined}\n             aria-disabled={disabled || undefined}\n             aria-describedby={error ? id + '-err' : undefined}\n             onChange={(e) => onChange?.(e.target.value)} {...rest} />\n      {error && <p id={id + '-err'} className=\"u-txt-err\" role=\"alert\">{error}</p>}\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  modelValue: { type: String, default: '' },\n  placeholder: { type: String, default: '搜索歌曲、歌手、专辑' },\n  error: { type: String, default: '' },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['update:modelValue'])\nconst inputId = 'nm-input'\nfunction onInput (e) { emit('update:modelValue', e.target.value) }\n</script>\n\n<template>\n  <label class=\"u-visually-hidden\" :for=\"inputId\">{{ placeholder }}</label>\n  <input :id=\"inputId\" :class=\"error ? 'u-txt u-txt-err' : 'u-txt'\" type=\"search\"\n         :value=\"modelValue\" :placeholder=\"placeholder\"\n         :disabled=\"disabled || loading\"\n         :aria-invalid=\"error ? 'true' : undefined\"\n         :aria-busy=\"loading || undefined\"\n         :aria-disabled=\"disabled || undefined\"\n         :aria-describedby=\"error ? inputId + '-err' : undefined\"\n         @input=\"onInput\">\n  <p v-if=\"error\" :id=\"inputId + '-err'\" class=\"u-txt-err\" role=\"alert\">{{ error }}</p>\n</template>\n\n<style scoped>\n.u-txt{\n  height:19px; padding:5px 6px 6px; box-sizing:content-box;\n  border:1px solid var(--nm-border-input); border-radius:2px;\n  line-height:19px; font-size:12px; color:var(--nm-text-1);\n  background:var(--nm-bg-container);\n}\n.u-txt::placeholder{ color:var(--nm-text-2); }\n.u-txt-err{ border-color:var(--nm-error-border); color:var(--nm-accent-red); }\n.u-txt:disabled{ color:var(--nm-text-disabled); }\n</style>"
+        }
       ]
     },
     {
       "title": "弹层 Layer / Toast",
       "intro": "弹层是深色标题栏 + 白色内容区 + 浅灰按钮区的三段结构，与播放器的深色世界呼应。",
       "states": [
-        {"state": "容器", "desc": "div.m-layer width:530px（另有 -w1 285px / -w2 480px / -w3 620px / -w4 750px / -w5 442px / -w6 570px 档）、border-radius:4px、box-shadow:0 5px 16px rgba(0,0,0,0.3)、border:none"},
-        {"state": "标题栏", "desc": ".zbar background:#2D2D2D、border-bottom:1px solid #191919、border-radius:4px 4px 0 0；.zttl 高 38px、line-height:38px、padding-left:18px、font-size:14px、font-weight:bold、color:#FFFFFF"},
-        {"state": "内容区", "desc": "div.zcnt background:#fff、border:1px solid rgba(135,135,135,0.6)（左右下三边）、border-radius:0 0 4px 4px"},
-        {"state": "按钮区", "desc": ".lybtc 高 32px、line-height:32px、padding:8px 20px、background:#F7F7F7、border-top:1px solid #C6C6C6、border-radius:0 0 4px 4px、text-align:center"},
-        {"state": "警示条", "desc": ".alert 270×30px、background:#FFEAEA、border:1px solid #F7AFAF、color:#666、line-height:30px、text-align:center"},
-        {"state": "顶部 Toast", "desc": ".m-weblogin-toast-top 高 30px、min-width:70px、padding:0 15px、line-height:30px、border-radius:15px、background:rgba(0,0,0,0.6)、color:#FFFFFF"},
-        {"state": "居中 Toast", "desc": ".m-weblogin-toast-center 宽 180px、min-height:116px、border-radius:6px；.text padding:10px 15px、line-height:30px、font-size:15px、color:#FFFFFF"}
+        {
+          "state": "容器",
+          "desc": "div.m-layer width:530px（另有 -w1 285px / -w2 480px / -w3 620px / -w4 750px / -w5 442px / -w6 570px 档）、border-radius:4px、box-shadow:0 5px 16px rgba(0,0,0,0.3)、border:none"
+        },
+        {
+          "state": "标题栏",
+          "desc": ".zbar background:#2D2D2D、border-bottom:1px solid #191919、border-radius:4px 4px 0 0；.zttl 高 38px、line-height:38px、padding-left:18px、font-size:14px、font-weight:bold、color:#FFFFFF"
+        },
+        {
+          "state": "内容区",
+          "desc": "div.zcnt background:#fff、border:1px solid rgba(135,135,135,0.6)（左右下三边）、border-radius:0 0 4px 4px"
+        },
+        {
+          "state": "按钮区",
+          "desc": ".lybtc 高 32px、line-height:32px、padding:8px 20px、background:#F7F7F7、border-top:1px solid #C6C6C6、border-radius:0 0 4px 4px、text-align:center"
+        },
+        {
+          "state": "警示条",
+          "desc": ".alert 270×30px、background:#FFEAEA、border:1px solid #F7AFAF、color:#666、line-height:30px、text-align:center"
+        },
+        {
+          "state": "顶部 Toast",
+          "desc": ".m-weblogin-toast-top 高 30px、min-width:70px、padding:0 15px、line-height:30px、border-radius:15px、background:rgba(0,0,0,0.6)、color:#FFFFFF"
+        },
+        {
+          "state": "居中 Toast",
+          "desc": ".m-weblogin-toast-center 宽 180px、min-height:116px、border-radius:6px；.text padding:10px 15px、line-height:30px、font-size:15px、color:#FFFFFF"
+        }
       ],
       "css": ".m-layer{width:530px;border-radius:4px;border:none;box-shadow:0 5px 16px rgba(0,0,0,0.3);background:#FFFFFF}\n.m-layer .zbar{border-bottom:1px solid #191919;border-radius:4px 4px 0 0;background:#2D2D2D}\n.m-layer .zttl{height:38px;line-height:38px;padding:0 45px 0 18px;font-weight:bold;font-size:14px;color:#FFFFFF}\n.m-layer .zcnt{border:1px solid rgba(135,135,135,0.6);border-width:0 1px 1px;border-radius:0 0 4px 4px;background:#FFFFFF}\n.m-layer .lybtc{height:32px;line-height:32px;padding:8px 20px;border-top:1px solid #C6C6C6;background:#F7F7F7;text-align:center}\n.m-layer .alert{width:270px;height:30px;background:#FFEAEA;border:1px solid #F7AFAF;color:#666666;line-height:30px;text-align:center}",
       "bullets": [
@@ -301,7 +941,8 @@
         "按钮区固定 #F7F7F7 + 上边框 1px #C6C6C6，与内容区白底形成层级。",
         "Toast 有两种形态：顶部胶囊（rgba(0,0,0,0.6) + 15px 圆角）与居中卡片（6px 圆角 + 15px 文字）。",
         "弹层宽度有 7 个官方档位（285 / 442 / 480 / 530 / 570 / 620 / 750px），不要自造宽度。"
-      ]
+      ],
+      "html": "<div class=\"m-layer\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"nm-layer-ttl\">\n  <div class=\"zbar\">\n    <h3 id=\"nm-layer-ttl\" class=\"zttl\">登录网易云音乐</h3>\n    <button type=\"button\" class=\"zcls\" aria-label=\"关闭弹层\">关闭</button>\n  </div>\n  <div class=\"zcnt\">\n    <div class=\"alert\" role=\"alert\">登录后可以同步歌单与播放记录</div>\n    <label class=\"u-visually-hidden\" for=\"nm-phone\">手机号</label>\n    <input id=\"nm-phone\" class=\"u-txt\" type=\"tel\" placeholder=\"请输入手机号\">\n    <label class=\"u-visually-hidden\" for=\"nm-pwd\">密码</label>\n    <input id=\"nm-pwd\" class=\"u-txt\" type=\"password\" placeholder=\"请输入密码\">\n  </div>\n  <div class=\"lybtc\" role=\"group\" aria-label=\"弹层操作\">\n    <button type=\"button\" class=\"u-btn u-btn_primary\">登录</button>\n    <button type=\"button\" class=\"u-btn u-btn_default\">取消</button>\n  </div>\n</div>\n<div class=\"m-weblogin-toast-top\" role=\"status\" aria-live=\"polite\">\n  <span class=\"text\">登录成功</span>\n</div>\n<div class=\"m-weblogin-toast-center\" role=\"status\" aria-live=\"polite\">\n  <span class=\"text\">已添加到「我喜欢的音乐」</span>\n</div>"
     }
   ],
   "layout": {
@@ -310,16 +951,66 @@
       "信息密度由「表格 + 斑马纹 + 1px 线」承担，而不是靠卡片留白。歌曲列表单元格 6px 10px 内边距 + 18px 行高，单行约 30px，一屏 15~20 行；评论项 .m-cmmt .cmmts .itm 上下 15px 内边距 + 1px dotted #CCC 顶边 + 20px 行高；封面有 40px / 44px / 120px / 140px / 150px / 210×160px 六档官方尺寸（.u-cover-tiny / -0 / -rdi / -1 / -rdi2 / -2）。整体是「桌面 Web 的秩序感」——小圆角、细线、高密度、红色点缀。"
     ],
     "spacing": [
-      {"token": "f-sep", "value": "5px", "usage": "行内分隔符左右外边距（.f-sep margin-left/right:5px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-mgt5 / f-mgt10", "value": "5px / 10px", "usage": "小间距工具类（.f-mgt5 margin-top:5px、.f-mgt10 margin-top:10px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-mgt20 / f-mgt30", "value": "20px / 30px", "usage": "区块间距工具类（.f-mgt20、.f-mgt30）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-mgt40 / f-mgt60", "value": "40px / 60px", "usage": "大区块间距工具类（.f-mgt40、.f-mgt60）；.m-sidead margin-bottom:40px", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "f-pdb10 / f-pdb20", "value": "10px / 20px", "usage": "底部内边距工具类（.f-pdb10、.f-pdb20）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "table-cell", "value": "6px 10px", "usage": "歌曲列表单元格内边距（.m-table td padding:6px 10px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "toast-pad", "value": "10px 15px", "usage": "Toast 文案内边距（.m-weblogin-toast .text padding:10px 15px）；顶部 Toast 为 0 15px", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-      {"token": "comment-item", "value": "15px 0", "usage": "评论项上下内边距（.m-cmmt .cmmts .itm padding:15px 0）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "g-bd-pad", "value": "75px / 126px", "usage": "页面主体上/下内边距：上 75px 抵消顶栏、下 126px 给播放条（.g-bd padding-top:75px padding-bottom:126px）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"token": "base", "value": "需人工复核", "usage": "间距基准单位：官方只提供 5/10/20/30/40/60px 六个工具类，未声明 4px 或 8px 基准网格，需人工复核", "source": ""}
+      {
+        "token": "f-sep",
+        "value": "5px",
+        "usage": "行内分隔符左右外边距（.f-sep margin-left/right:5px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-mgt5 / f-mgt10",
+        "value": "5px / 10px",
+        "usage": "小间距工具类（.f-mgt5 margin-top:5px、.f-mgt10 margin-top:10px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-mgt20 / f-mgt30",
+        "value": "20px / 30px",
+        "usage": "区块间距工具类（.f-mgt20、.f-mgt30）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-mgt40 / f-mgt60",
+        "value": "40px / 60px",
+        "usage": "大区块间距工具类（.f-mgt40、.f-mgt60）；.m-sidead margin-bottom:40px",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "f-pdb10 / f-pdb20",
+        "value": "10px / 20px",
+        "usage": "底部内边距工具类（.f-pdb10、.f-pdb20）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "table-cell",
+        "value": "6px 10px",
+        "usage": "歌曲列表单元格内边距（.m-table td padding:6px 10px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "toast-pad",
+        "value": "10px 15px",
+        "usage": "Toast 文案内边距（.m-weblogin-toast .text padding:10px 15px）；顶部 Toast 为 0 15px",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+      },
+      {
+        "token": "comment-item",
+        "value": "15px 0",
+        "usage": "评论项上下内边距（.m-cmmt .cmmts .itm padding:15px 0）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "g-bd-pad",
+        "value": "75px / 126px",
+        "usage": "页面主体上/下内边距：上 75px 抵消顶栏、下 126px 给播放条（.g-bd padding-top:75px padding-bottom:126px）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "token": "base",
+        "value": "需人工复核",
+        "usage": "间距基准单位：官方只提供 5/10/20/30/40/60px 六个工具类，未声明 4px 或 8px 基准网格，需人工复核",
+        "source": ""
+      }
     ],
     "grid": [
       "页面主体 .g-bd 固定宽 982px 居中，body min-width:982px（小屏横向滚动而不是自适应）。",
@@ -344,14 +1035,54 @@
       "深色世界的层级靠「黑底 + 半透明黑叠加」而不是靠投影：播放列表遮罩用 #121212 + opacity .5；列表选中行用 rgba(0,0,0,0.3)；hover 行用 rgba(0,0,0,0.4)；展开列表中间分隔用 #000 + opacity .5 的 6px 竖条。文字层级靠灰阶：歌名 #E8E8E8、歌手 #9B9B9B、时间 #797979、歌词非当前句 #989898、歌词当前句 #FFFFFF。"
     ],
     "levels": [
-      {"level": "Level 0 页面底", "treatment": "background:#F5F5F5（pt_frame body）", "use": "全站页面背景，与白色容器形成色差", "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"},
-      {"level": "Level 1 表格斑马纹", "treatment": "偶数行 #F7F7F7 / 奇数行 #ECECEC / 外框 1px #D9D9D9", "use": "歌曲列表的层级手段，替代卡片投影", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"level": "Level 2 轻浮层", "treatment": "box-shadow:0 2px 5px rgba(0,0,0,0.3)", "use": "轻量悬浮元素（官方 .layer-2）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"level": "Level 3 卡片", "treatment": "box-shadow:0 2px 20px 0 rgba(0,0,0,0.14)", "use": "歌单/专辑卡片：大半径低透明度黑晕", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"level": "Level 4 浮层", "treatment": "box-shadow:0 3px 10px rgba(0,0,0,0.4)", "use": "通用浮层（官方 .layer）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"level": "Level 5 弹层", "treatment": "box-shadow:0 5px 16px rgba(0,0,0,0.3)；标题栏 #2D2D2D + 底边 1px #191919", "use": "模态弹层（div.m-layer）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"level": "Level 6 下拉", "treatment": "box-shadow:0 4px 7px #555（实色阴影）+ border:1px solid #BEBEBE", "use": "下拉浮层（.u-lstlay）", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"level": "深色叠加", "treatment": "遮罩 #121212 opacity .5；选中行 rgba(0,0,0,0.3)；hover 行 rgba(0,0,0,0.4)", "use": "播放列表与展开面板的层级", "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"}
+      {
+        "level": "Level 0 页面底",
+        "treatment": "background:#F5F5F5（pt_frame body）",
+        "use": "全站页面背景，与白色容器形成色差",
+        "source": "https://s2.music.126.net/web/s/pt_frame_f89377a5f12b7254f05d0e3153c08b0a.css"
+      },
+      {
+        "level": "Level 1 表格斑马纹",
+        "treatment": "偶数行 #F7F7F7 / 奇数行 #ECECEC / 外框 1px #D9D9D9",
+        "use": "歌曲列表的层级手段，替代卡片投影",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "level": "Level 2 轻浮层",
+        "treatment": "box-shadow:0 2px 5px rgba(0,0,0,0.3)",
+        "use": "轻量悬浮元素（官方 .layer-2）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "level": "Level 3 卡片",
+        "treatment": "box-shadow:0 2px 20px 0 rgba(0,0,0,0.14)",
+        "use": "歌单/专辑卡片：大半径低透明度黑晕",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "level": "Level 4 浮层",
+        "treatment": "box-shadow:0 3px 10px rgba(0,0,0,0.4)",
+        "use": "通用浮层（官方 .layer）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "level": "Level 5 弹层",
+        "treatment": "box-shadow:0 5px 16px rgba(0,0,0,0.3)；标题栏 #2D2D2D + 底边 1px #191919",
+        "use": "模态弹层（div.m-layer）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "level": "Level 6 下拉",
+        "treatment": "box-shadow:0 4px 7px #555（实色阴影）+ border:1px solid #BEBEBE",
+        "use": "下拉浮层（.u-lstlay）",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "level": "深色叠加",
+        "treatment": "遮罩 #121212 opacity .5；选中行 rgba(0,0,0,0.3)；hover 行 rgba(0,0,0,0.4)",
+        "use": "播放列表与展开面板的层级",
+        "source": "https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      }
     ]
   },
   "dos": [
@@ -384,9 +1115,24 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "未公开（官方）", "width": "需人工复核", "layout": "需人工复核", "notes": "官方两份 CSS 未声明任何 @media 断点；来源 https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"},
-      {"name": "Desktop（官方定宽）", "width": "≥ 982px", "layout": "页面主体 .g-bd 固定 982px 居中，顶栏 .wrap 1100px，播放条 .wrap 1030px", "notes": "官方实测值：body min-width:982px，无媒体查询，窄屏横向滚动"},
-      {"name": "Mobile", "width": "< 982px", "layout": "官方 Web 端无移动端布局；客户端（App）为独立设计体系，未在本次抓取范围内", "notes": "官方 Web 端不提供响应式，需人工复核 App 端规范"}
+      {
+        "name": "未公开（官方）",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "官方两份 CSS 未声明任何 @media 断点；来源 https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css"
+      },
+      {
+        "name": "Desktop（官方定宽）",
+        "width": "≥ 982px",
+        "layout": "页面主体 .g-bd 固定 982px 居中，顶栏 .wrap 1100px，播放条 .wrap 1030px",
+        "notes": "官方实测值：body min-width:982px，无媒体查询，窄屏横向滚动"
+      },
+      {
+        "name": "Mobile",
+        "width": "< 982px",
+        "layout": "官方 Web 端无移动端布局；客户端（App）为独立设计体系，未在本次抓取范围内",
+        "notes": "官方 Web 端不提供响应式，需人工复核 App 端规范"
+      }
     ],
     "touch": [
       "官方 Web 端无触控规范；播放条控制键 28×28px、播放键 36×36px 为桌面指针尺寸。",
@@ -404,26 +1150,106 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--accent-red", "value": "#C20C0C", "role": "语义强调红：选中/播放/错误（官方 .s-fc6）"},
-      {"var": "--btn-grad-start", "value": "#FF5A4C", "role": "行动按钮渐变起点"},
-      {"var": "--btn-grad-end", "value": "#FF1D12", "role": "行动按钮渐变终点"},
-      {"var": "--outline-red", "value": "#FF3A3A", "role": "次级描边红胶囊"},
-      {"var": "--subnav-red", "value": "#A40011", "role": "红色子导航底边"},
-      {"var": "--link-blue", "value": "#0C73C2", "role": "链接与可点击标题（官方 .s-fc7）"},
-      {"var": "--bg-page", "value": "#F5F5F5", "role": "页面灰底"},
-      {"var": "--bg-container", "value": "#FFFFFF", "role": "容器白"},
-      {"var": "--table-even", "value": "#F7F7F7", "role": "表头与偶数行底"},
-      {"var": "--table-odd", "value": "#ECECEC", "role": "奇数行底"},
-      {"var": "--text-1", "value": "#333333", "role": "正文主色"},
-      {"var": "--text-2", "value": "#666666", "role": "次要文字"},
-      {"var": "--text-3", "value": "#999999", "role": "三级文字"},
-      {"var": "--text-disabled", "value": "#AEAEAE", "role": "弱化文字"},
-      {"var": "--border-input", "value": "#CDCDCD", "role": "输入框描边"},
-      {"var": "--divider", "value": "#D9D9D9", "role": "分割线与表格外框"},
-      {"var": "--topbar-bg", "value": "#242424", "role": "顶部导航黑"},
-      {"var": "--player-text", "value": "#E8E8E8", "role": "播放条歌名文字"},
-      {"var": "--player-muted", "value": "#9B9B9B", "role": "播放条歌手名"},
-      {"var": "--playlist-mask", "value": "#121212", "role": "播放列表遮罩黑"}
+      {
+        "var": "--accent-red",
+        "value": "#C20C0C",
+        "role": "语义强调红：选中/播放/错误（官方 .s-fc6）"
+      },
+      {
+        "var": "--btn-grad-start",
+        "value": "#FF5A4C",
+        "role": "行动按钮渐变起点"
+      },
+      {
+        "var": "--btn-grad-end",
+        "value": "#FF1D12",
+        "role": "行动按钮渐变终点"
+      },
+      {
+        "var": "--outline-red",
+        "value": "#FF3A3A",
+        "role": "次级描边红胶囊"
+      },
+      {
+        "var": "--subnav-red",
+        "value": "#A40011",
+        "role": "红色子导航底边"
+      },
+      {
+        "var": "--link-blue",
+        "value": "#0C73C2",
+        "role": "链接与可点击标题（官方 .s-fc7）"
+      },
+      {
+        "var": "--bg-page",
+        "value": "#F5F5F5",
+        "role": "页面灰底"
+      },
+      {
+        "var": "--bg-container",
+        "value": "#FFFFFF",
+        "role": "容器白"
+      },
+      {
+        "var": "--table-even",
+        "value": "#F7F7F7",
+        "role": "表头与偶数行底"
+      },
+      {
+        "var": "--table-odd",
+        "value": "#ECECEC",
+        "role": "奇数行底"
+      },
+      {
+        "var": "--text-1",
+        "value": "#333333",
+        "role": "正文主色"
+      },
+      {
+        "var": "--text-2",
+        "value": "#666666",
+        "role": "次要文字"
+      },
+      {
+        "var": "--text-3",
+        "value": "#999999",
+        "role": "三级文字"
+      },
+      {
+        "var": "--text-disabled",
+        "value": "#AEAEAE",
+        "role": "弱化文字"
+      },
+      {
+        "var": "--border-input",
+        "value": "#CDCDCD",
+        "role": "输入框描边"
+      },
+      {
+        "var": "--divider",
+        "value": "#D9D9D9",
+        "role": "分割线与表格外框"
+      },
+      {
+        "var": "--topbar-bg",
+        "value": "#242424",
+        "role": "顶部导航黑"
+      },
+      {
+        "var": "--player-text",
+        "value": "#E8E8E8",
+        "role": "播放条歌名文字"
+      },
+      {
+        "var": "--player-muted",
+        "value": "#9B9B9B",
+        "role": "播放条歌手名"
+      },
+      {
+        "var": "--playlist-mask",
+        "value": "#121212",
+        "role": "播放列表遮罩黑"
+      }
     ],
     "quick_type": [
       "body / 12px / 400 / 需人工复核 —— 默认正文、列表、表格、按钮（官方 body font-size:12px）",
@@ -436,22 +1262,70 @@
       "f-fs9 / 30px / 400 / 需人工复核 —— 展示标题"
     ],
     "oneliners": [
-      {"name": "区块标题", "css": "height:40px;border-bottom:2px solid #C20C0C"},
-      {"name": "区块标题文字", "css": "float:left;font-size:24px;font-weight:normal;color:#333333"},
-      {"name": "行动按钮", "css": "width:120px;height:30px;line-height:30px;border:0;border-radius:18px;background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%);color:#FFFFFF;font-size:12px;text-align:center"},
-      {"name": "描边红胶囊", "css": "width:122px;height:36px;line-height:36px;border:1px solid #FF3A3A;border-radius:36px;background:transparent;color:#FF3A3A;font-size:15px;text-align:center"},
-      {"name": "歌曲表格", "css": "width:100%;border:1px solid #D9D9D9;border-collapse:collapse;table-layout:fixed"},
-      {"name": "表格单元格", "css": "padding:6px 10px;line-height:18px;font-size:12px;color:#333333;text-align:left"},
-      {"name": "表头", "css": "height:38px;background-color:#F7F7F7;color:#666666;font-weight:normal;text-align:left"},
-      {"name": "输入框", "css": "height:19px;padding:5px 6px 6px;border:1px solid #CDCDCD;border-radius:2px;font-size:12px;color:#333333;box-sizing:content-box"},
-      {"name": "输入框错误", "css": "border-color:#F08B8B;color:#C20C0C"},
-      {"name": "链接标题", "css": "color:#0C73C2"},
-      {"name": "顶部导航", "css": "height:70px;background:#242424;border-bottom:1px solid #000000"},
-      {"name": "红色子导航", "css": "height:35px;background-color:#C20C0C;border-bottom:1px solid #A40011"},
-      {"name": "播放条", "css": "position:fixed;left:0;bottom:0;width:100%;height:53px;background:#242424"},
-      {"name": "弹层", "css": "width:530px;border-radius:4px;border:none;box-shadow:0 5px 16px rgba(0,0,0,0.3);background:#FFFFFF"},
-      {"name": "弹层标题栏", "css": "height:38px;line-height:38px;padding:0 45px 0 18px;background:#2D2D2D;border-bottom:1px solid #191919;font-weight:bold;font-size:14px;color:#FFFFFF"},
-      {"name": "卡片阴影", "css": "box-shadow:0 2px 20px 0 rgba(0,0,0,0.14)"}
+      {
+        "name": "区块标题",
+        "css": "height:40px;border-bottom:2px solid #C20C0C"
+      },
+      {
+        "name": "区块标题文字",
+        "css": "float:left;font-size:24px;font-weight:normal;color:#333333"
+      },
+      {
+        "name": "行动按钮",
+        "css": "width:120px;height:30px;line-height:30px;border:0;border-radius:18px;background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%);color:#FFFFFF;font-size:12px;text-align:center"
+      },
+      {
+        "name": "描边红胶囊",
+        "css": "width:122px;height:36px;line-height:36px;border:1px solid #FF3A3A;border-radius:36px;background:transparent;color:#FF3A3A;font-size:15px;text-align:center"
+      },
+      {
+        "name": "歌曲表格",
+        "css": "width:100%;border:1px solid #D9D9D9;border-collapse:collapse;table-layout:fixed"
+      },
+      {
+        "name": "表格单元格",
+        "css": "padding:6px 10px;line-height:18px;font-size:12px;color:#333333;text-align:left"
+      },
+      {
+        "name": "表头",
+        "css": "height:38px;background-color:#F7F7F7;color:#666666;font-weight:normal;text-align:left"
+      },
+      {
+        "name": "输入框",
+        "css": "height:19px;padding:5px 6px 6px;border:1px solid #CDCDCD;border-radius:2px;font-size:12px;color:#333333;box-sizing:content-box"
+      },
+      {
+        "name": "输入框错误",
+        "css": "border-color:#F08B8B;color:#C20C0C"
+      },
+      {
+        "name": "链接标题",
+        "css": "color:#0C73C2"
+      },
+      {
+        "name": "顶部导航",
+        "css": "height:70px;background:#242424;border-bottom:1px solid #000000"
+      },
+      {
+        "name": "红色子导航",
+        "css": "height:35px;background-color:#C20C0C;border-bottom:1px solid #A40011"
+      },
+      {
+        "name": "播放条",
+        "css": "position:fixed;left:0;bottom:0;width:100%;height:53px;background:#242424"
+      },
+      {
+        "name": "弹层",
+        "css": "width:530px;border-radius:4px;border:none;box-shadow:0 5px 16px rgba(0,0,0,0.3);background:#FFFFFF"
+      },
+      {
+        "name": "弹层标题栏",
+        "css": "height:38px;line-height:38px;padding:0 45px 0 18px;background:#2D2D2D;border-bottom:1px solid #191919;font-weight:bold;font-size:14px;color:#FFFFFF"
+      },
+      {
+        "name": "卡片阴影",
+        "css": "box-shadow:0 2px 20px 0 rgba(0,0,0,0.14)"
+      }
     ],
     "prompts": [
       "做一个网易云音乐风格的区块标题：容器高 40px，底部 2px solid #C20C0C 红线（不是 1px，官方固定 2px），标题文字 float:left、字号 24px、font-weight:normal、颜色 #333333。右侧 Tab 用 12px normal 字重，未选中 #666666、选中 #C20C0C，Tab 之间用 #C7C7C7 竖线分隔（margin:0 10px）。红色只出现在 2px 底线与选中 Tab 文字上，标题本身保持中性色不加粗——这是网易云音乐最标志性的层级手法，靠红线而不是靠字重建立区块感。紧凑版用 .u-title-3（容器高 34px、字号 14px、line-height:34px），中号版用 .u-title-1（容器高 33px、字号 20px、line-height:28px）。",
@@ -554,16 +1428,257 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "每日推荐", "text": "红只出现在播放键与选中态，列表靠 #F7F7F7 / #ECECEC 斑马纹分层。", "foot": "30 首"},
-      {"title": "我喜欢的音乐", "text": "行动按钮用 #FF5A4C→#FF1D12 渐变，高 30px 圆角 18px。", "foot": "128 首"},
-      {"title": "私人 FM", "text": "底部 53px 播放条常驻，页面主体预留 126px。", "foot": "正在播放"}
+      {
+        "title": "每日推荐",
+        "text": "红只出现在播放键与选中态，列表靠 #F7F7F7 / #ECECEC 斑马纹分层。",
+        "foot": "30 首"
+      },
+      {
+        "title": "我喜欢的音乐",
+        "text": "行动按钮用 #FF5A4C→#FF1D12 渐变，高 30px 圆角 18px。",
+        "foot": "128 首"
+      },
+      {
+        "title": "私人 FM",
+        "text": "底部 53px 播放条常驻，页面主体预留 126px。",
+        "foot": "正在播放"
+      }
     ],
-    "tabs": ["发现", "歌单", "播客", "我的"],
-    "tags": ["推荐", "华语", "流行", "摇滚"],
+    "tabs": [
+      "发现",
+      "歌单",
+      "播客",
+      "我的"
+    ],
+    "tags": [
+      "推荐",
+      "华语",
+      "流行",
+      "摇滚"
+    ],
     "nav_title": "网易云音乐",
     "primary_label": "播放全部",
     "secondary_label": "收藏",
     "ghost_label": "分享",
     "placeholder": "搜索歌曲、歌手、专辑"
+  },
+  "host_env": {
+    "intro": "网易云音乐 Web 端是**官方定宽布局**：`body min-width:982px`、`.g-bd` 宽 982px、官方两份 CSS 中**没有任何 `@media` 媒体查询**——窄屏是横向滚动而不是自适应。播放器 `.m-playbar` 与弹层的全部尺寸都是官方 CSS 实测值。",
+    "blocks": [
+      {
+        "title": "网易云 Web 定宽布局（官方可核实）",
+        "note": "以下数值全部来自官方 core CSS 与 pt_frame CSS 实测，可直接引用。",
+        "rows": [
+          {
+            "key": "body min-width",
+            "value": "982px",
+            "desc": "官方 pt_frame CSS：body min-width:982px，窄屏横向滚动，不做响应式"
+          },
+          {
+            "key": ".g-bd 宽度",
+            "value": "982px",
+            "desc": "页面主体固定宽 982px 居中"
+          },
+          {
+            "key": ".g-bd padding-top",
+            "value": "75px",
+            "desc": "官方实测值：抵消 fixed 顶栏（顶栏 70px + 子导航 35px 的负 margin）"
+          },
+          {
+            "key": ".g-bd padding-bottom",
+            "value": "126px",
+            "desc": "官方实测值：给 53px 播放条与展开列表留空间"
+          },
+          {
+            "key": "顶栏 .m-top",
+            "value": "高 70px / .wrap 宽 1100px",
+            "desc": "官方实测值，背景 #242424，底边 1px #000000"
+          },
+          {
+            "key": "子导航 .m-subnav",
+            "value": "高 35px",
+            "desc": "官方实测值，背景 #C20C0C，底边 1px #A40011"
+          },
+          {
+            "key": "媒体查询",
+            "value": "无（官方未声明任何 @media）",
+            "desc": "官方两份 CSS 均无媒体查询；App 端为独立设计体系，需人工复核"
+          },
+          {
+            "key": "页脚 .g-ft",
+            "value": "高 325px",
+            "desc": "官方实测值，背景 #F2F2F2，上边框 1px #D3D3D3"
+          }
+        ],
+        "css": "/* 官方定宽：body min-width:982px，无任何 @media */\nbody{ min-width:982px; background:var(--nm-bg-page); color:var(--nm-text-1); font-size:12px; }\n.m-top{ height:70px; background:var(--nm-topbar-bg); border-bottom:1px solid var(--nm-topbar-active-bg); }\n.m-top .wrap{ width:1100px; margin:0 auto; }\n.m-subnav{ height:35px; background:var(--nm-accent-red); border-bottom:1px solid var(--nm-subnav-red); }\n.g-bd{ width:982px; margin:0 auto; padding-top:75px; padding-bottom:126px; }\n.g-ft{ height:325px; background:var(--nm-footer-bg); border-top:1px solid var(--nm-footer-border); }",
+        "bullets": [
+          "不要给网易云 Web 端加 `@media` 断点——官方 CSS 里一个都没有，窄屏就是横向滚动。",
+          "页面主体必须留 `padding-bottom:126px`，否则内容会被 53px 播放条遮住。",
+          "`padding-top:75px` 是官方实测值，不要改成顶栏高度的简单相加。"
+        ]
+      },
+      {
+        "title": "播放器 .m-playbar 全部尺寸（官方实测）",
+        "note": "以下尺寸全部来自官方 core CSS 的 `.m-playbar` 系列，可直接复用。",
+        "rows": [
+          {
+            "key": "播放条高度",
+            "value": "53px",
+            "desc": "官方 .m-playbar height:53px，position:absolute / top:-53px"
+          },
+          {
+            "key": "播放键",
+            "value": "36×36px",
+            "desc": "官方 .m-playbar .btns .ply"
+          },
+          {
+            "key": "其余控制键",
+            "value": "28×28px",
+            "desc": "官方 .m-playbar .btns a，margin-right:8px、margin-top:5px"
+          },
+          {
+            "key": "封面",
+            "value": "34×34px",
+            "desc": "官方 .m-playbar .head 与 img 均 34×34px；遮罩 .mask 34×35px"
+          },
+          {
+            "key": "进度条",
+            "value": "493×9px",
+            "desc": "官方 .m-pbar 宽 493px；.barbg / .cur / .rdy 高 9px"
+          },
+          {
+            "key": "进度滑块",
+            "value": "22×24px",
+            "desc": "官方 .m-pbar .btn，top:-7px、right:-13px"
+          },
+          {
+            "key": "音量条",
+            "value": "78px 宽",
+            "desc": "官方 .m-pbar-vol 宽 78px，.barbg 高 9px"
+          },
+          {
+            "key": "歌名区高度",
+            "value": "28px",
+            "desc": "官方 .m-playbar .words height:28px line-height:28px，color:#E8E8E8"
+          },
+          {
+            "key": "播放列表",
+            "value": "986×301px",
+            "desc": "官方 .m-playbar .list；.listhd 高 41px、.listbd 高 260px"
+          },
+          {
+            "key": "歌词行高",
+            "value": "32px",
+            "desc": "官方 .listlyric p height:32px，非当前句 #989898，当前句 #FFFFFF + 14px"
+          }
+        ],
+        "css": ".m-playbar{ position:fixed; left:0; bottom:0; width:100%; height:53px; background:var(--nm-topbar-bg); }\n.m-playbar .btns a{ display:block; float:left; width:28px; height:28px; margin-right:8px; margin-top:5px; }\n.m-playbar .btns .ply{ width:36px; height:36px; margin-top:0; }\n.m-playbar .head, .m-playbar .head img{ width:34px; height:34px; }\n.m-playbar .words{ height:28px; line-height:28px; color:var(--nm-player-text); }\n.m-pbar, .m-pbar .barbg{ width:493px; }\n.m-pbar .barbg, .m-pbar .cur, .m-pbar .rdy{ height:9px; }\n.m-pbar .btn{ position:absolute; top:-7px; right:-13px; width:22px; height:24px; }\n.m-pbar-vol{ width:78px; }\n.m-playbar .list{ width:986px; height:301px; }",
+        "bullets": [
+          "53px 是官方固定高度，不要改；播放键 36×36 与控制键 28×28 的比例是官方视觉重心。",
+          "进度条宽 493px 与音量条 78px 是官方固定值，与歌名区 28px 行高一起构成播放条的横向节奏。",
+          "播放列表 986×301px 大于页面主体 982px，这是官方实测值，不要「修正」成 982。"
+        ]
+      },
+      {
+        "title": "弹层宽度档位与间距工具类（官方实测）",
+        "note": "弹层宽度有 7 个官方档位；间距只有 5/10/20/30/40/60px 六档工具类，**官方未声明 4px 或 8px 基准网格，需人工复核**。",
+        "rows": [
+          {
+            "key": "弹层默认宽度",
+            "value": "530px",
+            "desc": "官方 div.m-layer width:530px"
+          },
+          {
+            "key": "弹层其余档位",
+            "value": "285 / 442 / 480 / 570 / 620 / 750px",
+            "desc": "官方 -w1 ~ -w6 六个档位，不要自造宽度"
+          },
+          {
+            "key": "间距工具类",
+            "value": "5 / 10 / 20 / 30 / 40 / 60px",
+            "desc": "官方 .f-mgt5~.f-mgt60、.f-pdb10 / .f-pdb20、.f-sep 5px、.f-mgl10"
+          },
+          {
+            "key": "表格单元格内边距",
+            "value": "6px 10px",
+            "desc": "官方 .m-table td padding:6px 10px + line-height:18px"
+          },
+          {
+            "key": "评论项内边距",
+            "value": "15px 0",
+            "desc": "官方 .m-cmmt .cmmts .itm padding:15px 0"
+          },
+          {
+            "key": "Toast 文案内边距",
+            "value": "10px 15px",
+            "desc": "官方 .m-weblogin-toast .text；顶部 Toast 为 0 15px"
+          },
+          {
+            "key": "间距基准单位",
+            "value": "需人工复核",
+            "desc": "官方只提供六个工具类，未声明 4px 或 8px 基准网格"
+          }
+        ],
+        "css": ".m-layer{ width:530px; border-radius:4px; border:none; box-shadow:0 5px 16px rgba(0,0,0,.3); background:var(--nm-bg-container); }\n.m-layer-w1{ width:285px; } .m-layer-w5{ width:442px; } .m-layer-w2{ width:480px; }\n.m-layer-w6{ width:570px; } .m-layer-w3{ width:620px; } .m-layer-w4{ width:750px; }\n\n.f-sep{ margin:0 5px; }\n.f-mgt5{ margin-top:5px; } .f-mgt10{ margin-top:10px; } .f-mgt20{ margin-top:20px; }\n.f-mgt30{ margin-top:30px; } .f-mgt40{ margin-top:40px; } .f-mgt60{ margin-top:60px; }\n.f-pdb10{ padding-bottom:10px; } .f-pdb20{ padding-bottom:20px; }",
+        "bullets": [
+          "弹层宽度只能从 285 / 442 / 480 / 530 / 570 / 620 / 750px 七档里选，官方未定义自动降档规则。",
+          "区块间距用 20 / 30 / 40 / 60px 四档，不要自造 24px / 48px。",
+          "官方未声明 4px 或 8px 基准网格，**间距基准单位需人工复核**。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自网易云音乐官方 CSS 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "强调红 #C20C0C 只出现在 8 个官方位置",
+        "note": "官方 core CSS 中 #C20C0C 的全部出现位置：.s-fc6 / .u-title border-bottom / .u-bread / .m-subnav / .m-nav .dot / .m-topmsg / .u-txt-err / .n-ltlst li a.z-slt。",
+        "good": ".u-title{ border-bottom:2px solid #C20C0C; }\n.u-bread{ border-bottom:2px solid #C20C0C; }\n.m-subnav{ background-color:#C20C0C; }\n.m-nav .dot{ background:#C20C0C; }\n.m-topmsg{ background:#C20C0C; }\n.u-txt-err{ color:#C20C0C; }\n.n-ltlst li a.z-slt{ color:#C20C0C; }\n.s-fc6{ color:#C20C0C; }",
+        "bad": ".g-bd{ background:#C20C0C; }\n.m-card{ background:#C20C0C; color:#FFFFFF; }\n.m-table tr:hover{ background:#C20C0C; }\n.u-btn{ background:#C20C0C; }\n.u-cover{ border:4px solid #C20C0C; }",
+        "why": "官方把 #C20C0C 严格限制在「正在播放 / 当前选中 / 出错」三类语义上，全部落在这 8 个选择器里。铺成背景色块会破坏「红色是信号不是主题」的契约：整屏最强饱和色一旦大面积出现，就再也无法指示选中与错误了。"
+      },
+      {
+        "title": "行动按钮用官方渐变，不用纯色红",
+        "note": "官方所有「打开客户端 / 下载 / 查看更多」按钮共用 linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%)，高 30px、圆角 18px、字号 12px。",
+        "good": ".u-btn{\n  height:30px; line-height:30px; border:0; border-radius:18px;\n  background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%);\n  color:#FFFFFF; font-size:12px; text-align:center;\n}\n.u-btn_wide{ width:283px; }",
+        "bad": ".u-btn{\n  height:40px; border:0; border-radius:6px;\n  background:#C20C0C; color:#FFFFFF; font-size:14px; font-weight:600;\n}\n.u-btn:hover{ background:#E33232; }",
+        "why": "官方用三档红分工：#C20C0C 是语义强调，#FF5A4C→#FF1D12 渐变是行动按钮，#FF3A3A 是描边次级。写成纯色 #C20C0C 会把「操作」与「选中/出错」压成同一语义；同时 30px 高、18px 圆角、12px 字号是官方四份按钮选择器完全一致的参数，不能抬到 40px / 14px。"
+      },
+      {
+        "title": "页面底 #F5F5F5 与 #F7F7F7 并存，不要统一",
+        "note": "#F5F5F5 是 pt_frame 的 body 背景；#F7F7F7 是 core CSS 的表格表头 / 偶数行 / 弹层按钮区背景。",
+        "good": "body{ background:#F5F5F5; }                      /* pt_frame 页面底 */\n.m-table th{ background-color:#F7F7F7; }       /* 表头 */\n.m-table .even td{ background-color:#F7F7F7; }\n.m-layer .lybtc{ background:#F7F7F7; }         /* 弹层按钮区 */",
+        "bad": "body{ background:#F7F7F7; }\n.m-table th{ background-color:#F5F5F5; }\n.m-table .even td{ background-color:#F5F5F5; }\n.m-layer .lybtc{ background:#F5F5F5; }",
+        "why": "两个浅灰在官方 CSS 里同时存在且各有用处：#F5F5F5 是全站页面底，#F7F7F7 是表格与弹层的次级表面。把它们统一成同一个值会让表格表头与页面底失去色差，斑马纹与弹层按钮区的层级也随之塌陷。"
+      },
+      {
+        "title": "官方无任何绿色状态色，不要自造 success",
+        "note": "官方两份 CSS 中未出现任何绿色状态色（无 success / green 类），错误态只有两套红。",
+        "good": ".u-err{ color:#E33232; }                       /* 内联错误文字 */\n.u-txt-err{ border-color:#F08B8B; color:#C20C0C; } /* 输入框错误 */\n.m-layer .alert{ background:#FFEAEA; border:1px solid #F7AFAF; color:#666666; }",
+        "bad": ".u-ok{ color:#00B578; }\n.u-txt-ok{ border-color:#00B578; color:#00B578; }\n.m-layer .success{ background:#E8F8F2; border:1px solid #00B578; }",
+        "why": "官方 CSS 里根本没有绿色状态类——成功态在网易云音乐里不靠颜色表达，而是靠文案与 Toast。自造绿色会引入一套官方不存在的语义色，让「绿色=成功」成为全站唯一的彩色状态，破坏红黑中性的色彩世界；成功态配色**需人工复核**。"
+      },
+      {
+        "title": "字体栈保持 Arial 优先，中文跟随系统",
+        "note": "官方 body 声明为 font-family:Arial, Helvetica, sans-serif，中文实际渲染字体取决于系统默认，官方未指定中文字体族。",
+        "good": "body{ font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#333333; }\n.f-ff1{ font-family:simsun, serif; }\n.f-ff2{ font-family:\"Microsoft Yahei\", Arial, Helvetica, sans-serif; }\n.f-ff3{ font-family:Georgia, serif; }",
+        "bad": "body{ font-family:\"PingFang SC\", \"Noto Sans SC\", \"Inter\", sans-serif; font-size:14px; }\n.u-title h3{ font-family:\"Inter\", sans-serif; font-weight:600; }",
+        "why": "官方只声明拉丁优先的 Arial / Helvetica 栈，中文回落到系统默认（Windows 微软雅黑/宋体、macOS 苹方），并另提供 .f-ff1 / .f-ff2 / .f-ff3 三个工具类。擅自指定中文字体族会让中文渲染脱离官方实际表现；**中文实际渲染字体取决于系统默认，官方未指定中文字体族，需人工复核**。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "官方**没有独立深色 token 表**，但播放器与顶栏的深色世界有**官方实测值**：顶栏 #242424、导航文字 #CCC、登录 #ADADAD、选中黑 #000、歌名 #E8E8E8、歌手 #9B9B9B、时间 #797979、歌词非当前句 #989898、遮罩 #121212、弹层标题栏 #2D2D2D、深色页面 #282828。下面的深色 CSS **优先使用这些官方实测值**，其余（容器表面 #1F1F1F、分割线 #333333、输入框描边 #404040、强调红 #E33232、链接蓝 #5FA8DC）为**推导值，需人工复核**。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；播放器深色世界本身是官方常驻配色，不随主题切换",
+    "css": "/* 1. 浅色默认 —— 全部来自官方 CSS 实测 */\n:root{\n  --nm-accent-red: #C20C0C;        /* 官方 .s-fc6 等 8 处 */\n  --nm-grad-start: #FF5A4C;        /* 官方行动按钮渐变起点 */\n  --nm-grad-end: #FF1D12;          /* 官方行动按钮渐变终点 */\n  --nm-outline-red: #FF3A3A;       /* 官方描边红 */\n  --nm-subnav-red: #A40011;        /* 官方 .m-subnav 底边 */\n  --nm-link-blue: #0C73C2;         /* 官方 .s-fc7 */\n  --nm-bg-page: #F5F5F5;           /* 官方 pt_frame body */\n  --nm-bg-container: #FFFFFF;      /* 官方容器白 */\n  --nm-table-even: #F7F7F7;        /* 官方表头 / 偶数行 */\n  --nm-table-odd: #ECECEC;         /* 官方奇数行 */\n  --nm-text-1: #333333;            /* 官方 body */\n  --nm-text-2: #666666;            /* 官方 .s-fc4 */\n  --nm-text-disabled: #AEAEAE;     /* 官方 .s-fc8 */\n  --nm-border-input: #CDCDCD;      /* 官方 .u-txt */\n  --nm-divider: #D9D9D9;           /* 官方 .m-table */\n  --nm-error-border: #F08B8B;      /* 官方 .u-txt-err */\n  --nm-on-primary: #FFFFFF;\n}\n\n/* 2. 跟随系统深色 —— 带 [官方] 的是实测值，其余为推导值需人工复核 */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --nm-bg-page: #282828;         /* [官方] .g-bd9 */\n    --nm-bg-container: #1F1F1F;    /* 推导值 */\n    --nm-table-even: #242424;      /* [官方] 顶栏黑复用 */\n    --nm-table-odd: #121212;       /* [官方] 遮罩黑复用 */\n    --nm-text-1: #E8E8E8;          /* [官方] 播放条歌名 */\n    --nm-text-2: #9B9B9B;          /* [官方] 播放条歌手 */\n    --nm-text-disabled: #989898;   /* [官方] 歌词非当前句 */\n    --nm-border-input: #404040;    /* 推导值 */\n    --nm-divider: #333333;         /* 推导值 */\n    --nm-accent-red: #E33232;      /* 推导值（官方内联错误红） */\n    --nm-link-blue: #5FA8DC;       /* 推导值 */\n    --nm-error-border: #F08B8B;    /* [官方] */\n    --nm-on-primary: #FFFFFF;\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='light']{\n  --nm-bg-page: #F5F5F5; --nm-bg-container: #FFFFFF; --nm-text-1: #333333;\n  --nm-text-2: #666666; --nm-text-disabled: #AEAEAE; --nm-divider: #D9D9D9;\n  --nm-border-input: #CDCDCD; --nm-table-even: #F7F7F7; --nm-table-odd: #ECECEC;\n  --nm-accent-red: #C20C0C; --nm-link-blue: #0C73C2;\n}\n:root[data-theme='dark']{\n  --nm-bg-page: #282828; --nm-bg-container: #1F1F1F; --nm-text-1: #E8E8E8;\n  --nm-text-2: #9B9B9B; --nm-text-disabled: #989898; --nm-divider: #333333;\n  --nm-border-input: #404040; --nm-table-even: #242424; --nm-table-odd: #121212;\n  --nm-accent-red: #E33232; --nm-link-blue: #5FA8DC;\n}\n\n/* 4. 组件只引用变量；播放器深色世界是官方常驻配色 */\nbody{ background:var(--nm-bg-page); color:var(--nm-text-1); }\n.m-table{ border:1px solid var(--nm-divider); }\n.m-table th, .m-table .even td{ background:var(--nm-table-even); }\n.m-table .odd td{ background:var(--nm-table-odd); }\n.m-layer{ background:var(--nm-bg-container); box-shadow:0 5px 16px rgba(0,0,0,.3); }\n.m-layer .zbar{ background:#2D2D2D; }              /* [官方] */\n.m-top{ background:#242424; }                      /* [官方] */\n.m-playbar{ background:#242424; }                  /* [官方] */\n.m-playbar .words{ color:#E8E8E8; }                /* [官方] */\n.m-playbar .words .by{ color:#9B9B9B; }            /* [官方] */\n.m-pbar .time{ color:#797979; }                    /* [官方] */",
+    "bullets": [
+      "**官方实测深色值**：顶栏 `#242424`、导航文字 `#CCC`、登录 `#ADADAD`、选中黑 `#000`、歌名 `#E8E8E8`、歌手 `#9B9B9B`、时间 `#797979`、歌词非当前句 `#989898`、遮罩 `#121212`、弹层标题栏 `#2D2D2D`、深色页面 `#282828`——这些可直接引用。",
+      "**推导值需人工复核**：容器表面 `#1F1F1F`、分割线 `#333333`、输入框描边 `#404040`、深色强调红 `#E33232`、深色链接蓝 `#5FA8DC` 均为按官方实测值推算，非官方。",
+      "播放器 `.m-playbar`、顶栏 `.m-top` 与弹层标题栏 `.zbar` 的深色是**官方常驻配色**，不随主题切换——它们在浅色页面里也是黑的。",
+      "官方未公开独立深色 token 表，**深色完整体系为推导值，需人工复核**。",
+      "浅色世界的中性灰阶（#333 / #666 / #AEAEAE / #CDCDCD / #D9D9D9）与深色世界（#E8E8E8 / #9B9B9B / #989898 / #333333）是两套，不是简单反相。",
+      "强调红在深色下换档到 `#E33232`（官方内联错误红）以保证对比；行动按钮渐变 `#FF5A4C→#FF1D12` 两版不变。"
+    ]
   }
 }

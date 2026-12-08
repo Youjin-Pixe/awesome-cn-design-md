@@ -204,6 +204,164 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="pdd-btn-area" role="group" aria-label="商品操作">
+  <button type="button" class="pdd-btn pdd-btn-primary" aria-label="立即拼单">
+    立即拼单
+  </button>
+  <button type="button" class="pdd-btn pdd-btn-promo" aria-label="限时秒杀">
+    限时秒杀
+  </button>
+  <button type="button" class="pdd-btn pdd-btn-secondary" aria-label="单独购买">
+    单独购买
+  </button>
+  <button type="button" class="pdd-btn pdd-btn-primary"
+          aria-busy="true" aria-live="polite">
+    <span class="pdd-btn__spinner" aria-hidden="true"></span>
+    <span class="pdd-btn__label">正在发起拼单</span>
+  </button>
+  <button type="button" class="pdd-btn pdd-btn-primary" disabled aria-disabled="true">
+    已售罄
+  </button>
+</div>
+<p class="pdd-btn-note">
+  官方移动端 CSS 中 <code>:hover</code> 与 <code>:disabled</code> 出现 0 次，
+  上面的 disabled / busy 仅为无障碍语义占位，样式需人工复核。
+</p>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.pdd-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; border-radius:.02rem;
+  height:.4rem; padding:0 .16rem;
+  font-family:'PingFang SC',Helvetica,'Microsoft YaHei',Arial,sans-serif;
+  font-size:.14rem; font-weight:700; line-height:1;
+}
+.pdd-btn-primary{
+  background:var(--pdd-primary-color);
+  color:var(--pdd-on-primary-color);
+}
+.pdd-btn-primary:active{
+  background:var(--pdd-primary-active-color);
+  color:var(--pdd-primary-active-text-color);
+}
+.pdd-btn-promo{
+  background:var(--pdd-promo-gradient);
+  color:var(--pdd-on-primary-color);
+}
+.pdd-btn-secondary{
+  background:var(--pdd-fill-color);
+  color:var(--color_grey_200);
+}
+.pdd-btn_loading{ pointer-events:none; }
+.pdd-btn__spinner{
+  width:.12rem; height:.12rem; margin-right:.04rem; border-radius:50%;
+  border:2px solid var(--pdd-on-primary-color); border-top-color:transparent;
+  animation:pdd-spin .8s linear infinite;
+}
+@keyframes pdd-spin{ to{ transform:rotate(360deg); } }
+`;
+
+export function PddButton({
+  variant = 'primary', loading = false, disabled = false,
+  children, onClick, ...rest
+}) {
+  const cls = [
+    'pdd-btn', `pdd-btn-${variant}`,
+    loading && 'pdd-btn_loading',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="pdd-btn__spinner" aria-hidden="true" />}
+        <span className="pdd-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="pdd-btn"
+    :class="[`pdd-btn-${variant}`, loading && 'pdd-btn_loading']"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="pdd-btn__spinner" aria-hidden="true"></span>
+    <span class="pdd-btn__label"><slot>立即拼单</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.pdd-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; border-radius:.02rem;
+  height:.4rem; padding:0 .16rem;
+  font-family:'PingFang SC',Helvetica,'Microsoft YaHei',Arial,sans-serif;
+  font-size:.14rem; font-weight:700; line-height:1;
+}
+.pdd-btn-primary{
+  background:var(--pdd-primary-color);
+  color:var(--pdd-on-primary-color);
+}
+.pdd-btn-primary:active{
+  background:var(--pdd-primary-active-color);
+  color:var(--pdd-primary-active-text-color);
+}
+.pdd-btn-promo{
+  background:var(--pdd-promo-gradient);
+  color:var(--pdd-on-primary-color);
+}
+.pdd-btn-secondary{
+  background:var(--pdd-fill-color);
+  color:var(--color_grey_200);
+}
+.pdd-btn_loading{ pointer-events:none; }
+.pdd-btn__spinner{
+  width:.12rem; height:.12rem; margin-right:.04rem; border-radius:50%;
+  border:2px solid var(--pdd-on-primary-color); border-top-color:transparent;
+  animation:pdd-spin .8s linear infinite;
+}
+@keyframes pdd-spin{ to{ transform:rotate(360deg); } }
+</style>
+```
+
 - **圆角只有 2px。** 不要给拼多多按钮加胶囊圆角——那会立刻变成淘宝。
 - **官方只有 `:active` 没有 `:hover`**：拼多多官方 CSS 中 `:hover` 出现 0 次（唯一一条 `a:active,a:hover,a:visited{text-decoration:none;outline:0}` 是链接去装饰，不改色）。写移动端时不需要 hover 态。
 - 按钮高度与 padding 官方未在 token 层暴露；官方 `.pdd-go-to-app` 实测 `height:.32rem; padding-right:.08rem`，`.4rem` / `0 .16rem` 仍为推荐值，**需人工复核**。
@@ -227,6 +385,146 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 .pdd-price__origin{ font-size:.12rem; font-weight:400; color:#9C9C9C; text-decoration:line-through; }
 .pdd-price__sold{ font-size:.12rem; font-weight:400; color:#9C9C9C; }
 .pdd-price__tag{ background:#FDF0F0; color:#E02E24; border-radius:.02rem; padding:.02rem .04rem; font-size:.11rem; font-weight:700; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="pdd-price" role="group" aria-label="拼单价 39.90 元">
+  <span class="pdd-price__sym" aria-hidden="true">¥</span>
+  <span class="pdd-price__int">39</span>
+  <span class="pdd-price__dec">.90</span>
+  <del class="pdd-price__origin" aria-label="原价 69.00 元">¥69.00</del>
+</div>
+<p class="pdd-price__sold" aria-label="已拼 10.2 万件">已拼 10.2 万件</p>
+<span class="pdd-price__tag">拼单价</span>
+<ul class="pdd-price-list" role="list" aria-label="规格价格">
+  <li class="pdd-price-list__item" role="listitem">
+    <span class="pdd-price__int">89</span><span class="pdd-price__dec">.00</span>
+    <span class="pdd-price__sold">已拼 2.1 万件</span>
+  </li>
+  <li class="pdd-price-list__item" role="listitem">
+    <span class="pdd-price__int">149</span><span class="pdd-price__dec">.00</span>
+    <span class="pdd-price__sold">已拼 8621 件</span>
+  </li>
+</ul>
+```
+
+**React：**
+
+```jsx
+const priceCss = `
+.pdd-price{
+  display:inline-flex; align-items:baseline; gap:.02rem;
+  color:var(--pdd-primary-color); font-weight:700;
+  font-family:'PingFang SC',Helvetica,Arial,sans-serif;
+}
+.pdd-price__int{ font-size:.17rem; line-height:.21rem; }
+.pdd-price__dec{ font-size:.11rem; line-height:.21rem; }
+.pdd-price__sym{ font-size:.11rem; line-height:.21rem; }
+.pdd-price__origin{
+  margin-left:.04rem; font-size:.12rem; font-weight:400;
+  color:var(--pdd-grey-weak-color); text-decoration:line-through;
+}
+.pdd-price__sold{
+  margin-left:.04rem; font-size:.12rem; font-weight:400;
+  color:var(--pdd-grey-weak-color);
+}
+.pdd-price__tag{
+  margin-right:.04rem; padding:.02rem .04rem; border-radius:.02rem;
+  background:var(--pdd-red-tint-color); color:var(--pdd-primary-color);
+  font-size:.11rem; font-weight:700;
+}
+.pdd-price_loading{ opacity:.4; }
+`;
+
+export function PddPrice({
+  int = '0', dec = '00', origin, sold, tag, loading = false, currency = '¥', ...rest
+}) {
+  return (
+    <>
+      <style>{priceCss}</style>
+      <span
+        className={loading ? 'pdd-price pdd-price_loading' : 'pdd-price'}
+        role="group"
+        aria-label={`拼单价 ${int}.${dec} 元`}
+        aria-busy={loading || undefined}
+        {...rest}
+      >
+        {tag && <span className="pdd-price__tag">{tag}</span>}
+        <span className="pdd-price__sym" aria-hidden="true">{currency}</span>
+        <span className="pdd-price__int">{int}</span>
+        <span className="pdd-price__dec">.{dec}</span>
+        {origin && (
+          <del className="pdd-price__origin" aria-label={`原价 ${origin} 元`}>
+            {currency}{origin}
+          </del>
+        )}
+        {sold && <span className="pdd-price__sold">{sold}</span>}
+      </span>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  int: { type: String, default: '0' },
+  dec: { type: String, default: '00' },
+  origin: { type: String, default: '' },
+  sold: { type: String, default: '' },
+  tag: { type: String, default: '' },
+  currency: { type: String, default: '¥' },
+  loading: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <span
+    class="pdd-price"
+    :class="{ 'pdd-price_loading': loading }"
+    role="group"
+    :aria-label="`拼单价 ${int}.${dec} 元`"
+    :aria-busy="loading || undefined"
+  >
+    <span v-if="tag" class="pdd-price__tag">{{ tag }}</span>
+    <span class="pdd-price__sym" aria-hidden="true">{{ currency }}</span>
+    <span class="pdd-price__int">{{ int }}</span>
+    <span class="pdd-price__dec">.{{ dec }}</span>
+    <del v-if="origin" class="pdd-price__origin" :aria-label="`原价 ${origin} 元`">
+      {{ currency }}{{ origin }}
+    </del>
+    <span v-if="sold" class="pdd-price__sold">{{ sold }}</span>
+  </span>
+</template>
+
+<style scoped>
+.pdd-price{
+  display:inline-flex; align-items:baseline; gap:.02rem;
+  color:var(--pdd-primary-color); font-weight:700;
+  font-family:'PingFang SC',Helvetica,Arial,sans-serif;
+}
+.pdd-price__int{ font-size:.17rem; line-height:.21rem; }
+.pdd-price__dec{ font-size:.11rem; line-height:.21rem; }
+.pdd-price__sym{ font-size:.11rem; line-height:.21rem; }
+.pdd-price__origin{
+  margin-left:.04rem; font-size:.12rem; font-weight:400;
+  color:var(--pdd-grey-weak-color); text-decoration:line-through;
+}
+.pdd-price__sold{
+  margin-left:.04rem; font-size:.12rem; font-weight:400;
+  color:var(--pdd-grey-weak-color);
+}
+.pdd-price__tag{
+  margin-right:.04rem; padding:.02rem .04rem; border-radius:.02rem;
+  background:var(--pdd-red-tint-color); color:var(--pdd-primary-color);
+  font-size:.11rem; font-weight:700;
+}
+.pdd-price_loading{ opacity:.4; }
+</style>
 ```
 
 - 「已拼 N 件」是拼多多独有的价格旁注组件，用 `#9C9C9C` 弱化——它是社会证明，不是价格。
@@ -256,6 +554,159 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 }
 .pdd-card__tags{ display:flex; gap:.02rem; margin-top:.04rem; }
 .pdd-card__sold{ font-size:.12rem; color:#9C9C9C; margin-top:.04rem; }
+```
+
+**HTML 结构：**
+
+```html
+<article class="pdd-card" aria-labelledby="pdd-card-title-1">
+  <a class="pdd-card__link" href="/goods/88213" aria-label="查看商品详情">
+    <img class="pdd-card__img" src="/img/88213.jpg"
+         alt="云南高山冰糖橙 9 斤装 现摘包邮" width="180" height="180">
+    <div class="pdd-card__body">
+      <h3 class="pdd-card__title" id="pdd-card-title-1">
+        云南高山冰糖橙 9 斤装 现摘包邮
+      </h3>
+      <div class="pdd-card__tags" role="list" aria-label="促销标签">
+        <span class="pdd-tag pdd-tag--solid" role="listitem">百亿补贴</span>
+        <span class="pdd-tag pdd-tag--tint" role="listitem">包邮</span>
+      </div>
+      <div class="pdd-price" aria-label="拼单价 19.90 元">
+        <span class="pdd-price__sym" aria-hidden="true">¥</span>
+        <span class="pdd-price__int">19</span>
+        <span class="pdd-price__dec">.90</span>
+      </div>
+      <p class="pdd-card__sold">已拼 10.2 万件</p>
+    </div>
+  </a>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `
+.pdd-card{
+  background:var(--pdd-white-color); border-radius:.02rem;
+  border:0; box-shadow:none; overflow:hidden;
+}
+.pdd-card--bordered{ border:1px solid var(--pdd-line-color); }
+.pdd-card__img{ display:block; width:100%; border-radius:.02rem .02rem 0 0; }
+.pdd-card__body{ padding:.08rem; }
+.pdd-card__title{
+  margin:0; font-size:.14rem; line-height:.16rem; font-weight:500;
+  color:var(--color_grey_200);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pdd-card__tags{ display:flex; gap:.02rem; margin-top:.04rem; }
+.pdd-card__sold{
+  margin:.04rem 0 0; font-size:.12rem; color:var(--pdd-grey-weak-color);
+}
+.pdd-card_disabled{ opacity:.5; pointer-events:none; }
+`;
+
+export function PddProductCard({
+  title, img, priceInt, priceDec, sold = '', tags = [],
+  href, bordered = false, disabled = false,
+}) {
+  const cls = [
+    'pdd-card',
+    bordered && 'pdd-card--bordered',
+    disabled && 'pdd-card_disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className={cls}>
+        <a className="pdd-card__link" href={disabled ? undefined : href}
+           aria-disabled={disabled || undefined} aria-label={`查看商品详情：${title}`}>
+          <img className="pdd-card__img" src={img} alt={title} />
+          <div className="pdd-card__body">
+            <h3 className="pdd-card__title">{title}</h3>
+            <div className="pdd-card__tags">
+              {tags.map((t) => (
+                <span key={t.label} className={`pdd-tag pdd-tag--${t.type || 'solid'}`}>
+                  {t.label}
+                </span>
+              ))}
+            </div>
+            <div className="pdd-price" aria-label={`拼单价 ${priceInt}.${priceDec} 元`}>
+              <span className="pdd-price__int">{priceInt}</span>
+              <span className="pdd-price__dec">.{priceDec}</span>
+            </div>
+            <p className="pdd-card__sold">{sold}</p>
+          </div>
+        </a>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '' },
+  img: { type: String, default: '' },
+  priceInt: { type: String, default: '0' },
+  priceDec: { type: String, default: '00' },
+  sold: { type: String, default: '' },
+  tags: { type: Array, default: () => [] },
+  href: { type: String, default: '' },
+  bordered: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <article class="pdd-card"
+           :class="{ 'pdd-card--bordered': bordered, 'pdd-card_disabled': disabled }">
+    <a class="pdd-card__link" :href="disabled ? undefined : href"
+       :aria-disabled="disabled || undefined"
+       :aria-label="`查看商品详情：${title}`">
+      <img class="pdd-card__img" :src="img" :alt="title">
+      <div class="pdd-card__body">
+        <h3 class="pdd-card__title">{{ title }}</h3>
+        <div class="pdd-card__tags">
+          <span v-for="t in tags" :key="t.label"
+                class="pdd-tag" :class="`pdd-tag--${t.type || 'solid'}`">
+            {{ t.label }}
+          </span>
+        </div>
+        <div class="pdd-price" :aria-label="`拼单价 ${priceInt}.${priceDec} 元`">
+          <span class="pdd-price__int">{{ priceInt }}</span>
+          <span class="pdd-price__dec">.{{ priceDec }}</span>
+        </div>
+        <p class="pdd-card__sold">{{ sold }}</p>
+      </div>
+    </a>
+  </article>
+</template>
+
+<style scoped>
+.pdd-card{
+  background:var(--pdd-white-color); border-radius:.02rem;
+  border:0; box-shadow:none; overflow:hidden;
+}
+.pdd-card--bordered{ border:1px solid var(--pdd-line-color); }
+.pdd-card__img{ display:block; width:100%; border-radius:.02rem .02rem 0 0; }
+.pdd-card__body{ padding:.08rem; }
+.pdd-card__title{
+  margin:0; font-size:.14rem; line-height:.16rem; font-weight:500;
+  color:var(--color_grey_200);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pdd-card__tags{ display:flex; gap:.02rem; margin-top:.04rem; }
+.pdd-card__sold{
+  margin:.04rem 0 0; font-size:.12rem; color:var(--pdd-grey-weak-color);
+}
+.pdd-card_disabled{ opacity:.5; pointer-events:none; }
+</style>
 ```
 
 - 卡片内 padding 用 `.08rem`（官方 CSS 中 `padding:0 .08rem` 出现 3 次）。
@@ -291,6 +742,31 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 .pdd-search:focus-within{ border-color:#E02E24; }  /* 推断，需人工复核 */
 ```
 
+**HTML 结构：**
+
+```html
+<form class="pdd-search" role="search" aria-label="站内搜索">
+  <label class="pdd-search__label" for="pdd-search-input">搜索拼多多商品</label>
+  <input class="pdd-search__input" id="pdd-search-input" type="search"
+         name="q" placeholder="搜索你想要的商品"
+         autocomplete="off" aria-describedby="pdd-search-hint">
+  <button type="submit" class="pdd-search__btn" aria-label="搜索">搜索</button>
+</form>
+<p class="pdd-search__hint" id="pdd-search-hint">
+  热门：纸巾 · 洗衣液 · 坚果
+</p>
+<ul class="pdd-search__sug" role="listbox" aria-label="搜索建议">
+  <li class="pdd-search__sug-item" role="option" aria-selected="false">
+    纸巾 整箱 24 包
+  </li>
+  <li class="pdd-search__sug-item" role="option" aria-selected="true">
+    洗衣液 3kg 家庭装
+  </li>
+</ul>
+<input class="pdd-search__input" type="text" value="已失效的收货地址"
+       disabled aria-disabled="true" aria-label="收货地址（不可编辑）">
+```
+
 - 搜索框高度官方未公开 token，`.4rem` 为推荐值，**需人工复核**。
 - 搜索按钮的圆角与输入框一致（都是 `.02rem`），不做胶囊——这是拼多多与淘宝最直观的差异。
 
@@ -315,6 +791,25 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 .pdd-tag--gold{ background:linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93); color:#683B03; }
 .pdd-tag--green{ background:#25B513; color:#FFFFFF; }
 .pdd-badge{ min-width:.16rem; height:.16rem; padding:0 .04rem; border-radius:.09rem; background:#E02E24; color:#FFFFFF; font-size:.1rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="pdd-tag-row" role="list" aria-label="促销标签">
+  <span class="pdd-tag pdd-tag--solid" role="listitem">百亿补贴</span>
+  <span class="pdd-tag pdd-tag--tint" role="listitem">包邮</span>
+  <span class="pdd-tag pdd-tag--gradient" role="listitem">限时秒杀</span>
+  <span class="pdd-tag pdd-tag--green" role="listitem">正品保障</span>
+</div>
+<div class="pdd-tag-row pdd-tag-row--gold" role="list" aria-label="会员身份标签">
+  <span class="pdd-tag pdd-tag--gold" role="listitem">省钱月卡</span>
+</div>
+<a class="pdd-cart-entry" href="/cart" aria-label="购物车，已加入 5 件商品">
+  <span class="pdd-cart-entry__icon" aria-hidden="true"></span>
+  <span class="pdd-badge" role="status" aria-label="购物车有 128 件商品">128</span>
+</a>
+<p class="pdd-tag-note">金色标签与红色标签不可同屏出现。</p>
 ```
 
 - **角标是唯一允许圆角大于 2px 的促销元素**（`.09rem` 或 `50%`）——因为它要读成「圆点」而不是「方块」。
@@ -343,6 +838,27 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 .pdd-countdown__label{ color:#151516; font-size:.14rem; font-weight:700; }
 ```
 
+**HTML 结构：**
+
+```html
+<section class="pdd-seckill" aria-labelledby="pdd-seckill-title">
+  <h3 class="pdd-countdown__label" id="pdd-seckill-title">限时秒杀</h3>
+  <div class="pdd-countdown" role="timer"
+       aria-label="距离本场结束还有 2 小时 15 分 30 秒"
+       aria-live="off">
+    <span class="pdd-countdown__digit">02</span>
+    <span class="pdd-countdown__sep" aria-hidden="true">:</span>
+    <span class="pdd-countdown__digit">15</span>
+    <span class="pdd-countdown__sep" aria-hidden="true">:</span>
+    <span class="pdd-countdown__digit">30</span>
+  </div>
+  <a class="pdd-btn pdd-btn-primary" href="/seckill" role="button">
+    立即抢购
+  </a>
+</section>
+<p class="pdd-seckill__note">本场已有 3.2 万人参与</p>
+```
+
 - 倒计时数字块是拼多多最有效的紧迫感工具——正红实底 + 白字 + 700 字重。
 - 数字块圆角保持 `.02rem`（2px），不要做成圆形。
 
@@ -369,8 +885,117 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 .pdd-identity-card--light{ background:#FFE6C8; }
 ```
 
+**HTML 结构：**
+
+```html
+<section class="pdd-identity-card" aria-labelledby="pdd-vip-title">
+  <h3 class="pdd-identity-card__title" id="pdd-vip-title">省钱月卡</h3>
+  <p class="pdd-identity-card__sub">每月最高省 120 元 · 12 张无门槛券</p>
+  <p class="pdd-identity-card__weak">开通即享 4 大权益</p>
+  <ul class="pdd-identity-card__list" role="list" aria-label="会员权益">
+    <li class="pdd-identity-card__item" role="listitem">每日神券</li>
+    <li class="pdd-identity-card__item" role="listitem">免单特权</li>
+    <li class="pdd-identity-card__item" role="listitem">专属客服</li>
+  </ul>
+  <button type="button" class="pdd-btn pdd-btn-secondary" aria-label="立即开通">
+    立即开通
+  </button>
+</section>
+<section class="pdd-identity-card pdd-identity-card--light" aria-label="黑卡权益">
+  <h3 class="pdd-identity-card__title">黑卡会员</h3>
+  <p class="pdd-identity-card__sub">全年省 1000 元</p>
+</section>
+```
+
 - **金色卡面上绝不出现 `#E02E24`。** 身份与促销是两套语言。
 - 金色文字有四档深浅（`#683B03` / `#7E4500` / `#572600` / `#FCDFB2`），按信息层级选。
+
+### 宿主环境规范
+
+拼多多的官方 CSS 来自**移动端站点** `https://mobile.yangkeduo.com/`，其响应式主机制是 **rem 根字号动态设定**，媒体查询只做兜底。落到小程序与 H5 宿主时，rem 体系、导航栏与底部安全区会被宿主层重写——下面把「官方可核实」与「宿主约定、需人工复核」严格分开。
+
+#### 拼多多小程序（宿主环境约定）
+
+本块的数值属于小程序宿主层约定，拼多多官方 CSS 中不存在 rpx / 状态栏 / 胶囊相关声明，**需人工复核**；官方可核实的值在下一块。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 设计稿宽度 | `750rpx` | 小程序通用约定以 750rpx 为设计稿基准；拼多多官方 CSS 用的是 rem 根字号体系，未声明 rpx，**需人工复核** |
+| rem → rpx 换算 | `需人工复核` | 官方 `.14rem` 主正文在 128px 根字号下约 17.9px；换算到 750rpx 设计稿需先确定根字号基准，官方未公开小程序侧基准，**需人工复核** |
+| 自定义导航栏 | `需人工复核` | 拼多多小程序导航栏高度、状态栏叠加方式与右上角胶囊尺寸未在本 spec 的来源中记录；应通过 `wx.getWindowInfo()` / `wx.getMenuButtonBoundingClientRect()` 实测后写入 CSS 变量，不要硬编码 |
+| 底部 tab 栏高度 | `.5rem` | 本文推荐值，官方 CSS 未声明 tab 栏高度，**需人工复核** |
+| 底部安全区 | `env(safe-area-inset-bottom)` | 全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；官方 CSS 未声明，属宿主约定，**需人工复核** |
+
+```css
+/* 宿主层：状态栏 + 导航栏 + 底部安全区合成（数值需人工复核） */
+.pdd-page{
+  --pdd-status-bar: 0px;   /* 由 wx.getWindowInfo().statusBarHeight 注入 */
+  --pdd-nav-height: .44rem;/* 宿主约定，需人工复核 */
+  padding-top: var(--pdd-status-bar);
+  background: var(--pdd-white-color);
+}
+.pdd-navbar-custom{
+  height: calc(var(--pdd-nav-height) + var(--pdd-status-bar));
+  padding-top: var(--pdd-status-bar);
+  background: var(--pdd-white-color);
+  border-bottom: 1px solid var(--pdd-divider-color);
+}
+.pdd-tabbar{
+  height: .5rem;                      /* 需人工复核 */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--pdd-white-color);
+}
+.pdd-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }
+```
+
+- 小程序端不要写死 px：先确定根字号基准，再把官方 `.14rem` / `.16rem` 等值整体映射过去，破坏 rem 体系会让拼多多「一屏信息量」的优势消失。
+- 自定义导航栏必须同时容纳状态栏与右上角胶囊，用 `wx.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。
+- 底部固定元素（tabBar、底部操作条、Toast）一律叠加 `env(safe-area-inset-bottom)`。
+- **官方 CSS 中 `:hover` 与 `:disabled` 出现 0 次**——移动端宿主不需要 hover 态，也不要凭空补一套禁用样式；无障碍语义（`aria-disabled`）可以写，视觉需人工复核。
+
+#### 拼多多 H5 / 移动端 Web（官方可核实）
+
+以下数值全部来自拼多多官方线上 CSS `index_645613707ea76085d1b9.css`，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| rem 根字号 | `128px / 110.4px / 109.8666666667px` | **官方声明，已核实**：`html{font-size:128px}` / `110.4px` / `109.8666666667px` 按设备宽度动态设定，是官方响应式主机制 |
+| 官方 @media 总数 | `20 条` | **官方声明，已核实**：本次实抓官方 CSS 中实际存在 20 条 `@media` 规则 |
+| 唯一 PC 断点 | `min-width:768px` | **官方声明，已核实**：`@media only screen and (min-width:768px)` 是官方唯一的 PC 断点，此档出现 `.pdd-go-to-app-pc`（`#DA2E24` 底色） |
+| max-width 档位 | `10 档` | **官方声明，已核实**：`max-width:320 / 345 / 360 / 375 / 393 / 400 / 412 / 414 / 480px` 共 10 档宽度上限（含 320px 与 345px 极窄屏兜底） |
+| 机型查询 | `4 条` | **官方声明，已核实**：`device-width:320px+device-height:568px`、`360px+640px`、`393px+DPR 2.75`、`412px+732px+3.5dppx` |
+| DPR 查询 | `4 档` | **官方声明，已核实**：`-webkit-min-device-pixel-ratio` / `min-resolution` 的 1.5 / 2 / 2.75 / 3 四档，用于切换图片资源 |
+| :hover / :disabled | `0 次` | **官方实测，已核实**：官方 CSS 全文中 `:hover` 与 `:disabled` 各出现 0 次（唯一一条 `a:active,a:hover,a:visited{text-decoration:none;outline:0}` 只去装饰不改色） |
+| 主字号 / 行高 | `.14rem / .16rem` | **官方声明，已核实**：`font-size:.14rem` 出现 11 次、`line-height:.16rem` 出现 6 次 |
+| 最高频字号 | `.12rem` | **官方声明，已核实**：`font-size:.12rem` 出现 17 次，是全站最高频字号 |
+| 主力行高 | `1` | **官方声明，已核实**：`line-height:1` 出现 13 次 |
+| 按钮圆角 | `.02rem / .04rem` | **官方声明，已核实**：`.pdd-go-to-app{border-bottom-left-radius:.04rem;border-top-left-radius:.04rem}`；`.02rem` 出现 14 次 |
+
+```css
+/* 官方 20 条 @media 的骨架：10 档 max-width + 唯一 min-width:768px + 4 条机型 + 4 档 DPR */
+.pdd-container{ width:100%; background:var(--pdd-white-color); }
+@media only screen and (max-width:320px){ html{ font-size:109.8666666667px; } }
+@media only screen and (max-width:345px){ .pdd-container{ padding:0 .04rem; } }
+@media only screen and (max-width:360px){ .pdd-container{ padding:0 .06rem; } }
+@media only screen and (max-width:375px){ .pdd-container{ padding:0 .08rem; } }
+@media only screen and (max-width:393px){ .pdd-container{ padding:0 .08rem; } }
+@media only screen and (max-width:400px){ .pdd-container{ padding:0 .08rem; } }
+@media only screen and (max-width:412px){ .pdd-container{ padding:0 .08rem; } }
+@media only screen and (max-width:414px){ .pdd-container{ padding:0 .08rem; } }
+@media only screen and (max-width:480px){ .pdd-container{ padding:0 .08rem; } }
+@media only screen and (min-width:768px){ .pdd-go-to-app-pc{ display:block; } }
+@media only screen and (device-width:320px) and (device-height:568px){ html{ font-size:110.4px; } }
+@media only screen and (device-width:360px) and (device-height:640px){ html{ font-size:110.4px; } }
+@media only screen and (device-width:393px) and (-webkit-device-pixel-ratio:2.75){ html{ font-size:128px; } }
+@media screen and (device-width:412px) and (device-height:732px) and (resolution:3.5dppx){ html{ font-size:128px; } }
+@media (-webkit-min-device-pixel-ratio:2){ .pdd-img{ background-image:url('/img@2x.jpg'); } }
+```
+
+- 官方是 **rem 缩放为主、媒体查询为辅** 的双机制：根字号按设备宽度动态设定（128 / 110.4 / 109.8666666667px），20 条 `@media` 做兜底。
+- **`min-width:768px` 是官方唯一的 PC 断点**，此档出现 `.pdd-go-to-app-pc` 悬浮按钮（`#DA2E24` 底色、`.03rem 0 0 .03rem` 圆角）——它是 PC 版按钮底色，**不是 hover 态**。
+- 10 档 `max-width`（320 / 345 / 360 / 375 / 393 / 400 / 412 / 414 / 480px）覆盖极窄屏到折叠外屏；4 条机型查询与 4 档 DPR 查询（1.5 / 2 / 2.75 / 3）用于按机型微调与切换图片资源。
+- **不要给拼多多写 `:hover` 或 `:disabled`**：官方 CSS 中这两个伪类出现 0 次，移动端无 hover 态、无禁用样式。
+- 字号、间距、圆角一律用 rem 写，不要写死 px——写死会破坏官方的设备适配。
 
 ## 5. Layout Principles
 
@@ -424,6 +1049,102 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 | Soft (2) | `0 0 4px 0 rgba(0,0,0,.1)` | 轻投影。官方 CSS 中的实际声明，原始使用场景未确认，**需人工复核** | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
 | White Ring | `0 0 0 2px #fff` | 图片上的白色描边环。官方 CSS 中的实际声明，用于让头像/图标在彩色底上分离 | [来源](https://static.pddpic.com/assets/css/index_645613707ea76085d1b9.css) |
 
+### 深色模式实现
+
+**拼多多官方 CSS（`index_645613707ea76085d1b9.css`）未声明任何深色 token**，本次实抓全文中不存在 `prefers-color-scheme` 媒体查询或深色变量。**因此下面整套深色值全部是推导值，非官方，需人工复核。** 浅色侧标注「官方」的值来自官方 CSS 实测，可直接引用；标注「推导」的深色列由浅色值按对比度需求反推，不得当作拼多多官方深色规范。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；正红与金色身份渐变在两版不换档
+
+```css
+/* 1. 浅色默认 —— 标注「官方」的值来自官方 CSS 实测 */
+:root{
+  --pdd-primary-color:#E02E24;            /* 官方，CSS 中出现 25 次 */
+  --pdd-primary-active-color:#C51E14;     /* 官方 .pdd-go-to-app:active */
+  --pdd-primary-active-text-color:#EDBBB8;/* 官方 .pdd-go-to-app:active */
+  --pdd-red-mid-color:#DA2E24;            /* 官方 .pdd-go-to-app-pc 底色，非 hover */
+  --pdd-red-tint-color:#FDF0F0;           /* 官方 background-color:#fdf0f0 */
+  --pdd-promo-gradient:linear-gradient(90deg,#EF4961 0,#FF634A); /* 官方原文 */
+  --pdd-gold-gradient:linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93); /* 官方原文 */
+  --pdd-gold-text-color:#683B03;          /* 官方 */
+  --pdd-gold-text-mid-color:#7E4500;      /* 官方 */
+  --pdd-gold-tint-color:#FFE6C8;          /* 官方 */
+  --pdd-green-color:#25B513;              /* 官方 CSS 实测 0 次，需人工复核 */
+  --color_grey_200:#151516;               /* 官方 var(--color_grey_200,#151516) */
+  --color_grey_450_2:#58595B;             /* 官方 var(--color_grey_450_2,#58595b) */
+  --pdd-grey-weak-color:#9C9C9C;          /* 官方，出现 12 次 */
+  --pdd-line-color:#E0E0E0;               /* 官方 */
+  --pdd-divider-color:#EDEDED;            /* 官方 */
+  --pdd-white-color:#FFFFFF;              /* 官方 */
+  --pdd-offwhite-color:#FCFCFC;           /* 官方，出现 9 次 */
+  --pdd-fill-color:#F4F4F4;               /* 官方 */
+  --pdd-on-primary-color:#FFFFFF;         /* 推导：按钮文字色，官方未声明 token */
+}
+
+/* 2. 跟随系统深色 —— 全部为推导值，非官方，需人工复核 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --pdd-primary-color:#E02E24;          /* 推导：品牌红不换档 */
+    --pdd-primary-active-color:#C51E14;   /* 推导：沿用官方浅色值 */
+    --pdd-primary-active-text-color:#EDBBB8;/* 推导：沿用官方浅色值 */
+    --pdd-red-mid-color:#DA2E24;          /* 推导：沿用官方浅色值 */
+    --pdd-red-tint-color:rgba(224,46,36,.16);  /* 推导：由 #FDF0F0 反推 */
+    --pdd-gold-gradient:linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93); /* 推导：保持不变 */
+    --pdd-gold-text-color:#683B03;        /* 推导：保持不变 */
+    --pdd-gold-text-mid-color:#7E4500;    /* 推导：保持不变 */
+    --pdd-gold-tint-color:#FFE6C8;        /* 推导：保持不变 */
+    --pdd-green-color:#25B513;            /* 推导：保持不变 */
+    --color_grey_200:#FCFCFC;             /* 推导：主文字反相为近白 */
+    --color_grey_450_2:#9C9C9C;           /* 推导：次文字提亮 */
+    --pdd-grey-weak-color:#666666;        /* 推导：弱化文字 */
+    --pdd-line-color:#2A2A2C;             /* 推导：描边 */
+    --pdd-divider-color:#2A2A2C;          /* 推导：分割线 */
+    --pdd-white-color:#151516;            /* 推导：表面，复用官方近黑 */
+    --pdd-offwhite-color:#1C1C1E;         /* 推导：分区表面 */
+    --pdd-fill-color:#2A2A2C;             /* 推导：填充块 */
+    --pdd-on-primary-color:#FFFFFF;       /* 推导：保持不变 */
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='light']{
+  --color_grey_200:#151516;
+  --color_grey_450_2:#58595B;
+  --pdd-grey-weak-color:#9C9C9C;
+  --pdd-line-color:#E0E0E0;
+  --pdd-divider-color:#EDEDED;
+  --pdd-white-color:#FFFFFF;
+  --pdd-offwhite-color:#FCFCFC;
+  --pdd-fill-color:#F4F4F4;
+  --pdd-red-tint-color:#FDF0F0;
+}
+:root[data-theme='dark']{
+  --color_grey_200:#FCFCFC;
+  --color_grey_450_2:#9C9C9C;
+  --pdd-grey-weak-color:#666666;
+  --pdd-line-color:#2A2A2C;
+  --pdd-divider-color:#2A2A2C;
+  --pdd-white-color:#151516;
+  --pdd-offwhite-color:#1C1C1E;
+  --pdd-fill-color:#2A2A2C;
+  --pdd-red-tint-color:rgba(224,46,36,.16);
+}
+
+/* 4. 组件只引用变量 */
+body{ background:var(--pdd-white-color); color:var(--color_grey_200); }
+.pdd-card{ background:var(--pdd-offwhite-color); }
+.pdd-btn-primary{ background:var(--pdd-primary-color); color:var(--pdd-on-primary-color); }
+.pdd-price{ color:var(--pdd-primary-color); }
+```
+
+- **深色整套为推导值，非官方，需人工复核。** 拼多多官方 CSS 中不存在 `prefers-color-scheme` 媒体查询或任何深色 token。
+- **来自官方实测、浅深两版都可直接引用**：正红 `#E02E24`（CSS 25 次）、按压底色 `#C51E14`、按压文字 `#EDBBB8`、PC 悬浮按钮 `#DA2E24`、红色极浅底 `#FDF0F0`、促销渐变 `linear-gradient(90deg,#EF4961 0,#FF634A)`、金色身份渐变 `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)`、金色文字 `#683B03` / `#7E4500`、金色浅底 `#FFE6C8`。
+- **仅浅色侧为官方值**：文字 `#151516` / `#58595B` / `#9C9C9C`、线条 `#E0E0E0` / `#EDEDED` / `#E8E8E8`、表面 `#FFFFFF` / `#FCFCFC`、填充 `#FAFAFA` / `#F8F8F8` / `#F4F4F4` / `#EDEDED`。
+- **深色侧全部为推导**：`#151516` 表面（复用官方近黑）、`#1C1C1E` 分区、`#2A2A2C` 线条与填充、`#FCFCFC` 主文字（复用官方近白）、`#9C9C9C` 次文字、`#666666` 弱化文字、`rgba(224,46,36,.16)` 红色浅底。
+- **品牌色不换档**：正红 `#E02E24`、按压 `#C51E14`、金色身份渐变在深浅两版完全一致——正红本身是高饱和色，在近黑底上对比度充足；金色卡面自带深色文字（`#683B03`），也不需要换档。
+- **官方没有 hover 与 disabled 态**（`:hover` / `:disabled` 各出现 0 次），深色版同样不补——只跟随系统或 `data-theme` 切换，不引入额外状态。
+- 组件 CSS 一律引用 `var(--pdd-*)` / `var(--color_grey_*)`，不出现字面 hex，这样切换主题不需要第二份样式表。
+- 结构、间距、字号在两版完全一致；深色只改色值。`.02rem` 圆角、`.14rem/.16rem` 排版、`line-height:1` 在两版都不变。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -456,6 +1177,144 @@ font-family: PingFang SC, Helvetica, Arial, sans-serif;
 - ❌ 不要遵循「一屏一个强调色」的克制原则。拼多多允许多个红标签同屏（但金色与红色不同屏）。
 - ❌ 不要给商品卡加圆角 8px 或 12px。拼多多卡片圆角是 2px。
 - ❌ 不要用第二个饱和色（紫/蓝/橙）参与主流程。拼多多只有正红 + 绿 + 金三色，且绿与金都有严格语义边界。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 圆角是 .02rem（约 2px），不要胶囊
+
+官方 `.pdd-go-to-app` 用 `.04rem`（左右两角），`.pdd-go-to-app-pc` 用 `.03rem 0 0 .03rem`，卡片 `.02rem`。
+
+**✅ 正确：**
+
+```css
+.pdd-btn-primary{
+  background:var(--pdd-primary-color);
+  color:var(--pdd-on-primary-color);
+  border:0; border-radius:.02rem;   /* 约 2px，官方频次最高档 */
+  height:.4rem; font-size:.14rem; font-weight:700; line-height:1;
+}
+```
+
+**❌ 错误：**
+
+```css
+.pdd-btn-primary{
+  background:var(--pdd-primary-color);
+  color:var(--pdd-on-primary-color);
+  border:0; border-radius:9999px;   /* 胶囊化会立刻变成淘宝 */
+  height:.4rem; font-size:.14rem; font-weight:700; line-height:1;
+}
+```
+
+**为什么：** 官方 CSS 中 `border-radius:.02rem` 出现 14 次、`.04rem` 5 次、`.08rem` 5 次、`.09rem` 2 次、`50%` 14 次（`50%` 集中在圆形角标 / 头像）。按钮与卡片的 2px 直角是拼多多「低价货架」的识别特征——胶囊化后与淘宝 8px 圆角按钮几乎无法区分，品牌辨识度直接归零。
+
+#### 只有 :active，没有 :hover 与 :disabled
+
+官方 CSS 中 `:hover` 与 `:disabled` 各出现 **0 次**；唯一一条 `a:active,a:hover,a:visited{text-decoration:none;outline:0}` 只去装饰不改色。
+
+**✅ 正确：**
+
+```css
+.pdd-btn-primary{ background:var(--pdd-primary-color); color:var(--pdd-on-primary-color); }
+.pdd-btn-primary:active{
+  background:var(--pdd-primary-active-color);      /* #C51E14 官方 */
+  color:var(--pdd-primary-active-text-color);       /* #EDBBB8 官方 */
+}
+```
+
+**❌ 错误：**
+
+```css
+.pdd-btn-primary{ background:var(--pdd-primary-color); color:var(--pdd-on-primary-color); }
+.pdd-btn-primary:hover{ background:var(--pdd-red-mid-color); }  /* #DA2E24 不是 hover */
+.pdd-btn-primary:disabled{ background:var(--pdd-red-light-color); opacity:.5; }  /* 官方无 disabled */
+```
+
+**为什么：** 拼多多是移动端为主的设计体系，触屏没有 hover 态，官方也因此从未声明禁用样式。`#DA2E24` 只出现在 `.pdd-go-to-app-pc{background-color:#da2e24}` 的 PC 版悬浮按钮底色上，与 hover 无关；`#FF6969`（`background-color:#ff6969!important`，1 次）未在任何按钮选择器上出现，语义未确认。补一套 hover / disabled 等于凭空发明一套官方没有的状态语言。
+
+#### 按压态是官方实测的成对色值，不要只换底色
+
+官方原文 `.pdd-go-to-app:active{color:#edbbb8;background-color:#c51e14}`——底色与文字色**同时**换档。
+
+**✅ 正确：**
+
+```css
+.pdd-btn-primary:active{
+  background:var(--pdd-primary-active-color);   /* #C51E14 */
+  color:var(--pdd-primary-active-text-color);    /* #EDBBB8 */
+}
+```
+
+**❌ 错误：**
+
+```css
+.pdd-btn-primary:active{
+  background:var(--pdd-primary-active-color);   /* #C51E14 */
+  color:#FFFFFF;                                 /* 文字保持纯白 */
+}
+.pdd-btn-primary:active{ transform:scale(.97); }
+```
+
+**为什么：** 官方按压态把文字从 `#FFFFFF` 降为 `#EDBBB8`（一种被红底染过的浅粉），让「按下」的信号同时作用在底色与文字上，视觉上比单纯加深底色更明确。漏掉文字换档会丢掉这一层信号；而 `transform:scale()` 是位移动效，拼多多全站没有这类声明。
+
+#### 状态色官方缺失，不要编造成功绿 / 警示黄 / 信息蓝
+
+本次实抓官方 CSS 全文，饱和色只有红系与金系；**没有任何成功绿 / 警示黄 / 信息蓝 / 错误红的状态色 token**。
+
+**✅ 正确：**
+
+```css
+/* 官方无状态色体系：错误态直接复用正红 */
+.pdd-form-error{
+  color:var(--pdd-primary-color);     /* #E02E24 官方主色 */
+  font-size:.12rem; line-height:1;
+}
+.pdd-tag--green{
+  background:var(--pdd-green-color);   /* #25B513，官方 CSS 实测 0 次，需人工复核 */
+  color:var(--pdd-on-primary-color);
+}
+```
+
+**❌ 错误：**
+
+```css
+.pdd-form-success{ color:#4CAF50; }   /* 淘宝的值，拼多多官方不存在 */
+.pdd-form-warning{ color:#FF9800; }   /* 编造 */
+.pdd-form-info{ color:#2196F3; }      /* 编造 */
+.pdd-form-error{ color:#F44336; }     /* 淘宝的值 */
+```
+
+**为什么：** 拼多多不做状态色体系——错误态直接复用正红 `#E02E24`，这也是为什么它能把「一个饱和色」贯彻到底。绿色 `#25B513` 在官方 CSS 中实测 0 次（此前记录的「HTML 中 16 次」本次未复抓），只能标为需人工复核；`#FFFF00`（`background:#ff0`，1 次）角色不明。引入一整套语义色会让拼多多的界面瞬间变成通用后台。
+
+#### 金色只给付费身份，绝不与正红同屏
+
+金色渐变 `linear-gradient(135deg,#E9C68C,#F8E2BD 50%,#EACA93)` 是省钱月卡 / 黑卡的专属语言。
+
+**✅ 正确：**
+
+```css
+.pdd-identity-card{
+  background:var(--pdd-gold-gradient);
+  border-radius:.04rem; padding:.12rem;
+}
+.pdd-identity-card__title{ color:var(--pdd-gold-text-color); font-size:.16rem; font-weight:700; }
+.pdd-identity-card__sub{ color:var(--pdd-gold-text-mid-color); font-size:.12rem; }
+```
+
+**❌ 错误：**
+
+```css
+.pdd-identity-card{
+  background:var(--pdd-gold-gradient);
+  border-radius:.04rem; padding:.12rem;
+}
+.pdd-identity-card .pdd-tag--solid{ background:var(--pdd-primary-color); }  /* 金卡上出现正红 */
+.pdd-promo-banner{ background:var(--pdd-gold-gradient); }                    /* 金色做促销 */
+```
+
+**为什么：** 金色在拼多多体系里编码的是「已付费的身份」，正红编码的是「便宜 / 促销」。两者同屏会互相污染语义：用户无法判断金色区块是权益还是优惠，身份卡的尊享感也会被促销噪声冲掉。金色卡面内部只用四档金色文字（`#683B03` / `#7E4500` / `#572600` / `#FCDFB2`）与浅底 `#FFE6C8`。
 
 ## 8. Responsive Behavior
 

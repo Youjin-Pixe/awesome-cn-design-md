@@ -224,6 +224,160 @@ TDesign 的按钮高度走 --td-comp-size 十一档梯度，常用 m 档 32px；
 .btn-l{height:36px;padding:0 20px}           /* --td-comp-size-l / paddingLR-xl */
 ```
 
+**HTML 结构：**
+
+```html
+<div class="t-btn-group" role="group" aria-label="发送消息操作">
+  <button type="button" class="t-btn t-btn--primary" aria-label="发送消息">
+    发送消息
+  </button>
+  <button type="button" class="t-btn t-btn--outline" aria-label="存为草稿">
+    存为草稿
+  </button>
+  <button type="button" class="t-btn t-btn--ghost" aria-label="取消">
+    取消
+  </button>
+  <button type="button" class="t-btn t-btn--primary t-btn--disabled"
+          disabled aria-disabled="true">
+    今日已达上限
+  </button>
+  <button type="button" class="t-btn t-btn--primary t-btn--loading"
+          aria-busy="true" aria-live="polite">
+    <span class="t-loading" aria-hidden="true"></span>
+    <span class="t-btn__label">正在发送</span>
+  </button>
+</div>
+<div class="t-btn-group t-btn-group--block" role="group" aria-label="会话操作">
+  <button type="button" class="t-btn t-btn--primary t-btn--block">
+    同意并添加为好友
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.t-btn{
+  height: var(--td-comp-size-m);
+  padding: 0 var(--td-comp-paddingLR-l);
+  border: 0;
+  border-radius: var(--td-radius-default);
+  font-family: var(--td-font-family);
+  font-size: var(--td-font-size-body-medium);
+  line-height: var(--td-line-height-body-medium);
+  font-weight: 400;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.t-btn--primary{ background: var(--td-brand-color); color: var(--td-text-color-anti); }
+.t-btn--primary:hover{ background: var(--td-brand-color-hover); }
+.t-btn--primary:active{ background: var(--td-brand-color-active); }
+.t-btn--primary:focus{ background: var(--td-brand-color-focus); }
+.t-btn--outline{ background: transparent; color: var(--td-brand-color);
+  box-shadow: inset 0 0 0 1px var(--td-component-border); }
+.t-btn--ghost{ background: transparent; color: var(--td-text-color-secondary); }
+.t-btn--block{ display: flex; width: 100%; }
+.t-btn--disabled{ background: var(--td-brand-color-disabled);
+  color: var(--td-text-color-disabled); cursor: not-allowed; }
+.t-btn--loading{ pointer-events: none; }
+`;
+
+export function TBtn({
+  variant = 'primary', block = false, loading = false,
+  disabled = false, children, onClick, ...rest
+}) {
+  const cls = [
+    't-btn', `t-btn--${variant}`,
+    block && 't-btn--block',
+    loading && 't-btn--loading',
+    disabled && 't-btn--disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="t-loading" aria-hidden="true" />}
+        <span className="t-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  block: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="t-btn"
+    :class="[
+      `t-btn--${variant}`,
+      block && 't-btn--block',
+      loading && 't-btn--loading',
+      disabled && 't-btn--disabled'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="t-loading" aria-hidden="true"></span>
+    <span class="t-btn__label"><slot>发送消息</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.t-btn{
+  height: var(--td-comp-size-m);
+  padding: 0 var(--td-comp-paddingLR-l);
+  border: 0;
+  border-radius: var(--td-radius-default);
+  font-family: var(--td-font-family);
+  font-size: var(--td-font-size-body-medium);
+  line-height: var(--td-line-height-body-medium);
+  font-weight: 400;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.t-btn--primary{ background: var(--td-brand-color); color: var(--td-text-color-anti); }
+.t-btn--primary:hover{ background: var(--td-brand-color-hover); }
+.t-btn--primary:active{ background: var(--td-brand-color-active); }
+.t-btn--primary:focus{ background: var(--td-brand-color-focus); }
+.t-btn--outline{ background: transparent; color: var(--td-brand-color);
+  box-shadow: inset 0 0 0 1px var(--td-component-border); }
+.t-btn--ghost{ background: transparent; color: var(--td-text-color-secondary); }
+.t-btn--block{ display: flex; width: 100%; }
+.t-btn--disabled{ background: var(--td-brand-color-disabled);
+  color: var(--td-text-color-disabled); cursor: not-allowed; }
+.t-btn--loading{ pointer-events: none; }
+</style>
+```
+
 - 五个状态全部有官方 token：default #0052D9 / hover #366EF4 / active #003CAB / focus #D9E1FF / disabled #B5C7FF，不要自己调色。
 - focus 态是浅蓝 #D9E1FF 而不是加 outline——这是 TDesign 的做法。
 - 胶囊按钮用 --td-radius-round 999px，这是 QQ 系「圆润」气质的直接来源。
@@ -259,6 +413,36 @@ TDesign 的卡片靠「容器白 + 三档投影」建立层级，投影是三层
 .card.is-dialog{box-shadow:inset 0 .5px 0 #DCDCDC}
 ```
 
+**HTML 结构：**
+
+```html
+<article class="t-card" aria-labelledby="card-title-1">
+  <header class="t-card__header">
+    <h3 id="card-title-1" class="t-card__title">群聊「产品设计评审」</h3>
+    <span class="t-card__meta">12 人在线</span>
+  </header>
+  <div class="t-card__body">
+    <p class="t-card__desc">本周四下午三点评审新版会话列表，请提前上传设计稿。</p>
+    <ul class="t-card__list">
+      <li class="t-card__list-item">张伟：已上传首页稿</li>
+      <li class="t-card__list-item">李娜：补充了深色模式截图</li>
+    </ul>
+  </div>
+  <footer class="t-card__footer">
+    <button type="button" class="t-btn t-btn--primary">进入群聊</button>
+    <button type="button" class="t-btn t-btn--ghost">消息免打扰</button>
+  </footer>
+</article>
+<article class="t-card t-card--shadow-2" aria-labelledby="card-title-2">
+  <header class="t-card__header">
+    <h3 id="card-title-2" class="t-card__title">文件传输助手</h3>
+  </header>
+  <div class="t-card__body">
+    <p class="t-card__desc">刚刚发送了 3 张图片</p>
+  </div>
+</article>
+```
+
 - 三档投影都是三层叠加的复合阴影，不是一层——照抄官方值，不要简化成单层。
 - 投影透明度极低（5% / 8% / 12%），是「几乎看不见但能感知」的类型。
 - 官方给每档投影标注了适用组件：shadow-1 表格、shadow-2 下拉/气泡/选择器、shadow-3 全局提示/消息通知。
@@ -290,6 +474,180 @@ TDesign 输入框用 --td-bg-color-specialcomponent 作背景（浅色下固定�
 .input::placeholder{color:rgba(0,0,0,40%)}
 .input[disabled]{background:#EEEEEE;color:rgba(0,0,0,26%);cursor:not-allowed}
 .input.is-error{border-color:#D54941}          /* --td-error-color */
+```
+
+**HTML 结构：**
+
+```html
+<form class="t-form" aria-label="搜索联系人">
+  <label class="t-form__label" for="qq-search">搜索联系人或群聊</label>
+  <div class="t-input__wrap">
+    <input id="qq-search" class="t-input" type="search"
+           placeholder="输入昵称、备注或群号"
+           aria-describedby="qq-search-tip" autocomplete="off">
+    <button type="submit" class="t-input__clear" aria-label="清空输入内容">清空</button>
+  </div>
+  <p id="qq-search-tip" class="t-form__tip">支持拼音首字母检索，最多显示 20 条结果</p>
+</form>
+<form class="t-form" aria-label="修改备注">
+  <label class="t-form__label" for="qq-remark">好友备注</label>
+  <input id="qq-remark" class="t-input is-error" type="text"
+         value="产品@张伟" aria-invalid="true" aria-describedby="qq-remark-err">
+  <p id="qq-remark-err" class="t-form__err" role="alert">备注中不能包含 @ 符号</p>
+  <label class="t-form__label" for="qq-disabled">群号（不可修改）</label>
+  <input id="qq-disabled" class="t-input" type="text" value="812345678" disabled>
+</form>
+```
+
+**React：**
+
+```jsx
+const inputCss = `
+.t-input__wrap{ position: relative; display: flex; align-items: center; }
+.t-input{
+  width: 100%;
+  height: var(--td-comp-size-m);
+  padding: 0 var(--td-comp-paddingLR-m);
+  border-radius: var(--td-radius-default);
+  border: 1px solid var(--td-component-border);
+  background: var(--td-bg-color-container);
+  font-family: var(--td-font-family);
+  font-size: var(--td-font-size-body-medium);
+  line-height: var(--td-line-height-body-medium);
+  color: var(--td-text-color-primary);
+}
+.t-input::placeholder{ color: var(--td-text-color-placeholder); }
+.t-input:focus{ border-color: var(--td-brand-color); background: var(--td-brand-color-light); }
+.t-input:disabled{
+  background: var(--td-bg-color-page);
+  color: var(--td-text-color-disabled);
+  cursor: not-allowed;
+}
+.t-input.is-error{ border-color: var(--td-error-color); }
+.t-input__clear{
+  position: absolute; right: var(--td-size-2);
+  height: var(--td-comp-size-xs); padding: 0 var(--td-comp-paddingLR-s);
+  border: 0; border-radius: var(--td-radius-default);
+  background: transparent; color: var(--td-text-color-secondary);
+}
+`;
+
+export function TInput({
+  label = '搜索联系人', value = '', placeholder = '输入昵称、备注或群号',
+  disabled = false, error = '', onChange, ...rest
+}) {
+  const id = rest.id || 't-input-' + label;
+  const tipId = id + '-tip';
+  return (
+    <>
+      <style>{inputCss}</style>
+      <div className="t-form">
+        <label className="t-form__label" htmlFor={id}>{label}</label>
+        <div className="t-input__wrap">
+          <input
+            id={id}
+            className={'t-input' + (error ? ' is-error' : '')}
+            value={value}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={tipId}
+            onChange={disabled ? undefined : onChange}
+            {...rest}
+          />
+          {!disabled && value && (
+            <button type="button" className="t-input__clear" aria-label="清空输入内容">清空</button>
+          )}
+        </div>
+        <p id={tipId} className="t-form__tip" role={error ? 'alert' : undefined}>
+          {error || '支持拼音首字母检索，最多显示 20 条结果'}
+        </p>
+      </div>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  label: { type: String, default: '搜索联系人' },
+  modelValue: { type: String, default: '' },
+  placeholder: { type: String, default: '输入昵称、备注或群号' },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  error: { type: String, default: '' }
+}), {})
+const emit = defineEmits(['update:modelValue'])
+const inputId = 't-input-' + Math.random().toString(36).slice(2, 8)
+const tipId = inputId + '-tip'
+function onInput (e) {
+  if (props.disabled) return
+  emit('update:modelValue', e.target.value)
+}
+</script>
+
+<template>
+  <div class="t-form">
+    <label class="t-form__label" :for="inputId">{{ label }}</label>
+    <div class="t-input__wrap">
+      <input
+        :id="inputId"
+        class="t-input"
+        :class="{ 'is-error': !!error }"
+        :value="modelValue"
+        :placeholder="placeholder"
+        :disabled="disabled || loading"
+        :aria-invalid="error ? 'true' : undefined"
+        :aria-describedby="tipId"
+        :aria-busy="loading || undefined"
+        @input="onInput"
+      >
+      <button
+        v-if="!disabled && modelValue"
+        type="button"
+        class="t-input__clear"
+        aria-label="清空输入内容"
+        @click="emit('update:modelValue', '')"
+      >清空</button>
+    </div>
+    <p :id="tipId" class="t-form__tip" :role="error ? 'alert' : undefined">
+      {{ error || '支持拼音首字母检索，最多显示 20 条结果' }}
+    </p>
+  </div>
+</template>
+
+<style scoped>
+.t-input__wrap{ position: relative; display: flex; align-items: center; }
+.t-input{
+  width: 100%;
+  height: var(--td-comp-size-m);
+  padding: 0 var(--td-comp-paddingLR-m);
+  border-radius: var(--td-radius-default);
+  border: 1px solid var(--td-component-border);
+  background: var(--td-bg-color-container);
+  font-family: var(--td-font-family);
+  font-size: var(--td-font-size-body-medium);
+  line-height: var(--td-line-height-body-medium);
+  color: var(--td-text-color-primary);
+}
+.t-input::placeholder{ color: var(--td-text-color-placeholder); }
+.t-input:focus{ border-color: var(--td-brand-color); background: var(--td-brand-color-light); }
+.t-input:disabled{
+  background: var(--td-bg-color-page);
+  color: var(--td-text-color-disabled);
+  cursor: not-allowed;
+}
+.t-input.is-error{ border-color: var(--td-error-color); }
+.t-input__clear{
+  position: absolute; right: var(--td-size-2);
+  height: var(--td-comp-size-xs); padding: 0 var(--td-comp-paddingLR-s);
+  border: 0; border-radius: var(--td-radius-default);
+  background: transparent; color: var(--td-text-color-secondary);
+}
+</style>
 ```
 
 - 边框用 --td-component-border #DDDDDD，比分割线 --td-border-level-1-color #E8E8E8 更深一档。
@@ -326,6 +684,30 @@ QQ 系「圆润」气质最直观的组件：--td-radius-round 999px 让标签�
 .tag.is-mark{font-size:14px;line-height:22px;font-weight:600}
 .tag[disabled]{background:#EEEEEE;color:rgba(0,0,0,26%)}
 .avatar{width:40px;height:40px;border-radius:50%}  /* --td-comp-size-xl + --td-radius-circle */
+```
+
+**HTML 结构：**
+
+```html
+<div class="t-tag-group" role="list" aria-label="联系人标签">
+  <span class="t-tag" role="listitem">同事</span>
+  <span class="t-tag is-active" role="listitem" aria-current="true">星标好友</span>
+  <span class="t-tag is-light" role="listitem">设计组</span>
+  <span class="t-tag is-mark" role="listitem">重要</span>
+  <span class="t-tag" role="listitem" aria-disabled="true">已离职</span>
+</div>
+<div class="t-tag-group t-tag-group--closable" role="group" aria-label="已选筛选条件">
+  <button type="button" class="t-tag is-light">
+    只看未读
+    <span class="t-tag__close" aria-hidden="true">×</span>
+    <span class="t-sr-only">移除筛选条件「只看未读」</span>
+  </button>
+  <button type="button" class="t-tag is-light">
+    包含图片
+    <span class="t-tag__close" aria-hidden="true">×</span>
+    <span class="t-sr-only">移除筛选条件「包含图片」</span>
+  </button>
+</div>
 ```
 
 - 胶囊标签的圆角是 999px 而不是 10px / 12px——这是 TDesign 专门为圆润形态留的 token。
@@ -369,6 +751,204 @@ QQ 作为社交与通讯产品，会话列表是最高频界面。TDesign 未提
 }
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="t-chat-list" role="listbox" aria-label="最近会话">
+  <li class="t-chat-item" role="option" aria-selected="false" tabindex="0">
+    <img class="t-chat-item__avatar" src="/avatar/1.png" alt="张伟的头像">
+    <div class="t-chat-item__main">
+      <div class="t-chat-item__row">
+        <span class="t-chat-item__name">张伟</span>
+        <time class="t-chat-item__time" datetime="2026-11-20T18:42">18:42</time>
+      </div>
+      <p class="t-chat-item__summary">设计稿我已经传到群里了</p>
+    </div>
+    <span class="t-chat-item__badge" aria-label="3 条未读消息">3</span>
+  </li>
+  <li class="t-chat-item is-selected" role="option" aria-selected="true" tabindex="-1">
+    <img class="t-chat-item__avatar" src="/avatar/2.png" alt="产品设计评审群头像">
+    <div class="t-chat-item__main">
+      <div class="t-chat-item__row">
+        <span class="t-chat-item__name">产品设计评审</span>
+        <time class="t-chat-item__time" datetime="2026-11-20T17:10">17:10</time>
+      </div>
+      <p class="t-chat-item__summary">李娜：深色模式的截图我补一下</p>
+    </div>
+  </li>
+  <li class="t-chat-item is-muted" role="option" aria-selected="false" tabindex="-1">
+    <img class="t-chat-item__avatar" src="/avatar/3.png" alt="文件传输助手图标">
+    <div class="t-chat-item__main">
+      <div class="t-chat-item__row">
+        <span class="t-chat-item__name">文件传输助手</span>
+        <time class="t-chat-item__time" datetime="2026-11-19T09:05">昨天</time>
+      </div>
+      <p class="t-chat-item__summary">[图片] 3 张</p>
+    </div>
+  </li>
+</ul>
+```
+
+**React：**
+
+```jsx
+const chatCss = `
+.t-chat-item{
+  display: flex; align-items: center; gap: var(--td-size-5);
+  height: var(--td-comp-size-xxxl);
+  padding: 0 var(--td-size-6);
+  background: var(--td-bg-color-container);
+  border-bottom: 1px solid var(--td-border-level-1-color);
+}
+.t-chat-item:hover{ background: var(--td-bg-color-container-hover); }
+.t-chat-item:active{ background: var(--td-bg-color-container-active); }
+.t-chat-item.is-selected{ background: var(--td-brand-color-light); }
+.t-chat-item__avatar{
+  width: var(--td-comp-size-xl); height: var(--td-comp-size-xl);
+  border-radius: var(--td-radius-circle); flex: none;
+}
+.t-chat-item__name{
+  font-size: var(--td-font-size-title-medium);
+  line-height: var(--td-line-height-title-medium);
+  font-weight: 600; color: var(--td-text-color-primary);
+}
+.t-chat-item__summary{
+  font-size: var(--td-font-size-body-medium);
+  line-height: var(--td-line-height-body-medium);
+  color: var(--td-text-color-secondary);
+}
+.t-chat-item__time{
+  font-size: var(--td-font-size-body-small);
+  line-height: var(--td-line-height-body-small);
+  color: var(--td-text-color-placeholder);
+}
+.t-chat-item__badge{
+  min-width: var(--td-comp-size-xxs); height: var(--td-comp-size-xxs);
+  padding: 0 var(--td-size-3); border-radius: var(--td-radius-round);
+  background: var(--td-brand-color); color: var(--td-text-color-anti);
+}
+`;
+
+export function TChatItem({
+  name = '张伟', summary = '设计稿我已经传到群里了', time = '18:42',
+  avatar = '/avatar/1.png', unread = 0, selected = false,
+  disabled = false, loading = false, onSelect,
+}) {
+  const cls = ['t-chat-item', selected && 'is-selected', disabled && 'is-disabled']
+    .filter(Boolean).join(' ');
+  return (
+    <>
+      <style>{chatCss}</style>
+      <li
+        className={cls}
+        role="option"
+        aria-selected={selected}
+        aria-disabled={disabled || undefined}
+        aria-busy={loading || undefined}
+        tabIndex={selected ? -1 : 0}
+        onClick={disabled || loading ? undefined : onSelect}
+      >
+        <img className="t-chat-item__avatar" src={avatar} alt={name + '的头像'} />
+        <div className="t-chat-item__main">
+          <div className="t-chat-item__row">
+            <span className="t-chat-item__name">{name}</span>
+            <time className="t-chat-item__time">{time}</time>
+          </div>
+          <p className="t-chat-item__summary">{loading ? '正在同步消息…' : summary}</p>
+        </div>
+        {unread > 0 && (
+          <span className="t-chat-item__badge" aria-label={`${unread} 条未读消息`}>{unread}</span>
+        )}
+      </li>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  name: { type: String, default: '张伟' },
+  summary: { type: String, default: '设计稿我已经传到群里了' },
+  time: { type: String, default: '18:42' },
+  avatar: { type: String, default: '/avatar/1.png' },
+  unread: { type: Number, default: 0 },
+  selected: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['select'])
+function onSelect () {
+  if (props.disabled || props.loading) return
+  emit('select', props.name)
+}
+</script>
+
+<template>
+  <li
+    class="t-chat-item"
+    :class="{ 'is-selected': selected, 'is-disabled': disabled }"
+    role="option"
+    :aria-selected="selected"
+    :aria-disabled="disabled || undefined"
+    :aria-busy="loading || undefined"
+    :tabindex="selected ? -1 : 0"
+    @click="onSelect"
+  >
+    <img class="t-chat-item__avatar" :src="avatar" :alt="name + '的头像'">
+    <div class="t-chat-item__main">
+      <div class="t-chat-item__row">
+        <span class="t-chat-item__name">{{ name }}</span>
+        <time class="t-chat-item__time">{{ time }}</time>
+      </div>
+      <p class="t-chat-item__summary">{{ loading ? '正在同步消息…' : summary }}</p>
+    </div>
+    <span v-if="unread > 0" class="t-chat-item__badge" :aria-label="unread + ' 条未读消息'">
+      {{ unread }}
+    </span>
+  </li>
+</template>
+
+<style scoped>
+.t-chat-item{
+  display: flex; align-items: center; gap: var(--td-size-5);
+  height: var(--td-comp-size-xxxl);
+  padding: 0 var(--td-size-6);
+  background: var(--td-bg-color-container);
+  border-bottom: 1px solid var(--td-border-level-1-color);
+}
+.t-chat-item:hover{ background: var(--td-bg-color-container-hover); }
+.t-chat-item:active{ background: var(--td-bg-color-container-active); }
+.t-chat-item.is-selected{ background: var(--td-brand-color-light); }
+.t-chat-item__avatar{
+  width: var(--td-comp-size-xl); height: var(--td-comp-size-xl);
+  border-radius: var(--td-radius-circle); flex: none;
+}
+.t-chat-item__name{
+  font-size: var(--td-font-size-title-medium);
+  line-height: var(--td-line-height-title-medium);
+  font-weight: 600; color: var(--td-text-color-primary);
+}
+.t-chat-item__summary{
+  font-size: var(--td-font-size-body-medium);
+  line-height: var(--td-line-height-body-medium);
+  color: var(--td-text-color-secondary);
+}
+.t-chat-item__time{
+  font-size: var(--td-font-size-body-small);
+  line-height: var(--td-line-height-body-small);
+  color: var(--td-text-color-placeholder);
+}
+.t-chat-item__badge{
+  min-width: var(--td-comp-size-xxs); height: var(--td-comp-size-xxs);
+  padding: 0 var(--td-size-3); border-radius: var(--td-radius-round);
+  background: var(--td-brand-color); color: var(--td-text-color-anti);
+}
+</style>
+```
+
 - hover / active 用容器背景的两档灰度（#F3F3F3 / #E8E8E8），不是透明度叠加——这是 TDesign 与钉钉/飞书的关键差异。
 - 选中态用品牌浅色 #F2F3FF 而不是品牌蓝 #0052D9，避免列表被大面积染蓝。
 - 名称用 title-medium 16px / 600，摘要用 body-medium 14px / 400，时间用 body-small 12px / 400——三级字阶分明。
@@ -406,10 +986,119 @@ TDesign 的 Tab 文字走 title-small 14px / 22px / 600，选中态用品牌色�
 .tabs.is-pill .tab.is-active{background:#F2F3FF;color:#0052D9}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="t-tabs" role="tablist" aria-label="消息分类">
+  <button type="button" class="t-tab is-active" role="tab"
+          id="tab-msg" aria-selected="true" aria-controls="panel-msg">
+    消息
+  </button>
+  <button type="button" class="t-tab" role="tab"
+          id="tab-contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1">
+    联系人
+  </button>
+  <button type="button" class="t-tab" role="tab"
+          id="tab-group" aria-selected="false" aria-controls="panel-group" tabindex="-1">
+    群聊
+  </button>
+  <button type="button" class="t-tab" role="tab" disabled aria-disabled="true">
+    空间
+  </button>
+</div>
+<div id="panel-msg" class="t-tab-panel" role="tabpanel" aria-labelledby="tab-msg">
+  <p class="t-tab-panel__empty">暂无新消息</p>
+</div>
+<div id="panel-contact" class="t-tab-panel" role="tabpanel" aria-labelledby="tab-contact" hidden>
+  <p class="t-tab-panel__empty">通讯录共 128 位联系人</p>
+</div>
+<div class="t-tabs t-tabs--pill" role="tablist" aria-label="会话筛选">
+  <button type="button" class="t-tab is-active" role="tab" aria-selected="true">全部</button>
+  <button type="button" class="t-tab" role="tab" aria-selected="false">未读</button>
+  <button type="button" class="t-tab" role="tab" aria-selected="false">置顶</button>
+</div>
+```
+
 - Tab 文字固定用 title-small 14px / 600 字重，不是 body-medium 400。
 - 选中态用 2px 品牌色下划线 + 品牌色文字，不用背景色块（胶囊型除外）。
 - 胶囊型 Tab 用 --td-radius-round 999px + 浅选中 #F2F3FF，是 QQ 系圆润气质的常见做法。
 - Tab 高度取 --td-comp-size-xl 40px，胶囊内层取 --td-comp-size-m 32px。
+
+### 宿主环境规范
+
+QQ 侧的界面 token 来自腾讯 TDesign 官方仓库（QQ 系界面同源），是**以 CSS px 声明的 Web 规范**，并通过 `--td-*` 变量体系对外暴露。落到 QQ 小程序与 TDesign 桌面宿主时，变量名保持不变，但注入方式与渲染单位由宿主决定——下面区分「TDesign 官方可核实」与「宿主约定、需人工复核」两类数值。
+
+#### QQ 小程序（宿主环境约定）
+
+本块的数值属于小程序宿主层约定，TDesign 官方仓库未声明，**需人工复核**；TDesign 侧可核实的值在下一块。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 设计稿宽度 | `750rpx` | 小程序通用约定以 750rpx 为设计稿基准；TDesign 官方四个 less 主题文件未声明此值，**需人工复核** |
+| rpx 换算 | `1rpx = 屏宽 / 750` | 在 375px 宽设备上 2rpx = 1px，因此 TDesign 的 14px 正文对应 28rpx。宿主约定，**需人工复核** |
+| 自定义导航栏高度 | `需人工复核` | QQ 小程序导航栏的官方高度未在本 spec 的来源中记录，**需人工复核**；实现上应通过宿主 API 实测后写入 CSS 变量，而不是硬编码 |
+| 胶囊按钮安全区 | `需人工复核` | 右上角胶囊的具体宽高与右边距未在本 spec 的来源中记录，**需人工复核** |
+| tabBar 高度 | `需人工复核` | QQ 小程序原生 tabBar 默认高度为宿主约定值，TDesign 侧可核实的组件高度档位见下一块；**需人工复核** |
+| 底部安全区 | `env(safe-area-inset-bottom)` | 全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；TDesign 官方 less 文件未声明安全区处理，此为宿主约定，**需人工复核** |
+
+```css
+/* 宿主层：安全区 + 变量注入（宿主侧变量名保持 --td-* 不变） */
+.page{
+  --status-bar-height: 0px;   /* 由宿主 API 注入，需人工复核取值来源 */
+  padding-top: var(--status-bar-height);
+  background: var(--td-bg-color-page);        /* #EEEEEE */
+}
+.t-navbar-custom{
+  height: calc(var(--td-comp-size-xxxl) + var(--status-bar-height));
+  padding-top: var(--status-bar-height);
+  background: var(--td-bg-color-container);   /* #FFFFFF */
+  border-bottom: 1px solid var(--td-border-level-1-color);
+}
+.t-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }
+```
+
+- 小程序端不要直接照抄 TDesign 的 px 值：先用 750rpx 设计稿换算，14px 正文 → 28rpx，32px 组件高度 → 64rpx。
+- 自定义导航栏必须同时容纳状态栏与右上角胶囊；用宿主 API 实测，不要写死右边距。
+- 底部固定元素（tabBar、底部按钮区、Toast）一律叠加 `env(safe-area-inset-bottom)`。
+- `--td-*` 变量体系在小程序侧同样可用：把 TDesign 的 less 变量编译成 CSS 变量后注入页面根节点即可，组件 CSS 不需要改写。
+
+#### TDesign 桌面宿主（官方可核实）
+
+以下数值全部来自 TDesign 官方仓库的 `_size.less` / `_radius.less` / `_font.less`，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 间距刻度 16 档 | `--td-size-1 2px → --td-size-16 72px` | 完整序列为 2 / 4 / 6 / 8 / 12 / 16 / 20 / 24 / 28 / 32 / 36 / 40 / 48 / 56 / 64 / 72px；允许 2px 级微调，不强制 4/8px 网格 |
+| 组件高度 11 档 | `--td-comp-size-xxxs 16px → -xxxxxl 72px` | 完整序列为 16 / 20 / 24 / 28 / 32 / 36 / 40 / 48 / 56 / 64 / 72px；常用 s 28px / m 32px / l 36px |
+| 组件左右内边距 7 档 | `--td-comp-paddingLR-xxs 2px → -xxl 32px` | 2 / 4 / 8 / 12 / 16 / 24 / 32px；上下内边距 `--td-comp-paddingTB-*` 同刻度 |
+| 组件间距 9 档 | `--td-comp-margin-xxs 2px → -xxxxl 40px` | 2 / 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40px |
+| 弹出层边距 5 档 | `--td-pop-padding-s 4px → -xxl 16px` | 4 / 6 / 8 / 12 / 16px |
+| 圆角七档 | `2 / 3 / 6 / 9 / 12 / 999px / 50%` | `--td-radius-small` / `-default` / `-medium` / `-large` / `-extraLarge` / `-round` / `-circle`；`_radius.less` 全文仅这七条 token |
+| 字阶 19 级 | `display-large 64px/72px → link-large 16px/24px` | 从 `--td-font-display-large`（64px / 行高 72px）到 `--td-font-link-large`（16px / 行高 24px）共 19 级；行高一律为绝对像素，不写倍数 |
+| 字重两档 | `600 / 400` | title / headline / display / mark 级为 600，body / link 级为 400；官方明文「TDesign 共分为两种字重：加粗体和常规体」 |
+| 字体族 | `PingFang SC, Microsoft YaHei, Arial Regular` | `--td-font-family`；中号字重 `--td-font-family-medium` 为 PingFang SC, Microsoft YaHei, Arial Medium。**QQ 官方品牌站 qq.design 未公开界面字体栈，需人工复核** |
+| 响应式断点 | `未定义` | TDesign 官方四个 less 主题文件（_light / _font / _radius / _size / _dark）**均未声明任何 `@media` 断点**；qq.design 品牌站亦未公开响应式规范（已核实） |
+
+```css
+/* 桌面宿主：全部走 --td-* 变量，不写字面 px 档位之外的值 */
+.app{
+  background: var(--td-bg-color-page);                 /* #EEEEEE */
+  padding: var(--td-size-6);                            /* 16px */
+}
+.t-card{
+  background: var(--td-bg-color-container);             /* #FFFFFF */
+  border: 1px solid var(--td-border-level-1-color);     /* #E8E8E8 */
+  border-radius: var(--td-radius-large);                /* 9px */
+  padding: var(--td-size-6);                            /* 16px */
+}
+.t-btn{ height: var(--td-comp-size-m); }                /* 32px */
+.t-btn--pill{ border-radius: var(--td-radius-round); }  /* 999px */
+```
+
+- 间距、圆角、字阶、组件高度四套刻度都是**封闭枚举**：只允许落在已给出的档位上，不要自造 10px / 22px / 26px。
+- 圆角是 QQ 系圆润气质的来源：胶囊 `999px` 与圆形 `50%` 在任何宿主、任何断点都保留。
+- 官方**无 `@media`**：桌面宿主不要假设存在内置响应式栅格，宽度收敛由外层容器 `max-width` 自行处理。
+- 字阶 19 级全部是绝对像素 + 绝对行高（14px 配 22px、16px 配 24px），不写 `line-height: 1.5` 这类倍数。
 
 ## 5. Layout Principles
 
@@ -473,6 +1162,63 @@ TDesign 的深度体系是「三级背景色差 + 三档复合投影 + 弹窗内
 | 遮罩层 | `background:rgba(0,0,0,60%)（--td-mask-active）；禁用遮罩 rgba(255,255,255,60%)` | 弹出遮罩、禁用遮罩、二维码遮罩 rgba(255,255,255,96%) | [来源](https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less) |
 | 表格专用阴影 | `--td-table-shadow-color:rgba(0,0,0,8%)；深色 rgba(0,0,0,55%)` | 表格固定列阴影 | [来源](https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less) |
 
+### 深色模式实现
+
+TDesign 的深色主题是**官方一手声明的一整套变量**（`_dark.less`），不是把浅色值反相：页面底从 `#EEEEEE` 切到 `#181818`、容器从 `#FFFFFF` 切到 `#242424`，文字从黑墨 90% / 60% / 40% / 26% 切到白墨 90% / 55% / 35% / 22%，品牌色从 `#0052D9` 换档到 `#4582E6`（`--td-brand-color` 指向 `--td-brand-color-8`）。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）
+
+```css
+/* 1. 浅色默认（手动 light 覆盖同值） */
+:root, :root[data-theme='light']{
+  --td-brand-color: #0052D9;            --td-brand-color-hover: #366EF4;
+  --td-text-color-primary: rgba(0,0,0,90%);
+  --td-text-color-secondary: rgba(0,0,0,60%);
+  --td-text-color-placeholder: rgba(0,0,0,40%);
+  --td-text-color-disabled: rgba(0,0,0,26%);
+  --td-bg-color-page: #EEEEEE;          --td-bg-color-container: #FFFFFF;
+  --td-bg-color-secondarycontainer: #F3F3F3;
+  --td-border-level-1-color: #E8E8E8;   --td-component-border: #DDDDDD;
+}
+
+/* 2. 跟随系统深色（官方 _dark.less 一手值） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --td-brand-color: #4582E6;          --td-brand-color-hover: #2667D4;
+    --td-text-color-primary: rgba(255,255,255,90%);
+    --td-text-color-secondary: rgba(255,255,255,55%);
+    --td-text-color-placeholder: rgba(255,255,255,35%);
+    --td-text-color-disabled: rgba(255,255,255,22%);
+    --td-bg-color-page: #181818;        --td-bg-color-container: #242424;
+    --td-bg-color-secondarycontainer: #2C2C2C;
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='dark']{
+  --td-brand-color: #4582E6;            --td-brand-color-hover: #2667D4;
+  --td-text-color-primary: rgba(255,255,255,90%);
+  --td-text-color-secondary: rgba(255,255,255,55%);
+  --td-text-color-placeholder: rgba(255,255,255,35%);
+  --td-text-color-disabled: rgba(255,255,255,22%);
+  --td-bg-color-page: #181818;          --td-bg-color-container: #242424;
+  --td-bg-color-secondarycontainer: #2C2C2C;
+}
+
+/* 4. 组件只引用变量 */
+body{ background: var(--td-bg-color-page); color: var(--td-text-color-primary); }
+.t-card{ background: var(--td-bg-color-container); }
+.t-btn--primary{ background: var(--td-brand-color); color: #FFFFFF; }
+.t-chat-item{ background: var(--td-bg-color-container); }
+```
+
+- 深色不是纯黑：页面底 `#181818` / 容器 `#242424` / 次级容器 `#2C2C2C`，三级都在近黑区间内，靠色差而非投影分层。
+- 品牌色换档：`--td-brand-color` 从 `#0052D9`（brand-color-7）切到 `#4582E6`（brand-color-8），hover 从 `#366EF4` 切到 `#2667D4`——不要在深色下沿用浅色品牌蓝。
+- 文字层级保持「同一墨色 + alpha 分级」的结构，只是墨色从黑换成白：90% / 55% / 35% / 22%。
+- 投影透明度在深色下整体提高（6% / 12% / 10% / 16% / 14% / 20%），弹窗内描边色从 `#DCDCDC` 换成 `#5E5E5E`，表格阴影色提高到 `rgba(0,0,0,55%)`。
+- 组件 CSS 一律引用 `var(--td-*)`，不出现字面 hex——切换主题不需要第二份样式表。
+- 结构、间距、字号、圆角在两版完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -504,6 +1250,169 @@ TDesign 的深度体系是「三级背景色差 + 三档复合投影 + 弹窗内
 - ❌ 不要自造 22px / 26px / 30px 字号——TDesign 字阶是 12/14/16/18/20/24/28/36/48/64px。
 - ❌ 不要把行高写成倍数——TDesign 行高是绝对像素（14px 配 22px、16px 配 24px）。
 - ❌ 不要声称 TDesign 的色值是 QQ 客户端实测——引用时必须写明「来自腾讯 TDesign 官方 token（QQ 系界面同源）」。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### QQ 品牌蓝 #1EBAFC 与 TDesign 品牌色 #0052D9 是两个不同的蓝
+
+前者来自 qq.design 官方品牌色板图（R30/G186/B252），后者是 TDesign 界面 token（`--td-brand-color`）。
+
+**✅ 正确：**
+
+```css
+/* 品牌页 / 运营位：用 QQ 品牌蓝 */
+.brand-hero{
+  background: #1EBAFC;   /* qq.design 官方色板图实测 */
+  color: #FFFFFF;
+}
+/* 客户端风格界面：用 TDesign 界面 token */
+.t-btn--primary{
+  background: var(--td-brand-color);  /* #0052D9 */
+  color: var(--td-text-color-anti);
+}
+```
+
+**❌ 错误：**
+
+```css
+.t-btn--primary{
+  background: #1EBAFC;   /* 把品牌资产色当成界面 token */
+  color: #FFFFFF;
+}
+.brand-hero{
+  background: #0052D9;   /* 把界面 token 当成品牌色 */
+}
+```
+
+**为什么：** `#1EBAFC` 是 QQ 的品牌资产色（PANTONE 2191 C），只用于品牌表达；`#0052D9` 是 TDesign 的 `--td-brand-color`，承担按钮、链接、选中态等界面语义。混用会让品牌页失去识别度，也会让客户端控件的 hover / active / disabled 状态档（#366EF4 / #003CAB / #B5C7FF）失去对应关系。
+
+#### 字重只有 400 与 600 两档
+
+TDesign 官方明文「共分为两种字重：加粗体和常规体」；title / headline / display / mark 级为 600，body / link 级为 400。
+
+**✅ 正确：**
+
+```css
+.t-card__title{
+  font-family: var(--td-font-family);
+  font-size: var(--td-font-size-title-medium);        /* 16px */
+  line-height: var(--td-line-height-title-medium);    /* 24px */
+  font-weight: 600;
+}
+.t-card__desc{
+  font-size: var(--td-font-size-body-medium);         /* 14px */
+  line-height: var(--td-line-height-body-medium);     /* 22px */
+  font-weight: 400;
+}
+```
+
+**❌ 错误：**
+
+```css
+.t-card__title{
+  font-size: 16px; line-height: 24px;
+  font-weight: 500;
+}
+.t-card__desc{
+  font-size: 14px; line-height: 22px;
+  font-weight: 700;
+}
+```
+
+**为什么：** 500 在 Windows 上会回退到不确定的字重（苹方 Semibold 与微软雅黑 bold 的对应关系官方另有说明），700 则直接打破「只有 600 与 400」的层级契约。TDesign 的层级完全由 19 级字阶 + 两档字重表达，引入第三档会让标题与正文的分界变得模糊。
+
+#### 文字用黑色加透明度，不转实色灰
+
+primary `rgba(0,0,0,90%)` / secondary `rgba(0,0,0,60%)` / placeholder `rgba(0,0,0,40%)` / disabled `rgba(0,0,0,26%)`。
+
+**✅ 正确：**
+
+```css
+.t-chat-item__name{ color: var(--td-text-color-primary); }      /* rgba(0,0,0,90%) */
+.t-chat-item__summary{ color: var(--td-text-color-secondary); } /* rgba(0,0,0,60%) */
+.t-chat-item__time{ color: var(--td-text-color-placeholder); }  /* rgba(0,0,0,40%) */
+.t-chat-item__more{ color: var(--td-text-color-disabled); }     /* rgba(0,0,0,26%) */
+```
+
+**❌ 错误：**
+
+```css
+.t-chat-item__name{ color: #333333; }
+.t-chat-item__summary{ color: #666666; }
+.t-chat-item__time{ color: #999999; }
+.t-chat-item__more{ color: #CCCCCC; }
+```
+
+**为什么：** TDesign 的文字层级是「同一黑墨的 alpha 分级」，在任意底色（白容器 #FFFFFF、灰底 #EEEEEE、浅选中 #F2F3FF）上都保持一致的对比关系。换成实色灰后，在浅蓝选中态上会出现明显的色偏；深色模式下也无法整体换档——深色侧对应的是 `rgba(255,255,255,90% / 55% / 35% / 22%)`。
+
+#### focus 态是背景换 #D9E1FF，不是 outline
+
+`--td-brand-color-focus` 指向 `--td-brand-color-2` #D9E1FF。
+
+**✅ 正确：**
+
+```css
+.t-btn--primary:focus{
+  background: var(--td-brand-color-focus);   /* #D9E1FF */
+  color: var(--td-text-color-brand);      /* #0052D9 */
+  outline: none;
+}
+.t-input:focus{
+  border-color: var(--td-brand-color);
+  background: var(--td-brand-color-light);  /* #F2F3FF */
+  outline: none;
+}
+```
+
+**❌ 错误：**
+
+```css
+.t-btn--primary:focus{
+  outline: 2px solid #0052D9;
+  outline-offset: 2px;
+}
+.t-input:focus{
+  box-shadow: 0 0 0 3px rgba(0,82,217,.3);
+}
+```
+
+**为什么：** TDesign 把 focus 表达为**颜色语义**（背景切到 #D9E1FF / #F2F3FF），而不是浏览器默认的轮廓环。引入 outline 或外发光会在密集的会话列表里产生大量高对比线条，与「靠背景色差分层」的体系冲突。
+
+#### 投影是三层叠加的复合阴影，不简化成单层
+
+shadow-1 / -2 / -3 每档都是三层 `rgba(0,0,0,x%)` 叠加，透明度极低（4%~12%）。
+
+**✅ 正确：**
+
+```css
+.t-card.is-shadow-1{
+  box-shadow:
+    0 1px 10px rgba(0,0,0,5%),
+    0 4px 5px rgba(0,0,0,8%),
+    0 2px 4px -1px rgba(0,0,0,12%);
+}
+.t-popup.is-shadow-3{
+  box-shadow:
+    0 6px 30px 5px rgba(0,0,0,5%),
+    0 16px 24px 2px rgba(0,0,0,4%),
+    0 8px 10px -5px rgba(0,0,0,8%);
+}
+```
+
+**❌ 错误：**
+
+```css
+.t-card.is-shadow-1{
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.t-popup.is-shadow-3{
+  box-shadow: 0 12px 32px rgba(0,0,0,.25);
+}
+```
+
+**为什么：** 三档投影各自对应官方标注的组件（shadow-1 表格 hover、shadow-2 下拉/气泡确认框/选择器、shadow-3 全局提示/消息通知），每档的三层分别承担「接触阴影 + 中距离 + 远距离」。简化成单层后高程关系会失真，且透明度从 5%~12% 提到 15%~25% 会让界面变脏。
 
 ## 8. Responsive Behavior
 

@@ -212,6 +212,122 @@ font-family: PingFang SC, Microsoft YaHei, Arial Regular, system-ui, sans-serif;
 .t-button--default:active{ background: var(--td-bg-color-component-active); border-color: var(--td-bg-color-component-active); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="t-button__group" role="group" aria-label="订单操作">
+  <button type="button" class="t-button t-button--primary t-button--medium" aria-label="立即购买">
+    <span class="t-button__content">立即购买</span>
+  </button>
+  <button type="button" class="t-button t-button--default t-button--medium" aria-label="加入购物车">
+    <span class="t-button__content">加入购物车</span>
+  </button>
+  <button type="button" class="t-button t-button--light t-button--medium" aria-label="稍后再看">
+    <span class="t-button__content">稍后再看</span>
+  </button>
+  <button type="button" class="t-button t-button--danger t-button--medium" aria-label="取消订单">
+    <span class="t-button__content">取消订单</span>
+  </button>
+  <button type="button" class="t-button t-button--primary t-button--medium t-button--disabled"
+          disabled aria-disabled="true">
+    <span class="t-button__content">余额不足</span>
+  </button>
+  <button type="button" class="t-button t-button--primary t-button--medium t-button--loading"
+          aria-busy="true" aria-live="polite">
+    <span class="t-button__icon" aria-hidden="true"></span>
+    <span class="t-button__content">正在提交</span>
+  </button>
+</div>
+<button type="button" class="t-button t-button--primary t-button--large t-button--block" aria-label="确认收货">
+  <span class="t-button__content">确认收货</span>
+</button>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Button } from 'tdesign-mobile-react';
+import 'tdesign-mobile-react/es/style/index.css';
+
+// 主题定制：只覆盖 --td-* 变量，不改组件类名与 DOM 层级
+const themeCss = `
+:root{
+  --td-brand-color: #0052D9;         /* brand-color-7 */
+  --td-brand-color-active: #003CAB;  /* brand-color-8，按下态 */
+  --td-brand-color-disabled: #B5C7FF;/* brand-color-3 */
+  --td-radius-default: 6px;
+  --td-spacer: 8px;
+}
+`;
+
+export default function OrderActions({ submitting, soldOut }) {
+  return (
+    <>
+      <style>{themeCss}</style>
+      <Button theme="primary" size="medium" block loading={submitting}>
+        立即购买
+      </Button>
+      <Button theme="default" size="medium" disabled={soldOut}>
+        加入购物车
+      </Button>
+      <Button theme="light" size="medium">
+        稍后再看
+      </Button>
+      <Button theme="danger" size="medium">
+        取消订单
+      </Button>
+      <Button theme="ghost" size="large" block>
+        查看物流
+      </Button>
+    </>
+  );
+}
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Button } from 'tdesign-mobile-vue';
+import 'tdesign-mobile-vue/es/style/index.css';
+
+const loading = ref(false);
+const disabled = ref(false);
+
+function onBuy() {
+  loading.value = true;
+  setTimeout(() => { loading.value = false; }, 800);
+}
+</script>
+
+<template>
+  <!-- 移动端无 hover 档：只有 active / focus / disabled / light-active -->
+  <Button theme="primary" size="medium" block :loading="loading" @click="onBuy">
+    立即购买
+  </Button>
+  <Button theme="default" size="medium" :disabled="disabled">
+    加入购物车
+  </Button>
+  <Button theme="light" size="medium">稍后再看</Button>
+  <Button theme="danger" size="medium">取消订单</Button>
+</template>
+
+<style>
+/* 主题定制：覆盖 --td-* 变量即可，数值取自本 spec 的 palette */
+:root{
+  --td-brand-color: #0052D9;
+  --td-brand-color-active: #003CAB;
+  --td-brand-color-light: #F2F3FF;
+  --td-brand-color-light-active: #D9E1FF;
+  --td-bg-color-component: #E8E8E8;
+  --td-bg-color-component-active: #A6A6A6;
+  --td-radius-default: 6px;
+  --td-spacer-2: 16px;
+}
+</style>
+```
+
 - 四档高度：extra-small 28px / small 32px / medium 40px / large 48px。
 - 四档横向内边距：8px / 12px / 16px / 20px。
 - 四档图标尺寸：18px / 18px / 20px / 24px；图标与文字间距 `--td-spacer` 8px，图标圆角 4px。
@@ -241,6 +357,108 @@ font-family: PingFang SC, Microsoft YaHei, Arial Regular, system-ui, sans-serif;
 .t-cell__right-icon{ width:24px; height:24px; color: var(--td-text-color-placeholder); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="t-cell-group" role="list" aria-label="收货信息">
+  <div class="t-cell-group__title">收货信息</div>
+  <div class="t-cell t-cell--bordered" role="listitem">
+    <div class="t-cell__left-icon" aria-hidden="true"></div>
+    <div class="t-cell__content">
+      <div class="t-cell__title">收货人</div>
+      <div class="t-cell__description">请填写常用联系人姓名</div>
+    </div>
+    <div class="t-cell__note">张小明</div>
+    <div class="t-cell__right-icon" aria-hidden="true"></div>
+  </div>
+  <div class="t-cell t-cell--bordered" role="listitem">
+    <div class="t-cell__content">
+      <div class="t-cell__title">手机号码<span class="t-cell__required" aria-hidden="true">*</span></div>
+    </div>
+    <div class="t-cell__note">138 0013 8000</div>
+    <div class="t-cell__right-icon" aria-hidden="true"></div>
+  </div>
+  <a class="t-cell t-cell--bordered" href="/address/list" role="listitem">
+    <div class="t-cell__content">
+      <div class="t-cell__title">收货地址</div>
+      <div class="t-cell__description">浙江省杭州市余杭区文一西路 969 号</div>
+    </div>
+    <div class="t-cell__right-icon" aria-hidden="true"></div>
+  </a>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Cell, CellGroup } from 'tdesign-mobile-react';
+import 'tdesign-mobile-react/es/style/index.css';
+
+export default function AddressBlock({ address, onEdit }) {
+  return (
+    <CellGroup title="收货信息" bordered={false}>
+      <Cell title="收货人" description="请填写常用联系人姓名" note="张小明" arrow />
+      <Cell title="手机号码" note="138 0013 8000" arrow />
+      <Cell
+        title="收货地址"
+        description="浙江省杭州市余杭区文一西路 969 号"
+        arrow
+        onClick={onEdit}
+      />
+      <Cell title="设为默认地址" description="下单时优先使用该地址">
+        {/* cell 高度是 auto，靠上下各 16px padding 撑出触控区 */}
+        <span slot="right-icon" aria-hidden="true">已开启</span>
+      </Cell>
+    </CellGroup>
+  );
+}
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Cell, CellGroup } from 'tdesign-mobile-vue';
+import 'tdesign-mobile-vue/es/style/index.css';
+
+const list = ref([
+  { title: '收货人', note: '张小明', desc: '请填写常用联系人姓名' },
+  { title: '手机号码', note: '138 0013 8000', desc: '' },
+  { title: '收货地址', note: '', desc: '浙江省杭州市余杭区文一西路 969 号' },
+]);
+function onClick(item) {
+  console.log('打开', item.title);
+}
+</script>
+
+<template>
+  <CellGroup title="收货信息" :bordered="false">
+    <Cell
+      v-for="item in list"
+      :key="item.title"
+      :title="item.title"
+      :description="item.desc || undefined"
+      :note="item.note || undefined"
+      arrow
+      @click="onClick(item)"
+    />
+  </CellGroup>
+</template>
+
+<style>
+:root{
+  --td-bg-color-container: #FFFFFF;          /* cell 底 */
+  --td-bg-color-page: #F3F3F3;              /* 页面底 gray-color-1 */
+  --td-component-stroke: #E8E8E8;           /* 1px 分割线 */
+  --td-text-color-primary: rgba(0,0,0,90%);
+  --td-text-color-secondary: rgba(0,0,0,60%);
+  --td-text-color-placeholder: rgba(0,0,0,40%);
+  --td-spacer-2: 16px;                      /* cell 上下左右 padding */
+}
+</style>
+```
+
 - 左右图标统一 24px；左侧图标用品牌色，右侧箭头用占位符色。
 - cell 图片尺寸 48×48px。
 - 分割线左侧缩进等于横向 padding 16px，右侧缩进 0（`@cell-border-left-space` / `@cell-border-right-space`）。
@@ -267,6 +485,30 @@ font-family: PingFang SC, Microsoft YaHei, Arial Regular, system-ui, sans-serif;
 .t-navbar__capsule{ width:88px; height:32px; border-radius:16px; border:1px solid var(--td-component-stroke); }
 ```
 
+**HTML 结构：**
+
+```html
+<header class="t-navbar t-navbar--fixed" role="banner">
+  <div class="t-navbar__left">
+    <button type="button" class="t-navbar__left-arrow" aria-label="返回上一页">
+      <span class="t-navbar__left-arrow-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <h1 class="t-navbar__title">订单详情</h1>
+  <div class="t-navbar__right" aria-label="更多操作">
+    <div class="t-navbar__capsule" role="group" aria-label="小程序胶囊按钮">
+      <button type="button" class="t-navbar__capsule-btn" aria-label="关闭页面">
+        <span class="t-navbar__capsule-icon" aria-hidden="true"></span>
+      </button>
+      <span class="t-navbar__capsule-split" aria-hidden="true"></span>
+      <button type="button" class="t-navbar__capsule-btn" aria-label="更多选项">
+        <span class="t-navbar__capsule-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+```
+
 - 导航栏高度 48px（桌面端 TDesign 没有这一档，是移动端专有 token）。
 - 右上角默认预留 95px 宽度（`@navbar-right`），组件会自动读取真实胶囊宽度覆盖。
 - 标题字重 600，字号 18px，行高 26px。
@@ -290,6 +532,108 @@ font-family: PingFang SC, Microsoft YaHei, Arial Regular, system-ui, sans-serif;
 .t-dialog__title{ font: var(--td-font-title-large); font-weight:600; color: var(--td-text-color-primary); }
 .t-dialog__content{ font: var(--td-font-body-large); color: var(--td-text-color-secondary); max-height: 456px; }
 .t-dialog__close{ width:22px; height:22px; color: var(--td-text-color-placeholder); }
+```
+
+**HTML 结构：**
+
+```html
+<div class="t-overlay" aria-hidden="true"></div>
+<div class="t-dialog" role="dialog" aria-modal="true"
+     aria-labelledby="td-dialog-title" aria-describedby="td-dialog-body">
+  <button type="button" class="t-dialog__close" aria-label="关闭对话框">
+    <span class="t-dialog__close-icon" aria-hidden="true"></span>
+  </button>
+  <h2 class="t-dialog__title" id="td-dialog-title">确认删除该收货地址？</h2>
+  <div class="t-dialog__content" id="td-dialog-body">
+    <p class="t-dialog__body">删除后该地址将不再出现在结算页，此操作不可撤销。</p>
+  </div>
+  <div class="t-dialog__footer" role="group" aria-label="对话框操作">
+    <button type="button" class="t-button t-button--default t-button--medium">
+      <span class="t-button__content">取消</span>
+    </button>
+    <button type="button" class="t-button t-button--primary t-button--medium">
+      <span class="t-button__content">确认删除</span>
+    </button>
+  </div>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { useState } from 'react';
+import { Dialog, Button } from 'tdesign-mobile-react';
+import 'tdesign-mobile-react/es/style/index.css';
+
+export default function DeleteConfirm({ visible, onClose, onConfirm }) {
+  return (
+    <Dialog
+      visible={visible}
+      title="确认删除该收货地址？"
+      content="删除后该地址将不再出现在结算页，此操作不可撤销。"
+      confirmBtn={{ content: '确认删除', theme: 'primary' }}
+      cancelBtn={{ content: '取消', theme: 'default' }}
+      closeOnOverlayClick={false}
+      onClose={onClose}
+      onConfirm={onConfirm}
+    />
+  );
+}
+
+// 主题定制：对话框宽 311px、圆角 12px 来自官方 token
+const themeCss = `
+:root{
+  --td-radius-extraLarge: 12px;   /* dialog 圆角 */
+  --td-bg-color-container: #FFFFFF;
+  --td-text-color-primary: rgba(0,0,0,90%);
+  --td-text-color-secondary: rgba(0,0,0,60%);
+  --td-mask-active: rgba(0,0,0,60%);
+  --td-shadow-3: 0 6px 30px 5px rgba(0,0,0,5%), 0 16px 24px 2px rgba(0,0,0,4%), 0 8px 10px -5px rgba(0,0,0,8%);
+}
+`;
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Dialog, Button } from 'tdesign-mobile-vue';
+import 'tdesign-mobile-vue/es/style/index.css';
+
+const visible = ref(false);
+const confirmBtn = { content: '确认删除', theme: 'primary' };
+const cancelBtn = { content: '取消', theme: 'default' };
+
+function onConfirm() {
+  visible.value = false;
+}
+function onClose() {
+  visible.value = false;
+}
+</script>
+
+<template>
+  <Button theme="danger" size="medium" @click="visible = true">删除地址</Button>
+
+  <Dialog
+    v-model:visible="visible"
+    title="确认删除该收货地址？"
+    content="删除后该地址将不再出现在结算页，此操作不可撤销。"
+    :confirm-btn="confirmBtn"
+    :cancel-btn="cancelBtn"
+    :close-on-overlay-click="false"
+    @confirm="onConfirm"
+    @close="onClose"
+  />
+</template>
+
+<style>
+/* 官方：宽 311px、正文区最大高 456px、标题 600 18px/26px */
+.t-dialog{ width: 311px; border-radius: var(--td-radius-extraLarge); }
+.t-dialog__title{ font: var(--td-font-title-large); font-weight: 600; }
+.t-dialog__content{ max-height: 456px; }
+</style>
 ```
 
 - 宽度固定 311px，不做百分比。
@@ -321,6 +665,102 @@ font-family: PingFang SC, Microsoft YaHei, Arial Regular, system-ui, sans-serif;
 .t-search__icon{ width:24px; height:24px; color: var(--td-text-color-placeholder); }
 ```
 
+**HTML 结构：**
+
+```html
+<form class="t-search t-search--square" role="search" aria-label="站内搜索">
+  <div class="t-search__input-container">
+    <span class="t-search__icon" aria-hidden="true"></span>
+    <input class="t-search__input" type="search" inputmode="search"
+           placeholder="搜索商品、订单或帮助"
+           aria-label="搜索关键词" autocomplete="off">
+    <button type="button" class="t-search__clear" aria-label="清除搜索内容">
+      <span class="t-search__clear-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <button type="button" class="t-search__action">取消</button>
+</form>
+<div class="t-search-result" role="listbox" aria-label="搜索结果">
+  <div class="t-cell t-cell--bordered" role="option" aria-selected="false">
+    <div class="t-cell__content">
+      <div class="t-cell__title">降噪蓝牙耳机</div>
+    </div>
+    <div class="t-cell__note">有货</div>
+  </div>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { useState } from 'react';
+import { Search } from 'tdesign-mobile-react';
+import 'tdesign-mobile-react/es/style/index.css';
+
+export default function ProductSearch() {
+  const [value, setValue] = useState('');
+  return (
+    <Search
+      value={value}
+      shape="square"
+      placeholder="搜索商品、订单或帮助"
+      clearable
+      onChange={setValue}
+      onClear={() => setValue('')}
+      onActionClick={() => setValue('')}
+    />
+  );
+}
+
+// 光标色与结果高亮都用品牌色（@search-cursor-color）
+const themeCss = `
+:root{
+  --td-brand-color: #0052D9;
+  --td-bg-color-secondarycontainer: #F3F3F3;  /* 搜索栏底 */
+  --td-text-color-placeholder: rgba(0,0,0,40%);
+  --td-radius-default: 6px;                    /* square 形态 */
+  --td-spacer: 8px;                            /* 栏内纵向 padding */
+  --td-spacer-1: 12px;                         /* 栏内横向 padding */
+}
+`;
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Search } from 'tdesign-mobile-vue';
+import 'tdesign-mobile-vue/es/style/index.css';
+
+const value = ref('');
+function onSearch(v) {
+  console.log('搜索', v);
+}
+function onClear() {
+  value.value = '';
+}
+</script>
+
+<template>
+  <Search
+    v-model="value"
+    shape="square"
+    placeholder="搜索商品、订单或帮助"
+    clearable
+    @search="onSearch"
+    @clear="onClear"
+  />
+</template>
+
+<style>
+/* 官方：栏高 40px，round 形态圆角 = 高度的一半 20px */
+.t-search{ padding: 8px 12px; background: var(--td-bg-color-secondarycontainer); }
+.t-search__input{ height: 40px; caret-color: var(--td-brand-color); }
+.t-search--round{ border-radius: 20px; }
+</style>
+```
+
 - 搜索图标与清除图标都是 24px。
 - 光标色与结果高亮色都是品牌色 `#0052D9`。
 - 圆形态圆角是 20px（高度 40px 的一半），不是 999px 写死。
@@ -344,6 +784,42 @@ font-family: PingFang SC, Microsoft YaHei, Arial Regular, system-ui, sans-serif;
 .t-switch__dot{ width:22px; height:22px; margin:0 3px; box-shadow: var(--td-shadow-1); }
 .t-switch--checked{ background: var(--td-brand-color); }
 .t-switch__label{ font-size:14px; }                                   /* 16px large / 12px small */
+```
+
+**HTML 结构：**
+
+```html
+<div class="t-cell t-cell--bordered" role="listitem">
+  <div class="t-cell__content">
+    <div class="t-cell__title">消息通知</div>
+    <div class="t-cell__description">订单状态变化时推送到手机</div>
+  </div>
+  <button type="button" class="t-switch t-switch--checked" role="switch"
+          aria-checked="true" aria-label="消息通知">
+    <span class="t-switch__dot" aria-hidden="true">
+      <span class="t-switch__label">开</span>
+    </span>
+  </button>
+</div>
+<div class="t-cell t-cell--bordered" role="listitem">
+  <div class="t-cell__content">
+    <div class="t-cell__title">免密支付</div>
+  </div>
+  <button type="button" class="t-switch" role="switch"
+          aria-checked="false" aria-label="免密支付">
+    <span class="t-switch__dot" aria-hidden="true"></span>
+  </button>
+</div>
+<div class="t-cell t-cell--bordered" role="listitem">
+  <div class="t-cell__content">
+    <div class="t-cell__title">自动续费</div>
+  </div>
+  <button type="button" class="t-switch t-switch--checked t-switch--disabled"
+          role="switch" aria-checked="true" aria-disabled="true" disabled
+          aria-label="自动续费（已锁定）">
+    <span class="t-switch__dot" aria-hidden="true"></span>
+  </button>
+</div>
 ```
 
 - 三档：small 39×24（圆点 18px）、默认 45×28（圆点 22px）、large 52×32（圆点 26px）。
@@ -371,10 +847,120 @@ Tag 四档内边距与三档圆角形态；Toast 最大宽 185px、背景直接�
 .t-toast{ max-width: 185px; border-radius: 6px; background: var(--td-mask-active); color: var(--td-text-color-anti); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="t-tag-group" role="group" aria-label="商品标签">
+  <span class="t-tag t-tag--primary t-tag--medium">官方自营</span>
+  <span class="t-tag t-tag--light t-tag--medium">限时折扣</span>
+  <span class="t-tag t-tag--warning t-tag--medium">仅剩 3 件</span>
+  <span class="t-tag t-tag--danger t-tag--medium">已下架</span>
+  <span class="t-tag t-tag--round t-tag--small">新人专享</span>
+  <span class="t-tag t-tag--disabled t-tag--medium" aria-disabled="true">暂不可用</span>
+</div>
+<div class="t-toast t-toast--text" role="status" aria-live="polite">
+  <span class="t-toast__icon" aria-hidden="true"></span>
+  <span class="t-toast__text">已加入购物车</span>
+</div>
+```
+
 - Tag 方形态圆角是 `--td-radius-small` 3px，圆形态 999px，mark 态也是 999px。
 - Tag 图标尺寸：small 12px / medium 14px / large 16px / extra-large 16px。
 - Toast 横向图标 24px、纵向图标 32px。
 - Toast 背景不是独立色，直接复用弹层蒙层 `rgba(0,0,0,60%)`。
+
+### 宿主环境规范
+
+TDesign 移动端不是「一份 CSS」，而是 `Tencent/tdesign-common` 里 `style/mobile/` 目录下的一整套 Less 变量 → CSS 变量（`--td-*`）体系。宿主定制只有一条正路：**在 `:root` 上覆盖 `--td-*` 变量**；深浅两套主题分别由 `style/mobile/theme/_light.less` 与 `style/mobile/theme/_dark.less` 声明，同名变量在两套文件里取值不同，所以业务代码只引用变量名、不写字面 hex。
+
+#### `--td-*` 变量体系与主题切换（官方可核实）
+
+以下机制与数值全部来自 `Tencent/tdesign-common` 的 `style/mobile/` 目录，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 变量命名 | `--td-*` | 品牌 `--td-brand-color*`、背景 `--td-bg-color-*`、文字 `--td-text-color-*`、间距 `--td-spacer*`、圆角 `--td-radius-*`、投影 `--td-shadow-*`、字阶 `--td-font-*` |
+| 浅色主题文件 | `style/mobile/theme/_light.less` | 声明全部 `--td-*` 浅色值；`--td-bg-color-page` = `--td-gray-color-1` `#F3F3F3` |
+| 深色主题文件 | `style/mobile/theme/_dark.less` | 独立声明一整套深色值，不是反相；page 落到 `#181818`、container 落到 `#242424`、component 落到 `#393939` |
+| 品牌色绑定 | `brand-color-7 = #0052D9` | 移动端把「可操作色」直接绑在第 7 档；深色主题换成第 8 档 `#4582E6` |
+| 触屏状态档 | `active / focus / disabled / light-active` | 移动端**没有 hover 档**：`--td-brand-color-hover` 只存在于桌面端 `style/web/theme/` |
+| 主题切换 | `切换 _light.less / _dark.less 两套变量` | 官方做法是引入对应主题文件或覆盖同名变量；不改动组件类名与 DOM 层级 |
+
+```css
+/* 宿主定制：只覆盖 --td-* 变量，组件类名与 DOM 层级保持官方原样 */
+:root{
+  --td-brand-color: #0052D9;              /* brand-color-7 */
+  --td-brand-color-active: #003CAB;      /* brand-color-8，按下态 */
+  --td-brand-color-focus: #F2F3FF;       /* brand-color-1，聚焦底 */
+  --td-brand-color-light-active: #D9E1FF;/* brand-color-2，浅选中按下 */
+  --td-brand-color-disabled: #B5C7FF;    /* brand-color-3 */
+  --td-bg-color-page: #F3F3F3;           /* gray-color-1 */
+  --td-bg-color-container: #FFFFFF;
+  --td-bg-color-component: #E8E8E8;      /* gray-color-3 */
+  --td-component-stroke: #E8E8E8;        /* 1px 分割线 */
+  --td-component-border: #DDDDDD;        /* gray-color-4 */
+  --td-text-color-primary: rgba(0,0,0,90%);
+  --td-text-color-secondary: rgba(0,0,0,60%);
+  --td-text-color-placeholder: rgba(0,0,0,40%);
+  --td-text-color-disabled: rgba(0,0,0,26%);
+}
+
+/* 深色：整份 _dark.less 的同名变量重新取值 */
+[data-theme='dark']{
+  --td-brand-color: #4582E6;
+  --td-brand-color-active: #699EF5;
+  --td-bg-color-page: #181818;
+  --td-bg-color-container: #242424;
+  --td-bg-color-component: #393939;
+  --td-component-stroke: #393939;
+  --td-component-border: #5E5E5E;
+  --td-text-color-primary: rgba(255,255,255,90%);
+  --td-text-color-secondary: rgba(255,255,255,55%);
+  --td-text-color-placeholder: rgba(255,255,255,35%);
+}
+```
+
+- 定制主题 = 覆盖 `--td-*` 变量，**不要改组件类名、不要改 DOM 层级、不要改源码**。
+- `--td-brand-color-hover` 在移动端不存在；需要悬停反馈的写法属于桌面端 TDesign，落到移动端应改用 `--td-brand-color-active`。
+- 文字色一律用 alpha 变量（`--td-text-color-*`），不要写灰阶 hex —— 深浅两套主题靠同名变量换档。
+- `--td-bg-color-page` 移动端是 gray-1 `#F3F3F3`，桌面端是 gray-2 `#EEEEEE`，不要混用。
+
+#### 移动端 token 与桌面端的结构差异（官方可核实）
+
+移动端目录 `style/mobile/` 与桌面端 `style/web/` 是两套独立文件，档位数量与取值都不同。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 间距档位 | `7 档：8 / 12 / 16 / 24 / 32 / 48 / 80px` | `--td-spacer` 8px 起步到 `--td-spacer-6` 80px；桌面端是 `--td-size-1` 2px 到 `--td-size-16` 72px 共 16 档 |
+| 圆角档位 | `3 / 6 / 9 / 12px + 999px` | `--td-radius-small` 移动端是 **3px**（桌面端 2px）；移动端**没有** `--td-radius-medium` 这一档 |
+| 移动端独有投影 | `--td-shadow-4: 0 2px 8px 0 rgba(0,0,0,6%)` | 桌面端 token 中不存在这一档 |
+| 字号独有档 | `body-extraSmall 10px/16px、mark-extraSmall 10px/16px` | 移动端独有，用于标签栏文字与角标；桌面端最小字号是 12px |
+| 页面底色 | `--td-bg-color-page = gray-1 #F3F3F3` | 桌面端 `style/web/theme/` 用的是 gray-2 `#EEEEEE` |
+| 状态档 | `active / focus / disabled / light-active` | 触屏四档；hover 相关 token（`--td-brand-color-hover`、`--td-bg-color-container-hover`）只在桌面端文件里 |
+
+```css
+/* 移动端只认这 7 档间距，写 2px / 6px / 28px 属于桌面端刻度 */
+:root{
+  --td-spacer:   8px;
+  --td-spacer-1: 12px;
+  --td-spacer-2: 16px;   /* cell padding、页面安全边距 */
+  --td-spacer-3: 24px;
+  --td-spacer-4: 32px;
+  --td-spacer-5: 48px;
+  --td-spacer-6: 80px;
+
+  --td-radius-small:      3px;   /* Tag 方形态；没有 --td-radius-medium */
+  --td-radius-default:    6px;   /* 按钮、输入框 */
+  --td-radius-large:      9px;
+  --td-radius-extraLarge: 12px;  /* 对话框 */
+
+  --td-shadow-4: 0 2px 8px 0 rgba(0,0,0,6%);  /* 移动端独有 */
+}
+```
+
+- 引用 `--td-radius-medium` 会拿不到值 —— 移动端 token 里没有这一档。
+- 移动端 10px 起步字阶是刻意设计（标签栏文字），不要为了「对齐桌面」把最小字号抬到 12px。
+- 深浅主题只换色值，间距 / 圆角 / 字号在两版完全一致。
 
 ## 5. Layout Principles
 
@@ -432,6 +1018,63 @@ Tag 四档内边距与三档圆角形态；Toast 最大宽 185px、背景直接�
 | Inset（内描边） | `inset 0 .5px 0 #dcdcdc（浅）/ inset 0 .5px 0 #5e5e5e（深）` | 气泡确认框、全局提示、消息通知的内描边 | [来源](https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/mobile/theme/_light.less) |
 | Scrim（蒙层） | `rgba(0,0,0,60%)（深色主题 40%）` | 弹层蒙层、Toast 背景 | [来源](https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/mobile/theme/_light.less) |
 
+### 深色模式实现
+
+TDesign 移动端的深色是**官方独立声明的一整套变量**（`style/mobile/theme/_dark.less`），不是把浅色值反相：灰阶色板本身不变，但语义重新映射——page 落到 gray-14 `#181818`、container 落到 gray-13 `#242424`、component 落到 gray-11 `#393939`；品牌可操作色从第 7 档 `#0052D9` 换到第 8 档 `#4582E6`，按下态换到第 9 档 `#699EF5`；文字墨色从黑切到白，alpha 从 90/60/40/26 变成 90/55/35/22。
+
+**切换策略：** 引入官方 `_dark.less` 对应的 `--td-*` 变量值 + `prefers-color-scheme` + 手动覆盖（`:root[data-theme='light'|'dark']`）
+
+```css
+/* 1. 浅色默认（style/mobile/theme/_light.less） */
+:root{
+  --td-brand-color: #0052D9;            --td-brand-color-active: #003CAB;
+  --td-brand-color-light: #F2F3FF;     --td-brand-color-disabled: #B5C7FF;
+  --td-bg-color-page: #F3F3F3;         --td-bg-color-container: #FFFFFF;
+  --td-bg-color-component: #E8E8E8;    --td-component-stroke: #E8E8E8;
+  --td-component-border: #DDDDDD;      --td-mask-active: rgba(0,0,0,60%);
+  --td-text-color-primary: rgba(0,0,0,90%);     --td-text-color-secondary: rgba(0,0,0,60%);
+  --td-text-color-placeholder: rgba(0,0,0,40%);  --td-text-color-disabled: rgba(0,0,0,26%);
+}
+
+/* 2. 跟随系统深色（style/mobile/theme/_dark.less） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --td-brand-color: #4582E6;          --td-brand-color-active: #699EF5;
+    --td-brand-color-light: #1B2F51;   --td-brand-color-disabled: #143975;
+    --td-bg-color-page: #181818;       --td-bg-color-container: #242424;
+    --td-bg-color-component: #393939;  --td-component-stroke: #393939;
+    --td-component-border: #5E5E5E;    --td-mask-active: rgba(0,0,0,40%);
+    --td-text-color-primary: rgba(255,255,255,90%);   --td-text-color-secondary: rgba(255,255,255,55%);
+    --td-text-color-placeholder: rgba(255,255,255,35%);--td-text-color-disabled: rgba(255,255,255,22%);
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='dark']{
+  --td-brand-color: #4582E6;          --td-brand-color-active: #699EF5;
+  --td-brand-color-light: #1B2F51;   --td-brand-color-disabled: #143975;
+  --td-bg-color-page: #181818;       --td-bg-color-container: #242424;
+  --td-bg-color-component: #393939;  --td-component-stroke: #393939;
+  --td-component-border: #5E5E5E;    --td-mask-active: rgba(0,0,0,40%);
+  --td-text-color-primary: rgba(255,255,255,90%);   --td-text-color-secondary: rgba(255,255,255,55%);
+  --td-text-color-placeholder: rgba(255,255,255,35%);--td-text-color-disabled: rgba(255,255,255,22%);
+}
+:root[data-theme='light']{ color-scheme: light; }
+
+/* 4. 组件只引用变量，切换主题不需要第二份样式表 */
+body{ background: var(--td-bg-color-page); color: var(--td-text-color-primary); }
+.t-cell{ background: var(--td-bg-color-container); }
+.t-button--primary{ background: var(--td-brand-color); color: var(--td-font-white-1); }
+.t-dialog{ background: var(--td-bg-color-container); }
+```
+
+- 深色不是纯黑：页面 `#181818` / 容器 `#242424` / 次级容器 `#2C2C2C` / 组件 `#393939`，四级都在近黑区间内。
+- 品牌色**升档**而不是压暗：从第 7 档 `#0052D9` 换到第 8 档 `#4582E6`，按下态换到第 9 档 `#699EF5`。
+- 文字 alpha 整体换档：90/60/40/26 → 90/55/35/22，仍是白墨四档，不用灰阶 hex。
+- 功能色同步换档：错误 `#D54941` → `#C64751`、警告 `#E37318` → `#CF6E2D`、成功 `#2BA471` → `#059465`。
+- 弹层蒙层从 `rgba(0,0,0,60%)` 降到 `rgba(0,0,0,40%)`；弹窗内描边从 `inset 0 .5px 0 #dcdcdc` 换成 `inset 0 .5px 0 #5e5e5e`。
+- 结构、间距（8/12/16/24/32/48/80）、字号（10px 起步）在两版完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -462,6 +1105,110 @@ Tag 四档内边距与三档圆角形态；Toast 最大宽 185px、背景直接�
 - ❌ 不要忽略安全区：顶部与底部必须叠加 `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`。
 - ❌ 不要把深色主题写成纯黑 `#000000`——移动端深色页面底是 `#181818`。
 - ❌ 不要在移动端把按钮高度压到 40px 以下作为主操作（大号按钮是 48px）。
+
+### 正反例对比
+
+下面 4 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 主题定制覆盖 `--td-*` 变量，不改组件源码
+
+TDesign 移动端的主题入口是 CSS 变量，不是 Less 源码。
+
+**✅ 正确：**
+
+```css
+/* 宿主定制：只覆盖变量 */
+:root{
+  --td-brand-color: #0052D9;
+  --td-brand-color-active: #003CAB;
+  --td-radius-default: 6px;
+}
+.t-button{ border-radius: var(--td-radius-default); }
+```
+
+**❌ 错误：**
+
+```css
+/* 改源码 / 改类名 */
+.t-button{ border-radius: 6px !important; }
+.my-own-button{ background: #0052D9; }
+.t-button--primary{ padding: 0 20px; }
+```
+
+**为什么：** 覆盖 `--td-*` 会让按钮、单元格、搜索框、开关等全部组件一起换档，且深色主题只需在 `[data-theme='dark']` 里重设同名变量。改类名或加 `!important` 会脱离官方样式表，升级 tdesign-mobile-vue 版本时全部失效。
+
+#### 移动端不写 hover 态，只有 active / focus / disabled / light-active
+
+`--td-brand-color-hover` 只存在于桌面端 `style/web/theme/`。
+
+**✅ 正确：**
+
+```css
+.t-button--primary:active{ background: var(--td-brand-color-active); }  /* #003CAB */
+.t-button--light:active{ background: var(--td-brand-color-light-active); } /* #D9E1FF */
+.t-cell:active{ background: var(--td-bg-color-secondarycontainer); }      /* #F3F3F3 */
+```
+
+**❌ 错误：**
+
+```css
+.t-button--primary:hover{ background: var(--td-brand-color-hover); }
+.t-cell:hover{ background: #F5F5F5; }
+.t-button:hover{ transform: translateY(-1px); }
+```
+
+**为什么：** 移动端 token 里没有 hover 档，`var(--td-brand-color-hover)` 取不到值，会回退成透明或继承色，视觉上就是「悬停时按钮消失」。触屏的按压反馈必须走 `--td-brand-color-active` / `--td-brand-color-light-active`，位移缩放也不是 TDesign 的语言。
+
+#### 类名与 DOM 层级照官方，不自造包裹层
+
+`.t-button__content` / `.t-cell__content` / `.t-dialog__content` 是官方 BEM 结构。
+
+**✅ 正确：**
+
+```css
+<button class="t-button t-button--primary t-button--medium">
+  <span class="t-button__content">立即购买</span>
+</button>
+```
+
+**❌ 错误：**
+
+```css
+<div class="btn-wrap">
+  <button class="t-button primary big">
+    立即购买
+  </button>
+</div>
+```
+
+**为什么：** `t-button--primary` / `t-button--medium` 是官方修饰类，`t-button__content` 承载文字与 loading 图标的对齐。自造包裹层会破坏官方内边距与图标间距（`@button-icon-spacer` 8px），也让 `--td-*` 变量的继承链断掉。
+
+#### 深色用官方 `_dark.less` 的值，不用反相滤镜
+
+官方深色是独立声明的一整套变量。
+
+**✅ 正确：**
+
+```css
+[data-theme='dark']{
+  --td-bg-color-page: #181818;
+  --td-bg-color-container: #242424;
+  --td-bg-color-component: #393939;
+  --td-brand-color: #4582E6;
+  --td-text-color-primary: rgba(255,255,255,90%);
+}
+```
+
+**❌ 错误：**
+
+```css
+[data-theme='dark']{
+  filter: invert(1) hue-rotate(180deg);
+}
+[data-theme='dark'] .t-button--primary{ background: #000000; }
+```
+
+**为什么：** 反相滤镜会把品牌色 `#0052D9` 变成橙褐色，也会把 alpha 文字层级全部打乱。官方深色是语义重映射：灰阶色板不变，page → gray-14 `#181818`、container → gray-13 `#242424`、component → gray-11 `#393939`，品牌色升到第 8 档 `#4582E6`。
 
 ## 8. Responsive Behavior
 

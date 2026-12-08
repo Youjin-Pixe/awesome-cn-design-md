@@ -185,6 +185,128 @@ font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
 .search-bar input::placeholder{color:#999999}
 ```
 
+**HTML 结构：**
+
+```html
+<form class="amap-searchbar" role="search" aria-label="地点搜索">
+  <div class="amap-searchbar__box">
+    <span class="amap-searchbar__icon" aria-hidden="true"></span>
+    <label class="amap-searchbar__label" for="amap-kw">搜索地点、公交、地铁</label>
+    <input id="amap-kw" class="amap-searchbar__input" type="search"
+           placeholder="搜索地点、公交、地铁" autocomplete="off"
+           aria-describedby="amap-kw-tip">
+    <button type="button" class="amap-searchbar__clear" aria-label="清空输入内容">
+      清除
+    </button>
+  </div>
+  <div class="amap-searchbar__route" role="group" aria-label="起终点">
+    <label class="amap-searchbar__label" for="amap-from">起点</label>
+    <input id="amap-from" class="amap-searchbar__input" type="text" value="北京南站">
+    <button type="button" class="amap-searchbar__swap" aria-label="交换起点与终点">
+      交换
+    </button>
+    <label class="amap-searchbar__label" for="amap-to">终点</label>
+    <input id="amap-to" class="amap-searchbar__input" type="text" value="国贸地铁站">
+  </div>
+  <p id="amap-kw-tip" class="amap-searchbar__tip" role="status" aria-live="polite">
+    已为你定位到丰台区，可直接输入目的地
+  </p>
+</form>
+```
+
+**React：**
+
+```jsx
+const css = `
+.amap-searchbar{
+  position:absolute; top:var(--amap-edge); left:var(--amap-edge); right:var(--amap-edge);
+  background:var(--amap-surface); border-radius:var(--amap-radius-3);
+  box-shadow:var(--amap-elev-1);
+}
+.amap-searchbar__input{
+  height:44px; font-size:16px; color:var(--amap-text-1);
+  background:transparent; border:0; outline:0;
+}
+.amap-searchbar__input::placeholder{ color:var(--amap-text-3); }
+.amap-searchbar__input:disabled{ color:var(--amap-text-3); }
+.amap-searchbar__clear[disabled]{ opacity:.4; pointer-events:none; }
+`;
+
+export function AmapSearchBar({
+  value = '', placeholder = '搜索地点、公交、地铁',
+  loading = false, disabled = false, onChange, onSubmit, ...rest
+}) {
+  return (
+    <>
+      <style>{css}</style>
+      <form className="amap-searchbar" role="search" aria-label="地点搜索"
+            onSubmit={(e) => { e.preventDefault(); if (!disabled && !loading) onSubmit?.(value); }}>
+        <label className="amap-searchbar__label" htmlFor="amap-kw">搜索地点</label>
+        <input id="amap-kw" className="amap-searchbar__input" type="search"
+               value={value} placeholder={placeholder}
+               disabled={disabled || loading}
+               aria-busy={loading || undefined}
+               aria-disabled={disabled || undefined}
+               onChange={(e) => onChange?.(e.target.value)} {...rest} />
+        <button type="submit" className="amap-searchbar__clear"
+                disabled={disabled || loading || !value} aria-label="提交搜索">
+          {loading ? '搜索中' : '搜索'}
+        </button>
+      </form>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  modelValue: { type: String, default: '' },
+  placeholder: { type: String, default: '搜索地点、公交、地铁' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['update:modelValue', 'submit'])
+function onInput (e) { emit('update:modelValue', e.target.value) }
+function onSubmit () {
+  if (props.disabled || props.loading) return
+  emit('submit', props.modelValue)
+}
+</script>
+
+<template>
+  <form class="amap-searchbar" role="search" aria-label="地点搜索" @submit.prevent="onSubmit">
+    <label class="amap-searchbar__label" for="amap-kw">搜索地点</label>
+    <input id="amap-kw" class="amap-searchbar__input" type="search"
+           :value="modelValue" :placeholder="placeholder"
+           :disabled="disabled || loading"
+           :aria-busy="loading || undefined"
+           :aria-disabled="disabled || undefined"
+           @input="onInput">
+    <button type="submit" class="amap-searchbar__clear"
+            :disabled="disabled || loading || !modelValue" aria-label="提交搜索">
+      {{ loading ? '搜索中' : '搜索' }}
+    </button>
+  </form>
+</template>
+
+<style scoped>
+.amap-searchbar{
+  position:absolute; top:var(--amap-edge); left:var(--amap-edge); right:var(--amap-edge);
+  background:var(--amap-surface); border-radius:var(--amap-radius-3);
+  box-shadow:var(--amap-elev-1);
+}
+.amap-searchbar__input{
+  height:44px; font-size:16px; color:var(--amap-text-1);
+  background:transparent; border:0; outline:0;
+}
+.amap-searchbar__input::placeholder{ color:var(--amap-text-3); }
+.amap-searchbar__input:disabled{ color:var(--amap-text-3); }
+</style>
+```
+
 - 输入字号必须 ≥16px，否则 iOS Safari 聚焦时会自动缩放页面。
 - 浮层靠投影与底图分离，不靠描边——描边会与地图路网线条混淆。
 - 起终点双输入时，两个输入框之间用 1px #E5E5E5 分割线隔开，交换按钮居右。
@@ -217,6 +339,42 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 .sheet .poi .ad{font-size:13px;color:#666666;line-height:18px;margin-top:2px}
 ```
 
+**HTML 结构：**
+
+```html
+<section class="amap-sheet" role="dialog" aria-modal="false"
+         aria-label="附近地点结果" aria-expanded="true">
+  <button type="button" class="amap-sheet__handle" aria-label="展开或收起结果列表">
+    <span class="amap-sheet__bar" aria-hidden="true"></span>
+  </button>
+  <header class="amap-sheet__hd">
+    <h2 class="amap-sheet__title">北京南站附近</h2>
+    <p class="amap-sheet__meta">共 128 个地点 · 按距离排序</p>
+  </header>
+  <ul class="amap-sheet__list" role="listbox" aria-label="地点列表">
+    <li class="amap-poi" role="option" aria-selected="true" tabindex="0">
+      <span class="amap-poi__nm">北京南站</span>
+      <span class="amap-poi__ad">丰台区永外大街车站街 12 号</span>
+      <span class="amap-poi__dist">3.2 km</span>
+    </li>
+    <li class="amap-poi" role="option" aria-selected="false" tabindex="0">
+      <span class="amap-poi__nm">国贸地铁站</span>
+      <span class="amap-poi__ad">1 号线 / 10 号线换乘</span>
+      <span class="amap-poi__dist">850 m</span>
+    </li>
+    <li class="amap-poi" role="option" aria-selected="false" tabindex="0">
+      <span class="amap-poi__nm">三里屯太古里</span>
+      <span class="amap-poi__ad">朝阳区三里屯路 19 号</span>
+      <span class="amap-poi__dist">1.6 km</span>
+    </li>
+  </ul>
+  <footer class="amap-sheet__ft">
+    <button type="button" class="amap-btn amap-btn_primary">开始导航</button>
+    <button type="button" class="amap-btn amap-btn_ghost">查看路线</button>
+  </footer>
+</section>
+```
+
 - 只有上边两角带圆角（12px），下边贴屏幕底边。
 - 拖拽把手 36×4px 居中，颜色用最浅的分割线色。
 - POI 行之间用 1px 分割线而不是卡片间距，因为列表密度高。
@@ -240,6 +398,115 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
   display:inline-flex;align-items:center;justify-content:center;
 }
 .nav-btn[disabled]{background:#F2F3F5;color:#999999}
+```
+
+**HTML 结构：**
+
+```html
+<div class="amap-btn-area" role="group" aria-label="路线操作">
+  <button type="button" class="amap-btn amap-btn_primary" aria-label="开始导航">
+    开始导航
+  </button>
+  <button type="button" class="amap-btn amap-btn_default" aria-label="查看路线详情">
+    查看路线
+  </button>
+  <button type="button" class="amap-btn amap-btn_default" aria-label="添加到收藏">
+    添加到收藏
+  </button>
+  <button type="button" class="amap-btn amap-btn_primary amap-btn_disabled"
+          disabled aria-disabled="true">
+    路线不可用
+  </button>
+  <button type="button" class="amap-btn amap-btn_primary amap-btn_loading"
+          aria-busy="true" aria-live="polite">
+    <span class="amap-btn__spinner" aria-hidden="true"></span>
+    <span class="amap-btn__label">正在规划路线</span>
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const css = `
+.amap-btn{
+  height:48px; padding:0 24px; border:0; border-radius:24px;
+  font-size:16px; font-weight:600; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  color:var(--amap-on-primary); background:var(--amap-fill);
+}
+.amap-btn_primary{ background:var(--amap-brand); color:var(--amap-on-primary); }
+.amap-btn_default{ background:var(--amap-surface); color:var(--amap-text-1); }
+.amap-btn_disabled{ background:var(--amap-fill); color:var(--amap-text-3); }
+.amap-btn_loading{ pointer-events:none; }
+`;
+
+export function AmapButton({
+  variant = 'primary', loading = false, disabled = false,
+  children = '开始导航', onClick, ...rest
+}) {
+  const cls = [
+    'amap-btn', `amap-btn_${variant}`,
+    loading && 'amap-btn_loading',
+    disabled && 'amap-btn_disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{css}</style>
+      <button type="button" className={cls}
+              disabled={disabled || loading}
+              aria-busy={loading || undefined}
+              aria-disabled={disabled || undefined}
+              onClick={disabled || loading ? undefined : onClick} {...rest}>
+        {loading && <span className="amap-btn__spinner" aria-hidden="true" />}
+        <span className="amap-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button type="button" class="amap-btn"
+          :class="[`amap-btn_${variant}`, loading && 'amap-btn_loading', disabled && 'amap-btn_disabled']"
+          :disabled="disabled || loading"
+          :aria-busy="loading || undefined"
+          :aria-disabled="disabled || undefined"
+          @click="onClick">
+    <span v-if="loading" class="amap-btn__spinner" aria-hidden="true"></span>
+    <span class="amap-btn__label"><slot>开始导航</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.amap-btn{
+  height:48px; padding:0 24px; border:0; border-radius:24px;
+  font-size:16px; font-weight:600; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  color:var(--amap-on-primary); background:var(--amap-fill);
+}
+.amap-btn_primary{ background:var(--amap-brand); color:var(--amap-on-primary); }
+.amap-btn_default{ background:var(--amap-surface); color:var(--amap-text-1); }
+.amap-btn_disabled{ background:var(--amap-fill); color:var(--amap-text-3); }
+.amap-btn_loading{ pointer-events:none; }
+</style>
 ```
 
 - UI 主色 #0F89F5 对白对比度 3.55:1（本次实测计算），16px / 600 加粗刚好达标；因此按钮文字必须 ≥16px 或 14px 加粗。
@@ -271,6 +538,29 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 .map-ctrl .btn.is-active{color:#0F89F5}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="amap-ctrl" role="group" aria-label="地图控制">
+  <button type="button" class="amap-ctrl__btn" aria-label="回到我的位置"
+          aria-pressed="false">
+    <span class="amap-ctrl__ico amap-ctrl__ico_loc" aria-hidden="true"></span>
+  </button>
+  <div class="amap-ctrl__zoom" role="group" aria-label="缩放">
+    <button type="button" class="amap-ctrl__btn" aria-label="放大地图">放大</button>
+    <button type="button" class="amap-ctrl__btn" aria-label="缩小地图">缩小</button>
+  </div>
+  <button type="button" class="amap-ctrl__btn" aria-label="切换图层"
+          aria-haspopup="true" aria-expanded="false">
+    图层
+  </button>
+  <button type="button" class="amap-ctrl__btn amap-ctrl__btn_disabled"
+          disabled aria-disabled="true" aria-label="已到达最高缩放级别">
+    已到极限
+  </button>
+</div>
+```
+
 - 控件之间用 8px 间距，控件组整体距屏幕右边缘 12px。
 - 缩放按钮组内部用 1px #E5E5E5 分割线分隔加号减号，而不是分成两个独立按钮。
 - 控件必须始终压在地图之上，不得被底部抽屉遮挡——抽屉展开时控件组需上移。
@@ -294,6 +584,128 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 .poi-row .nm{font-size:16px;font-weight:500;color:#1A1A1A;line-height:22px}
 .poi-row .ad{font-size:13px;color:#666666;line-height:18px}
 .poi-row .dist{font-size:13px;color:#666666;flex:none;margin-left:auto}
+```
+
+**HTML 结构：**
+
+```html
+<ul class="amap-poi-list" role="listbox" aria-label="搜索结果">
+  <li class="amap-poi" role="option" aria-selected="false" tabindex="0">
+    <span class="amap-poi__idx" aria-hidden="true">1</span>
+    <span class="amap-poi__body">
+      <span class="amap-poi__nm">北京南站</span>
+      <span class="amap-poi__ad">丰台区永外大街车站街 12 号</span>
+    </span>
+    <span class="amap-poi__dist" aria-label="距离三公里二">3.2 km</span>
+  </li>
+  <li class="amap-poi amap-poi_selected" role="option" aria-selected="true" tabindex="0">
+    <span class="amap-poi__idx" aria-hidden="true">2</span>
+    <span class="amap-poi__body">
+      <span class="amap-poi__nm">国贸地铁站</span>
+      <span class="amap-poi__ad">1 号线 / 10 号线换乘</span>
+    </span>
+    <span class="amap-poi__dist" aria-label="距离八百五十米">850 m</span>
+  </li>
+  <li class="amap-poi amap-poi_disabled" role="option" aria-selected="false"
+      aria-disabled="true">
+    <span class="amap-poi__idx" aria-hidden="true">3</span>
+    <span class="amap-poi__body">
+      <span class="amap-poi__nm">已关闭的地点</span>
+      <span class="amap-poi__ad">该地点暂不可导航</span>
+    </span>
+    <span class="amap-poi__dist">—</span>
+  </li>
+</ul>
+```
+
+**React：**
+
+```jsx
+const css = `
+.amap-poi{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 16px; border-bottom:1px solid var(--amap-line);
+  background:var(--amap-surface); color:var(--amap-text-1);
+}
+.amap-poi__nm{ font-size:16px; font-weight:500; line-height:22px; }
+.amap-poi__ad{ font-size:13px; line-height:18px; color:var(--amap-text-2); }
+.amap-poi__dist{ margin-left:auto; font-size:13px; color:var(--amap-text-2); }
+.amap-poi_selected{ background:var(--amap-brand-tint); }
+.amap-poi_disabled{ color:var(--amap-text-3); pointer-events:none; }
+`;
+
+export function AmapPoiRow({
+  name = '北京南站', address = '丰台区永外大街车站街 12 号',
+  distance = '3.2 km', selected = false, disabled = false, loading = false, onSelect
+}) {
+  const cls = ['amap-poi', selected && 'amap-poi_selected', disabled && 'amap-poi_disabled']
+    .filter(Boolean).join(' ');
+  return (
+    <>
+      <style>{css}</style>
+      <li className={cls} role="option" aria-selected={selected}
+          aria-disabled={disabled || undefined}
+          aria-busy={loading || undefined}
+          tabIndex={disabled ? -1 : 0}
+          onClick={() => !disabled && !loading && onSelect?.(name)}>
+        <span className="amap-poi__body">
+          <span className="amap-poi__nm">{loading ? '加载中…' : name}</span>
+          <span className="amap-poi__ad">{address}</span>
+        </span>
+        <span className="amap-poi__dist">{distance}</span>
+      </li>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  name: { type: String, default: '北京南站' },
+  address: { type: String, default: '丰台区永外大街车站街 12 号' },
+  distance: { type: String, default: '3.2 km' },
+  selected: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['select'])
+function onSelect () {
+  if (props.disabled || props.loading) return
+  emit('select', props.name)
+}
+</script>
+
+<template>
+  <li class="amap-poi"
+      :class="[selected && 'amap-poi_selected', disabled && 'amap-poi_disabled']"
+      role="option" :aria-selected="selected"
+      :aria-disabled="disabled || undefined"
+      :aria-busy="loading || undefined"
+      :tabindex="disabled ? -1 : 0"
+      @click="onSelect">
+    <span class="amap-poi__body">
+      <span class="amap-poi__nm">{{ loading ? '加载中…' : name }}</span>
+      <span class="amap-poi__ad">{{ address }}</span>
+    </span>
+    <span class="amap-poi__dist">{{ distance }}</span>
+  </li>
+</template>
+
+<style scoped>
+.amap-poi{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 16px; border-bottom:1px solid var(--amap-line);
+  background:var(--amap-surface); color:var(--amap-text-1);
+}
+.amap-poi__nm{ font-size:16px; font-weight:500; line-height:22px; }
+.amap-poi__ad{ font-size:13px; line-height:18px; color:var(--amap-text-2); }
+.amap-poi__dist{ margin-left:auto; font-size:13px; color:var(--amap-text-2); }
+.amap-poi_selected{ background:var(--amap-brand-tint); }
+.amap-poi_disabled{ color:var(--amap-text-3); pointer-events:none; }
+</style>
 ```
 
 - 距离数字右对齐并走 digits 字体栈，保证一列数字纵向对齐。
@@ -324,9 +736,130 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="amap-marker" role="img" aria-label="地图标注：北京南站">
+  <span class="amap-marker__dot" aria-hidden="true"></span>
+  <span class="amap-marker__label">北京南站</span>
+</div>
+<div class="amap-infowin" role="dialog" aria-label="北京南站详情">
+  <h3 class="amap-infowin__title">北京南站</h3>
+  <p class="amap-infowin__addr">丰台区永外大街车站街 12 号</p>
+  <p class="amap-infowin__meta">距你 3.2 km · 预计 12 分钟</p>
+  <div class="amap-infowin__acts" role="group" aria-label="地点操作">
+    <button type="button" class="amap-btn amap-btn_primary amap-btn_mini">开始导航</button>
+    <button type="button" class="amap-btn amap-btn_default amap-btn_mini">查看路线</button>
+  </div>
+  <button type="button" class="amap-infowin__close" aria-label="关闭信息窗体">关闭</button>
+  <span class="amap-infowin__arrow" aria-hidden="true"></span>
+</div>
+```
+
 - AMapUI 组件库官方文档确认 SimpleMarker 支持 iconTheme（default / fresh / numv1 / numv2）与 iconStyle（red / black 等内置样式）。
 - 标注文字必须带白色描边或半透明底，否则压在路网上不可读。
 - 信息窗体底部三角与容器同色，指向标注点锚点。
+
+### 宿主环境规范
+
+高德的设计值落在两个互不相干的层面：一层是 **JS API / AMapUI 的宿主 API**（地图样式 ID、`setMapStyle` 切换机制、SimpleMarker 的 `iconTheme`、自定义样式 JSON 的 `stylers`），另一层是 **PC 官网的 UI CSS**（圆角 1/2/3/4px + 50%、阴影 `.zdeps-1/2/3`）。官方只给出样式 ID 的**名称**，未给出任何对应色值——本块严格区分「官方可核实」与「需人工复核」。
+
+#### 高德 JS API v2.0 地图样式（官方可核实）
+
+以下 11 个样式 ID 由官方 map-style 文档明文给出，可直接传给 `mapStyle` 或 `setMapStyle()`。**官方以图片展示效果，未给出任何 hex 色值，色值一律需人工复核。**
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| normal | `amap://styles/normal` | 标准样式：默认底图，常规导航场景（官方文档给定名称，色值需人工复核） |
+| dark | `amap://styles/dark` | 幻影黑：深色底图，夜间与深色模式（官方文档给定名称，色值需人工复核） |
+| light | `amap://styles/light` | 月光银：浅色底图（官方文档给定名称，色值需人工复核） |
+| whitesmoke | `amap://styles/whitesmoke` | 远山黛：低饱和浅色底图（官方文档给定名称，色值需人工复核） |
+| fresh | `amap://styles/fresh` | 草色青：清新绿调底图（官方文档给定名称，色值需人工复核） |
+| grey | `amap://styles/grey` | 雅士灰：灰度底图，突出叠加图层（官方文档给定名称，色值需人工复核） |
+| graffiti | `amap://styles/graffiti` | 涂鸦：风格化底图（官方文档给定名称，色值需人工复核） |
+| macaron | `amap://styles/macaron` | 马卡龙：彩色底图（官方文档给定名称，色值需人工复核） |
+| blue | `amap://styles/blue` | 靛青蓝：蓝色调底图（官方文档给定名称，色值需人工复核） |
+| darkblue | `amap://styles/darkblue` | 极夜蓝：深蓝底图，夜间导航（官方文档给定名称，色值需人工复核） |
+| wine | `amap://styles/wine` | 酱籽：酒红调底图（官方文档给定名称，色值需人工复核） |
+
+```css
+/* 官方样式 ID 必须带 amap://styles/ 前缀；自定义样式用你自己的样式 ID */
+#container{ width:100%; height:100%; }
+
+/* 初始化时指定官方样式 */
+/* new AMap.Map('container', { mapStyle: 'amap://styles/normal' }) */
+
+/* 运行时切换：官方机制是 map.setMapStyle(styleId) */
+/* map.setMapStyle('amap://styles/dark')      幻影黑 */
+/* map.setMapStyle('amap://styles/darkblue')  极夜蓝 */
+```
+
+- `setMapStyle` 是官方给出的运行时切换入口；深色模式只切底图样式 ID，UI 层 token 不随之变化。
+- 官方样式 ID 必须写全 `amap://styles/` 前缀，自定义样式 ID 不要伪装成官方 ID。
+- 官方未给出任何样式对应的 hex 色值，**所有底图色值需人工复核**，不要用行业惯例填充。
+
+#### AMapUI SimpleMarker 与自定义样式 JSON（官方可核实）
+
+AMapUI 组件库官方文档已声明「本组件库已不再更新维护」；SimpleMarker 的 `iconTheme` 取值为官方一手数据，各主题具体色值官方未以文本给出，**需人工复核**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| iconTheme | `default / fresh / numv1 / numv2` | AMapUI SimpleMarker 的四套官方图标主题（官方文档给定名称，色值需人工复核） |
+| iconStyle | `red / black 等内置样式` | SimpleMarker 的内置图标样式枚举；官方未以文本给出完整列表，**需人工复核** |
+| 自定义样式结构 | `featureType / elementType / stylers` | 官方自定义地图样式的三级 JSON 结构：先选要素、再选元素、最后给 stylers |
+| stylers.color | `颜色值` | 官方支持用 stylers.color 逐层着色（road geometry / building / water / green） |
+| stylers.weight | `线宽数值` | 官方支持用 weight 控制线宽，用于路网层级 |
+| stylers.opacity | `0 ~ 1` | 官方支持用 opacity 控制不透明度，让底图退后，替代半透明遮罩 |
+| 样式 ID 命名 | `自定义 ID（非 amap:// 前缀）` | 自定义样式在控制台发布后得到自己的样式 ID，与 11 个官方样式 ID 并列使用 |
+
+```css
+/* 自定义样式 JSON：官方三级结构，色值由你自己的样式决定 */
+var style = [
+  { featureType: 'road', elementType: 'geometry', stylers: { color: '<你的路网色>', weight: 3 } },
+  { featureType: 'building', elementType: 'geometry', stylers: { color: '<你的建筑色>' } },
+  { featureType: 'water', elementType: 'geometry', stylers: { color: '<你的水系色>' } },
+  { featureType: 'green', elementType: 'geometry', stylers: { opacity: 0.4 } }
+];
+/* map.setMapStyle('你的自定义样式ID') */
+```
+
+- 让底图退后优先调 `stylers.opacity`，比盖一层半透明遮罩更省性能——这是高德图层体系的官方手法。
+- SimpleMarker 的 `iconTheme` 只决定图标造型与配色主题，不影响 UI 浮层 token。
+- AMapUI 已不再维护，新项目建议自绘 Marker（DOM 或 Canvas），但保持官方图标主题的视觉语义。
+
+#### 高德 PC 官网 UI 宿主值（官方生产 CSS 实测）
+
+以下数值来自 https://www.amap.com/ 的内联生产 CSS，属官方一手数据，但对应的是 **PC 网页版工具界面，不等同于移动 App**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 官方圆角档位 | `1 / 2 / 3 / 4px + 50%` | 官方 CSS 仅出现这五档：.searchbox / #layerbox / #exitFullscreen 为 3px，.panel_tab 为 2px，.dropdown-menu 为 4px，.loc_icon 为 50% |
+| 阴影 zdeps-1 | `0 2px 2px rgba(0,0,0,.15)` | 官方 .zdeps-1，浮层控件档 |
+| 阴影 zdeps-2 | `0 2px 6px 0 rgba(0,0,0,.2), 0 2px 6px 0 rgba(0,0,0,.19)` | 官方 .zdeps-2，中档投影 |
+| 阴影 zdeps-3 | `1px -1px 6px rgba(0,0,0,.3)` | 官方 .zdeps-3，上浮档 |
+| 下拉阴影 | `0 4px 12px rgba(0,0,0,.15)` | 官方 .dropdown-menu |
+| UI 主色 | `#0F89F5` | 官方生产 CSS 中出现 27 次的第一强调色 |
+| 主色 hover | `#0091FF` | 官方 CSS 中仅出现 3 次，全部为 hover / active 态，不是主色 |
+| Logo 品牌蓝 | `#0085FE` | 官方 Logo 资源像素统计，与 UI 主色是两个不同的蓝 |
+| 正文 / 次要 / 三级文字 | `#333333 / #565656 / #7C8196` | 官方 CSS：.dropdown-item、body、面板图标 |
+| 分割线 | `#DBDEE2` | 官方 CSS #layerbox_item .item 描边 |
+| 移动端圆角 / 阴影 / 字号 | `需人工复核` | 官方未公开移动 App 的圆角、阴影与字阶，**需人工复核** |
+
+```css
+/* 官方 PC 端实测：圆角只有 1/2/3/4px + 50%，不要用 8 / 12 / 24px */
+.amap-overlay{
+  background:var(--amap-surface);
+  border-radius:3px;                 /* 官方 .searchbox / #layerbox */
+  box-shadow:0 2px 2px rgba(0,0,0,.15); /* 官方 .zdeps-1 */
+}
+.amap-tab{ border-radius:2px; }       /* 官方 .panel_tab */
+.amap-dropdown{ border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+.amap-loc{ border-radius:50%; background:var(--amap-brand); }
+```
+
+- 官方圆角体系极小（最大 4px），只有圆形元素用 50%；**移动端圆角官方未公开，需人工复核**。
+- 官方阴影全部是黑底 rgba(0,0,0,·)，共 zdeps-1/2/3 三档加下拉一档，不要引入彩色阴影。
+- UI 主色 `#0F89F5` 与 Logo 蓝 `#0085FE` 是两个不同的蓝，不要混用。
 
 ## 5. Layout Principles
 
@@ -379,6 +912,77 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 | Level 3 全屏模态 | `background:#FFFFFF; 遮罩 rgba(0,0,0,0.40)` | 路线详情、全屏搜索结果（推导值，需人工复核） | — |
 | 地图图层（无投影） | `stylers: { color / weight / opacity }，由自定义样式 JSON 逐层设置` | 道路、建筑、水系、绿地的明度与不透明度分层 | [来源](https://lbs.amap.com/api/javascript-api/guide/map/map-style) |
 
+### 深色模式实现
+
+**高德官方只提供深色底图样式 ID（`amap://styles/dark` 幻影黑、`amap://styles/darkblue` 极夜蓝），UI 深色 token 完全未公开。** 因此下面的 UI 深色值**全部为推导值，非官方，需人工复核**；只有底图深色是官方一手数据，通过 `setMapStyle('amap://styles/dark')` 切换。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`），底图深色另用 map.setMapStyle('amap://styles/dark') 切换
+
+```css
+/* 1. 浅色默认 —— 浅色值全部来自官方生产 CSS */
+:root{
+  --amap-brand: #0F89F5;          /* 官方 CSS 27 次 */
+  --amap-brand-hover: #0091FF;    /* 官方 hover 变体 */
+  --amap-brand-press: #1283E5;    /* 官方 .amap1 渐变终点 */
+  --amap-brand-tint: #E6F4FF;     /* 官方 dropdown-item hover 渐变 */
+  --amap-logo-blue: #0085FE;      /* 官方 Logo 资源 */
+  --amap-on-primary: #FFFFFF;
+  --amap-surface: #FFFFFF;        /* 官方浮层背景 */
+  --amap-text-1: #333333;         /* 官方 .dropdown-item */
+  --amap-text-2: #565656;         /* 官方 body */
+  --amap-text-3: #7C8196;         /* 官方面板图标 */
+  --amap-line: #DBDEE2;           /* 官方分割线 */
+  --amap-fill: #F2F3F5;           /* 推导值 */
+  --amap-elev-1: 0 2px 2px rgba(0,0,0,.15);  /* 官方 .zdeps-1 */
+}
+
+/* 2. 跟随系统深色 —— 以下 UI 值全部为推导值，需人工复核 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --amap-brand: #0F89F5;
+    --amap-brand-hover: #0091FF;
+    --amap-brand-press: #1283E5;
+    --amap-brand-tint: #14293A;
+    --amap-logo-blue: #0085FE;
+    --amap-on-primary: #FFFFFF;
+    --amap-surface: #1F1F1F;
+    --amap-text-1: #EDEDED;
+    --amap-text-2: #A6A6A6;
+    --amap-text-3: #737373;
+    --amap-line: #333333;
+    --amap-fill: #2A2A2A;
+    --amap-elev-1: 0 2px 8px rgba(0,0,0,.48);
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统）—— 同样为推导值 */
+:root[data-theme='light']{
+  --amap-surface: #FFFFFF; --amap-text-1: #333333; --amap-text-2: #565656;
+  --amap-text-3: #7C8196; --amap-line: #DBDEE2; --amap-fill: #F2F3F5;
+  --amap-brand-tint: #E6F4FF; --amap-elev-1: 0 2px 2px rgba(0,0,0,.15);
+}
+:root[data-theme='dark']{
+  --amap-surface: #1F1F1F; --amap-text-1: #EDEDED; --amap-text-2: #A6A6A6;
+  --amap-text-3: #737373; --amap-line: #333333; --amap-fill: #2A2A2A;
+  --amap-brand-tint: #14293A; --amap-elev-1: 0 2px 8px rgba(0,0,0,.48);
+}
+
+/* 4. 组件只引用变量 */
+body{ background:var(--amap-fill); color:var(--amap-text-1); }
+.amap-overlay{ background:var(--amap-surface); box-shadow:var(--amap-elev-1); }
+.amap-link{ color:var(--amap-brand); }
+.amap-poi__ad{ color:var(--amap-text-2); }
+.amap-poi.is-selected{ background:var(--amap-brand-tint); }
+.amap-poi{ border-bottom:1px solid var(--amap-line); }
+```
+
+- **底图深色是官方一手数据**：调用 `map.setMapStyle('amap://styles/dark')` 切幻影黑，`amap://styles/darkblue` 切极夜蓝。
+- **UI 深色 token 官方完全未公开**：`#1F1F1F` / `#EDEDED` / `#A6A6A6` / `#737373` / `#333333` / `#2A2A2A` / `#14293A` 全部为推导值，**需人工复核**，不要当作官方值引用。
+- 品牌蓝 `#0F89F5` 与 hover `#0091FF`、按下 `#1283E5` 在深浅两版保持不变——它们是官方 CSS 的实测值，不做换档。
+- 深色只改色值：结构、间距、字号、圆角（1/2/3/4px + 50%）在两版完全一致。
+- 切深色必须同时切底图样式 ID，否则 UI 变深而底图仍是 normal，界面会割裂。
+- 官方未给出任何深色底图色值，底图配色同样**需人工复核**。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -410,6 +1014,129 @@ POI 列表与路线方案的承载容器，可上拉展开为半屏或全屏。�
 - ❌ 不要用固定高度的底部抽屉，必须支持拖拽三档。
 - ❌ 不要在搜索框内使用小于 16px 的字号。
 - ❌ 不要把官方样式 ID（normal / dark / light / whitesmoke / fresh / grey / graffiti / macaron / blue / darkblue / wine）写成自定义 ID，官方样式必须带 amap://styles/ 前缀。
+
+### 正反例对比
+
+下面 5 条取自高德官方 CSS 中最容易被第三方误传的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### UI 主色是 #0F89F5，不是 #0091FF
+
+官方生产 CSS 中 #0F89F5 出现 27 次（链接、面板 tab 选中、搜索框主题、定位点），#0091FF 只出现 3 次且全部是 hover 态。
+
+**✅ 正确：**
+
+```css
+.amap-link{ color:var(--amap-brand); }              /* #0F89F5 */
+.amap-panel__tab.is-active{ background:var(--amap-brand); }
+.amap-searchbox{ background:var(--amap-brand); }
+.amap-loc-icon{ background-color:var(--amap-brand); }
+.amap-panctrl .fa:hover{ color:var(--amap-brand-hover); } /* #0091FF 仅 hover */
+```
+
+**❌ 错误：**
+
+```css
+.amap-link{ color:#0091FF; }
+.amap-panel__tab.is-active{ background:#0091FF; }
+.amap-searchbox{ background:#0091FF; }
+.amap-loc-icon{ background-color:#0091FF; }
+.amap-panctrl .fa:hover{ color:#0091FF; }
+```
+
+**为什么：** 第三方把官方 CSS 的 hover 变体当成了主色。#0091FF 在官方样式表里只出现在 `.amap-panctrl .fa:hover` 与 `#citybox .city-title.active/.hover` 三处，属于交互态变体；主色语义（链接默认色、tab 选中、搜索框主题、定位点）全部落在 #0F89F5。用 hover 色做主色会让整屏强调色偏移一档，且与 Logo 蓝 #0085FE 的关系更混乱。
+
+#### Logo 品牌蓝 #0085FE 与 UI 主色 #0F89F5 是两个不同的蓝
+
+Logo 蓝来自官方 PNG 像素统计（#0085FE 出现 98427 次），UI 主色来自官方 CSS。
+
+**✅ 正确：**
+
+```css
+.amap-brand-logo{ color:var(--amap-logo-blue); }  /* #0085FE，仅 Logo 资源 */
+.amap-link{ color:var(--amap-brand); }          /* #0F89F5，UI 导航语义 */
+.amap-loc-icon{ background:var(--amap-brand); }
+```
+
+**❌ 错误：**
+
+```css
+.amap-brand-logo{ color:#0F89F5; }
+.amap-link{ color:#0085FE; }
+.amap-loc-icon{ background:#0085FE; }
+.amap-searchbox{ background:#0085FE; }
+```
+
+**为什么：** 两个蓝各有用处：Logo 资源里的 #0085FE 是品牌图形色，官方 CSS 里的 #0F89F5 是导航语义色。混用后 Logo 会与 UI 强调色同色，品牌识别与「方向」语义被合并成一件东西；反过来把链接色换成 Logo 蓝，则会偏离官方 CSS 的 27 处实测值。
+
+#### 官方圆角只有 1/2/3/4px + 50%，不要用 8/12/24px
+
+官方 CSS 出现的 border-radius 仅 1 / 2 / 3 / 4 / 50% 五档。
+
+**✅ 正确：**
+
+```css
+.amap-searchbox{ border-radius:3px; }   /* 官方 .searchbox */
+.amap-panel__tab{ border-radius:2px; } /* 官方 .panel_tab */
+.amap-dropdown{ border-radius:4px; }   /* 官方 .dropdown-menu */
+.amap-loc-icon{ border-radius:50%; }   /* 官方 .loc_icon */
+```
+
+**❌ 错误：**
+
+```css
+.amap-searchbox{ border-radius:8px; }
+.amap-panel__tab{ border-radius:12px; }
+.amap-dropdown{ border-radius:12px; }
+.amap-loc-icon{ border-radius:24px; }
+```
+
+**为什么：** 官方 PC 端是「小圆角 + 细阴影」的秩序感：容器最大 4px，只有圆形元素用 50%。抬到 8/12/24px 会把工具型界面变成消费级卡片风格，浮层与地图路网线条的区分度下降；移动端圆角官方未公开，需人工复核，不要用行业惯例填充。
+
+#### 阴影用官方 zdeps 档位，不用自造大模糊
+
+官方阴影只有 `.zdeps-1/2/3` 三档与 `.dropdown-menu` 一档，全部是黑底 rgba(0,0,0,·)。
+
+**✅ 正确：**
+
+```css
+.amap-overlay{ box-shadow:0 2px 2px rgba(0,0,0,.15); }                       /* .zdeps-1 */
+.amap-overlay_mid{ box-shadow:0 2px 6px 0 rgba(0,0,0,.2), 0 2px 6px 0 rgba(0,0,0,.19); } /* .zdeps-2 */
+.amap-overlay_up{ box-shadow:1px -1px 6px rgba(0,0,0,.3); }                     /* .zdeps-3 */
+.amap-dropdown{ box-shadow:0 4px 12px rgba(0,0,0,.15); }
+```
+
+**❌ 错误：**
+
+```css
+.amap-overlay{ box-shadow:0 8px 32px rgba(15,137,245,.25); }
+.amap-overlay_mid{ box-shadow:0 12px 40px rgba(0,0,0,.35); }
+.amap-dropdown{ box-shadow:0 6px 24px rgba(0,0,0,.3); }
+```
+
+**为什么：** 高德的深度只有三档，且模糊半径都很小（2~12px）。带品牌蓝的彩色阴影是官方 CSS 中完全不存在的第二套语言；大模糊阴影会让浮层像「浮在空中」，与地图画布的扁平感冲突。
+
+#### 正文不用品牌蓝（#0F89F5 对白仅 3.55:1）
+
+UI 主色对白对比度 3.55:1（本次按 WCAG 2.1 实测计算），Logo 蓝 #0085FE 为 3.63:1。
+
+**✅ 正确：**
+
+```css
+.amap-poi__nm{ color:var(--amap-text-1); }   /* #333333 */
+.amap-poi__ad{ color:var(--amap-text-2); }   /* #565656 */
+.amap-panel__icon{ color:var(--amap-text-3); } /* #7C8196 */
+.amap-poi.is-selected{ background:var(--amap-brand-tint); } /* #E6F4FF 浅底 */
+```
+
+**❌ 错误：**
+
+```css
+.amap-poi__nm{ color:#0F89F5; }
+.amap-poi__ad{ color:#0F89F5; }
+.amap-poi.is-selected{ color:#0F89F5; background:#FFFFFF; }
+```
+
+**为什么：** 3.55:1 只满足大字号标准，承载正文会低于 4.5:1。官方 CSS 把蓝色严格限制在导航语义（链接、选中态、搜索框主题、定位点），正文一律走 #333333 / #565656；选中态用浅蓝底 #E6F4FF 而不是蓝字，正是为了同时保住对比度与蓝色语义。
 
 ## 8. Responsive Behavior
 

@@ -186,6 +186,149 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="reds-btn-area" role="group" aria-label="笔记操作">
+  <button type="button" class="reds-btn reds-btn_primary" aria-label="关注作者">
+    + 关注
+  </button>
+  <button type="button" class="reds-btn reds-btn_secondary" aria-label="稍后再看">
+    稍后再看
+  </button>
+  <button type="button" class="reds-btn reds-btn_outlined" aria-label="关注作者">
+    关注
+  </button>
+  <button type="button" class="reds-btn reds-btn_primary reds-btn_loading"
+          aria-busy="true" aria-live="polite">
+    <span class="reds-spinner" aria-hidden="true"></span>
+    <span class="reds-btn__label">正在发布</span>
+  </button>
+  <button type="button" class="reds-btn reds-btn_primary reds-btn_disabled"
+          disabled aria-disabled="true">
+    内容审核中
+  </button>
+  <button type="button" class="reds-icon-btn" aria-label="点赞 1.2 万" aria-pressed="true">
+    <span class="reds-icon reds-icon_like" aria-hidden="true"></span>
+    <span class="reds-icon-btn__count">1.2 万</span>
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const redsBtnCss = `
+.reds-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:36px; padding:8px 20px; border:0;
+  border-radius:var(--radius-pill);           /* 9999px 胶囊 */
+  font-size:14px; font-weight:500; line-height:1;
+  box-shadow:none;
+  transition:background-color .15s linear;
+}
+.reds-btn_primary{ background:var(--primary); color:var(--on-primary); }
+.reds-btn_secondary{ background:var(--fill2); color:var(--title); }
+.reds-btn_outlined{
+  background:var(--bg); color:var(--primary-component);
+  border:1px solid var(--primary-component);
+}
+.reds-btn_primary:hover{ background:var(--primary-component); }
+.reds-btn_secondary:hover{ background:var(--fill3); }
+.reds-btn_disabled{ background:var(--fill2); color:var(--disabled); cursor:not-allowed; }
+.reds-btn_loading{ pointer-events:none; opacity:.72; }
+.reds-spinner{
+  width:14px; height:14px; margin-right:6px; border-radius:50%;
+  border:2px solid var(--separator2); border-top-color:var(--on-primary);
+}
+`;
+
+export function RedsButton({
+  variant = 'primary', loading = false, disabled = false,
+  children, onClick, ...rest
+}) {
+  const cls = [
+    'reds-btn',
+    `reds-btn_${variant}`,
+    loading && 'reds-btn_loading',
+    disabled && 'reds-btn_disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{redsBtnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="reds-spinner" aria-hidden="true" />}
+        <span className="reds-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="reds-btn"
+    :class="[
+      `reds-btn_${variant}`,
+      loading && 'reds-btn_loading',
+      disabled && 'reds-btn_disabled'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="reds-spinner" aria-hidden="true"></span>
+    <span class="reds-btn__label"><slot>关注</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.reds-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:36px; padding:8px 20px; border:0;
+  border-radius:var(--radius-pill);
+  font-size:14px; font-weight:500; line-height:1; box-shadow:none;
+}
+.reds-btn_primary{ background:var(--primary); color:var(--on-primary); }
+.reds-btn_secondary{ background:var(--fill2); color:var(--title); }
+.reds-btn_outlined{
+  background:var(--bg); color:var(--primary-component);
+  border:1px solid var(--primary-component);
+}
+.reds-btn_primary:hover{ background:var(--primary-component); }
+.reds-btn_secondary:hover{ background:var(--fill3); }
+.reds-btn_disabled{ background:var(--fill2); color:var(--disabled); cursor:not-allowed; }
+.reds-btn_loading{ pointer-events:none; opacity:.72; }
+</style>
+```
+
 - **可点的东西都是胶囊。** 如果它看起来像方按钮，那就是错的。
 - 图标按钮没有底板：24px 图标 + 12px 计数上下堆叠。
 
@@ -204,6 +347,129 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 .follow-done{ background:rgba(48,48,52,.10); color:rgba(0,0,0,.45); border-radius:9999px; padding:8px 20px; }
 /* 互相关注 */
 .follow-mutual{ background:rgba(48,48,52,.10); color:rgba(0,0,0,.62); border-radius:9999px; padding:8px 20px; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="reds-follow" role="group" aria-label="关注状态">
+  <button type="button" class="reds-follow__btn reds-follow__btn--idle"
+          aria-label="关注 @周末在家做饭">
+    + 关注
+  </button>
+  <button type="button" class="reds-follow__btn reds-follow__btn--done"
+          aria-pressed="true" aria-label="已关注 @周末在家做饭，点击取消">
+    已关注
+  </button>
+  <button type="button" class="reds-follow__btn reds-follow__btn--mutual"
+          aria-pressed="true" aria-label="与 @周末在家做饭 互相关注">
+    互相关注
+  </button>
+  <button type="button" class="reds-follow__btn reds-follow__btn--idle"
+          disabled aria-disabled="true" aria-label="关注不可用">
+    关注
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const redsFollowCss = `
+.reds-follow__btn{
+  border:0; border-radius:var(--radius-pill);
+  padding:8px 20px; font-size:14px; font-weight:500; line-height:1;
+  box-shadow:none; height:36px;
+}
+.reds-follow__btn--idle{ background:var(--primary); color:var(--on-primary); }
+.reds-follow__btn--done{ background:var(--fill2); color:var(--description); }
+.reds-follow__btn--mutual{ background:var(--fill2); color:var(--paragraph); }
+.reds-follow__btn:disabled{
+  background:var(--fill2); color:var(--disabled); cursor:not-allowed;
+}
+.reds-follow__btn--loading{ pointer-events:none; opacity:.72; }
+`;
+
+const LABEL = { idle: '+ 关注', done: '已关注', mutual: '互相关注' };
+
+export function RedsFollowButton({
+  status = 'idle', loading = false, disabled = false, onToggle, ...rest
+}) {
+  const cls = [
+    'reds-follow__btn',
+    `reds-follow__btn--${status}`,
+    loading && 'reds-follow__btn--loading',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{redsFollowCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-pressed={status !== 'idle'}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onToggle}
+        {...rest}
+      >
+        {loading ? '处理中' : LABEL[status]}
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  status: { type: String, default: 'idle' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['toggle'])
+const LABEL = { idle: '+ 关注', done: '已关注', mutual: '互相关注' }
+function onToggle (e) {
+  if (props.disabled || props.loading) return
+  emit('toggle', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="reds-follow__btn"
+    :class="[
+      `reds-follow__btn--${status}`,
+      loading && 'reds-follow__btn--loading'
+    ]"
+    :disabled="disabled || loading"
+    :aria-pressed="status !== 'idle'"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onToggle"
+  >
+    {{ loading ? '处理中' : LABEL[status] }}
+  </button>
+</template>
+
+<style scoped>
+.reds-follow__btn{
+  border:0; border-radius:var(--radius-pill);
+  padding:8px 20px; font-size:14px; font-weight:500; line-height:1;
+  box-shadow:none; height:36px;
+}
+.reds-follow__btn--idle{ background:var(--primary); color:var(--on-primary); }
+.reds-follow__btn--done{ background:var(--fill2); color:var(--description); }
+.reds-follow__btn--mutual{ background:var(--fill2); color:var(--paragraph); }
+.reds-follow__btn:disabled{
+  background:var(--fill2); color:var(--disabled); cursor:not-allowed;
+}
+.reds-follow__btn--loading{ pointer-events:none; opacity:.72; }
+</style>
 ```
 
 - 信息流卡片变体：`6px 14px` padding + 12px 文字。
@@ -227,6 +493,157 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 .note-card:hover{ transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.08); }  /* PC only */
 ```
 
+**HTML 结构：**
+
+```html
+<article class="reds-note-card" aria-labelledby="reds-note-1">
+  <a href="/note/1" class="reds-note-card__cover" aria-label="笔记封面：周末在家做的早餐">
+    <img class="reds-note-card__img" src="/img/breakfast.jpg" alt="一桌中式早餐，豆浆与煎蛋" />
+  </a>
+  <h3 id="reds-note-1" class="reds-note-card__title">
+    周末在家做的早餐，十分钟搞定一桌
+  </h3>
+  <footer class="reds-note-card__foot">
+    <img class="reds-avatar" src="/img/a.jpg" alt="" aria-hidden="true" />
+    <span class="reds-note-card__author">周末在家做饭</span>
+    <button type="button" class="reds-icon-btn" aria-label="点赞 1.2 万" aria-pressed="false">
+      <span class="reds-icon reds-icon_like" aria-hidden="true"></span>
+      <span class="reds-icon-btn__count">1.2 万</span>
+    </button>
+  </footer>
+</article>
+```
+
+**React：**
+
+```jsx
+const redsCardCss = `
+.reds-note-card{
+  background:var(--bg);                 /* #FFFFFF 坐在 #F5F5F5 画布上 */
+  border-radius:var(--radius-card);     /* 12px */
+  box-shadow:none;                      /* 默认 flat */
+  overflow:hidden;
+}
+.reds-note-card__img{
+  display:block; width:100%;
+  border-radius:var(--radius-card) var(--radius-card) 0 0;
+}
+.reds-note-card__title{
+  margin:0; padding:12px;
+  font-size:14px; line-height:20px; color:var(--title);
+  display:-webkit-box; -webkit-line-clamp:2; overflow:hidden;
+}
+.reds-note-card__foot{
+  display:flex; align-items:center; gap:8px;
+  padding:0 12px 12px; font-size:12px; color:var(--description);
+}
+.reds-note-card__count{ font-family:var(--font-number); }
+.reds-note-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--elev-subtle);        /* 仅浅色模式，PC only */
+}
+`;
+
+export function RedsNoteCard({
+  title = '周末在家做的早餐', author = '周末在家做饭',
+  likes = '1.2 万', ratio = '3 / 4', liked = false,
+  loading = false, disabled = false, onLike, ...rest
+}) {
+  return (
+    <>
+      <style>{redsCardCss}</style>
+      <article
+        className="reds-note-card"
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        {...rest}
+      >
+        <div style={{ aspectRatio: ratio }} className="reds-note-card__cover" />
+        <h3 className="reds-note-card__title">{title}</h3>
+        <footer className="reds-note-card__foot">
+          <span>{author}</span>
+          <button
+            type="button"
+            className="reds-icon-btn"
+            aria-pressed={liked}
+            disabled={disabled || loading}
+            onClick={disabled || loading ? undefined : onLike}
+          >
+            <span className="reds-note-card__count">{likes}</span>
+          </button>
+        </footer>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '周末在家做的早餐' },
+  author: { type: String, default: '周末在家做饭' },
+  likes: { type: String, default: '1.2 万' },
+  ratio: { type: String, default: '3 / 4' },
+  liked: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['like'])
+function onLike (e) {
+  if (props.disabled || props.loading) return
+  emit('like', e)
+}
+</script>
+
+<template>
+  <article
+    class="reds-note-card"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+  >
+    <div class="reds-note-card__cover" :style="{ aspectRatio: ratio }"></div>
+    <h3 class="reds-note-card__title">{{ title }}</h3>
+    <footer class="reds-note-card__foot">
+      <span>{{ author }}</span>
+      <button
+        type="button"
+        class="reds-icon-btn"
+        :aria-pressed="liked"
+        :disabled="disabled || loading"
+        @click="onLike"
+      >
+        <span class="reds-note-card__count">{{ likes }}</span>
+      </button>
+    </footer>
+  </article>
+</template>
+
+<style scoped>
+.reds-note-card{
+  background:var(--bg);
+  border-radius:var(--radius-card);
+  box-shadow:none; overflow:hidden;
+}
+.reds-note-card__cover{ width:100%; background:var(--bg0); }
+.reds-note-card__title{
+  margin:0; padding:12px;
+  font-size:14px; line-height:20px; color:var(--title);
+  display:-webkit-box; -webkit-line-clamp:2; overflow:hidden;
+}
+.reds-note-card__foot{
+  display:flex; align-items:center; gap:8px;
+  padding:0 12px 12px; font-size:12px; color:var(--description);
+}
+.reds-note-card__count{ font-family:var(--font-number); }
+.reds-note-card:hover{
+  transform:translateY(-2px); box-shadow:var(--elev-subtle);
+}
+</style>
+```
+
 - 结构：图片顶到卡片上边缘 → 标题（1–2 行，12px padding）→ 底部（32px 圆形头像 + 昵称 + 爱心 + 计数）。
 - 图片只裁切顶部两角；底部两角是直角，因为图片填满了图片区域。
 - **卡片内图片上方没有纵向 padding**——图片紧贴卡片顶部。
@@ -248,6 +665,26 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 .reds-search::placeholder{ color:rgba(0,0,0,.27); }
 ```
 
+**HTML 结构：**
+
+```html
+<form class="reds-search" role="search" aria-label="搜索笔记">
+  <label class="reds-search__label" for="reds-search-input">搜索笔记、商品、用户</label>
+  <span class="reds-search__icon" aria-hidden="true"></span>
+  <input
+    id="reds-search-input"
+    class="reds-search__input"
+    type="search"
+    name="q"
+    placeholder="搜索笔记、商品、用户"
+    autocomplete="off"
+    aria-describedby="reds-search-hint"
+  />
+  <span id="reds-search-hint" class="reds-search__hint">大家都在搜：周末早餐</span>
+  <button type="submit" class="reds-search__submit" aria-label="搜索">搜索</button>
+</form>
+```
+
 - 搜索输入框是胶囊形，高 36–40px。
 - 热搜角标使用唯一允许的功能渐变 `linear-gradient(90deg,#FF2543,#FF5225)`。
 
@@ -265,6 +702,30 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
   content:''; position:absolute; left:0; right:0; bottom:0;
   height:2px; background:#FF2E4D;
 }
+```
+
+**HTML 结构：**
+
+```html
+<div class="reds-tabs" role="tablist" aria-label="发现页频道">
+  <button type="button" class="reds-tab is-active" role="tab"
+          id="reds-tab-explore" aria-selected="true" aria-controls="reds-panel-explore">
+    发现
+  </button>
+  <button type="button" class="reds-tab" role="tab"
+          id="reds-tab-follow" aria-selected="false" aria-controls="reds-panel-follow"
+          tabindex="-1">
+    关注
+  </button>
+  <button type="button" class="reds-tab" role="tab"
+          id="reds-tab-nearby" aria-selected="false" aria-controls="reds-panel-nearby"
+          tabindex="-1">
+    附近
+  </button>
+</div>
+<div id="reds-panel-explore" role="tabpanel" aria-labelledby="reds-tab-explore">
+  <p class="reds-tabs__panel-text">你刚划过的东西，都在这里</p>
+</div>
 ```
 
 - **纯文字 tab + 2px 下划线**——绝不用胶囊背景，绝不用彩色 chip。
@@ -287,6 +748,21 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 .reds-dot{ width:8px; height:8px; border-radius:50%; background:#FF2442; }
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="reds-tag-list" aria-label="笔记话题">
+  <li class="reds-tag">穿搭</li>
+  <li class="reds-tag">美食</li>
+  <li class="reds-tag reds-tag--hot">热</li>
+</ul>
+<div class="reds-badge-demo" aria-label="角标示例">
+  <span class="reds-badge" role="status" aria-label="有 12 条新消息">12</span>
+  <span class="reds-dot" role="status" aria-label="有新消息"></span>
+  <span class="reds-hot">HOT</span>
+</div>
+```
+
 ### 头像 Avatar
 
 | 状态 | 表现 |
@@ -300,6 +776,22 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 .reds-avatar{ border-radius:50%; width:32px; height:32px; }
 .reds-avatar--hero{ width:88px; height:88px; }
 .reds-avatar__badge{ width:26%; height:26%; right:0; bottom:0; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="reds-avatar-row" aria-label="作者信息">
+  <img class="reds-avatar" src="/img/a.jpg" alt="周末在家做饭的头像" width="32" height="32" />
+  <span class="reds-avatar__name">周末在家做饭</span>
+</div>
+<div class="reds-profile-head">
+  <img class="reds-avatar reds-avatar--hero" src="/img/a.jpg"
+       alt="周末在家做饭的头像" width="88" height="88" />
+  <span class="reds-avatar__badge" aria-label="创作者认证"></span>
+  <h2 class="reds-profile-head__name">周末在家做饭</h2>
+  <p class="reds-profile-head__bio">每周更新两次，都很简单</p>
+</div>
 ```
 
 ### 底部抽屉 Bottom Sheet（移动端，替代大多数弹窗）
@@ -319,6 +811,22 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 .reds-scrim{ background:rgba(0,0,0,.5); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="reds-scrim" aria-hidden="true"></div>
+<div class="reds-sheet" role="dialog" aria-modal="true" aria-labelledby="reds-sheet-title">
+  <span class="reds-sheet__handle" aria-hidden="true"></span>
+  <h2 id="reds-sheet-title" class="reds-sheet__title">分享到</h2>
+  <ul class="reds-sheet__list" role="list">
+    <li><button type="button" class="reds-sheet__item">微信好友</button></li>
+    <li><button type="button" class="reds-sheet__item">复制链接</button></li>
+    <li><button type="button" class="reds-sheet__item">举报这篇笔记</button></li>
+  </ul>
+  <button type="button" class="reds-sheet__cancel" aria-label="关闭抽屉">取消</button>
+</div>
+```
+
 - 用于：分享、举报、更多操作、评论撰写——移动端上几乎所有在 PC 上会是弹窗的东西。
 
 ### PC 弹窗 Modal
@@ -330,6 +838,150 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 ```css
 .reds-modal{ background:#fff; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,.12); }
 ```
+
+**HTML 结构：**
+
+```html
+<div class="reds-scrim" aria-hidden="true"></div>
+<div class="reds-modal" role="dialog" aria-modal="true" aria-labelledby="reds-modal-title">
+  <h2 id="reds-modal-title" class="reds-modal__title">删除这篇笔记？</h2>
+  <p class="reds-modal__body">删除后无法恢复，你的点赞和收藏也会一起消失。</p>
+  <div class="reds-modal__actions" role="group" aria-label="确认操作">
+    <button type="button" class="reds-btn reds-btn_secondary">再想想</button>
+    <button type="button" class="reds-btn reds-btn_primary">删除</button>
+  </div>
+</div>
+```
+
+### 宿主环境规范
+
+小红书是**Web 优先被采样**的产品：`https://www.xiaohongshu.com/explore` 生产环境的内联 `<style>` 块是本 spec 全部 token 的来源，瀑布流列数、图片比例、抽屉与拖拽柄尺寸都在同一批采样中可核实。移动端 App 的布局数值（列宽百分比、行间距、rpx 边距）来自同一份来源文档的观察，标注为**需人工复核**。
+
+#### 小红书 Web 瀑布流（官方可核实）
+
+发现页瀑布流用 JavaScript 定位（`translate3d` + ResizeObserver）实现，不是 CSS Grid——图片加载完成前卡片高度未知。列数随视口宽度折叠，**列间距全程恒为 10px**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| ≥ 960px | `5 列` | 完整瀑布流，侧栏可见；Desktop 断点 |
+| 690 – 960px | `4 列` | Small Desktop，标准阅读宽度 |
+| 500 – 690px | `3 列` | Tablet，padding 放宽，触控目标保持 44px 以上 |
+| < 500px | `2 列` | Mobile，App 式密度，贴边瀑布流 |
+| 列间距 | `10px（恒定）` | 5 → 4 → 3 → 2 列全程保持 10px，不随断点变化 |
+| 行间距 | `需人工复核` | 来源文档只明确给出列间距恒 10px；PC 行间距具体数值**需人工复核** |
+| 卡片对齐 | `刻意不对齐` | 图片高度决定卡片高度，跨列可变高度就是真实感；不要把卡片钉到同一高度 |
+| 移动端列宽 | `约视口宽度的 48.2%` | 双列布局，每列约 48.2%；行间距约 7px，外侧边距每侧 `12rpx`（375px 下约 6px） |
+| 卡片圆角 | `12px（大型特性卡片 16px）` | 白色卡片坐在 `#F5F5F5` 画布上，分隔来自画布色而不是 elevation |
+| 卡片图片裁切 | `仅上方两角` | 图片只裁切顶部两角，底部两角是直角，因为图片填满了图片区域；卡片内图片上方无纵向 padding |
+
+```css
+/* 瀑布流：列数随断点折叠，列间距恒 10px */
+.reds-feed{
+  column-gap:10px;
+  background:var(--bg0);            /* #F5F5F5 画布 */
+}
+@media (min-width:960px){ .reds-feed{ column-count:5; } }
+@media (min-width:690px) and (max-width:959px){ .reds-feed{ column-count:4; } }
+@media (min-width:500px) and (max-width:689px){ .reds-feed{ column-count:3; } }
+@media (max-width:499px){ .reds-feed{ column-count:2; } }
+
+.reds-note-card{
+  break-inside:avoid;
+  margin-bottom:10px;
+  background:var(--bg);              /* #FFFFFF */
+  border-radius:12px;
+  box-shadow:none;
+}
+.reds-note-card__img{
+  display:block; width:100%;
+  border-radius:12px 12px 0 0;
+}
+```
+
+- 列间距 10px 是**跨断点恒定值**，不要按断点放大成 12px / 16px。
+- 移动端列宽约 48.2%、行间距约 7px、外侧 `12rpx`——这些属于移动端观察值，**需人工复核**。
+- 生产环境用 JS 定位瀑布流（`translate3d` + ResizeObserver），CSS `column-count` 只是等价近似；真实实现要考虑慢图加载时的布局抖动。
+- 卡片高度必须可变。3:4 的图旁边放 4:5 的图就是这个感觉——不要把两者补到同高。
+
+#### 图片比例与笔记详情（官方可核实）
+
+图片比例在**上传时确定**，不是渲染时裁切。详情页 PC 为双栏。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 竖图 | `3:4` | 笔记图片的三种官方比例之一，上传时确定 |
+| 方图 | `1:1` | 同上 |
+| 横图 | `4:3` | 同上 |
+| 详情页总宽 | `约 1100px` | PC 双栏布局总宽 |
+| 详情页左栏 | `约 500px` | 图片轮播 |
+| 详情页右栏 | `约 500px` | 元数据 + 评论，评论区独立滚动 |
+| 个人主页横幅 | `16:9` | 顶部横幅图；圆形头像（80–96px）压住横幅/内容边缘，无白色描边 |
+| 头像尺寸 | `28–32px（信息流）/ 80–96px（主页）` | 始终圆形 `border-radius: 50%` |
+| 认证角标 | `头像直径的 25–30%` | 位于右下角；红 V（创作者）/ 蓝 V（企业） |
+| 控制台（B2B） | `200–240px 侧栏 + 约 1000–1100px 内容区` | 创作者/广告控制台；约 768px 以下侧栏塌成汉堡抽屉，统计卡片行折成 2-up |
+
+```css
+/* 图片比例由上传决定，用 aspect-ratio 预留占位避免布局抖动 */
+.reds-cover{ width:100%; background:var(--bg0); }
+.reds-cover--portrait{ aspect-ratio:3/4; }
+.reds-cover--square{ aspect-ratio:1/1; }
+.reds-cover--landscape{ aspect-ratio:4/3; }
+
+/* 详情页 PC 双栏 */
+.reds-detail{
+  display:flex; gap:0; max-width:1100px; margin:0 auto;
+  background:var(--bg);
+}
+.reds-detail__media{ width:500px; flex:none; }
+.reds-detail__meta{ width:500px; flex:none; overflow-y:auto; }
+@media (max-width:768px){
+  .reds-detail{ flex-direction:column; }
+  .reds-detail__media,
+  .reds-detail__meta{ width:100%; }
+}
+```
+
+- 图片比例是**数据属性**（上传时确定），不是 CSS 裁切参数——渲染层只负责按比例预留空间。
+- 详情页在移动端塌成单列堆叠：图片轮播在上，正文 + 评论在下。
+- 个人主页统计行在移动端仍保持 3 列横排；tab 条保持横向并可溢出滚动。
+- 控制台侧栏宽度 200–240px，统计卡片**不加左边框彩色强调条**（那是 SaaS / dashboard 的特征）。
+
+#### 底部抽屉与触控（官方可核实）
+
+移动端上几乎所有在 PC 会是弹窗的东西都用底部抽屉。抽屉**完全没有阴影**——蒙层提供分隔。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 抽屉圆角 | `16px 16px 0 0` | **仅顶部圆角**；底部贴边为直角 |
+| 拖拽柄 | `4px × 36px` | 色 `#E0E0E0`，居中，距顶边约 6px |
+| 抽屉阴影 | `none` | 抽屉完全没有阴影，分隔由蒙层提供 |
+| 蒙层 | `rgba(0,0,0,0.5)` | 抽屉与弹窗共用 |
+| 最小触控目标 | `44×44px` | 移动端下限；图标按钮渲染 24px 图标，外包 44×44px 热区 |
+| 胶囊按钮高度 | `36–40px` | 移动端保持此高度以满足触控下限，不靠增大圆角 |
+| 抽屉 dismiss | `下拉超过阈值 / 点击蒙层` | 两种关闭方式 |
+| PC 弹窗阴影 | `0 8px 32px rgba(0,0,0,0.12)` | 居中弹窗；这是阴影唯一显眼的地方，仅浅色模式 |
+
+```css
+/* 底部抽屉：仅顶部圆角，无阴影 */
+.reds-scrim{ background:rgba(0,0,0,.5); }
+.reds-sheet{
+  background:var(--bg);
+  border-radius:16px 16px 0 0;
+  box-shadow:none;
+}
+.reds-sheet__handle{
+  width:36px; height:4px; border-radius:2px;
+  background:#E0E0E0; margin:6px auto 0;
+}
+/* 触控热区 */
+.reds-icon-btn{ min-width:44px; min-height:44px; }
+.reds-icon-btn > .reds-icon{ width:24px; height:24px; }
+```
+
+- 抽屉**只有顶部圆角**——写成 `border-radius:16px` 会让底边出现圆角，抽屉看起来像浮空卡片而不是从底部滑出的面板。
+- 拖拽柄固定 `4px × 36px`、`#E0E0E0`、居中、距顶约 6px，不要放大或换色。
+- 移动端次级操作默认用底部抽屉；居中弹窗只留给 PC 与确认类操作。
+- 图标按钮的热区必须 44×44px，即使图标只画 24px。
 
 ## 5. Layout Principles
 
@@ -380,6 +1032,80 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 | Scrim | `rgba(0,0,0,0.5)` | 底部抽屉与弹窗的蒙层 | [来源](https://www.xiaohongshu.com/explore) |
 | Dark mode | `去掉阴影，或替换为 1px 发丝线 rgba(255,255,255,0.07)` | 深色模式下阴影在 #19191E 上不可见 | [来源](https://www.xiaohongshu.com/explore) |
 
+### 深色模式实现
+
+小红书**官方有深色值**，且深色表面是带紫倾向的近黑而不是纯 `#000`：表面 `#19191E`、画布 `#0E0E11`、标题 `rgba(255,255,255,0.84)`、正文 `rgba(255,255,255,0.56)`、分隔线 `rgba(255,255,255,0.07)`，品牌红在深色侧换档为 `#FF2E4D`。最关键的一条：**深色模式必须去掉全部阴影，以及 PC 卡片 hover 的 `translateY(-2px)`**——`rgba(0,0,0,*)` 阴影在 `#19191E` 画布上不可见，上移 2px 在近黑背景上也没有可感知的位移，这两者在暗色画布上都是无效操作。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`），深色侧同时清零全部阴影与 hover 位移
+
+```css
+/* 1. 浅色默认 */
+:root{
+  --primary: #FF2442;
+  --primary-component: #FF2E4D;
+  --on-primary: #FFFFFF;
+  --bg: #FFFFFF;
+  --bg0: #F5F5F5;
+  --title: rgba(0,0,0,0.80);
+  --paragraph: rgba(0,0,0,0.62);
+  --description: rgba(0,0,0,0.45);
+  --disabled: rgba(0,0,0,0.27);
+  --fill1: rgba(48,48,52,0.05); --fill2: rgba(48,48,52,0.10); --fill3: rgba(48,48,52,0.20);
+  --separator: rgba(0,0,0,0.08);
+  --elev-subtle: 0 4px 12px rgba(0,0,0,0.08);
+  --elev-modal: 0 8px 32px rgba(0,0,0,0.12);
+  --card-lift: translateY(-2px);
+}
+/* 2. 跟随系统深色：阴影与 hover 位移全部清零 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --primary: #FF2E4D;
+    --bg: #19191E;
+    --bg0: #0E0E11;
+    --title: rgba(255,255,255,0.84);
+    --paragraph: rgba(255,255,255,0.56);
+    --separator: rgba(255,255,255,0.07);
+    --fill2: rgba(255,255,255,0.10);
+    --elev-subtle: none;   /* 暗色画布上不可见 */
+    --elev-modal: none;
+    --card-lift: none;     /* translateY(-2px) 在近黑上无感 */
+    color-scheme: dark;
+  }
+}
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='light']{
+  --elev-subtle: 0 4px 12px rgba(0,0,0,0.08);
+  --card-lift: translateY(-2px);
+}
+:root[data-theme='dark']{
+  --primary: #FF2E4D;
+  --bg: #19191E;
+  --bg0: #0E0E11;
+  --title: rgba(255,255,255,0.84);
+  --paragraph: rgba(255,255,255,0.56);
+  --separator: rgba(255,255,255,0.07);
+  --elev-subtle: none;
+  --elev-modal: none;
+  --card-lift: none;
+  color-scheme: dark;
+}
+/* 4. 组件只引用变量 */
+body{ background:var(--bg0); color:var(--title); }
+.reds-note-card{ background:var(--bg); border-radius:12px; box-shadow:none; }
+.reds-note-card:hover{ transform:var(--card-lift); box-shadow:var(--elev-subtle); }
+.reds-modal{ background:var(--bg); border-radius:12px; box-shadow:var(--elev-modal); }
+.reds-sheet{ background:var(--bg); border-radius:16px 16px 0 0; box-shadow:none; }
+.reds-btn_primary{ background:var(--primary); color:var(--on-primary); }
+```
+
+- **深色下必须去掉全部阴影。** `rgba(0,0,0,0.08)` 落在 `#19191E` 上没有可见差别，保留它只会制造脏边。
+- **深色下必须去掉 PC 卡片 hover 的 `translateY(-2px)`。** 近黑画布上没有可感知的位移，只会让卡片边缘在 hover 时出现 2px 的色阶断线。
+- 深色不是纯黑：`#19191E` 表面 / `#0E0E11` 画布，都带紫倾向。
+- 品牌红在深色侧**换档**：`#FF2442` → `#FF2E4D`（更亮、更粉），以在近黑表面上维持对比。
+- 文字整体换档到白色 alpha：标题 `0.84`、正文 `0.56`；分隔线 `rgba(255,255,255,0.07)`。
+- 透明中性色体系在深色侧映射为 `rgba(255,255,255,0.10)`——alpha 语义跨版本对齐，所以结构、间距、圆角、字号完全不变。
+- 底部抽屉在两版都无阴影；蒙层 `rgba(0,0,0,0.5)` 在深色侧依然成立。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -415,6 +1141,165 @@ font-family: 'RED Number', PingFang SC, -apple-system, 'Helvetica Neue', Arial, 
 - ❌ 不要展示无法验证的统计声明（「快 10 倍」「节省 N 小时」）。小红书的品牌声音是情感共鸣，不是指标承诺。
 - ❌ 不要用橙 / 黄作为 Toast 强调色。这个系统里的强调就是品牌红，句号。
 - ❌ 不要把每张卡片钉到同一高度。跨列可变卡片高度就是真实感——不要「修正」它。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。所有色值都来自本 spec 已记录的小红书 token。
+
+#### 品牌红是单数：一屏一个 CTA 强调
+
+品牌红 `#FF2442`（token）/ `#FF2E4D`（组件层）是系统允许的**唯一饱和色**。语义色只在 token 层存在，消费流程里几乎看不见。
+
+**✅ 正确：**
+
+```css
+.reds-btn_primary{ background:var(--primary); color:var(--on-primary); }
+.reds-icon_like[aria-pressed='true']{ color:var(--primary); }
+.reds-tab.is-active::after{ background:var(--primary-component); }
+/* 其余全部交给透明中性色 */
+.reds-btn_secondary{ background:var(--fill2); color:var(--title); }
+```
+
+**❌ 错误：**
+
+```css
+.reds-btn_primary{ background:var(--primary); }
+.reds-toast{ background:var(--warning); }        /* 橙 */
+.reds-toast--ok{ background:var(--success); }     /* 绿 */
+.reds-hero{ background:linear-gradient(135deg,#FF2442,#7B3FE4); }
+.reds-tag--vip{ background:#FFD700; color:#000; }
+```
+
+**为什么：** 小红书的界面是用户照片的画框，颜色故事由图片来讲。当界面自己开始用第二个、第三个饱和色时，它就从画框变成了竞争者——橙色 Toast、紫色渐变 hero、金色 VIP 标签都是从「生活方式」滑向「促销海报」的信号。
+
+#### 透明填充叠加代替离散灰阶
+
+中性色不是离散灰阶，而是同一墨色 `rgb(48,48,52)` 的三档 alpha：`.05` / `.10` / `.20`。
+
+**✅ 正确：**
+
+```css
+.reds-btn_secondary{ background:var(--fill2); }       /* rgba(48,48,52,.10) */
+.reds-btn_secondary:hover{ background:var(--fill3); } /* rgba(48,48,52,.20) */
+.reds-cell:hover{ background:var(--fill1); }          /* rgba(48,48,52,.05) */
+.reds-btn_disabled{ background:var(--fill2); color:var(--disabled); }
+```
+
+**❌ 错误：**
+
+```css
+.reds-btn_secondary{ background:#EFEFEF; }
+.reds-btn_secondary:hover{ background:#E0E0E0; }
+.reds-cell:hover{ background:#F2F2F2; }
+.reds-btn_disabled{ background:#EEEEEE; color:#BBBBBB; }
+```
+
+**为什么：** 同一墨色的 alpha 分级保证了「同一个填充值落在白底上是 hover、落在卡片上是分割线、落在按钮上是禁用态」——它是一套语义，不是一组色阶。换成离散灰之后，这些状态就变成了彼此无关的颜色，深色模式下必须逐个重写；alpha 体系则可以整体映射到 `rgba(255,255,255,0.10)`。
+
+#### 可点的东西都是胶囊
+
+按钮一路圆到 `border-radius: 9999px`；卡片 12–16px；抽屉仅顶部 16px。
+
+**✅ 正确：**
+
+```css
+.reds-btn{ border-radius:var(--radius-pill); padding:8px 20px; }
+.reds-tag{ border-radius:var(--radius-pill); padding:4px 12px; }
+.reds-search{ border-radius:var(--radius-pill); height:36px; }
+.reds-badge{ border-radius:var(--radius-pill); min-width:16px; height:16px; }
+.reds-note-card{ border-radius:12px; }
+```
+
+**❌ 错误：**
+
+```css
+.reds-btn{ border-radius:4px; padding:8px 20px; }
+.reds-tag{ border-radius:2px; }
+.reds-search{ border-radius:6px; }
+.reds-badge{ border-radius:2px; }
+.reds-note-card{ border-radius:4px; }
+```
+
+**为什么：** 「可点的东西都是胶囊」是小红书最容易识别的一条形态规则——它让「什么能点」在不读文字的前提下就能判断。方角按钮会立刻把界面拉向后台管理系统的语汇，也破坏了 12–16px 卡片与 9999px 控件之间的两档圆角语言。
+
+#### 零阴影：深度来自画布色与圆角
+
+默认 elevation 是平的。阴影只有两处例外：PC 卡片 hover `0 4px 12px rgba(0,0,0,0.08)` 与 PC 弹窗 `0 8px 32px rgba(0,0,0,0.12)`，且都只在浅色模式。
+
+**✅ 正确：**
+
+```css
+.reds-page{ background:var(--bg0); }   /* #F5F5F5 画布 */
+.reds-note-card{
+  background:var(--bg);              /* #FFFFFF 卡片 */
+  border-radius:12px;
+  box-shadow:none;
+}
+.reds-sheet{ background:var(--bg); border-radius:16px 16px 0 0; box-shadow:none; }
+```
+
+**❌ 错误：**
+
+```css
+.reds-page{ background:#FFFFFF; }
+.reds-note-card{
+  background:var(--bg);
+  border-radius:12px;
+  box-shadow:0 6px 24px rgba(0,0,0,.18);
+}
+.reds-sheet{ box-shadow:0 -8px 32px rgba(0,0,0,.25); }
+```
+
+**为什么：** 小红书的分层靠 `#F5F5F5` 画布托 `#FFFFFF` 卡片——这是色阶，不是高度。把画布也改成白色并加上阴影，等于凭空引入第二套分层机制：阴影的 alpha 一旦深于 `rgba(0,0,0,0.15)` 或扩散大于 16px，在手机上伸直手臂还看得见，对这个系统来说就太重了。底部抽屉同理——蒙层已经提供分隔。
+
+#### 标题软黑，文字不用纯黑
+
+标题 `rgba(0,0,0,0.80)`（`--title`）、正文 `rgba(0,0,0,0.62)`（`--paragraph`）、辅助 `rgba(0,0,0,0.45)`（`--description`）、禁用/占位 `rgba(0,0,0,0.27)`（`--disabled`）。
+
+**✅ 正确：**
+
+```css
+.reds-note-card__title{ color:var(--title); }        /* rgba(0,0,0,.80) */
+.reds-note-card__foot{ color:var(--description); }   /* rgba(0,0,0,.45) */
+.reds-article__body{ color:var(--paragraph); }       /* rgba(0,0,0,.62) */
+.reds-search::placeholder{ color:var(--disabled); }  /* rgba(0,0,0,.27) */
+```
+
+**❌ 错误：**
+
+```css
+.reds-note-card__title{ color:#000000; }
+.reds-note-card__foot{ color:#999999; }
+.reds-article__body{ color:#333333; }
+.reds-search::placeholder{ color:#CCCCCC; }
+```
+
+**为什么：** 纯黑在白色卡片上对比度拉满，会让标题像印刷品一样「顶」出来，与小红书柔和的圆角语言冲突；离散灰阶则会让主次关系脱离 alpha 语义。软黑 + alpha 的组合在深色模式下可以整体换档到 `rgba(255,255,255,0.84)` / `0.56`，纯黑与实色灰做不到这一点。
+
+#### 卡片高度可变，行与行刻意不对齐
+
+图片比例在上传时确定（3:4 / 1:1 / 4:3），卡片高度随图片变化——**跨列可变高度就是真实感**。
+
+**✅ 正确：**
+
+```css
+.reds-feed{ column-count:2; column-gap:10px; }
+.reds-note-card{ break-inside:avoid; margin-bottom:10px; }
+.reds-note-card__cover{ width:100%; }
+.reds-note-card__cover--portrait{ aspect-ratio:3/4; }
+.reds-note-card__cover--landscape{ aspect-ratio:4/3; }
+```
+
+**❌ 错误：**
+
+```css
+.reds-feed{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.reds-note-card{ height:280px; }
+.reds-note-card__img{ height:200px; object-fit:cover; }
+.reds-note-card__title{ height:40px; overflow:hidden; }
+```
+
+**为什么：** 把所有卡片钉到同一高度等于把瀑布流压成整齐的商品栅格——错位消失了，UGC 的真实感也随之消失，用户上传的 3:4 与 4:3 图片被强行裁成统一比例。固定标题高度还会让两行标题的笔记露出半行截断。
 
 ## 8. Responsive Behavior
 

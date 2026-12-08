@@ -1,0 +1,157 @@
+{
+  "components_example": {
+    "title": "按钮 Button",
+    "html": "<div class=\"weui-btn-area\" role=\"group\" aria-label=\"支付操作\">\n  <button type=\"button\" class=\"weui-btn weui-btn_primary\" aria-label=\"确认支付\">\n    确认支付\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_default\" aria-label=\"稍后再说\">\n    稍后再说\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_warn\" aria-label=\"删除聊天记录\">\n    删除聊天记录\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_primary weui-btn_disabled\"\n          disabled aria-disabled=\"true\">\n    余额不足\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_primary weui-btn_loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"weui-loading weui-loading_transparent\" aria-hidden=\"true\"></span>\n    <span class=\"weui-btn__label\">正在支付</span>\n  </button>\n  <a href=\"/bill/detail\" class=\"weui-btn weui-btn_link\" role=\"button\">\n    查看账单详情\n  </a>\n</div>\n<div class=\"weui-cells\">\n  <div class=\"weui-cell weui-cell_btn\">\n    <button type=\"button\" class=\"weui-btn weui-btn_cell weui-btn_primary\">\n      允许朋友查看我的朋友圈\n    </button>\n  </div>\n</div>",
+    "frameworks": [
+      {
+        "name": "React",
+        "lang": "jsx",
+        "code": "const btnCss = `\n.weui-btn{\n  display:block; min-width:184px; max-width:280px; margin:0 auto;\n  height:48px; padding:12px 24px; border:0; border-radius:8px;\n  font-size:17px; font-weight:500; line-height:1.41;\n  color:var(--weui-FG-0); background:var(--weui-FG-5);\n}\n.weui-btn_primary{ background:var(--weui-BRAND); color:#FFFFFF; }\n.weui-btn_warn{ background:var(--weui-RED); color:#FFFFFF; }\n.weui-btn:active::before{ background:var(--weui-BTN-ACTIVE-MASK); }\n.weui-btn_disabled{ background:var(--weui-FG-5); color:var(--weui-FG-4); }\n.weui-btn_loading{ opacity:1; pointer-events:none; }\n`;\n\nexport function WeuiButton({\n  type = 'primary', size = 'default', block = false,\n  loading = false, disabled = false, children, onClick, ...rest\n}) {\n  const cls = [\n    'weui-btn', `weui-btn_${type}`,\n    size !== 'default' && `weui-btn_${size}`,\n    block && 'weui-btn_block',\n    loading && 'weui-btn_loading',\n    disabled && 'weui-btn_disabled',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{btnCss}</style>\n      <button\n        type=\"button\"\n        className={cls}\n        disabled={disabled || loading}\n        aria-busy={loading || undefined}\n        aria-disabled={disabled || undefined}\n        onClick={disabled || loading ? undefined : onClick}\n        {...rest}\n      >\n        {loading && <span className=\"weui-loading weui-loading_transparent\" aria-hidden=\"true\" />}\n        <span className=\"weui-btn__label\">{children}</span>\n      </button>\n    </>\n  );\n}"
+      },
+      {
+        "name": "Vue 3",
+        "lang": "vue",
+        "code": "<script setup>\nconst props = withDefaults(defineProps({\n  type: { type: String, default: 'primary' },\n  size: { type: String, default: 'default' },\n  block: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button\n    type=\"button\"\n    class=\"weui-btn\"\n    :class=\"[\n      `weui-btn_${type}`,\n      size !== 'default' && `weui-btn_${size}`,\n      block && 'weui-btn_block',\n      loading && 'weui-btn_loading',\n      disabled && 'weui-btn_disabled'\n    ]\"\n    :disabled=\"disabled || loading\"\n    :aria-busy=\"loading || undefined\"\n    :aria-disabled=\"disabled || undefined\"\n    @click=\"onClick\"\n  >\n    <span v-if=\"loading\" class=\"weui-loading weui-loading_transparent\" aria-hidden=\"true\"></span>\n    <span class=\"weui-btn__label\"><slot>确认支付</slot></span>\n  </button>\n</template>\n\n<style scoped>\n.weui-btn{\n  display:block; min-width:184px; max-width:280px; margin:0 auto;\n  height:48px; padding:12px 24px; border:0; border-radius:8px;\n  font-size:17px; font-weight:500; line-height:1.41;\n  color:var(--weui-FG-0); background:var(--weui-FG-5);\n}\n.weui-btn_primary{ background:var(--weui-BRAND); color:#FFFFFF; }\n.weui-btn_warn{ background:var(--weui-RED); color:#FFFFFF; }\n.weui-btn:active::before{ background:var(--weui-BTN-ACTIVE-MASK); }\n.weui-btn_disabled{ background:var(--weui-FG-5); color:var(--weui-FG-4); }\n.weui-btn_loading{ pointer-events:none; }\n</style>"
+      }
+    ],
+    "note": "html 15~40 行，含 aria-* 与 role，真实中文文本；frameworks 里 React 用函数组件+props解构+默认值，Vue3 用 script setup+defineProps+withDefaults，样式一律用 CSS 变量引用品牌 token，不硬编码 hex"
+  },
+  "host_env_example": {
+    "intro": "WeUI 的设计值是以 CSS px 声明的 Web 规范（`@weuiCellFontSize: 17px` 等）。落到微信小程序宿主时，尺寸体系会被 `rpx` 与安全区重写一遍——下面区分「WeUI 官方可核实」与「小程序宿主约定、需人工复核」两类数值。",
+    "blocks": [
+      {
+        "title": "微信小程序（宿主环境约定）",
+        "note": "本块的数值属于小程序宿主层约定，WeUI 官方仓库未声明，**需人工复核**；WeUI 侧可核实的值在下一块。",
+        "rows": [
+          {
+            "key": "设计稿宽度",
+            "value": "750rpx",
+            "desc": "小程序通用约定以 750rpx 为设计稿基准；WeUI 官方仓库未声明此值，**需人工复核**"
+          },
+          {
+            "key": "rpx 换算",
+            "value": "1rpx = 屏宽 / 750",
+            "desc": "在 375px 宽设备上 2rpx = 1px，因此 WeUI 的 17px 正文对应 34rpx。宿主约定，**需人工复核**"
+          },
+          {
+            "key": "自定义导航栏高度",
+            "value": "44px + 状态栏高度",
+            "desc": "状态栏高度由 `wx.getWindowInfo().statusBarHeight` 读取后写入 CSS 变量；44px 为宿主约定值，**需人工复核**"
+          },
+          {
+            "key": "胶囊按钮安全区",
+            "value": "需人工复核",
+            "desc": "右上角胶囊的具体宽高与右边距未在本 spec 的来源中记录，**需人工复核**；实现上应通过 `wx.getMenuButtonBoundingClientRect()` 实测后避让，而不是硬编码"
+          },
+          {
+            "key": "tabBar 高度",
+            "value": "50px",
+            "desc": "小程序原生 tabBar 的默认高度为宿主约定值，WeUI 的 Web 标签栏是 60px，两者不一致；**需人工复核**"
+          },
+          {
+            "key": "底部安全区",
+            "value": "env(safe-area-inset-bottom)",
+            "desc": "全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；WeUI 标签栏自身也声明了这一叠加（见「导航栏 / 标签栏」组件）"
+          }
+        ],
+        "css": "/* 宿主层：状态栏 + 导航栏 + tabBar 的安全区合成 */\n.page{\n  --status-bar-height: 0px;  /* 由 wx.getWindowInfo().statusBarHeight 注入 */\n  padding-top: var(--status-bar-height);\n  background: var(--weui-BG-0);\n}\n.weui-navbar-custom{\n  height: calc(44px + var(--status-bar-height));\n  padding-top: var(--status-bar-height);\n  background: var(--weui-BG-2);\n  border-bottom: 1px solid var(--weui-SEPARATOR-0);\n}\n.weui-tabbar{\n  height: calc(50px + env(safe-area-inset-bottom, 0px));\n  padding-bottom: env(safe-area-inset-bottom, 0px);\n  background: var(--weui-BG-1);\n}\n.weui-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }",
+        "bullets": [
+          "小程序端不要直接照抄 WeUI 的 px 值：先用 750rpx 设计稿换算，17px 正文 → 34rpx，56px 单元格 → 112rpx。",
+          "自定义导航栏必须同时容纳状态栏与右上角胶囊；用 `wx.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。",
+          "底部固定元素（tabBar、底部按钮区、Toast）一律叠加 `env(safe-area-inset-bottom)`。",
+          "WeUI Web 的标签栏高 60px、小程序原生 tabBar 约定 50px，两者不可混用。"
+        ]
+      },
+      {
+        "title": "WeUI Web / H5（官方可核实）",
+        "note": "以下数值全部来自 WeUI 官方仓库的 less 变量，可直接引用。",
+        "rows": [
+          {
+            "key": "页面安全边距",
+            "value": "16px",
+            "desc": "列表页左右安全边距，与单元格左右 padding 一致（`--weui-cellPaddingLR`）"
+          },
+          {
+            "key": "单元格高度",
+            "value": "56px",
+            "desc": "上下 padding 各 16px（`@weuiCellGapV` / `@weuiCellGapH`）"
+          },
+          {
+            "key": "按钮高度档",
+            "value": "48 / 40 / 32px",
+            "desc": "`--weui-BTN-HEIGHT` 系列，主按钮不低于 48px"
+          },
+          {
+            "key": "对话框宽度",
+            "value": "320px（视口 ≥352px）",
+            "desc": "小于 352px 时退化为左右各留 16px 贴边"
+          },
+          {
+            "key": "导航栏 / 标签栏",
+            "value": "56px / 60px",
+            "desc": "顶部分段导航 56px，底部标签栏 60px（不含安全区）"
+          },
+          {
+            "key": "桌面适配",
+            "value": "未定义",
+            "desc": "WeUI 没有内置响应式栅格；桌面端由外层容器 `max-width` 限宽模拟手机视口"
+          }
+        ],
+        "css": ".app{ max-width: 480px; margin: 0 auto; background: var(--weui-BG-0); }\n@media (min-width: 768px){\n  .app{ max-width: 480px; box-shadow: none; }\n}",
+        "bullets": [
+          "Web 版与手机版共用同一套字号：17px 正文在所有断点不缩放。",
+          "桌面端只用外层限宽，不引入栅格系统——WeUI 未定义桌面栅格。"
+        ]
+      }
+    ]
+  },
+  "contrast_example": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "分割线用 alpha 发丝线，不用实色灰",
+        "note": "微信的分割线是 `rgba(0,0,0,0.1)` + `scaleY(0.5)`。",
+        "good": ".weui-cell::after{\n  content:''; position:absolute; left:0; right:0; bottom:0;\n  height:1px; background:var(--weui-SEPARATOR-0);\n  transform:scaleY(.5); transform-origin:0 100%;\n}",
+        "bad": ".weui-cell::after{\n  content:''; position:absolute; left:0; right:0; bottom:0;\n  height:1px; background:#E5E5E5;\n}",
+        "why": "微信的信息层级靠「同一黑墨的 alpha 分级」，分割线是最弱的一档（0.1）。换成实色灰后它会变成一条独立的色阶，在深色模式下也无法平滑换档，而 alpha 体系可以整体映射到 `rgba(255,255,255,0.05)`。"
+      },
+      {
+        "title": "标题用 rgba(0,0,0,0.9)，不用纯黑",
+        "good": ".weui-cell__title{\n  font-size:17px; font-weight:500;\n  color:var(--weui-FG-0);        /* rgba(0,0,0,0.9) */\n}\n.weui-cell__desc{\n  font-size:14px; color:var(--weui-FG-1);  /* rgba(0,0,0,0.55) */\n}",
+        "bad": ".weui-cell__title{\n  font-size:17px; font-weight:500;\n  color:#000000;\n}\n.weui-cell__desc{\n  font-size:14px; color:#888888;\n}",
+        "why": "纯黑与实色灰会脱离微信的 alpha 语义体系：标题与描述之间的主次不再由透明度表达，深色模式下也没法整体换档（深色侧是 `rgba(255,255,255,0.8)` / `0.5`）。"
+      },
+      {
+        "title": "层级用背景色阶，不用 box-shadow",
+        "good": ".page{ background:var(--weui-BG-0); }   /* #EDEDED */\n.weui-panel{\n  background:var(--weui-BG-2);   /* #FFFFFF */\n  border-radius:8px;\n  box-shadow:none;\n}",
+        "bad": ".page{ background:#FFFFFF; }\n.weui-panel{\n  background:#FFFFFF;\n  border-radius:8px;\n  box-shadow:0 4px 16px rgba(0,0,0,.12);\n}",
+        "why": "WeUI 全库只有 Android 皮肤对话框带 `0 6px 30px 0 rgba(0,0,0,0.1)`。给卡片加阴影等于凭空引入第二套分层机制，与「灰底 + 白卡」的色阶体系冲突。"
+      },
+      {
+        "title": "按压反馈是纯颜色变化，不用位移或缩放",
+        "good": ".weui-cell:active{ background:var(--weui-BG-COLOR-ACTIVE); }  /* #ECECEC */\n.weui-btn:active::before{\n  content:''; position:absolute; inset:0;\n  border-radius:8px; background:var(--weui-BTN-ACTIVE-MASK);  /* rgba(0,0,0,.2) */\n}",
+        "bad": ".weui-cell:active{ transform:scale(.98); }\n.weui-btn:active{ transform:translateY(1px) scale(.97); }",
+        "why": "微信的按压态是「叠加一层黑墨遮罩」或「背景切到 #ECECEC」，是颜色语义而非物理动效。位移/缩放会让密集列表在滚动中产生抖动，也不是 WeUI 的语言。"
+      },
+      {
+        "title": "字重只用 400 / 500，字体跟随系统",
+        "good": ".weui-article{\n  font-family: system-ui, -apple-system, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif;\n  font-size:17px; font-weight:400; line-height:1.6;\n}\n.weui-dialog__title{ font-weight:500; }",
+        "bad": ".weui-article{\n  font-family: \"Inter\", \"Roboto\", sans-serif;\n  font-size:17px; font-weight:700; letter-spacing:-.2px;\n}",
+        "why": "微信没有品牌字体——WeUI 声明的是系统西文 + 苹方/冬青黑体/微软雅黑。引入 700 字重会打破「只有 400 与 500」的层级契约，也会让中文回退到不确定的字体。"
+      }
+    ]
+  },
+  "dark_impl_example": {
+    "intro": "WeUI 的深色主题是**独立声明的一套变量**，不是把浅色值反相：背景从 `#EDEDED / #FFFFFF` 切到 `#111 / #191919`，墨色从黑切到白，品牌绿 `#07C160` 与红色 `#FA5151` 保持不变，链接色从 `#576B95` 换档到 `#7D90A9`。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）",
+    "css": "/* 1. 浅色默认 */\n:root{\n  --weui-BRAND: #07C160;\n  --weui-LINK: #576B95;\n  --weui-BG-0: #EDEDED;\n  --weui-BG-1: #F7F7F7;\n  --weui-BG-2: #FFFFFF;\n  --weui-FG-0: rgba(0,0,0,0.9);\n  --weui-FG-1: rgba(0,0,0,0.55);\n  --weui-SEPARATOR-0: rgba(0,0,0,0.1);\n}\n\n/* 2. 跟随系统深色 */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --weui-BRAND: #07C160;\n    --weui-LINK: #7D90A9;\n    --weui-BG-0: #111111;\n    --weui-BG-1: #1E1E1E;\n    --weui-BG-2: #191919;\n    --weui-FG-0: rgba(255,255,255,0.8);\n    --weui-FG-1: rgba(255,255,255,0.5);\n    --weui-SEPARATOR-0: rgba(255,255,255,0.05);\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='light']{\n  --weui-BRAND: #07C160;\n  --weui-LINK: #576B95;\n  --weui-BG-0: #EDEDED;\n  --weui-BG-1: #F7F7F7;\n  --weui-BG-2: #FFFFFF;\n  --weui-FG-0: rgba(0,0,0,0.9);\n  --weui-FG-1: rgba(0,0,0,0.55);\n  --weui-SEPARATOR-0: rgba(0,0,0,0.1);\n}\n:root[data-theme='dark']{\n  --weui-BRAND: #07C160;\n  --weui-LINK: #7D90A9;\n  --weui-BG-0: #111111;\n  --weui-BG-1: #1E1E1E;\n  --weui-BG-2: #191919;\n  --weui-FG-0: rgba(255,255,255,0.8);\n  --weui-FG-1: rgba(255,255,255,0.5);\n  --weui-SEPARATOR-0: rgba(255,255,255,0.05);\n}\n\n/* 4. 组件只引用变量 */\nbody{ background:var(--weui-BG-0); color:var(--weui-FG-0); }\n.weui-cell{ background:var(--weui-BG-2); }\n.weui-tabbar{ background:var(--weui-BG-1); }\n.weui-btn_primary{ background:var(--weui-BRAND); color:#FFFFFF; }\n.weui-cell::after{ background:var(--weui-SEPARATOR-0); }",
+    "bullets": [
+      "深色不是纯黑：`#111` 页面底 / `#1E1E1E` 分组 / `#191919` 卡片 / `#202020` 次级表面，四级都在近黑区间内。",
+      "品牌绿与红色**不换档**——`#07C160` 与 `#FA5151` 在深浅两版完全一致。",
+      "链接色 `#576B95` → `#7D90A9`、橙色 `#FA9D3B` → `#C87D2F`、黄色 `#FFC300` → `#CC9C00`、草绿 `#91D300` → `#74A800` 会在深色下提亮以保证对比。",
+      "按压遮罩从黑墨换成白墨：`rgba(0,0,0,0.1)` → `rgba(255,255,255,0.1)`；蒙层加深到 `rgba(0,0,0,0.8)`。",
+      "组件 CSS 一律引用 `var(--weui-*)`，不出现字面 hex——这样切换主题不需要第二份样式表。",
+      "结构、间距、字号在两版完全一致；深色只改色值。"
+    ]
+  }
+}

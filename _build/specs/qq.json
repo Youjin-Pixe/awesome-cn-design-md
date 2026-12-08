@@ -10,8 +10,23 @@
       "形态语言是「圆润」。TDesign 官方圆角 token 共七档：--td-radius-small 2px、default 3px、medium 6px、large 9px、extraLarge 12px、round 999px、circle 50%。与飞书（4/6/8/10px）、钉钉（4/6/8/12/16/20/24/34px）相比，TDesign 的默认圆角更小（3px）但额外提供 9px 与 999px 两档——这意味着 QQ 系界面可以做出「小圆角控件 + 大圆角胶囊」的反差：按钮与输入框用 3px 的方控件，标签、头像、胶囊按钮、胶囊 Tab 用 999px 与 50%。间距 token 走 2px 起步的密集刻度：--td-size-1 2px 到 --td-size-16 72px，共 16 档；组件高度 --td-comp-size-xxxs 16px 到 --td-comp-size-xxxxxl 72px 共 11 档；组件左右内边距 7 档（2/4/8/12/16/24/32px）；组件间距 9 档；弹出层边距 5 档。这套刻度允许 2px 级的微调，而不是强制 4/8px 网格。",
       "字阶是「标题 600 字重 + 正文 400 字重」的两档制。TDesign 官方 font token 共 19 级：display-large 64px/72px、display-medium 48px/56px、headline-large 36px/44px、headline-medium 28px/36px、headline-small 24px/32px、title-extraLarge 20px/28px、title-large 18px/26px、title-medium 16px/24px、title-small 14px/22px、body-large 16px/24px、body-medium 14px/22px、body-small 12px/20px、mark-small 12px/20px、mark-medium 14px/22px、link-small 12px/20px、link-medium 14px/22px、link-large 16px/24px。所有 title / headline / display / mark 级都是 600 字重，所有 body / link 级都是 400 字重——这是 TDesign 明确的两档字重规则，不引入 500 或 700。行高用绝对像素而非倍数（14px 配 22px、16px 配 24px、20px 配 28px、24px 配 32px）。字体族是 PingFang SC, Microsoft YaHei, Arial Regular（常规）与 PingFang SC, Microsoft YaHei, Arial Medium（中号字重）；TDesign 官方说明加粗的中文字体跨平台不等价——macOS 苹方 Semibold 对应 Windows 微软雅黑 bold。"
     ],
-    "keywords": ["天蓝主色", "年轻化", "圆润胶囊", "高饱和", "透明度文字", "两档字重", "密集间距", "腾讯 TDesign 同源"],
-    "mood": ["年轻", "轻快", "亲和", "活泼", "明亮"],
+    "keywords": [
+      "天蓝主色",
+      "年轻化",
+      "圆润胶囊",
+      "高饱和",
+      "透明度文字",
+      "两档字重",
+      "密集间距",
+      "腾讯 TDesign 同源"
+    ],
+    "mood": [
+      "年轻",
+      "轻快",
+      "亲和",
+      "活泼",
+      "明亮"
+    ],
     "density": "中高密度但控件偏小：TDesign 组件高度从 16px（xxxs）到 72px（xxxxxl）共 11 档，常用 m 档 32px / l 档 36px；会话列表行高建议 56~64px；正文字号 14px / 行高 22px，一屏可放 12~16 行列表项。",
     "philosophy": [
       "品牌蓝 #1EBAFC 只做主色与标志，不做大面积背景铺色；QQ 黄/红只在标志与运营场景出现。",
@@ -43,115 +58,505 @@
         "title": "品牌资产色（qq.design 官方色板图实测）",
         "note": "六色全部来自官方色板图，本次用 read_image 逐值读取图上标注的 RGB 后转 HEX，并记录了图上给出的 CMYK 与 PANTONE 编号。",
         "colors": [
-          {"name": "QQ蓝", "hex": "#1EBAFC", "role": "主色（R30/G186/B252，C82/M11/Y0/K0，PANTONE 2191 C）", "source": "https://qq.design/brand/BrandDesign/Color/"},
-          {"name": "QQ黄", "hex": "#F9AE08", "role": "标志色1（R249/G174/B8，C0/M31/Y98/K0，PANTONE 1235 C）", "source": "https://qq.design/brand/BrandDesign/Color/"},
-          {"name": "QQ红", "hex": "#EA1C26", "role": "标志色2（R232/G28/B39，C0/M100/Y72/K0，PANTONE 199 C）", "source": "https://qq.design/brand/BrandDesign/Color/"},
-          {"name": "QQ黑", "hex": "#000000", "role": "标志色3（R0/G0/B0，C0/M0/Y0/K100，PANTONE BLACK C）", "source": "https://qq.design/brand/BrandDesign/Color/"},
-          {"name": "QQ灰1", "hex": "#ADADAD", "role": "辅色1（R173/G173/B173，C13/M9/Y10/K27，PANTONE Cool Gray 5C）", "source": "https://qq.design/brand/BrandDesign/Color/"},
-          {"name": "QQ灰2", "hex": "#D6D6D6", "role": "辅色2（R214/G214/B214，C5/M3/Y5/K11，PANTONE Cool Gray 2C）", "source": "https://qq.design/brand/BrandDesign/Color/"}
+          {
+            "name": "QQ蓝",
+            "hex": "#1EBAFC",
+            "role": "主色（R30/G186/B252，C82/M11/Y0/K0，PANTONE 2191 C）",
+            "source": "https://qq.design/brand/BrandDesign/Color/"
+          },
+          {
+            "name": "QQ黄",
+            "hex": "#F9AE08",
+            "role": "标志色1（R249/G174/B8，C0/M31/Y98/K0，PANTONE 1235 C）",
+            "source": "https://qq.design/brand/BrandDesign/Color/"
+          },
+          {
+            "name": "QQ红",
+            "hex": "#EA1C26",
+            "role": "标志色2（R232/G28/B39，C0/M100/Y72/K0，PANTONE 199 C）",
+            "source": "https://qq.design/brand/BrandDesign/Color/"
+          },
+          {
+            "name": "QQ黑",
+            "hex": "#000000",
+            "role": "标志色3（R0/G0/B0，C0/M0/Y0/K100，PANTONE BLACK C）",
+            "source": "https://qq.design/brand/BrandDesign/Color/"
+          },
+          {
+            "name": "QQ灰1",
+            "hex": "#ADADAD",
+            "role": "辅色1（R173/G173/B173，C13/M9/Y10/K27，PANTONE Cool Gray 5C）",
+            "source": "https://qq.design/brand/BrandDesign/Color/"
+          },
+          {
+            "name": "QQ灰2",
+            "hex": "#D6D6D6",
+            "role": "辅色2（R214/G214/B214，C5/M3/Y5/K11，PANTONE Cool Gray 2C）",
+            "source": "https://qq.design/brand/BrandDesign/Color/"
+          }
         ]
       },
       {
         "title": "TDesign 品牌色与功能色（腾讯 TDesign 官方 token，QQ 系界面同源）",
         "note": "TDesign 的品牌色是腾讯蓝 #0052D9，与 QQ 品牌蓝 #1EBAFC 不同。做 QQ 品牌页用 #1EBAFC，做 QQ 系客户端风格界面用 TDesign 的 #0052D9 及其状态档。",
         "colors": [
-          {"name": "td-brand-color", "hex": "#0052D9", "role": "品牌可操作色（--td-brand-color = --td-brand-color-7）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-brand-hover", "hex": "#366EF4", "role": "品牌 hover 态（--td-brand-color-hover = --td-brand-color-6）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-brand-active", "hex": "#003CAB", "role": "品牌点击态（--td-brand-color-active = --td-brand-color-8）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-brand-disabled", "hex": "#B5C7FF", "role": "品牌禁用态（--td-brand-color-disabled = --td-brand-color-3）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-brand-light", "hex": "#F2F3FF", "role": "浅色选中态（--td-brand-color-light = --td-brand-color-1）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-brand-light-hover", "hex": "#D9E1FF", "role": "浅色选中 hover（--td-brand-color-light-hover = --td-brand-color-2）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-brand-focus", "hex": "#D9E1FF", "role": "品牌 focus 态（--td-brand-color-focus = --td-brand-color-2）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-error", "hex": "#D54941", "role": "错误色（--td-error-color = --td-error-color-6），hover #F6685D、active #AD352F、浅色 #FFF0ED", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-warning", "hex": "#E37318", "role": "告警色（--td-warning-color = --td-warning-color-5），hover #FA9550、active #BE5A00、浅色 #FFF1E9", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-success", "hex": "#2BA471", "role": "成功色（--td-success-color = --td-success-color-5），hover #56C08D、active #008858、浅色 #E3F9E9", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-brand", "hex": "#0052D9", "role": "品牌文字色（--td-text-color-brand）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-link", "hex": "#003CAB", "role": "链接文字色（--td-text-color-link = --td-brand-color-8）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"}
+          {
+            "name": "td-brand-color",
+            "hex": "#0052D9",
+            "role": "品牌可操作色（--td-brand-color = --td-brand-color-7）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-brand-hover",
+            "hex": "#366EF4",
+            "role": "品牌 hover 态（--td-brand-color-hover = --td-brand-color-6）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-brand-active",
+            "hex": "#003CAB",
+            "role": "品牌点击态（--td-brand-color-active = --td-brand-color-8）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-brand-disabled",
+            "hex": "#B5C7FF",
+            "role": "品牌禁用态（--td-brand-color-disabled = --td-brand-color-3）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-brand-light",
+            "hex": "#F2F3FF",
+            "role": "浅色选中态（--td-brand-color-light = --td-brand-color-1）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-brand-light-hover",
+            "hex": "#D9E1FF",
+            "role": "浅色选中 hover（--td-brand-color-light-hover = --td-brand-color-2）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-brand-focus",
+            "hex": "#D9E1FF",
+            "role": "品牌 focus 态（--td-brand-color-focus = --td-brand-color-2）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-error",
+            "hex": "#D54941",
+            "role": "错误色（--td-error-color = --td-error-color-6），hover #F6685D、active #AD352F、浅色 #FFF0ED",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-warning",
+            "hex": "#E37318",
+            "role": "告警色（--td-warning-color = --td-warning-color-5），hover #FA9550、active #BE5A00、浅色 #FFF1E9",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-success",
+            "hex": "#2BA471",
+            "role": "成功色（--td-success-color = --td-success-color-5），hover #56C08D、active #008858、浅色 #E3F9E9",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-brand",
+            "hex": "#0052D9",
+            "role": "品牌文字色（--td-text-color-brand）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-link",
+            "hex": "#003CAB",
+            "role": "链接文字色（--td-text-color-link = --td-brand-color-8）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          }
         ]
       },
       {
         "title": "文字与图标（黑色 + 透明度，非灰阶 hex）",
         "note": "TDesign 的文字色不用 #333333 / #666666 这类灰阶 hex，而是纯黑加透明度。这保证了在任意底色上都有一致的对比度关系。",
         "colors": [
-          {"name": "td-text-primary", "hex": "rgba(0,0,0,90%)", "role": "主要文字（--td-text-color-primary = --td-font-gray-1）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-secondary", "hex": "rgba(0,0,0,60%)", "role": "次要文字（--td-text-color-secondary = --td-font-gray-2）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-placeholder", "hex": "rgba(0,0,0,40%)", "role": "占位符与说明（--td-text-color-placeholder = --td-font-gray-3）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-disabled", "hex": "rgba(0,0,0,26%)", "role": "禁用文字（--td-text-color-disabled = --td-font-gray-4）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-anti", "hex": "#FFFFFF", "role": "反色文字（--td-text-color-anti）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-text-watermark", "hex": "rgba(0,0,0,10%)", "role": "水印文字（--td-text-color-watermark）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-font-white-1", "hex": "rgba(255,255,255,100%)", "role": "深底主文字（--td-font-white-1）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-font-white-2", "hex": "rgba(255,255,255,55%)", "role": "深底次要文字（--td-font-white-2）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-font-white-3", "hex": "rgba(255,255,255,35%)", "role": "深底占位符（--td-font-white-3）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-font-white-4", "hex": "rgba(255,255,255,22%)", "role": "深底禁用（--td-font-white-4）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"}
+          {
+            "name": "td-text-primary",
+            "hex": "rgba(0,0,0,90%)",
+            "role": "主要文字（--td-text-color-primary = --td-font-gray-1）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-secondary",
+            "hex": "rgba(0,0,0,60%)",
+            "role": "次要文字（--td-text-color-secondary = --td-font-gray-2）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-placeholder",
+            "hex": "rgba(0,0,0,40%)",
+            "role": "占位符与说明（--td-text-color-placeholder = --td-font-gray-3）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-disabled",
+            "hex": "rgba(0,0,0,26%)",
+            "role": "禁用文字（--td-text-color-disabled = --td-font-gray-4）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-anti",
+            "hex": "#FFFFFF",
+            "role": "反色文字（--td-text-color-anti）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-text-watermark",
+            "hex": "rgba(0,0,0,10%)",
+            "role": "水印文字（--td-text-color-watermark）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-font-white-1",
+            "hex": "rgba(255,255,255,100%)",
+            "role": "深底主文字（--td-font-white-1）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-font-white-2",
+            "hex": "rgba(255,255,255,55%)",
+            "role": "深底次要文字（--td-font-white-2）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-font-white-3",
+            "hex": "rgba(255,255,255,35%)",
+            "role": "深底占位符（--td-font-white-3）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-font-white-4",
+            "hex": "rgba(255,255,255,22%)",
+            "role": "深底禁用（--td-font-white-4）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          }
         ]
       },
       {
         "title": "背景、表面与线条（TDesign 灰阶 1~14）",
         "note": "TDesign 提供 14 级灰阶（--td-gray-color-1 #F3F3F3 到 --td-gray-color-14 #181818），并在其上派生页面/容器/组件三层背景与两级边框。",
         "colors": [
-          {"name": "td-bg-page", "hex": "#EEEEEE", "role": "页面背景（--td-bg-color-page = --td-gray-color-2）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-bg-container", "hex": "#FFFFFF", "role": "容器背景（--td-bg-color-container）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-bg-container-hover", "hex": "#F3F3F3", "role": "容器 hover（--td-bg-color-container-hover = --td-gray-color-1）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-bg-container-active", "hex": "#E8E8E8", "role": "容器 active（--td-bg-color-container-active = --td-gray-color-3）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-bg-secondary", "hex": "#F3F3F3", "role": "次级容器（--td-bg-color-secondarycontainer = --td-gray-color-1）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-bg-component", "hex": "#E8E8E8", "role": "组件背景（--td-bg-color-component = --td-gray-color-3），hover #DDDDDD、active #A6A6A6", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-bg-secondarycomponent", "hex": "#DDDDDD", "role": "次级组件背景（--td-bg-color-secondarycomponent = --td-gray-color-4）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-border-level-1", "hex": "#E8E8E8", "role": "分割线与组件描边（--td-border-level-1-color / --td-component-stroke = --td-gray-color-3）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-border-level-2", "hex": "#DDDDDD", "role": "边框与组件边框（--td-border-level-2-color / --td-component-border = --td-gray-color-4）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-gray-5", "hex": "#C6C6C6", "role": "灰阶 5（--td-gray-color-5）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-gray-7", "hex": "#8B8B8B", "role": "灰阶 7（--td-gray-color-7）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-gray-10", "hex": "#4B4B4B", "role": "灰阶 10（--td-gray-color-10）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-gray-14", "hex": "#181818", "role": "灰阶 14，最深（--td-gray-color-14），深色模式页面背景", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-mask-active", "hex": "rgba(0,0,0,60%)", "role": "弹出遮罩（--td-mask-active）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-          {"name": "td-scroll-track", "hex": "#FFFFFF", "role": "滚动条轨道（--td-scroll-track-color）；滚动条 rgba(0,0,0,10%)、hover rgba(0,0,0,30%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"}
+          {
+            "name": "td-bg-page",
+            "hex": "#EEEEEE",
+            "role": "页面背景（--td-bg-color-page = --td-gray-color-2）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-bg-container",
+            "hex": "#FFFFFF",
+            "role": "容器背景（--td-bg-color-container）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-bg-container-hover",
+            "hex": "#F3F3F3",
+            "role": "容器 hover（--td-bg-color-container-hover = --td-gray-color-1）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-bg-container-active",
+            "hex": "#E8E8E8",
+            "role": "容器 active（--td-bg-color-container-active = --td-gray-color-3）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-bg-secondary",
+            "hex": "#F3F3F3",
+            "role": "次级容器（--td-bg-color-secondarycontainer = --td-gray-color-1）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-bg-component",
+            "hex": "#E8E8E8",
+            "role": "组件背景（--td-bg-color-component = --td-gray-color-3），hover #DDDDDD、active #A6A6A6",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-bg-secondarycomponent",
+            "hex": "#DDDDDD",
+            "role": "次级组件背景（--td-bg-color-secondarycomponent = --td-gray-color-4）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-border-level-1",
+            "hex": "#E8E8E8",
+            "role": "分割线与组件描边（--td-border-level-1-color / --td-component-stroke = --td-gray-color-3）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-border-level-2",
+            "hex": "#DDDDDD",
+            "role": "边框与组件边框（--td-border-level-2-color / --td-component-border = --td-gray-color-4）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-gray-5",
+            "hex": "#C6C6C6",
+            "role": "灰阶 5（--td-gray-color-5）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-gray-7",
+            "hex": "#8B8B8B",
+            "role": "灰阶 7（--td-gray-color-7）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-gray-10",
+            "hex": "#4B4B4B",
+            "role": "灰阶 10（--td-gray-color-10）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-gray-14",
+            "hex": "#181818",
+            "role": "灰阶 14，最深（--td-gray-color-14），深色模式页面背景",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-mask-active",
+            "hex": "rgba(0,0,0,60%)",
+            "role": "弹出遮罩（--td-mask-active）",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          },
+          {
+            "name": "td-scroll-track",
+            "hex": "#FFFFFF",
+            "role": "滚动条轨道（--td-scroll-track-color）；滚动条 rgba(0,0,0,10%)、hover rgba(0,0,0,30%)",
+            "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+          }
         ]
       }
     ],
     "dark": {
       "note": "TDesign 官方仓库提供完整的 _dark.less 主题文件（本次实际抓取，HTTP 200），因此以下深色值全部为官方一手值，非推导。注意深色模式下品牌色反转：--td-brand-color 指向 brand-color-8 #4582E6（浅色时是 brand-color-7 #0052D9），hover 指向 brand-color-7 #2667D4，active 指向 brand-color-9 #699EF5。",
       "pairs": [
-        {"name": "主要文字", "light": "rgba(0,0,0,90%)", "dark": "rgba(255,255,255,90%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "次要文字", "light": "rgba(0,0,0,60%)", "dark": "rgba(255,255,255,55%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "占位符文字", "light": "rgba(0,0,0,40%)", "dark": "rgba(255,255,255,35%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "禁用文字", "light": "rgba(0,0,0,26%)", "dark": "rgba(255,255,255,22%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "品牌色", "light": "#0052D9", "dark": "#4582E6", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "品牌 hover", "light": "#366EF4", "dark": "#2667D4", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "品牌 active", "light": "#003CAB", "dark": "#699EF5", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "品牌浅选中", "light": "#F2F3FF", "dark": "#1B2F51", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "错误色", "light": "#D54941", "dark": "#C64751", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "告警色", "light": "#E37318", "dark": "#CF6E2D", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "成功色", "light": "#2BA471", "dark": "#059465", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "页面背景", "light": "#EEEEEE", "dark": "#181818", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "容器背景", "light": "#FFFFFF", "dark": "#242424", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "容器 hover", "light": "#F3F3F3", "dark": "#2C2C2C", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "容器 active", "light": "#E8E8E8", "dark": "#4B4B4B", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "分割线", "light": "#E8E8E8", "dark": "#393939", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "边框", "light": "#DDDDDD", "dark": "#5E5E5E", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "弹出遮罩", "light": "rgba(0,0,0,60%)", "dark": "rgba(0,0,0,40%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"},
-        {"name": "滚动条轨道", "light": "#FFFFFF", "dark": "#333333", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"}
+        {
+          "name": "主要文字",
+          "light": "rgba(0,0,0,90%)",
+          "dark": "rgba(255,255,255,90%)",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "次要文字",
+          "light": "rgba(0,0,0,60%)",
+          "dark": "rgba(255,255,255,55%)",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "占位符文字",
+          "light": "rgba(0,0,0,40%)",
+          "dark": "rgba(255,255,255,35%)",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "禁用文字",
+          "light": "rgba(0,0,0,26%)",
+          "dark": "rgba(255,255,255,22%)",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "品牌色",
+          "light": "#0052D9",
+          "dark": "#4582E6",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "品牌 hover",
+          "light": "#366EF4",
+          "dark": "#2667D4",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "品牌 active",
+          "light": "#003CAB",
+          "dark": "#699EF5",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "品牌浅选中",
+          "light": "#F2F3FF",
+          "dark": "#1B2F51",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "错误色",
+          "light": "#D54941",
+          "dark": "#C64751",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "告警色",
+          "light": "#E37318",
+          "dark": "#CF6E2D",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "成功色",
+          "light": "#2BA471",
+          "dark": "#059465",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "页面背景",
+          "light": "#EEEEEE",
+          "dark": "#181818",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "容器背景",
+          "light": "#FFFFFF",
+          "dark": "#242424",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "容器 hover",
+          "light": "#F3F3F3",
+          "dark": "#2C2C2C",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "容器 active",
+          "light": "#E8E8E8",
+          "dark": "#4B4B4B",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "分割线",
+          "light": "#E8E8E8",
+          "dark": "#393939",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "边框",
+          "light": "#DDDDDD",
+          "dark": "#5E5E5E",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "弹出遮罩",
+          "light": "rgba(0,0,0,60%)",
+          "dark": "rgba(0,0,0,40%)",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        },
+        {
+          "name": "滚动条轨道",
+          "light": "#FFFFFF",
+          "dark": "#333333",
+          "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_dark.less"
+        }
       ]
     },
     "flat": [
-      {"name": "QQ蓝", "hex": "#1EBAFC", "role": "品牌主色（官方色板图）"},
-      {"name": "QQ黄", "hex": "#F9AE08", "role": "标志色1"},
-      {"name": "QQ红", "hex": "#EA1C26", "role": "标志色2"},
-      {"name": "QQ黑", "hex": "#000000", "role": "标志色3"},
-      {"name": "QQ灰1", "hex": "#ADADAD", "role": "辅色1"},
-      {"name": "QQ灰2", "hex": "#D6D6D6", "role": "辅色2"},
-      {"name": "td-brand", "hex": "#0052D9", "role": "TDesign 品牌可操作色"},
-      {"name": "td-brand-hover", "hex": "#366EF4", "role": "TDesign 品牌 hover"},
-      {"name": "td-brand-active", "hex": "#003CAB", "role": "TDesign 品牌 active"},
-      {"name": "td-brand-light", "hex": "#F2F3FF", "role": "TDesign 浅色选中态"},
-      {"name": "td-error", "hex": "#D54941", "role": "错误色"},
-      {"name": "td-warning", "hex": "#E37318", "role": "告警色"},
-      {"name": "td-success", "hex": "#2BA471", "role": "成功色"},
-      {"name": "td-text-1", "hex": "rgba(0,0,0,90%)", "role": "主要文字"},
-      {"name": "td-text-2", "hex": "rgba(0,0,0,60%)", "role": "次要文字"},
-      {"name": "td-text-3", "hex": "rgba(0,0,0,40%)", "role": "占位符文字"},
-      {"name": "td-bg-page", "hex": "#EEEEEE", "role": "页面背景"},
-      {"name": "td-bg-container", "hex": "#FFFFFF", "role": "容器背景"},
-      {"name": "td-border-1", "hex": "#E8E8E8", "role": "分割线"},
-      {"name": "td-border-2", "hex": "#DDDDDD", "role": "边框"}
+      {
+        "name": "QQ蓝",
+        "hex": "#1EBAFC",
+        "role": "品牌主色（官方色板图）"
+      },
+      {
+        "name": "QQ黄",
+        "hex": "#F9AE08",
+        "role": "标志色1"
+      },
+      {
+        "name": "QQ红",
+        "hex": "#EA1C26",
+        "role": "标志色2"
+      },
+      {
+        "name": "QQ黑",
+        "hex": "#000000",
+        "role": "标志色3"
+      },
+      {
+        "name": "QQ灰1",
+        "hex": "#ADADAD",
+        "role": "辅色1"
+      },
+      {
+        "name": "QQ灰2",
+        "hex": "#D6D6D6",
+        "role": "辅色2"
+      },
+      {
+        "name": "td-brand",
+        "hex": "#0052D9",
+        "role": "TDesign 品牌可操作色"
+      },
+      {
+        "name": "td-brand-hover",
+        "hex": "#366EF4",
+        "role": "TDesign 品牌 hover"
+      },
+      {
+        "name": "td-brand-active",
+        "hex": "#003CAB",
+        "role": "TDesign 品牌 active"
+      },
+      {
+        "name": "td-brand-light",
+        "hex": "#F2F3FF",
+        "role": "TDesign 浅色选中态"
+      },
+      {
+        "name": "td-error",
+        "hex": "#D54941",
+        "role": "错误色"
+      },
+      {
+        "name": "td-warning",
+        "hex": "#E37318",
+        "role": "告警色"
+      },
+      {
+        "name": "td-success",
+        "hex": "#2BA471",
+        "role": "成功色"
+      },
+      {
+        "name": "td-text-1",
+        "hex": "rgba(0,0,0,90%)",
+        "role": "主要文字"
+      },
+      {
+        "name": "td-text-2",
+        "hex": "rgba(0,0,0,60%)",
+        "role": "次要文字"
+      },
+      {
+        "name": "td-text-3",
+        "hex": "rgba(0,0,0,40%)",
+        "role": "占位符文字"
+      },
+      {
+        "name": "td-bg-page",
+        "hex": "#EEEEEE",
+        "role": "页面背景"
+      },
+      {
+        "name": "td-bg-container",
+        "hex": "#FFFFFF",
+        "role": "容器背景"
+      },
+      {
+        "name": "td-border-1",
+        "hex": "#E8E8E8",
+        "role": "分割线"
+      },
+      {
+        "name": "td-border-2",
+        "hex": "#DDDDDD",
+        "role": "边框"
+      }
     ]
   },
   "typography": {
@@ -159,23 +564,142 @@
     "digits": "",
     "family_note": "字体族来自腾讯 TDesign 官方 token（QQ 系界面同源），本次实际抓取 _font.less：--td-font-family 为 PingFang SC, Microsoft YaHei, Arial Regular（常规字重），--td-font-family-medium 为 PingFang SC, Microsoft YaHei, Arial Medium（中号字重）。TDesign 官方说明：「TDesign 共分为两种字重：加粗体和常规体。因操作系统默认字体字重的差异性，在加粗的中文字体中，macOS 苹方 Semibold 对应的是 Windows 微软雅黑 bold。」**QQ 官方品牌站（qq.design）未公开界面字体栈；本表 stack 取自 TDesign，不是 QQ 客户端实测，需人工复核。** 官方未设独立数字字体栈，digits 留空。",
     "scale": [
-      {"token": "display-large", "size": "64px", "weight": "600", "lh": "72px", "usage": "超大展示标题（--td-font-display-large）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "display-medium", "size": "48px", "weight": "600", "lh": "56px", "usage": "展示标题（--td-font-display-medium）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "headline-large", "size": "36px", "weight": "600", "lh": "44px", "usage": "大标题（--td-font-headline-large）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "headline-medium", "size": "28px", "weight": "600", "lh": "36px", "usage": "中标题（--td-font-headline-medium）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "headline-small", "size": "24px", "weight": "600", "lh": "32px", "usage": "小标题（--td-font-headline-small）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "title-extraLarge", "size": "20px", "weight": "600", "lh": "28px", "usage": "超大标题（--td-font-title-extraLarge）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "title-large", "size": "18px", "weight": "600", "lh": "26px", "usage": "大标题（--td-font-title-large）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "title-medium", "size": "16px", "weight": "600", "lh": "24px", "usage": "中标题（--td-font-title-medium）：卡片标题、会话名称", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "title-small", "size": "14px", "weight": "600", "lh": "22px", "usage": "小标题（--td-font-title-small）：列表项标题、Tab 文字", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "body-large", "size": "16px", "weight": "400", "lh": "24px", "usage": "大正文（--td-font-body-large）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "body-medium", "size": "14px", "weight": "400", "lh": "22px", "usage": "正文基准（--td-font-body-medium）：消息内容、列表摘要、按钮文字", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "body-small", "size": "12px", "weight": "400", "lh": "20px", "usage": "小正文（--td-font-body-small）：时间戳、辅助说明", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "mark-small", "size": "12px", "weight": "600", "lh": "20px", "usage": "小号强调标记（--td-font-mark-small）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "mark-medium", "size": "14px", "weight": "600", "lh": "22px", "usage": "强调标记（--td-font-mark-medium）：未读数、关键词高亮", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "link-small", "size": "12px", "weight": "400", "lh": "20px", "usage": "小链接（--td-font-link-small）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "link-medium", "size": "14px", "weight": "400", "lh": "22px", "usage": "链接（--td-font-link-medium）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"},
-      {"token": "link-large", "size": "16px", "weight": "400", "lh": "24px", "usage": "大链接（--td-font-link-large）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"}
+      {
+        "token": "display-large",
+        "size": "64px",
+        "weight": "600",
+        "lh": "72px",
+        "usage": "超大展示标题（--td-font-display-large）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "display-medium",
+        "size": "48px",
+        "weight": "600",
+        "lh": "56px",
+        "usage": "展示标题（--td-font-display-medium）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "headline-large",
+        "size": "36px",
+        "weight": "600",
+        "lh": "44px",
+        "usage": "大标题（--td-font-headline-large）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "headline-medium",
+        "size": "28px",
+        "weight": "600",
+        "lh": "36px",
+        "usage": "中标题（--td-font-headline-medium）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "headline-small",
+        "size": "24px",
+        "weight": "600",
+        "lh": "32px",
+        "usage": "小标题（--td-font-headline-small）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "title-extraLarge",
+        "size": "20px",
+        "weight": "600",
+        "lh": "28px",
+        "usage": "超大标题（--td-font-title-extraLarge）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "title-large",
+        "size": "18px",
+        "weight": "600",
+        "lh": "26px",
+        "usage": "大标题（--td-font-title-large）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "title-medium",
+        "size": "16px",
+        "weight": "600",
+        "lh": "24px",
+        "usage": "中标题（--td-font-title-medium）：卡片标题、会话名称",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "title-small",
+        "size": "14px",
+        "weight": "600",
+        "lh": "22px",
+        "usage": "小标题（--td-font-title-small）：列表项标题、Tab 文字",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "body-large",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "usage": "大正文（--td-font-body-large）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "body-medium",
+        "size": "14px",
+        "weight": "400",
+        "lh": "22px",
+        "usage": "正文基准（--td-font-body-medium）：消息内容、列表摘要、按钮文字",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "body-small",
+        "size": "12px",
+        "weight": "400",
+        "lh": "20px",
+        "usage": "小正文（--td-font-body-small）：时间戳、辅助说明",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "mark-small",
+        "size": "12px",
+        "weight": "600",
+        "lh": "20px",
+        "usage": "小号强调标记（--td-font-mark-small）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "mark-medium",
+        "size": "14px",
+        "weight": "600",
+        "lh": "22px",
+        "usage": "强调标记（--td-font-mark-medium）：未读数、关键词高亮",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "link-small",
+        "size": "12px",
+        "weight": "400",
+        "lh": "20px",
+        "usage": "小链接（--td-font-link-small）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "link-medium",
+        "size": "14px",
+        "weight": "400",
+        "lh": "22px",
+        "usage": "链接（--td-font-link-medium）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      },
+      {
+        "token": "link-large",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "usage": "大链接（--td-font-link-large）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_font.less"
+      }
     ],
     "principles": [
       "字重只有两档：所有 title / headline / display / mark 级都是 600，所有 body / link 级都是 400——TDesign 官方明文。",
@@ -191,13 +715,34 @@
       "title": "主按钮 Primary Button",
       "intro": "TDesign 的按钮高度走 --td-comp-size 十一档梯度，常用 m 档 32px；圆角取 --td-radius-default 3px（方按钮）或 --td-radius-round 999px（胶囊按钮）。",
       "states": [
-        {"state": "default", "desc": "background:#0052D9（--td-brand-color）；color:#FFFFFF（--td-text-color-anti）；font-size:14px / line-height:22px（--td-font-body-medium）；圆角 3px（--td-radius-default）；左右内边距 --td-comp-paddingLR-l 16px"},
-        {"state": "hover", "desc": "background:#366EF4（--td-brand-color-hover = --td-brand-color-6）"},
-        {"state": "active", "desc": "background:#003CAB（--td-brand-color-active = --td-brand-color-8）"},
-        {"state": "focus", "desc": "background:#D9E1FF（--td-brand-color-focus = --td-brand-color-2），包括鼠标与键盘聚焦"},
-        {"state": "disabled", "desc": "background:#B5C7FF（--td-brand-color-disabled = --td-brand-color-3）；文字 rgba(0,0,0,26%)（--td-text-color-disabled）"},
-        {"state": "浅色选中", "desc": "background:#F2F3FF（--td-brand-color-light = --td-brand-color-1）；hover #D9E1FF（--td-brand-color-light-hover）"},
-        {"state": "尺寸梯度", "desc": "--td-comp-size-xxxs 16px / xxs 20px / xs 24px / s 28px / m 32px / l 36px / xl 40px / xxl 48px / xxxl 56px / xxxxl 64px / xxxxxl 72px"}
+        {
+          "state": "default",
+          "desc": "background:#0052D9（--td-brand-color）；color:#FFFFFF（--td-text-color-anti）；font-size:14px / line-height:22px（--td-font-body-medium）；圆角 3px（--td-radius-default）；左右内边距 --td-comp-paddingLR-l 16px"
+        },
+        {
+          "state": "hover",
+          "desc": "background:#366EF4（--td-brand-color-hover = --td-brand-color-6）"
+        },
+        {
+          "state": "active",
+          "desc": "background:#003CAB（--td-brand-color-active = --td-brand-color-8）"
+        },
+        {
+          "state": "focus",
+          "desc": "background:#D9E1FF（--td-brand-color-focus = --td-brand-color-2），包括鼠标与键盘聚焦"
+        },
+        {
+          "state": "disabled",
+          "desc": "background:#B5C7FF（--td-brand-color-disabled = --td-brand-color-3）；文字 rgba(0,0,0,26%)（--td-text-color-disabled）"
+        },
+        {
+          "state": "浅色选中",
+          "desc": "background:#F2F3FF（--td-brand-color-light = --td-brand-color-1）；hover #D9E1FF（--td-brand-color-light-hover）"
+        },
+        {
+          "state": "尺寸梯度",
+          "desc": "--td-comp-size-xxxs 16px / xxs 20px / xs 24px / s 28px / m 32px / l 36px / xl 40px / xxl 48px / xxxl 56px / xxxxl 64px / xxxxxl 72px"
+        }
       ],
       "css": ".btn{\n  height:32px;                              /* --td-comp-size-m */\n  padding:0 16px;                            /* --td-comp-paddingLR-l */\n  border-radius:3px;                         /* --td-radius-default */\n  border:0;\n  font-family:PingFang SC, Microsoft YaHei, Arial Regular;\n  font-size:14px;line-height:22px;            /* --td-font-body-medium */\n  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;\n}\n.btn-primary{background:#0052D9;color:#FFFFFF}\n.btn-primary:hover{background:#366EF4}\n.btn-primary:active{background:#003CAB}\n.btn-primary:focus{background:#D9E1FF}\n.btn-primary[disabled]{background:#B5C7FF;color:rgba(0,0,0,26%);cursor:not-allowed}\n.btn-light{background:#F2F3FF;color:#0052D9}\n.btn-light:hover{background:#D9E1FF}\n.btn-round{border-radius:999px}               /* --td-radius-round 胶囊 */\n.btn-s{height:28px;padding:0 12px}           /* --td-comp-size-s / paddingLR-m */\n.btn-l{height:36px;padding:0 20px}           /* --td-comp-size-l / paddingLR-xl */",
       "bullets": [
@@ -205,20 +750,57 @@
         "focus 态是浅蓝 #D9E1FF 而不是加 outline——这是 TDesign 的做法。",
         "胶囊按钮用 --td-radius-round 999px，这是 QQ 系「圆润」气质的直接来源。",
         "组件高度有 11 档（16~72px），按钮常用 s 28px / m 32px / l 36px。"
+      ],
+      "html": "<div class=\"t-btn-group\" role=\"group\" aria-label=\"发送消息操作\">\n  <button type=\"button\" class=\"t-btn t-btn--primary\" aria-label=\"发送消息\">\n    发送消息\n  </button>\n  <button type=\"button\" class=\"t-btn t-btn--outline\" aria-label=\"存为草稿\">\n    存为草稿\n  </button>\n  <button type=\"button\" class=\"t-btn t-btn--ghost\" aria-label=\"取消\">\n    取消\n  </button>\n  <button type=\"button\" class=\"t-btn t-btn--primary t-btn--disabled\"\n          disabled aria-disabled=\"true\">\n    今日已达上限\n  </button>\n  <button type=\"button\" class=\"t-btn t-btn--primary t-btn--loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"t-loading\" aria-hidden=\"true\"></span>\n    <span class=\"t-btn__label\">正在发送</span>\n  </button>\n</div>\n<div class=\"t-btn-group t-btn-group--block\" role=\"group\" aria-label=\"会话操作\">\n  <button type=\"button\" class=\"t-btn t-btn--primary t-btn--block\">\n    同意并添加为好友\n  </button>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const btnCss = `\n.t-btn{\n  height: var(--td-comp-size-m);\n  padding: 0 var(--td-comp-paddingLR-l);\n  border: 0;\n  border-radius: var(--td-radius-default);\n  font-family: var(--td-font-family);\n  font-size: var(--td-font-size-body-medium);\n  line-height: var(--td-line-height-body-medium);\n  font-weight: 400;\n  display: inline-flex; align-items: center; justify-content: center;\n  cursor: pointer;\n}\n.t-btn--primary{ background: var(--td-brand-color); color: var(--td-text-color-anti); }\n.t-btn--primary:hover{ background: var(--td-brand-color-hover); }\n.t-btn--primary:active{ background: var(--td-brand-color-active); }\n.t-btn--primary:focus{ background: var(--td-brand-color-focus); }\n.t-btn--outline{ background: transparent; color: var(--td-brand-color);\n  box-shadow: inset 0 0 0 1px var(--td-component-border); }\n.t-btn--ghost{ background: transparent; color: var(--td-text-color-secondary); }\n.t-btn--block{ display: flex; width: 100%; }\n.t-btn--disabled{ background: var(--td-brand-color-disabled);\n  color: var(--td-text-color-disabled); cursor: not-allowed; }\n.t-btn--loading{ pointer-events: none; }\n`;\n\nexport function TBtn({\n  variant = 'primary', block = false, loading = false,\n  disabled = false, children, onClick, ...rest\n}) {\n  const cls = [\n    't-btn', `t-btn--${variant}`,\n    block && 't-btn--block',\n    loading && 't-btn--loading',\n    disabled && 't-btn--disabled',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{btnCss}</style>\n      <button\n        type=\"button\"\n        className={cls}\n        disabled={disabled || loading}\n        aria-busy={loading || undefined}\n        aria-disabled={disabled || undefined}\n        onClick={disabled || loading ? undefined : onClick}\n        {...rest}\n      >\n        {loading && <span className=\"t-loading\" aria-hidden=\"true\" />}\n        <span className=\"t-btn__label\">{children}</span>\n      </button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  variant: { type: String, default: 'primary' },\n  block: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button\n    type=\"button\"\n    class=\"t-btn\"\n    :class=\"[\n      `t-btn--${variant}`,\n      block && 't-btn--block',\n      loading && 't-btn--loading',\n      disabled && 't-btn--disabled'\n    ]\"\n    :disabled=\"disabled || loading\"\n    :aria-busy=\"loading || undefined\"\n    :aria-disabled=\"disabled || undefined\"\n    @click=\"onClick\"\n  >\n    <span v-if=\"loading\" class=\"t-loading\" aria-hidden=\"true\"></span>\n    <span class=\"t-btn__label\"><slot>发送消息</slot></span>\n  </button>\n</template>\n\n<style scoped>\n.t-btn{\n  height: var(--td-comp-size-m);\n  padding: 0 var(--td-comp-paddingLR-l);\n  border: 0;\n  border-radius: var(--td-radius-default);\n  font-family: var(--td-font-family);\n  font-size: var(--td-font-size-body-medium);\n  line-height: var(--td-line-height-body-medium);\n  font-weight: 400;\n  display: inline-flex; align-items: center; justify-content: center;\n  cursor: pointer;\n}\n.t-btn--primary{ background: var(--td-brand-color); color: var(--td-text-color-anti); }\n.t-btn--primary:hover{ background: var(--td-brand-color-hover); }\n.t-btn--primary:active{ background: var(--td-brand-color-active); }\n.t-btn--primary:focus{ background: var(--td-brand-color-focus); }\n.t-btn--outline{ background: transparent; color: var(--td-brand-color);\n  box-shadow: inset 0 0 0 1px var(--td-component-border); }\n.t-btn--ghost{ background: transparent; color: var(--td-text-color-secondary); }\n.t-btn--block{ display: flex; width: 100%; }\n.t-btn--disabled{ background: var(--td-brand-color-disabled);\n  color: var(--td-text-color-disabled); cursor: not-allowed; }\n.t-btn--loading{ pointer-events: none; }\n</style>"
+        }
       ]
     },
     {
       "title": "卡片容器 Card",
       "intro": "TDesign 的卡片靠「容器白 + 三档投影」建立层级，投影是三层叠加的复合阴影。",
       "states": [
-        {"state": "无投影", "desc": "background:#FFFFFF（--td-bg-color-container）+ border:1px solid #E8E8E8（--td-border-level-1-color）"},
-        {"state": "shadow-1（基础/下层）", "desc": "box-shadow:0 1px 10px rgba(0,0,0,5%), 0 4px 5px rgba(0,0,0,8%), 0 2px 4px -1px rgba(0,0,0,12%)；官方注释「基础/下层 投影 hover 使用的组件包括：表格」"},
-        {"state": "shadow-2（中层）", "desc": "box-shadow:0 3px 14px 2px rgba(0,0,0,5%), 0 8px 10px 1px rgba(0,0,0,6%), 0 5px 5px -3px rgba(0,0,0,10%)；官方注释「中层投影 下拉 使用的组件包括：下拉菜单 / 气泡确认框 / 选择器」"},
-        {"state": "shadow-3（上层）", "desc": "box-shadow:0 6px 30px 5px rgba(0,0,0,5%), 0 16px 24px 2px rgba(0,0,0,4%), 0 8px 10px -5px rgba(0,0,0,8%)；官方注释「上层投影（警示/弹窗）使用的组件包括：全局提示 / 消息通知」"},
-        {"state": "内描边", "desc": "弹窗类组件内描边：inset 0 .5px 0 #DCDCDC（--td-shadow-inset-top），另有 right / bottom / left 三个方向变体"},
-        {"state": "容器 hover", "desc": "background:#F3F3F3（--td-bg-color-container-hover = --td-gray-color-1）"},
-        {"state": "容器 active", "desc": "background:#E8E8E8（--td-bg-color-container-active = --td-gray-color-3）"},
-        {"state": "深色模式", "desc": "容器 #242424、hover #2C2C2C、active #4B4B4B；shadow-1 换成 0 4px 6px rgba(0,0,0,6%), 0 1px 10px rgba(0,0,0,8%), 0 2px 4px rgba(0,0,0,12%)"}
+        {
+          "state": "无投影",
+          "desc": "background:#FFFFFF（--td-bg-color-container）+ border:1px solid #E8E8E8（--td-border-level-1-color）"
+        },
+        {
+          "state": "shadow-1（基础/下层）",
+          "desc": "box-shadow:0 1px 10px rgba(0,0,0,5%), 0 4px 5px rgba(0,0,0,8%), 0 2px 4px -1px rgba(0,0,0,12%)；官方注释「基础/下层 投影 hover 使用的组件包括：表格」"
+        },
+        {
+          "state": "shadow-2（中层）",
+          "desc": "box-shadow:0 3px 14px 2px rgba(0,0,0,5%), 0 8px 10px 1px rgba(0,0,0,6%), 0 5px 5px -3px rgba(0,0,0,10%)；官方注释「中层投影 下拉 使用的组件包括：下拉菜单 / 气泡确认框 / 选择器」"
+        },
+        {
+          "state": "shadow-3（上层）",
+          "desc": "box-shadow:0 6px 30px 5px rgba(0,0,0,5%), 0 16px 24px 2px rgba(0,0,0,4%), 0 8px 10px -5px rgba(0,0,0,8%)；官方注释「上层投影（警示/弹窗）使用的组件包括：全局提示 / 消息通知」"
+        },
+        {
+          "state": "内描边",
+          "desc": "弹窗类组件内描边：inset 0 .5px 0 #DCDCDC（--td-shadow-inset-top），另有 right / bottom / left 三个方向变体"
+        },
+        {
+          "state": "容器 hover",
+          "desc": "background:#F3F3F3（--td-bg-color-container-hover = --td-gray-color-1）"
+        },
+        {
+          "state": "容器 active",
+          "desc": "background:#E8E8E8（--td-bg-color-container-active = --td-gray-color-3）"
+        },
+        {
+          "state": "深色模式",
+          "desc": "容器 #242424、hover #2C2C2C、active #4B4B4B；shadow-1 换成 0 4px 6px rgba(0,0,0,6%), 0 1px 10px rgba(0,0,0,8%), 0 2px 4px rgba(0,0,0,12%)"
+        }
       ],
       "css": ".card{\n  background:#FFFFFF;                        /* --td-bg-color-container */\n  border-radius:9px;                         /* --td-radius-large */\n  border:1px solid #E8E8E8;                  /* --td-border-level-1-color */\n  padding:16px;                              /* --td-size-6 */\n}\n.card:hover{background:#F3F3F3}\n.card:active{background:#E8E8E8}\n.card.is-shadow-1{box-shadow:0 1px 10px rgba(0,0,0,5%),0 4px 5px rgba(0,0,0,8%),0 2px 4px -1px rgba(0,0,0,12%)}\n.card.is-shadow-2{box-shadow:0 3px 14px 2px rgba(0,0,0,5%),0 8px 10px 1px rgba(0,0,0,6%),0 5px 5px -3px rgba(0,0,0,10%)}\n.card.is-shadow-3{box-shadow:0 6px 30px 5px rgba(0,0,0,5%),0 16px 24px 2px rgba(0,0,0,4%),0 8px 10px -5px rgba(0,0,0,8%)}\n.card.is-dialog{box-shadow:inset 0 .5px 0 #DCDCDC}",
       "bullets": [
@@ -226,18 +808,37 @@
         "投影透明度极低（5% / 8% / 12%），是「几乎看不见但能感知」的类型。",
         "官方给每档投影标注了适用组件：shadow-1 表格、shadow-2 下拉/气泡/选择器、shadow-3 全局提示/消息通知。",
         "圆角取 --td-radius-large 9px 或 --td-radius-extraLarge 12px，是 QQ 系「圆润」气质的容器档位。"
-      ]
+      ],
+      "html": "<article class=\"t-card\" aria-labelledby=\"card-title-1\">\n  <header class=\"t-card__header\">\n    <h3 id=\"card-title-1\" class=\"t-card__title\">群聊「产品设计评审」</h3>\n    <span class=\"t-card__meta\">12 人在线</span>\n  </header>\n  <div class=\"t-card__body\">\n    <p class=\"t-card__desc\">本周四下午三点评审新版会话列表，请提前上传设计稿。</p>\n    <ul class=\"t-card__list\">\n      <li class=\"t-card__list-item\">张伟：已上传首页稿</li>\n      <li class=\"t-card__list-item\">李娜：补充了深色模式截图</li>\n    </ul>\n  </div>\n  <footer class=\"t-card__footer\">\n    <button type=\"button\" class=\"t-btn t-btn--primary\">进入群聊</button>\n    <button type=\"button\" class=\"t-btn t-btn--ghost\">消息免打扰</button>\n  </footer>\n</article>\n<article class=\"t-card t-card--shadow-2\" aria-labelledby=\"card-title-2\">\n  <header class=\"t-card__header\">\n    <h3 id=\"card-title-2\" class=\"t-card__title\">文件传输助手</h3>\n  </header>\n  <div class=\"t-card__body\">\n    <p class=\"t-card__desc\">刚刚发送了 3 张图片</p>\n  </div>\n</article>"
     },
     {
       "title": "输入框 Input",
       "intro": "TDesign 输入框用 --td-bg-color-specialcomponent 作背景（浅色下固定为白色，深色下为 transparent），边框用 --td-component-border。",
       "states": [
-        {"state": "default", "desc": "height:32px（--td-comp-size-m）；padding:0 12px（--td-comp-paddingLR-m）；border:1px solid #DDDDDD（--td-component-border = --td-gray-color-4）；border-radius:3px（--td-radius-default）；background:#FFFFFF（--td-bg-color-specialcomponent）；font-size:14px / line-height:22px；color:rgba(0,0,0,90%)"},
-        {"state": "placeholder", "desc": "color:rgba(0,0,0,40%)（--td-text-color-placeholder = --td-font-gray-3）"},
-        {"state": "hover", "desc": "官方未为输入框单独声明 hover 边框色；组件背景 hover 为 #DDDDDD（--td-bg-color-component-hover），需人工复核"},
-        {"state": "focus", "desc": "官方未为输入框声明 focus 边框色；品牌 focus 色为 #D9E1FF（--td-brand-color-focus），需人工复核"},
-        {"state": "disabled", "desc": "background:#EEEEEE（--td-bg-color-component-disabled = --td-gray-color-2）；color:rgba(0,0,0,26%)（--td-text-color-disabled）"},
-        {"state": "深色模式", "desc": "background:transparent（--td-bg-color-specialcomponent 深色下为 transparent）；边框 #5E5E5E（--td-component-border = --td-gray-color-9）；禁用背景 #2C2C2C"}
+        {
+          "state": "default",
+          "desc": "height:32px（--td-comp-size-m）；padding:0 12px（--td-comp-paddingLR-m）；border:1px solid #DDDDDD（--td-component-border = --td-gray-color-4）；border-radius:3px（--td-radius-default）；background:#FFFFFF（--td-bg-color-specialcomponent）；font-size:14px / line-height:22px；color:rgba(0,0,0,90%)"
+        },
+        {
+          "state": "placeholder",
+          "desc": "color:rgba(0,0,0,40%)（--td-text-color-placeholder = --td-font-gray-3）"
+        },
+        {
+          "state": "hover",
+          "desc": "官方未为输入框单独声明 hover 边框色；组件背景 hover 为 #DDDDDD（--td-bg-color-component-hover），需人工复核"
+        },
+        {
+          "state": "focus",
+          "desc": "官方未为输入框声明 focus 边框色；品牌 focus 色为 #D9E1FF（--td-brand-color-focus），需人工复核"
+        },
+        {
+          "state": "disabled",
+          "desc": "background:#EEEEEE（--td-bg-color-component-disabled = --td-gray-color-2）；color:rgba(0,0,0,26%)（--td-text-color-disabled）"
+        },
+        {
+          "state": "深色模式",
+          "desc": "background:transparent（--td-bg-color-specialcomponent 深色下为 transparent）；边框 #5E5E5E（--td-component-border = --td-gray-color-9）；禁用背景 #2C2C2C"
+        }
       ],
       "css": ".input{\n  width:100%;height:32px;                   /* --td-comp-size-m */\n  padding:0 12px;                            /* --td-comp-paddingLR-m */\n  border-radius:3px;                         /* --td-radius-default */\n  border:1px solid #DDDDDD;                  /* --td-component-border */\n  background:#FFFFFF;                        /* --td-bg-color-specialcomponent */\n  font-family:PingFang SC, Microsoft YaHei, Arial Regular;\n  font-size:14px;line-height:22px;color:rgba(0,0,0,90%);\n}\n.input::placeholder{color:rgba(0,0,0,40%)}\n.input[disabled]{background:#EEEEEE;color:rgba(0,0,0,26%);cursor:not-allowed}\n.input.is-error{border-color:#D54941}          /* --td-error-color */",
       "bullets": [
@@ -245,18 +846,49 @@
         "占位符固定 rgba(0,0,0,40%)，不要用 #BBBBBB 这类灰阶。",
         "禁用态背景是 #EEEEEE（与页面背景同色），文字 rgba(0,0,0,26%)。",
         "hover 与 focus 的边框色官方未单独声明，本例为按品牌 focus 色推导，需人工复核。"
+      ],
+      "html": "<form class=\"t-form\" aria-label=\"搜索联系人\">\n  <label class=\"t-form__label\" for=\"qq-search\">搜索联系人或群聊</label>\n  <div class=\"t-input__wrap\">\n    <input id=\"qq-search\" class=\"t-input\" type=\"search\"\n           placeholder=\"输入昵称、备注或群号\"\n           aria-describedby=\"qq-search-tip\" autocomplete=\"off\">\n    <button type=\"submit\" class=\"t-input__clear\" aria-label=\"清空输入内容\">清空</button>\n  </div>\n  <p id=\"qq-search-tip\" class=\"t-form__tip\">支持拼音首字母检索，最多显示 20 条结果</p>\n</form>\n<form class=\"t-form\" aria-label=\"修改备注\">\n  <label class=\"t-form__label\" for=\"qq-remark\">好友备注</label>\n  <input id=\"qq-remark\" class=\"t-input is-error\" type=\"text\"\n         value=\"产品@张伟\" aria-invalid=\"true\" aria-describedby=\"qq-remark-err\">\n  <p id=\"qq-remark-err\" class=\"t-form__err\" role=\"alert\">备注中不能包含 @ 符号</p>\n  <label class=\"t-form__label\" for=\"qq-disabled\">群号（不可修改）</label>\n  <input id=\"qq-disabled\" class=\"t-input\" type=\"text\" value=\"812345678\" disabled>\n</form>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const inputCss = `\n.t-input__wrap{ position: relative; display: flex; align-items: center; }\n.t-input{\n  width: 100%;\n  height: var(--td-comp-size-m);\n  padding: 0 var(--td-comp-paddingLR-m);\n  border-radius: var(--td-radius-default);\n  border: 1px solid var(--td-component-border);\n  background: var(--td-bg-color-container);\n  font-family: var(--td-font-family);\n  font-size: var(--td-font-size-body-medium);\n  line-height: var(--td-line-height-body-medium);\n  color: var(--td-text-color-primary);\n}\n.t-input::placeholder{ color: var(--td-text-color-placeholder); }\n.t-input:focus{ border-color: var(--td-brand-color); background: var(--td-brand-color-light); }\n.t-input:disabled{\n  background: var(--td-bg-color-page);\n  color: var(--td-text-color-disabled);\n  cursor: not-allowed;\n}\n.t-input.is-error{ border-color: var(--td-error-color); }\n.t-input__clear{\n  position: absolute; right: var(--td-size-2);\n  height: var(--td-comp-size-xs); padding: 0 var(--td-comp-paddingLR-s);\n  border: 0; border-radius: var(--td-radius-default);\n  background: transparent; color: var(--td-text-color-secondary);\n}\n`;\n\nexport function TInput({\n  label = '搜索联系人', value = '', placeholder = '输入昵称、备注或群号',\n  disabled = false, error = '', onChange, ...rest\n}) {\n  const id = rest.id || 't-input-' + label;\n  const tipId = id + '-tip';\n  return (\n    <>\n      <style>{inputCss}</style>\n      <div className=\"t-form\">\n        <label className=\"t-form__label\" htmlFor={id}>{label}</label>\n        <div className=\"t-input__wrap\">\n          <input\n            id={id}\n            className={'t-input' + (error ? ' is-error' : '')}\n            value={value}\n            placeholder={placeholder}\n            disabled={disabled}\n            aria-invalid={error ? 'true' : undefined}\n            aria-describedby={tipId}\n            onChange={disabled ? undefined : onChange}\n            {...rest}\n          />\n          {!disabled && value && (\n            <button type=\"button\" className=\"t-input__clear\" aria-label=\"清空输入内容\">清空</button>\n          )}\n        </div>\n        <p id={tipId} className=\"t-form__tip\" role={error ? 'alert' : undefined}>\n          {error || '支持拼音首字母检索，最多显示 20 条结果'}\n        </p>\n      </div>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  label: { type: String, default: '搜索联系人' },\n  modelValue: { type: String, default: '' },\n  placeholder: { type: String, default: '输入昵称、备注或群号' },\n  disabled: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  error: { type: String, default: '' }\n}), {})\nconst emit = defineEmits(['update:modelValue'])\nconst inputId = 't-input-' + Math.random().toString(36).slice(2, 8)\nconst tipId = inputId + '-tip'\nfunction onInput (e) {\n  if (props.disabled) return\n  emit('update:modelValue', e.target.value)\n}\n</script>\n\n<template>\n  <div class=\"t-form\">\n    <label class=\"t-form__label\" :for=\"inputId\">{{ label }}</label>\n    <div class=\"t-input__wrap\">\n      <input\n        :id=\"inputId\"\n        class=\"t-input\"\n        :class=\"{ 'is-error': !!error }\"\n        :value=\"modelValue\"\n        :placeholder=\"placeholder\"\n        :disabled=\"disabled || loading\"\n        :aria-invalid=\"error ? 'true' : undefined\"\n        :aria-describedby=\"tipId\"\n        :aria-busy=\"loading || undefined\"\n        @input=\"onInput\"\n      >\n      <button\n        v-if=\"!disabled && modelValue\"\n        type=\"button\"\n        class=\"t-input__clear\"\n        aria-label=\"清空输入内容\"\n        @click=\"emit('update:modelValue', '')\"\n      >清空</button>\n    </div>\n    <p :id=\"tipId\" class=\"t-form__tip\" :role=\"error ? 'alert' : undefined\">\n      {{ error || '支持拼音首字母检索，最多显示 20 条结果' }}\n    </p>\n  </div>\n</template>\n\n<style scoped>\n.t-input__wrap{ position: relative; display: flex; align-items: center; }\n.t-input{\n  width: 100%;\n  height: var(--td-comp-size-m);\n  padding: 0 var(--td-comp-paddingLR-m);\n  border-radius: var(--td-radius-default);\n  border: 1px solid var(--td-component-border);\n  background: var(--td-bg-color-container);\n  font-family: var(--td-font-family);\n  font-size: var(--td-font-size-body-medium);\n  line-height: var(--td-line-height-body-medium);\n  color: var(--td-text-color-primary);\n}\n.t-input::placeholder{ color: var(--td-text-color-placeholder); }\n.t-input:focus{ border-color: var(--td-brand-color); background: var(--td-brand-color-light); }\n.t-input:disabled{\n  background: var(--td-bg-color-page);\n  color: var(--td-text-color-disabled);\n  cursor: not-allowed;\n}\n.t-input.is-error{ border-color: var(--td-error-color); }\n.t-input__clear{\n  position: absolute; right: var(--td-size-2);\n  height: var(--td-comp-size-xs); padding: 0 var(--td-comp-paddingLR-s);\n  border: 0; border-radius: var(--td-radius-default);\n  background: transparent; color: var(--td-text-color-secondary);\n}\n</style>"
+        }
       ]
     },
     {
       "title": "标签与胶囊 Tag / Chip",
       "intro": "QQ 系「圆润」气质最直观的组件：--td-radius-round 999px 让标签变成胶囊，--td-radius-circle 50% 让头像变成圆形。",
       "states": [
-        {"state": "默认标签", "desc": "background:#F3F3F3（--td-bg-color-secondarycontainer）；color:rgba(0,0,0,60%)（--td-text-color-secondary）；border-radius:999px（--td-radius-round）；font-size:12px / line-height:20px（--td-font-body-small）；height:20px（--td-comp-size-xxs）；padding:0 8px（--td-comp-paddingLR-s）"},
-        {"state": "选中标签", "desc": "background:#0052D9（--td-brand-color）；color:#FFFFFF（--td-text-color-anti）"},
-        {"state": "浅选中标签", "desc": "background:#F2F3FF（--td-brand-color-light）；color:#0052D9（--td-text-color-brand）；hover 背景 #D9E1FF（--td-brand-color-light-hover）"},
-        {"state": "强调标签", "desc": "font-size:14px / line-height:22px / font-weight:600（--td-font-mark-medium）；用于未读数、关键词高亮"},
-        {"state": "禁用标签", "desc": "background:#EEEEEE（--td-bg-color-component-disabled）；color:rgba(0,0,0,26%)（--td-text-color-disabled）"},
-        {"state": "头像", "desc": "border-radius:50%（--td-radius-circle）；尺寸取 --td-comp-size-xxs 20px / xs 24px / s 28px / m 32px / l 36px / xl 40px / xxl 48px"}
+        {
+          "state": "默认标签",
+          "desc": "background:#F3F3F3（--td-bg-color-secondarycontainer）；color:rgba(0,0,0,60%)（--td-text-color-secondary）；border-radius:999px（--td-radius-round）；font-size:12px / line-height:20px（--td-font-body-small）；height:20px（--td-comp-size-xxs）；padding:0 8px（--td-comp-paddingLR-s）"
+        },
+        {
+          "state": "选中标签",
+          "desc": "background:#0052D9（--td-brand-color）；color:#FFFFFF（--td-text-color-anti）"
+        },
+        {
+          "state": "浅选中标签",
+          "desc": "background:#F2F3FF（--td-brand-color-light）；color:#0052D9（--td-text-color-brand）；hover 背景 #D9E1FF（--td-brand-color-light-hover）"
+        },
+        {
+          "state": "强调标签",
+          "desc": "font-size:14px / line-height:22px / font-weight:600（--td-font-mark-medium）；用于未读数、关键词高亮"
+        },
+        {
+          "state": "禁用标签",
+          "desc": "background:#EEEEEE（--td-bg-color-component-disabled）；color:rgba(0,0,0,26%)（--td-text-color-disabled）"
+        },
+        {
+          "state": "头像",
+          "desc": "border-radius:50%（--td-radius-circle）；尺寸取 --td-comp-size-xxs 20px / xs 24px / s 28px / m 32px / l 36px / xl 40px / xxl 48px"
+        }
       ],
       "css": ".tag{\n  display:inline-flex;align-items:center;\n  height:20px;                              /* --td-comp-size-xxs */\n  padding:0 8px;                            /* --td-comp-paddingLR-s */\n  border-radius:999px;                      /* --td-radius-round 胶囊 */\n  background:#F3F3F3;                        /* --td-bg-color-secondarycontainer */\n  color:rgba(0,0,0,60%);                    /* --td-text-color-secondary */\n  font-size:12px;line-height:20px;           /* --td-font-body-small */\n}\n.tag.is-active{background:#0052D9;color:#FFFFFF}\n.tag.is-light{background:#F2F3FF;color:#0052D9}\n.tag.is-light:hover{background:#D9E1FF}\n.tag.is-mark{font-size:14px;line-height:22px;font-weight:600}\n.tag[disabled]{background:#EEEEEE;color:rgba(0,0,0,26%)}\n.avatar{width:40px;height:40px;border-radius:50%}  /* --td-comp-size-xl + --td-radius-circle */",
       "bullets": [
@@ -264,20 +896,45 @@
         "头像用 --td-radius-circle 50%，尺寸走 --td-comp-size 梯度（20 / 24 / 28 / 32 / 36 / 40 / 48px）。",
         "默认标签背景是次级容器 #F3F3F3 而不是页面背景 #EEEEEE——两者差一档灰度。",
         "强调标签（未读数、关键词）用 mark-medium 14px / 22px / 600 字重。"
-      ]
+      ],
+      "html": "<div class=\"t-tag-group\" role=\"list\" aria-label=\"联系人标签\">\n  <span class=\"t-tag\" role=\"listitem\">同事</span>\n  <span class=\"t-tag is-active\" role=\"listitem\" aria-current=\"true\">星标好友</span>\n  <span class=\"t-tag is-light\" role=\"listitem\">设计组</span>\n  <span class=\"t-tag is-mark\" role=\"listitem\">重要</span>\n  <span class=\"t-tag\" role=\"listitem\" aria-disabled=\"true\">已离职</span>\n</div>\n<div class=\"t-tag-group t-tag-group--closable\" role=\"group\" aria-label=\"已选筛选条件\">\n  <button type=\"button\" class=\"t-tag is-light\">\n    只看未读\n    <span class=\"t-tag__close\" aria-hidden=\"true\">×</span>\n    <span class=\"t-sr-only\">移除筛选条件「只看未读」</span>\n  </button>\n  <button type=\"button\" class=\"t-tag is-light\">\n    包含图片\n    <span class=\"t-tag__close\" aria-hidden=\"true\">×</span>\n    <span class=\"t-sr-only\">移除筛选条件「包含图片」</span>\n  </button>\n</div>"
     },
     {
       "title": "会话列表项 Chat List Item",
       "intro": "QQ 作为社交与通讯产品，会话列表是最高频界面。TDesign 未提供 IM 专用 token，本组件用通用容器与文字 token 组合。",
       "states": [
-        {"state": "default", "desc": "background:#FFFFFF（--td-bg-color-container）；border-bottom:1px solid #E8E8E8（--td-border-level-1-color）；名称 font-size:16px / line-height:24px / font-weight:600 / color:rgba(0,0,0,90%)（--td-font-title-medium）；摘要 font-size:14px / line-height:22px / color:rgba(0,0,0,60%)"},
-        {"state": "hover", "desc": "background:#F3F3F3（--td-bg-color-container-hover = --td-gray-color-1）"},
-        {"state": "active", "desc": "background:#E8E8E8（--td-bg-color-container-active = --td-gray-color-3）"},
-        {"state": "选中", "desc": "background:#F2F3FF（--td-brand-color-light = --td-brand-color-1）；文字色保持 rgba(0,0,0,90%)"},
-        {"state": "时间戳", "desc": "font-size:12px / line-height:20px / color:rgba(0,0,0,40%)（--td-font-body-small + --td-text-color-placeholder）"},
-        {"state": "未读角标", "desc": "background:#0052D9（--td-brand-color）；color:#FFFFFF；border-radius:999px；font-size:12px / font-weight:600（--td-font-mark-small）；或用错误色 #D54941 表达强提醒"},
-        {"state": "行高与头像", "desc": "行高 56px 与头像 40×40px 为推荐值，TDesign 未声明列表行高，需人工复核"},
-        {"state": "深色模式", "desc": "容器 #242424、hover #2C2C2C、active #4B4B4B、分割线 #393939、选中 #1B2F51"}
+        {
+          "state": "default",
+          "desc": "background:#FFFFFF（--td-bg-color-container）；border-bottom:1px solid #E8E8E8（--td-border-level-1-color）；名称 font-size:16px / line-height:24px / font-weight:600 / color:rgba(0,0,0,90%)（--td-font-title-medium）；摘要 font-size:14px / line-height:22px / color:rgba(0,0,0,60%)"
+        },
+        {
+          "state": "hover",
+          "desc": "background:#F3F3F3（--td-bg-color-container-hover = --td-gray-color-1）"
+        },
+        {
+          "state": "active",
+          "desc": "background:#E8E8E8（--td-bg-color-container-active = --td-gray-color-3）"
+        },
+        {
+          "state": "选中",
+          "desc": "background:#F2F3FF（--td-brand-color-light = --td-brand-color-1）；文字色保持 rgba(0,0,0,90%)"
+        },
+        {
+          "state": "时间戳",
+          "desc": "font-size:12px / line-height:20px / color:rgba(0,0,0,40%)（--td-font-body-small + --td-text-color-placeholder）"
+        },
+        {
+          "state": "未读角标",
+          "desc": "background:#0052D9（--td-brand-color）；color:#FFFFFF；border-radius:999px；font-size:12px / font-weight:600（--td-font-mark-small）；或用错误色 #D54941 表达强提醒"
+        },
+        {
+          "state": "行高与头像",
+          "desc": "行高 56px 与头像 40×40px 为推荐值，TDesign 未声明列表行高，需人工复核"
+        },
+        {
+          "state": "深色模式",
+          "desc": "容器 #242424、hover #2C2C2C、active #4B4B4B、分割线 #393939、选中 #1B2F51"
+        }
       ],
       "css": ".chat-item{\n  display:flex;align-items:center;gap:12px;\n  height:56px;padding:0 16px;\n  background:#FFFFFF;\n  border-bottom:1px solid #E8E8E8;\n}\n.chat-item:hover{background:#F3F3F3}\n.chat-item:active{background:#E8E8E8}\n.chat-item.is-selected{background:#F2F3FF}\n.chat-item .avatar{width:40px;height:40px;border-radius:50%;flex:none}\n.chat-item .name{font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,90%)}\n.chat-item .summary{font-size:14px;line-height:22px;color:rgba(0,0,0,60%)}\n.chat-item .time{font-size:12px;line-height:20px;color:rgba(0,0,0,40%)}\n.chat-item .badge{\n  min-width:20px;height:20px;padding:0 6px;\n  border-radius:999px;background:#0052D9;color:#FFFFFF;\n  font-size:12px;line-height:20px;font-weight:600;text-align:center;\n}",
       "bullets": [
@@ -285,18 +942,49 @@
         "选中态用品牌浅色 #F2F3FF 而不是品牌蓝 #0052D9，避免列表被大面积染蓝。",
         "名称用 title-medium 16px / 600，摘要用 body-medium 14px / 400，时间用 body-small 12px / 400——三级字阶分明。",
         "行高 56px 与头像 40px 为推荐值，TDesign 未声明列表行高，需人工复核。"
+      ],
+      "html": "<ul class=\"t-chat-list\" role=\"listbox\" aria-label=\"最近会话\">\n  <li class=\"t-chat-item\" role=\"option\" aria-selected=\"false\" tabindex=\"0\">\n    <img class=\"t-chat-item__avatar\" src=\"/avatar/1.png\" alt=\"张伟的头像\">\n    <div class=\"t-chat-item__main\">\n      <div class=\"t-chat-item__row\">\n        <span class=\"t-chat-item__name\">张伟</span>\n        <time class=\"t-chat-item__time\" datetime=\"2026-11-20T18:42\">18:42</time>\n      </div>\n      <p class=\"t-chat-item__summary\">设计稿我已经传到群里了</p>\n    </div>\n    <span class=\"t-chat-item__badge\" aria-label=\"3 条未读消息\">3</span>\n  </li>\n  <li class=\"t-chat-item is-selected\" role=\"option\" aria-selected=\"true\" tabindex=\"-1\">\n    <img class=\"t-chat-item__avatar\" src=\"/avatar/2.png\" alt=\"产品设计评审群头像\">\n    <div class=\"t-chat-item__main\">\n      <div class=\"t-chat-item__row\">\n        <span class=\"t-chat-item__name\">产品设计评审</span>\n        <time class=\"t-chat-item__time\" datetime=\"2026-11-20T17:10\">17:10</time>\n      </div>\n      <p class=\"t-chat-item__summary\">李娜：深色模式的截图我补一下</p>\n    </div>\n  </li>\n  <li class=\"t-chat-item is-muted\" role=\"option\" aria-selected=\"false\" tabindex=\"-1\">\n    <img class=\"t-chat-item__avatar\" src=\"/avatar/3.png\" alt=\"文件传输助手图标\">\n    <div class=\"t-chat-item__main\">\n      <div class=\"t-chat-item__row\">\n        <span class=\"t-chat-item__name\">文件传输助手</span>\n        <time class=\"t-chat-item__time\" datetime=\"2026-11-19T09:05\">昨天</time>\n      </div>\n      <p class=\"t-chat-item__summary\">[图片] 3 张</p>\n    </div>\n  </li>\n</ul>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const chatCss = `\n.t-chat-item{\n  display: flex; align-items: center; gap: var(--td-size-5);\n  height: var(--td-comp-size-xxxl);\n  padding: 0 var(--td-size-6);\n  background: var(--td-bg-color-container);\n  border-bottom: 1px solid var(--td-border-level-1-color);\n}\n.t-chat-item:hover{ background: var(--td-bg-color-container-hover); }\n.t-chat-item:active{ background: var(--td-bg-color-container-active); }\n.t-chat-item.is-selected{ background: var(--td-brand-color-light); }\n.t-chat-item__avatar{\n  width: var(--td-comp-size-xl); height: var(--td-comp-size-xl);\n  border-radius: var(--td-radius-circle); flex: none;\n}\n.t-chat-item__name{\n  font-size: var(--td-font-size-title-medium);\n  line-height: var(--td-line-height-title-medium);\n  font-weight: 600; color: var(--td-text-color-primary);\n}\n.t-chat-item__summary{\n  font-size: var(--td-font-size-body-medium);\n  line-height: var(--td-line-height-body-medium);\n  color: var(--td-text-color-secondary);\n}\n.t-chat-item__time{\n  font-size: var(--td-font-size-body-small);\n  line-height: var(--td-line-height-body-small);\n  color: var(--td-text-color-placeholder);\n}\n.t-chat-item__badge{\n  min-width: var(--td-comp-size-xxs); height: var(--td-comp-size-xxs);\n  padding: 0 var(--td-size-3); border-radius: var(--td-radius-round);\n  background: var(--td-brand-color); color: var(--td-text-color-anti);\n}\n`;\n\nexport function TChatItem({\n  name = '张伟', summary = '设计稿我已经传到群里了', time = '18:42',\n  avatar = '/avatar/1.png', unread = 0, selected = false,\n  disabled = false, loading = false, onSelect,\n}) {\n  const cls = ['t-chat-item', selected && 'is-selected', disabled && 'is-disabled']\n    .filter(Boolean).join(' ');\n  return (\n    <>\n      <style>{chatCss}</style>\n      <li\n        className={cls}\n        role=\"option\"\n        aria-selected={selected}\n        aria-disabled={disabled || undefined}\n        aria-busy={loading || undefined}\n        tabIndex={selected ? -1 : 0}\n        onClick={disabled || loading ? undefined : onSelect}\n      >\n        <img className=\"t-chat-item__avatar\" src={avatar} alt={name + '的头像'} />\n        <div className=\"t-chat-item__main\">\n          <div className=\"t-chat-item__row\">\n            <span className=\"t-chat-item__name\">{name}</span>\n            <time className=\"t-chat-item__time\">{time}</time>\n          </div>\n          <p className=\"t-chat-item__summary\">{loading ? '正在同步消息…' : summary}</p>\n        </div>\n        {unread > 0 && (\n          <span className=\"t-chat-item__badge\" aria-label={`${unread} 条未读消息`}>{unread}</span>\n        )}\n      </li>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  name: { type: String, default: '张伟' },\n  summary: { type: String, default: '设计稿我已经传到群里了' },\n  time: { type: String, default: '18:42' },\n  avatar: { type: String, default: '/avatar/1.png' },\n  unread: { type: Number, default: 0 },\n  selected: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['select'])\nfunction onSelect () {\n  if (props.disabled || props.loading) return\n  emit('select', props.name)\n}\n</script>\n\n<template>\n  <li\n    class=\"t-chat-item\"\n    :class=\"{ 'is-selected': selected, 'is-disabled': disabled }\"\n    role=\"option\"\n    :aria-selected=\"selected\"\n    :aria-disabled=\"disabled || undefined\"\n    :aria-busy=\"loading || undefined\"\n    :tabindex=\"selected ? -1 : 0\"\n    @click=\"onSelect\"\n  >\n    <img class=\"t-chat-item__avatar\" :src=\"avatar\" :alt=\"name + '的头像'\">\n    <div class=\"t-chat-item__main\">\n      <div class=\"t-chat-item__row\">\n        <span class=\"t-chat-item__name\">{{ name }}</span>\n        <time class=\"t-chat-item__time\">{{ time }}</time>\n      </div>\n      <p class=\"t-chat-item__summary\">{{ loading ? '正在同步消息…' : summary }}</p>\n    </div>\n    <span v-if=\"unread > 0\" class=\"t-chat-item__badge\" :aria-label=\"unread + ' 条未读消息'\">\n      {{ unread }}\n    </span>\n  </li>\n</template>\n\n<style scoped>\n.t-chat-item{\n  display: flex; align-items: center; gap: var(--td-size-5);\n  height: var(--td-comp-size-xxxl);\n  padding: 0 var(--td-size-6);\n  background: var(--td-bg-color-container);\n  border-bottom: 1px solid var(--td-border-level-1-color);\n}\n.t-chat-item:hover{ background: var(--td-bg-color-container-hover); }\n.t-chat-item:active{ background: var(--td-bg-color-container-active); }\n.t-chat-item.is-selected{ background: var(--td-brand-color-light); }\n.t-chat-item__avatar{\n  width: var(--td-comp-size-xl); height: var(--td-comp-size-xl);\n  border-radius: var(--td-radius-circle); flex: none;\n}\n.t-chat-item__name{\n  font-size: var(--td-font-size-title-medium);\n  line-height: var(--td-line-height-title-medium);\n  font-weight: 600; color: var(--td-text-color-primary);\n}\n.t-chat-item__summary{\n  font-size: var(--td-font-size-body-medium);\n  line-height: var(--td-line-height-body-medium);\n  color: var(--td-text-color-secondary);\n}\n.t-chat-item__time{\n  font-size: var(--td-font-size-body-small);\n  line-height: var(--td-line-height-body-small);\n  color: var(--td-text-color-placeholder);\n}\n.t-chat-item__badge{\n  min-width: var(--td-comp-size-xxs); height: var(--td-comp-size-xxs);\n  padding: 0 var(--td-size-3); border-radius: var(--td-radius-round);\n  background: var(--td-brand-color); color: var(--td-text-color-anti);\n}\n</style>"
+        }
       ]
     },
     {
       "title": "Tab 标签页 Tab",
       "intro": "TDesign 的 Tab 文字走 title-small 14px / 22px / 600，选中态用品牌色文字 + 2px 品牌色下划线。",
       "states": [
-        {"state": "default", "desc": "font-size:14px / line-height:22px / font-weight:600（--td-font-title-small）；color:rgba(0,0,0,60%)（--td-text-color-secondary）；height:40px（--td-comp-size-xl）；padding:0 16px（--td-comp-paddingLR-l）"},
-        {"state": "hover", "desc": "color:rgba(0,0,0,90%)（--td-text-color-primary）；背景 #F3F3F3（--td-bg-color-container-hover）"},
-        {"state": "active（选中）", "desc": "color:#0052D9（--td-text-color-brand）；下划线 2px solid #0052D9"},
-        {"state": "disabled", "desc": "color:rgba(0,0,0,26%)（--td-text-color-disabled）"},
-        {"state": "胶囊型 Tab", "desc": "border-radius:999px（--td-radius-round）；选中态 background:#F2F3FF + color:#0052D9；这是 QQ 系圆润 Tab 的做法"},
-        {"state": "深色模式", "desc": "默认文字 rgba(255,255,255,55%)；选中文字 #4582E6（--td-brand-color 深色值）；浅选中背景 #1B2F51"}
+        {
+          "state": "default",
+          "desc": "font-size:14px / line-height:22px / font-weight:600（--td-font-title-small）；color:rgba(0,0,0,60%)（--td-text-color-secondary）；height:40px（--td-comp-size-xl）；padding:0 16px（--td-comp-paddingLR-l）"
+        },
+        {
+          "state": "hover",
+          "desc": "color:rgba(0,0,0,90%)（--td-text-color-primary）；背景 #F3F3F3（--td-bg-color-container-hover）"
+        },
+        {
+          "state": "active（选中）",
+          "desc": "color:#0052D9（--td-text-color-brand）；下划线 2px solid #0052D9"
+        },
+        {
+          "state": "disabled",
+          "desc": "color:rgba(0,0,0,26%)（--td-text-color-disabled）"
+        },
+        {
+          "state": "胶囊型 Tab",
+          "desc": "border-radius:999px（--td-radius-round）；选中态 background:#F2F3FF + color:#0052D9；这是 QQ 系圆润 Tab 的做法"
+        },
+        {
+          "state": "深色模式",
+          "desc": "默认文字 rgba(255,255,255,55%)；选中文字 #4582E6（--td-brand-color 深色值）；浅选中背景 #1B2F51"
+        }
       ],
       "css": ".tabs{display:flex;background:#FFFFFF;border-bottom:1px solid #E8E8E8}\n.tab{\n  height:40px;                              /* --td-comp-size-xl */\n  padding:0 16px;                            /* --td-comp-paddingLR-l */\n  display:inline-flex;align-items:center;\n  font-size:14px;line-height:22px;font-weight:600;  /* --td-font-title-small */\n  color:rgba(0,0,0,60%);\n  border-bottom:2px solid transparent;\n  cursor:pointer;\n}\n.tab:hover{color:rgba(0,0,0,90%);background:#F3F3F3}\n.tab.is-active{color:#0052D9;border-bottom-color:#0052D9}\n.tab[disabled]{color:rgba(0,0,0,26%);cursor:not-allowed}\n.tabs.is-pill{background:#F3F3F3;border-radius:999px;padding:4px;border-bottom:0}\n.tabs.is-pill .tab{height:32px;border-radius:999px;border-bottom:0}\n.tabs.is-pill .tab.is-active{background:#F2F3FF;color:#0052D9}",
       "bullets": [
@@ -304,7 +992,8 @@
         "选中态用 2px 品牌色下划线 + 品牌色文字，不用背景色块（胶囊型除外）。",
         "胶囊型 Tab 用 --td-radius-round 999px + 浅选中 #F2F3FF，是 QQ 系圆润气质的常见做法。",
         "Tab 高度取 --td-comp-size-xl 40px，胶囊内层取 --td-comp-size-m 32px。"
-      ]
+      ],
+      "html": "<div class=\"t-tabs\" role=\"tablist\" aria-label=\"消息分类\">\n  <button type=\"button\" class=\"t-tab is-active\" role=\"tab\"\n          id=\"tab-msg\" aria-selected=\"true\" aria-controls=\"panel-msg\">\n    消息\n  </button>\n  <button type=\"button\" class=\"t-tab\" role=\"tab\"\n          id=\"tab-contact\" aria-selected=\"false\" aria-controls=\"panel-contact\" tabindex=\"-1\">\n    联系人\n  </button>\n  <button type=\"button\" class=\"t-tab\" role=\"tab\"\n          id=\"tab-group\" aria-selected=\"false\" aria-controls=\"panel-group\" tabindex=\"-1\">\n    群聊\n  </button>\n  <button type=\"button\" class=\"t-tab\" role=\"tab\" disabled aria-disabled=\"true\">\n    空间\n  </button>\n</div>\n<div id=\"panel-msg\" class=\"t-tab-panel\" role=\"tabpanel\" aria-labelledby=\"tab-msg\">\n  <p class=\"t-tab-panel__empty\">暂无新消息</p>\n</div>\n<div id=\"panel-contact\" class=\"t-tab-panel\" role=\"tabpanel\" aria-labelledby=\"tab-contact\" hidden>\n  <p class=\"t-tab-panel__empty\">通讯录共 128 位联系人</p>\n</div>\n<div class=\"t-tabs t-tabs--pill\" role=\"tablist\" aria-label=\"会话筛选\">\n  <button type=\"button\" class=\"t-tab is-active\" role=\"tab\" aria-selected=\"true\">全部</button>\n  <button type=\"button\" class=\"t-tab\" role=\"tab\" aria-selected=\"false\">未读</button>\n  <button type=\"button\" class=\"t-tab\" role=\"tab\" aria-selected=\"false\">置顶</button>\n</div>"
     }
   ],
   "layout": {
@@ -313,20 +1002,90 @@
       "层级靠「页面灰 #EEEEEE + 容器白 #FFFFFF + 次级容器 #F3F3F3」三级背景色差，加上三档极轻投影。QQ 作为社交与通讯产品，界面以会话列表、消息气泡、联系人列表为主，这些都落在「列表 + 1px 分割线 #E8E8E8」的形态上。圆润感的来源不是间距，而是圆角：胶囊 999px 与圆形 50% 让标签、头像、胶囊按钮、胶囊 Tab 形成统一的圆润语言，与 3px 默认圆角的方控件形成「小圆角控件 + 大圆角胶囊」的反差。"
     ],
     "spacing": [
-      {"token": "td-size-1", "value": "2px", "usage": "最小间距与组件最小内边距（--td-size-1 / --td-comp-paddingLR-xxs / --td-comp-paddingTB-xxs / --td-comp-margin-xxs）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-2", "value": "4px", "usage": "紧凑间距（--td-size-2 / --td-comp-paddingLR-xs / --td-pop-padding-s）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-3", "value": "6px", "usage": "小间距（--td-size-3 / --td-pop-padding-m）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-4", "value": "8px", "usage": "常规小间距（--td-size-4 / --td-comp-paddingLR-s / --td-comp-margin-s / --td-pop-padding-l）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-5", "value": "12px", "usage": "组件内边距（--td-size-5 / --td-comp-paddingLR-m / --td-comp-margin-m / --td-pop-padding-xl）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-6", "value": "16px", "usage": "容器内边距与组件间距主档（--td-size-6 / --td-comp-paddingLR-l / --td-comp-margin-l / --td-pop-padding-xxl / --td-comp-size-xxxs）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-7", "value": "20px", "usage": "大间距与小组件高度（--td-size-7 / --td-comp-margin-xl / --td-comp-size-xxs）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-8", "value": "24px", "usage": "区块间距与组件高度（--td-size-8 / --td-comp-paddingLR-xl / --td-comp-margin-xxl / --td-comp-size-xs）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-10", "value": "32px", "usage": "大区块间距与标准组件高度（--td-size-10 / --td-comp-paddingLR-xxl / --td-comp-margin-xxxl / --td-comp-size-m）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-12", "value": "40px", "usage": "大区块间距与组件高度（--td-size-12 / --td-comp-margin-xxxxl / --td-comp-size-xl）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-13", "value": "48px", "usage": "超大间距与大组件高度（--td-size-13 / --td-comp-size-xxl）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-size-16", "value": "72px", "usage": "最大间距与最大组件高度（--td-size-16 / --td-comp-size-xxxxxl）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-comp-size-m", "value": "32px", "usage": "标准组件高度（按钮、输入框、胶囊 Tab 内层）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"token": "td-pop-padding-xxl", "value": "16px", "usage": "弹出层整体边距最大档（--td-pop-padding-xxl = --td-size-6）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"}
+      {
+        "token": "td-size-1",
+        "value": "2px",
+        "usage": "最小间距与组件最小内边距（--td-size-1 / --td-comp-paddingLR-xxs / --td-comp-paddingTB-xxs / --td-comp-margin-xxs）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-2",
+        "value": "4px",
+        "usage": "紧凑间距（--td-size-2 / --td-comp-paddingLR-xs / --td-pop-padding-s）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-3",
+        "value": "6px",
+        "usage": "小间距（--td-size-3 / --td-pop-padding-m）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-4",
+        "value": "8px",
+        "usage": "常规小间距（--td-size-4 / --td-comp-paddingLR-s / --td-comp-margin-s / --td-pop-padding-l）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-5",
+        "value": "12px",
+        "usage": "组件内边距（--td-size-5 / --td-comp-paddingLR-m / --td-comp-margin-m / --td-pop-padding-xl）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-6",
+        "value": "16px",
+        "usage": "容器内边距与组件间距主档（--td-size-6 / --td-comp-paddingLR-l / --td-comp-margin-l / --td-pop-padding-xxl / --td-comp-size-xxxs）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-7",
+        "value": "20px",
+        "usage": "大间距与小组件高度（--td-size-7 / --td-comp-margin-xl / --td-comp-size-xxs）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-8",
+        "value": "24px",
+        "usage": "区块间距与组件高度（--td-size-8 / --td-comp-paddingLR-xl / --td-comp-margin-xxl / --td-comp-size-xs）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-10",
+        "value": "32px",
+        "usage": "大区块间距与标准组件高度（--td-size-10 / --td-comp-paddingLR-xxl / --td-comp-margin-xxxl / --td-comp-size-m）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-12",
+        "value": "40px",
+        "usage": "大区块间距与组件高度（--td-size-12 / --td-comp-margin-xxxxl / --td-comp-size-xl）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-13",
+        "value": "48px",
+        "usage": "超大间距与大组件高度（--td-size-13 / --td-comp-size-xxl）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-size-16",
+        "value": "72px",
+        "usage": "最大间距与最大组件高度（--td-size-16 / --td-comp-size-xxxxxl）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-comp-size-m",
+        "value": "32px",
+        "usage": "标准组件高度（按钮、输入框、胶囊 Tab 内层）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "token": "td-pop-padding-xxl",
+        "value": "16px",
+        "usage": "弹出层整体边距最大档（--td-pop-padding-xxl = --td-size-6）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      }
     ],
     "grid": [
       "间距走 2px 起步的 16 档刻度（2/4/6/8/12/16/20/24/28/32/36/40/48/56/64/72px），允许 2px 级微调，不强制 4/8px 网格。",
@@ -351,16 +1110,66 @@
       "弹窗类组件（气泡确认框 / 全局提示 / 消息通知）还有一组内描边：--td-shadow-inset-top inset 0 .5px 0 #DCDCDC，另有 right / bottom / left 三个方向变体（inset .5px 0 0 #DCDCDC 等）。表格有专用阴影色 --td-table-shadow-color rgba(0,0,0,8%)。深色模式下投影的透明度提高到 6% / 12% / 10% / 16% / 14% / 20%，内描边色从 #DCDCDC 换成 #5E5E5E，表格阴影色提高到 rgba(0,0,0,55%)。"
     ],
     "levels": [
-      {"level": "Level 0 页面背景", "treatment": "background:#EEEEEE（--td-bg-color-page = --td-gray-color-2）；深色 #181818", "use": "全站页面底色", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "Level 1 次级容器", "treatment": "background:#F3F3F3（--td-bg-color-secondarycontainer = --td-gray-color-1）；深色 #2C2C2C", "use": "次级容器、默认标签背景、胶囊 Tab 容器", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "Level 2 容器", "treatment": "background:#FFFFFF（--td-bg-color-container）；深色 #242424", "use": "卡片、列表容器、输入框背景", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "Level 3 组件背景", "treatment": "background:#E8E8E8（--td-bg-color-component），hover #DDDDDD、active #A6A6A6", "use": "组件级填充（开关、滑块轨道等）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "Level 4 shadow-1（基础/下层）", "treatment": "box-shadow:0 1px 10px rgba(0,0,0,5%), 0 4px 5px rgba(0,0,0,8%), 0 2px 4px -1px rgba(0,0,0,12%)", "use": "表格 hover（官方注释）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "Level 5 shadow-2（中层）", "treatment": "box-shadow:0 3px 14px 2px rgba(0,0,0,5%), 0 8px 10px 1px rgba(0,0,0,6%), 0 5px 5px -3px rgba(0,0,0,10%)", "use": "下拉菜单 / 气泡确认框 / 选择器（官方注释）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "Level 6 shadow-3（上层）", "treatment": "box-shadow:0 6px 30px 5px rgba(0,0,0,5%), 0 16px 24px 2px rgba(0,0,0,4%), 0 8px 10px -5px rgba(0,0,0,8%)", "use": "全局提示 / 消息通知（官方注释）", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "弹窗内描边", "treatment": "box-shadow:inset 0 .5px 0 #DCDCDC（--td-shadow-inset-top）；深色 #5E5E5E", "use": "气泡确认框 / 全局提示 / 消息通知的内描边", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "遮罩层", "treatment": "background:rgba(0,0,0,60%)（--td-mask-active）；禁用遮罩 rgba(255,255,255,60%)", "use": "弹出遮罩、禁用遮罩、二维码遮罩 rgba(255,255,255,96%)", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"},
-      {"level": "表格专用阴影", "treatment": "--td-table-shadow-color:rgba(0,0,0,8%)；深色 rgba(0,0,0,55%)", "use": "表格固定列阴影", "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"}
+      {
+        "level": "Level 0 页面背景",
+        "treatment": "background:#EEEEEE（--td-bg-color-page = --td-gray-color-2）；深色 #181818",
+        "use": "全站页面底色",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "Level 1 次级容器",
+        "treatment": "background:#F3F3F3（--td-bg-color-secondarycontainer = --td-gray-color-1）；深色 #2C2C2C",
+        "use": "次级容器、默认标签背景、胶囊 Tab 容器",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "Level 2 容器",
+        "treatment": "background:#FFFFFF（--td-bg-color-container）；深色 #242424",
+        "use": "卡片、列表容器、输入框背景",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "Level 3 组件背景",
+        "treatment": "background:#E8E8E8（--td-bg-color-component），hover #DDDDDD、active #A6A6A6",
+        "use": "组件级填充（开关、滑块轨道等）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "Level 4 shadow-1（基础/下层）",
+        "treatment": "box-shadow:0 1px 10px rgba(0,0,0,5%), 0 4px 5px rgba(0,0,0,8%), 0 2px 4px -1px rgba(0,0,0,12%)",
+        "use": "表格 hover（官方注释）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "Level 5 shadow-2（中层）",
+        "treatment": "box-shadow:0 3px 14px 2px rgba(0,0,0,5%), 0 8px 10px 1px rgba(0,0,0,6%), 0 5px 5px -3px rgba(0,0,0,10%)",
+        "use": "下拉菜单 / 气泡确认框 / 选择器（官方注释）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "Level 6 shadow-3（上层）",
+        "treatment": "box-shadow:0 6px 30px 5px rgba(0,0,0,5%), 0 16px 24px 2px rgba(0,0,0,4%), 0 8px 10px -5px rgba(0,0,0,8%)",
+        "use": "全局提示 / 消息通知（官方注释）",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "弹窗内描边",
+        "treatment": "box-shadow:inset 0 .5px 0 #DCDCDC（--td-shadow-inset-top）；深色 #5E5E5E",
+        "use": "气泡确认框 / 全局提示 / 消息通知的内描边",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "遮罩层",
+        "treatment": "background:rgba(0,0,0,60%)（--td-mask-active）；禁用遮罩 rgba(255,255,255,60%)",
+        "use": "弹出遮罩、禁用遮罩、二维码遮罩 rgba(255,255,255,96%)",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      },
+      {
+        "level": "表格专用阴影",
+        "treatment": "--td-table-shadow-color:rgba(0,0,0,8%)；深色 rgba(0,0,0,55%)",
+        "use": "表格固定列阴影",
+        "source": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_light.less"
+      }
     ]
   },
   "dos": [
@@ -393,10 +1202,30 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "未公开（官方）", "width": "需人工复核", "layout": "需人工复核", "notes": "TDesign 官方四个 less 主题文件（_light / _font / _radius / _size / _dark）均未声明任何 @media 断点；qq.design 品牌站亦未公开响应式规范。来源：https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"},
-      {"name": "Mobile", "width": "< 768px", "layout": "组件高度降档（按钮取 --td-comp-size-s 28px 或 xs 24px），间距取 --td-size-4 8px / -5 12px；列表行高 56px", "notes": "推导值，非官方，需人工复核"},
-      {"name": "Tablet", "width": "768px ~ 1024px", "layout": "组件高度取 --td-comp-size-m 32px，间距取 --td-size-6 16px；卡片双列", "notes": "推导值，非官方，需人工复核"},
-      {"name": "Desktop", "width": "≥ 1024px", "layout": "组件高度取 --td-comp-size-m 32px 或 l 36px，间距取 --td-size-6 16px / -8 24px；卡片三列", "notes": "推导值，非官方，需人工复核"}
+      {
+        "name": "未公开（官方）",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "TDesign 官方四个 less 主题文件（_light / _font / _radius / _size / _dark）均未声明任何 @media 断点；qq.design 品牌站亦未公开响应式规范。来源：https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/theme/_size.less"
+      },
+      {
+        "name": "Mobile",
+        "width": "< 768px",
+        "layout": "组件高度降档（按钮取 --td-comp-size-s 28px 或 xs 24px），间距取 --td-size-4 8px / -5 12px；列表行高 56px",
+        "notes": "推导值，非官方，需人工复核"
+      },
+      {
+        "name": "Tablet",
+        "width": "768px ~ 1024px",
+        "layout": "组件高度取 --td-comp-size-m 32px，间距取 --td-size-6 16px；卡片双列",
+        "notes": "推导值，非官方，需人工复核"
+      },
+      {
+        "name": "Desktop",
+        "width": "≥ 1024px",
+        "layout": "组件高度取 --td-comp-size-m 32px 或 l 36px，间距取 --td-size-6 16px / -8 24px；卡片三列",
+        "notes": "推导值，非官方，需人工复核"
+      }
     ],
     "touch": [
       "TDesign 组件高度最小档 --td-comp-size-xxxs 16px 显然不是触控尺寸；触屏端建议不低于 --td-comp-size-s 28px。",
@@ -415,26 +1244,106 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--qq-blue", "value": "#1EBAFC", "role": "QQ 品牌主色（官方色板图）"},
-      {"var": "--qq-yellow", "value": "#F9AE08", "role": "QQ 标志色1"},
-      {"var": "--qq-red", "value": "#EA1C26", "role": "QQ 标志色2"},
-      {"var": "--qq-gray-1", "value": "#ADADAD", "role": "QQ 辅色1"},
-      {"var": "--td-brand", "value": "#0052D9", "role": "TDesign 品牌可操作色"},
-      {"var": "--td-brand-hover", "value": "#366EF4", "role": "TDesign 品牌 hover"},
-      {"var": "--td-brand-active", "value": "#003CAB", "role": "TDesign 品牌 active"},
-      {"var": "--td-brand-light", "value": "#F2F3FF", "role": "TDesign 浅色选中态"},
-      {"var": "--td-error", "value": "#D54941", "role": "错误色"},
-      {"var": "--td-warning", "value": "#E37318", "role": "告警色"},
-      {"var": "--td-success", "value": "#2BA471", "role": "成功色"},
-      {"var": "--td-text-1", "value": "rgba(0,0,0,90%)", "role": "主要文字"},
-      {"var": "--td-text-2", "value": "rgba(0,0,0,60%)", "role": "次要文字"},
-      {"var": "--td-text-3", "value": "rgba(0,0,0,40%)", "role": "占位符文字"},
-      {"var": "--td-bg-page", "value": "#EEEEEE", "role": "页面背景"},
-      {"var": "--td-bg-container", "value": "#FFFFFF", "role": "容器背景"},
-      {"var": "--td-bg-secondary", "value": "#F3F3F3", "role": "次级容器"},
-      {"var": "--td-border-1", "value": "#E8E8E8", "role": "分割线与组件描边"},
-      {"var": "--td-border-2", "value": "#DDDDDD", "role": "边框与组件边框"},
-      {"var": "--td-radius-round", "value": "999px", "role": "胶囊圆角"}
+      {
+        "var": "--qq-blue",
+        "value": "#1EBAFC",
+        "role": "QQ 品牌主色（官方色板图）"
+      },
+      {
+        "var": "--qq-yellow",
+        "value": "#F9AE08",
+        "role": "QQ 标志色1"
+      },
+      {
+        "var": "--qq-red",
+        "value": "#EA1C26",
+        "role": "QQ 标志色2"
+      },
+      {
+        "var": "--qq-gray-1",
+        "value": "#ADADAD",
+        "role": "QQ 辅色1"
+      },
+      {
+        "var": "--td-brand",
+        "value": "#0052D9",
+        "role": "TDesign 品牌可操作色"
+      },
+      {
+        "var": "--td-brand-hover",
+        "value": "#366EF4",
+        "role": "TDesign 品牌 hover"
+      },
+      {
+        "var": "--td-brand-active",
+        "value": "#003CAB",
+        "role": "TDesign 品牌 active"
+      },
+      {
+        "var": "--td-brand-light",
+        "value": "#F2F3FF",
+        "role": "TDesign 浅色选中态"
+      },
+      {
+        "var": "--td-error",
+        "value": "#D54941",
+        "role": "错误色"
+      },
+      {
+        "var": "--td-warning",
+        "value": "#E37318",
+        "role": "告警色"
+      },
+      {
+        "var": "--td-success",
+        "value": "#2BA471",
+        "role": "成功色"
+      },
+      {
+        "var": "--td-text-1",
+        "value": "rgba(0,0,0,90%)",
+        "role": "主要文字"
+      },
+      {
+        "var": "--td-text-2",
+        "value": "rgba(0,0,0,60%)",
+        "role": "次要文字"
+      },
+      {
+        "var": "--td-text-3",
+        "value": "rgba(0,0,0,40%)",
+        "role": "占位符文字"
+      },
+      {
+        "var": "--td-bg-page",
+        "value": "#EEEEEE",
+        "role": "页面背景"
+      },
+      {
+        "var": "--td-bg-container",
+        "value": "#FFFFFF",
+        "role": "容器背景"
+      },
+      {
+        "var": "--td-bg-secondary",
+        "value": "#F3F3F3",
+        "role": "次级容器"
+      },
+      {
+        "var": "--td-border-1",
+        "value": "#E8E8E8",
+        "role": "分割线与组件描边"
+      },
+      {
+        "var": "--td-border-2",
+        "value": "#DDDDDD",
+        "role": "边框与组件边框"
+      },
+      {
+        "var": "--td-radius-round",
+        "value": "999px",
+        "role": "胶囊圆角"
+      }
     ],
     "quick_type": [
       "display-large / 64px / 600 / 72px —— 超大展示标题",
@@ -452,26 +1361,86 @@
       "mark-medium / 14px / 600 / 22px —— 强调标记（未读数、关键词）"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "height:32px;padding:0 16px;border-radius:3px;border:0;background:#0052D9;color:#FFFFFF;font-size:14px;line-height:22px;font-weight:400"},
-      {"name": "主按钮 hover", "css": "background:#366EF4"},
-      {"name": "主按钮 active", "css": "background:#003CAB"},
-      {"name": "主按钮 focus", "css": "background:#D9E1FF"},
-      {"name": "主按钮 disabled", "css": "background:#B5C7FF;color:rgba(0,0,0,26%);cursor:not-allowed"},
-      {"name": "胶囊按钮", "css": "height:32px;padding:0 16px;border-radius:999px;background:#0052D9;color:#FFFFFF;font-size:14px;line-height:22px"},
-      {"name": "卡片", "css": "background:#FFFFFF;border-radius:9px;border:1px solid #E8E8E8;padding:16px"},
-      {"name": "卡片 shadow-1", "css": "box-shadow:0 1px 10px rgba(0,0,0,5%),0 4px 5px rgba(0,0,0,8%),0 2px 4px -1px rgba(0,0,0,12%)"},
-      {"name": "卡片 shadow-2", "css": "box-shadow:0 3px 14px 2px rgba(0,0,0,5%),0 8px 10px 1px rgba(0,0,0,6%),0 5px 5px -3px rgba(0,0,0,10%)"},
-      {"name": "卡片 shadow-3", "css": "box-shadow:0 6px 30px 5px rgba(0,0,0,5%),0 16px 24px 2px rgba(0,0,0,4%),0 8px 10px -5px rgba(0,0,0,8%)"},
-      {"name": "输入框", "css": "height:32px;padding:0 12px;border-radius:3px;border:1px solid #DDDDDD;background:#FFFFFF;font-size:14px;line-height:22px;color:rgba(0,0,0,90%)"},
-      {"name": "输入框占位符", "css": "color:rgba(0,0,0,40%)"},
-      {"name": "胶囊标签", "css": "display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#F3F3F3;color:rgba(0,0,0,60%);font-size:12px;line-height:20px"},
-      {"name": "标签选中", "css": "background:#0052D9;color:#FFFFFF"},
-      {"name": "圆形头像", "css": "width:40px;height:40px;border-radius:50%"},
-      {"name": "列表 hover", "css": "background:#F3F3F3"},
-      {"name": "列表 active", "css": "background:#E8E8E8"},
-      {"name": "列表选中", "css": "background:#F2F3FF"},
-      {"name": "分割线", "css": "height:1px;background:#E8E8E8;border:0"},
-      {"name": "Tab 选中", "css": "color:#0052D9;border-bottom:2px solid #0052D9"}
+      {
+        "name": "主按钮",
+        "css": "height:32px;padding:0 16px;border-radius:3px;border:0;background:#0052D9;color:#FFFFFF;font-size:14px;line-height:22px;font-weight:400"
+      },
+      {
+        "name": "主按钮 hover",
+        "css": "background:#366EF4"
+      },
+      {
+        "name": "主按钮 active",
+        "css": "background:#003CAB"
+      },
+      {
+        "name": "主按钮 focus",
+        "css": "background:#D9E1FF"
+      },
+      {
+        "name": "主按钮 disabled",
+        "css": "background:#B5C7FF;color:rgba(0,0,0,26%);cursor:not-allowed"
+      },
+      {
+        "name": "胶囊按钮",
+        "css": "height:32px;padding:0 16px;border-radius:999px;background:#0052D9;color:#FFFFFF;font-size:14px;line-height:22px"
+      },
+      {
+        "name": "卡片",
+        "css": "background:#FFFFFF;border-radius:9px;border:1px solid #E8E8E8;padding:16px"
+      },
+      {
+        "name": "卡片 shadow-1",
+        "css": "box-shadow:0 1px 10px rgba(0,0,0,5%),0 4px 5px rgba(0,0,0,8%),0 2px 4px -1px rgba(0,0,0,12%)"
+      },
+      {
+        "name": "卡片 shadow-2",
+        "css": "box-shadow:0 3px 14px 2px rgba(0,0,0,5%),0 8px 10px 1px rgba(0,0,0,6%),0 5px 5px -3px rgba(0,0,0,10%)"
+      },
+      {
+        "name": "卡片 shadow-3",
+        "css": "box-shadow:0 6px 30px 5px rgba(0,0,0,5%),0 16px 24px 2px rgba(0,0,0,4%),0 8px 10px -5px rgba(0,0,0,8%)"
+      },
+      {
+        "name": "输入框",
+        "css": "height:32px;padding:0 12px;border-radius:3px;border:1px solid #DDDDDD;background:#FFFFFF;font-size:14px;line-height:22px;color:rgba(0,0,0,90%)"
+      },
+      {
+        "name": "输入框占位符",
+        "css": "color:rgba(0,0,0,40%)"
+      },
+      {
+        "name": "胶囊标签",
+        "css": "display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#F3F3F3;color:rgba(0,0,0,60%);font-size:12px;line-height:20px"
+      },
+      {
+        "name": "标签选中",
+        "css": "background:#0052D9;color:#FFFFFF"
+      },
+      {
+        "name": "圆形头像",
+        "css": "width:40px;height:40px;border-radius:50%"
+      },
+      {
+        "name": "列表 hover",
+        "css": "background:#F3F3F3"
+      },
+      {
+        "name": "列表 active",
+        "css": "background:#E8E8E8"
+      },
+      {
+        "name": "列表选中",
+        "css": "background:#F2F3FF"
+      },
+      {
+        "name": "分割线",
+        "css": "height:1px;background:#E8E8E8;border:0"
+      },
+      {
+        "name": "Tab 选中",
+        "css": "color:#0052D9;border-bottom:2px solid #0052D9"
+      }
     ],
     "prompts": [
       "做 QQ 品牌页或运营物料：主色用 QQ蓝 #1EBAFC（官方色板图 R30/G186/B252、C82/M11/Y0/K0、PANTONE 2191 C），标志色用 QQ黄 #F9AE08（PANTONE 1235 C）、QQ红 #EA1C26（PANTONE 199 C）、QQ黑 #000000（PANTONE BLACK C），辅色用 QQ灰1 #ADADAD（PANTONE Cool Gray 5C）与 QQ灰2 #D6D6D6（PANTONE Cool Gray 2C）。#1EBAFC 只做主色与关键强调，不铺大面积背景；黄红只在标志与运营场景出现，不要用作按钮或状态色。注意：这是品牌资产色，不是界面 token——做客户端风格界面要改用 TDesign 的 #0052D9，两者在官方来源中并存且不同，引用时必须说明用的是哪一套。",
@@ -579,16 +1548,202 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "好友动态", "text": "品牌蓝 #1EBAFC 做主色，界面 token 用 TDesign 的 #0052D9。", "foot": "12 条新动态"},
-      {"title": "群聊", "text": "圆润气质来自 999px 胶囊与 50% 圆形头像。", "foot": "128 人"},
-      {"title": "我的收藏", "text": "文字用黑色加 90% / 60% / 40% 透明度，不用灰阶 hex。", "foot": "36 项"}
+      {
+        "title": "好友动态",
+        "text": "品牌蓝 #1EBAFC 做主色，界面 token 用 TDesign 的 #0052D9。",
+        "foot": "12 条新动态"
+      },
+      {
+        "title": "群聊",
+        "text": "圆润气质来自 999px 胶囊与 50% 圆形头像。",
+        "foot": "128 人"
+      },
+      {
+        "title": "我的收藏",
+        "text": "文字用黑色加 90% / 60% / 40% 透明度，不用灰阶 hex。",
+        "foot": "36 项"
+      }
     ],
-    "tabs": ["消息", "联系人", "动态", "我的"],
-    "tags": ["全部", "好友", "群聊", "公众号"],
+    "tabs": [
+      "消息",
+      "联系人",
+      "动态",
+      "我的"
+    ],
+    "tags": [
+      "全部",
+      "好友",
+      "群聊",
+      "公众号"
+    ],
     "nav_title": "QQ",
     "primary_label": "发送",
     "secondary_label": "取消",
     "ghost_label": "查看详情",
     "placeholder": "搜索好友、群聊或聊天记录"
+  },
+  "host_env": {
+    "intro": "QQ 侧的界面 token 来自腾讯 TDesign 官方仓库（QQ 系界面同源），是**以 CSS px 声明的 Web 规范**，并通过 `--td-*` 变量体系对外暴露。落到 QQ 小程序与 TDesign 桌面宿主时，变量名保持不变，但注入方式与渲染单位由宿主决定——下面区分「TDesign 官方可核实」与「宿主约定、需人工复核」两类数值。",
+    "blocks": [
+      {
+        "title": "QQ 小程序（宿主环境约定）",
+        "note": "本块的数值属于小程序宿主层约定，TDesign 官方仓库未声明，**需人工复核**；TDesign 侧可核实的值在下一块。",
+        "rows": [
+          {
+            "key": "设计稿宽度",
+            "value": "750rpx",
+            "desc": "小程序通用约定以 750rpx 为设计稿基准；TDesign 官方四个 less 主题文件未声明此值，**需人工复核**"
+          },
+          {
+            "key": "rpx 换算",
+            "value": "1rpx = 屏宽 / 750",
+            "desc": "在 375px 宽设备上 2rpx = 1px，因此 TDesign 的 14px 正文对应 28rpx。宿主约定，**需人工复核**"
+          },
+          {
+            "key": "自定义导航栏高度",
+            "value": "需人工复核",
+            "desc": "QQ 小程序导航栏的官方高度未在本 spec 的来源中记录，**需人工复核**；实现上应通过宿主 API 实测后写入 CSS 变量，而不是硬编码"
+          },
+          {
+            "key": "胶囊按钮安全区",
+            "value": "需人工复核",
+            "desc": "右上角胶囊的具体宽高与右边距未在本 spec 的来源中记录，**需人工复核**"
+          },
+          {
+            "key": "tabBar 高度",
+            "value": "需人工复核",
+            "desc": "QQ 小程序原生 tabBar 默认高度为宿主约定值，TDesign 侧可核实的组件高度档位见下一块；**需人工复核**"
+          },
+          {
+            "key": "底部安全区",
+            "value": "env(safe-area-inset-bottom)",
+            "desc": "全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；TDesign 官方 less 文件未声明安全区处理，此为宿主约定，**需人工复核**"
+          }
+        ],
+        "css": "/* 宿主层：安全区 + 变量注入（宿主侧变量名保持 --td-* 不变） */\n.page{\n  --status-bar-height: 0px;   /* 由宿主 API 注入，需人工复核取值来源 */\n  padding-top: var(--status-bar-height);\n  background: var(--td-bg-color-page);        /* #EEEEEE */\n}\n.t-navbar-custom{\n  height: calc(var(--td-comp-size-xxxl) + var(--status-bar-height));\n  padding-top: var(--status-bar-height);\n  background: var(--td-bg-color-container);   /* #FFFFFF */\n  border-bottom: 1px solid var(--td-border-level-1-color);\n}\n.t-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }",
+        "bullets": [
+          "小程序端不要直接照抄 TDesign 的 px 值：先用 750rpx 设计稿换算，14px 正文 → 28rpx，32px 组件高度 → 64rpx。",
+          "自定义导航栏必须同时容纳状态栏与右上角胶囊；用宿主 API 实测，不要写死右边距。",
+          "底部固定元素（tabBar、底部按钮区、Toast）一律叠加 `env(safe-area-inset-bottom)`。",
+          "`--td-*` 变量体系在小程序侧同样可用：把 TDesign 的 less 变量编译成 CSS 变量后注入页面根节点即可，组件 CSS 不需要改写。"
+        ]
+      },
+      {
+        "title": "TDesign 桌面宿主（官方可核实）",
+        "note": "以下数值全部来自 TDesign 官方仓库的 `_size.less` / `_radius.less` / `_font.less`，可直接引用。",
+        "rows": [
+          {
+            "key": "间距刻度 16 档",
+            "value": "--td-size-1 2px → --td-size-16 72px",
+            "desc": "完整序列为 2 / 4 / 6 / 8 / 12 / 16 / 20 / 24 / 28 / 32 / 36 / 40 / 48 / 56 / 64 / 72px；允许 2px 级微调，不强制 4/8px 网格"
+          },
+          {
+            "key": "组件高度 11 档",
+            "value": "--td-comp-size-xxxs 16px → -xxxxxl 72px",
+            "desc": "完整序列为 16 / 20 / 24 / 28 / 32 / 36 / 40 / 48 / 56 / 64 / 72px；常用 s 28px / m 32px / l 36px"
+          },
+          {
+            "key": "组件左右内边距 7 档",
+            "value": "--td-comp-paddingLR-xxs 2px → -xxl 32px",
+            "desc": "2 / 4 / 8 / 12 / 16 / 24 / 32px；上下内边距 `--td-comp-paddingTB-*` 同刻度"
+          },
+          {
+            "key": "组件间距 9 档",
+            "value": "--td-comp-margin-xxs 2px → -xxxxl 40px",
+            "desc": "2 / 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40px"
+          },
+          {
+            "key": "弹出层边距 5 档",
+            "value": "--td-pop-padding-s 4px → -xxl 16px",
+            "desc": "4 / 6 / 8 / 12 / 16px"
+          },
+          {
+            "key": "圆角七档",
+            "value": "2 / 3 / 6 / 9 / 12 / 999px / 50%",
+            "desc": "`--td-radius-small` / `-default` / `-medium` / `-large` / `-extraLarge` / `-round` / `-circle`；`_radius.less` 全文仅这七条 token"
+          },
+          {
+            "key": "字阶 19 级",
+            "value": "display-large 64px/72px → link-large 16px/24px",
+            "desc": "从 `--td-font-display-large`（64px / 行高 72px）到 `--td-font-link-large`（16px / 行高 24px）共 19 级；行高一律为绝对像素，不写倍数"
+          },
+          {
+            "key": "字重两档",
+            "value": "600 / 400",
+            "desc": "title / headline / display / mark 级为 600，body / link 级为 400；官方明文「TDesign 共分为两种字重：加粗体和常规体」"
+          },
+          {
+            "key": "字体族",
+            "value": "PingFang SC, Microsoft YaHei, Arial Regular",
+            "desc": "`--td-font-family`；中号字重 `--td-font-family-medium` 为 PingFang SC, Microsoft YaHei, Arial Medium。**QQ 官方品牌站 qq.design 未公开界面字体栈，需人工复核**"
+          },
+          {
+            "key": "响应式断点",
+            "value": "未定义",
+            "desc": "TDesign 官方四个 less 主题文件（_light / _font / _radius / _size / _dark）**均未声明任何 `@media` 断点**；qq.design 品牌站亦未公开响应式规范（已核实）"
+          }
+        ],
+        "css": "/* 桌面宿主：全部走 --td-* 变量，不写字面 px 档位之外的值 */\n.app{\n  background: var(--td-bg-color-page);                 /* #EEEEEE */\n  padding: var(--td-size-6);                            /* 16px */\n}\n.t-card{\n  background: var(--td-bg-color-container);             /* #FFFFFF */\n  border: 1px solid var(--td-border-level-1-color);     /* #E8E8E8 */\n  border-radius: var(--td-radius-large);                /* 9px */\n  padding: var(--td-size-6);                            /* 16px */\n}\n.t-btn{ height: var(--td-comp-size-m); }                /* 32px */\n.t-btn--pill{ border-radius: var(--td-radius-round); }  /* 999px */",
+        "bullets": [
+          "间距、圆角、字阶、组件高度四套刻度都是**封闭枚举**：只允许落在已给出的档位上，不要自造 10px / 22px / 26px。",
+          "圆角是 QQ 系圆润气质的来源：胶囊 `999px` 与圆形 `50%` 在任何宿主、任何断点都保留。",
+          "官方**无 `@media`**：桌面宿主不要假设存在内置响应式栅格，宽度收敛由外层容器 `max-width` 自行处理。",
+          "字阶 19 级全部是绝对像素 + 绝对行高（14px 配 22px、16px 配 24px），不写 `line-height: 1.5` 这类倍数。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "QQ 品牌蓝 #1EBAFC 与 TDesign 品牌色 #0052D9 是两个不同的蓝",
+        "note": "前者来自 qq.design 官方品牌色板图（R30/G186/B252），后者是 TDesign 界面 token（`--td-brand-color`）。",
+        "good": "/* 品牌页 / 运营位：用 QQ 品牌蓝 */\n.brand-hero{\n  background: #1EBAFC;   /* qq.design 官方色板图实测 */\n  color: #FFFFFF;\n}\n/* 客户端风格界面：用 TDesign 界面 token */\n.t-btn--primary{\n  background: var(--td-brand-color);  /* #0052D9 */\n  color: var(--td-text-color-anti);\n}",
+        "bad": ".t-btn--primary{\n  background: #1EBAFC;   /* 把品牌资产色当成界面 token */\n  color: #FFFFFF;\n}\n.brand-hero{\n  background: #0052D9;   /* 把界面 token 当成品牌色 */\n}",
+        "why": "`#1EBAFC` 是 QQ 的品牌资产色（PANTONE 2191 C），只用于品牌表达；`#0052D9` 是 TDesign 的 `--td-brand-color`，承担按钮、链接、选中态等界面语义。混用会让品牌页失去识别度，也会让客户端控件的 hover / active / disabled 状态档（#366EF4 / #003CAB / #B5C7FF）失去对应关系。"
+      },
+      {
+        "title": "字重只有 400 与 600 两档",
+        "note": "TDesign 官方明文「共分为两种字重：加粗体和常规体」；title / headline / display / mark 级为 600，body / link 级为 400。",
+        "good": ".t-card__title{\n  font-family: var(--td-font-family);\n  font-size: var(--td-font-size-title-medium);        /* 16px */\n  line-height: var(--td-line-height-title-medium);    /* 24px */\n  font-weight: 600;\n}\n.t-card__desc{\n  font-size: var(--td-font-size-body-medium);         /* 14px */\n  line-height: var(--td-line-height-body-medium);     /* 22px */\n  font-weight: 400;\n}",
+        "bad": ".t-card__title{\n  font-size: 16px; line-height: 24px;\n  font-weight: 500;\n}\n.t-card__desc{\n  font-size: 14px; line-height: 22px;\n  font-weight: 700;\n}",
+        "why": "500 在 Windows 上会回退到不确定的字重（苹方 Semibold 与微软雅黑 bold 的对应关系官方另有说明），700 则直接打破「只有 600 与 400」的层级契约。TDesign 的层级完全由 19 级字阶 + 两档字重表达，引入第三档会让标题与正文的分界变得模糊。"
+      },
+      {
+        "title": "文字用黑色加透明度，不转实色灰",
+        "note": "primary `rgba(0,0,0,90%)` / secondary `rgba(0,0,0,60%)` / placeholder `rgba(0,0,0,40%)` / disabled `rgba(0,0,0,26%)`。",
+        "good": ".t-chat-item__name{ color: var(--td-text-color-primary); }      /* rgba(0,0,0,90%) */\n.t-chat-item__summary{ color: var(--td-text-color-secondary); } /* rgba(0,0,0,60%) */\n.t-chat-item__time{ color: var(--td-text-color-placeholder); }  /* rgba(0,0,0,40%) */\n.t-chat-item__more{ color: var(--td-text-color-disabled); }     /* rgba(0,0,0,26%) */",
+        "bad": ".t-chat-item__name{ color: #333333; }\n.t-chat-item__summary{ color: #666666; }\n.t-chat-item__time{ color: #999999; }\n.t-chat-item__more{ color: #CCCCCC; }",
+        "why": "TDesign 的文字层级是「同一黑墨的 alpha 分级」，在任意底色（白容器 #FFFFFF、灰底 #EEEEEE、浅选中 #F2F3FF）上都保持一致的对比关系。换成实色灰后，在浅蓝选中态上会出现明显的色偏；深色模式下也无法整体换档——深色侧对应的是 `rgba(255,255,255,90% / 55% / 35% / 22%)`。"
+      },
+      {
+        "title": "focus 态是背景换 #D9E1FF，不是 outline",
+        "note": "`--td-brand-color-focus` 指向 `--td-brand-color-2` #D9E1FF。",
+        "good": ".t-btn--primary:focus{\n  background: var(--td-brand-color-focus);   /* #D9E1FF */\n  color: var(--td-text-color-brand);      /* #0052D9 */\n  outline: none;\n}\n.t-input:focus{\n  border-color: var(--td-brand-color);\n  background: var(--td-brand-color-light);  /* #F2F3FF */\n  outline: none;\n}",
+        "bad": ".t-btn--primary:focus{\n  outline: 2px solid #0052D9;\n  outline-offset: 2px;\n}\n.t-input:focus{\n  box-shadow: 0 0 0 3px rgba(0,82,217,.3);\n}",
+        "why": "TDesign 把 focus 表达为**颜色语义**（背景切到 #D9E1FF / #F2F3FF），而不是浏览器默认的轮廓环。引入 outline 或外发光会在密集的会话列表里产生大量高对比线条，与「靠背景色差分层」的体系冲突。"
+      },
+      {
+        "title": "投影是三层叠加的复合阴影，不简化成单层",
+        "note": "shadow-1 / -2 / -3 每档都是三层 `rgba(0,0,0,x%)` 叠加，透明度极低（4%~12%）。",
+        "good": ".t-card.is-shadow-1{\n  box-shadow:\n    0 1px 10px rgba(0,0,0,5%),\n    0 4px 5px rgba(0,0,0,8%),\n    0 2px 4px -1px rgba(0,0,0,12%);\n}\n.t-popup.is-shadow-3{\n  box-shadow:\n    0 6px 30px 5px rgba(0,0,0,5%),\n    0 16px 24px 2px rgba(0,0,0,4%),\n    0 8px 10px -5px rgba(0,0,0,8%);\n}",
+        "bad": ".t-card.is-shadow-1{\n  box-shadow: 0 4px 12px rgba(0,0,0,.15);\n}\n.t-popup.is-shadow-3{\n  box-shadow: 0 12px 32px rgba(0,0,0,.25);\n}",
+        "why": "三档投影各自对应官方标注的组件（shadow-1 表格 hover、shadow-2 下拉/气泡确认框/选择器、shadow-3 全局提示/消息通知），每档的三层分别承担「接触阴影 + 中距离 + 远距离」。简化成单层后高程关系会失真，且透明度从 5%~12% 提到 15%~25% 会让界面变脏。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "TDesign 的深色主题是**官方一手声明的一整套变量**（`_dark.less`），不是把浅色值反相：页面底从 `#EEEEEE` 切到 `#181818`、容器从 `#FFFFFF` 切到 `#242424`，文字从黑墨 90% / 60% / 40% / 26% 切到白墨 90% / 55% / 35% / 22%，品牌色从 `#0052D9` 换档到 `#4582E6`（`--td-brand-color` 指向 `--td-brand-color-8`）。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）",
+    "css": "/* 1. 浅色默认（手动 light 覆盖同值） */\n:root, :root[data-theme='light']{\n  --td-brand-color: #0052D9;            --td-brand-color-hover: #366EF4;\n  --td-text-color-primary: rgba(0,0,0,90%);\n  --td-text-color-secondary: rgba(0,0,0,60%);\n  --td-text-color-placeholder: rgba(0,0,0,40%);\n  --td-text-color-disabled: rgba(0,0,0,26%);\n  --td-bg-color-page: #EEEEEE;          --td-bg-color-container: #FFFFFF;\n  --td-bg-color-secondarycontainer: #F3F3F3;\n  --td-border-level-1-color: #E8E8E8;   --td-component-border: #DDDDDD;\n}\n\n/* 2. 跟随系统深色（官方 _dark.less 一手值） */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --td-brand-color: #4582E6;          --td-brand-color-hover: #2667D4;\n    --td-text-color-primary: rgba(255,255,255,90%);\n    --td-text-color-secondary: rgba(255,255,255,55%);\n    --td-text-color-placeholder: rgba(255,255,255,35%);\n    --td-text-color-disabled: rgba(255,255,255,22%);\n    --td-bg-color-page: #181818;        --td-bg-color-container: #242424;\n    --td-bg-color-secondarycontainer: #2C2C2C;\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='dark']{\n  --td-brand-color: #4582E6;            --td-brand-color-hover: #2667D4;\n  --td-text-color-primary: rgba(255,255,255,90%);\n  --td-text-color-secondary: rgba(255,255,255,55%);\n  --td-text-color-placeholder: rgba(255,255,255,35%);\n  --td-text-color-disabled: rgba(255,255,255,22%);\n  --td-bg-color-page: #181818;          --td-bg-color-container: #242424;\n  --td-bg-color-secondarycontainer: #2C2C2C;\n}\n\n/* 4. 组件只引用变量 */\nbody{ background: var(--td-bg-color-page); color: var(--td-text-color-primary); }\n.t-card{ background: var(--td-bg-color-container); }\n.t-btn--primary{ background: var(--td-brand-color); color: #FFFFFF; }\n.t-chat-item{ background: var(--td-bg-color-container); }",
+    "bullets": [
+      "深色不是纯黑：页面底 `#181818` / 容器 `#242424` / 次级容器 `#2C2C2C`，三级都在近黑区间内，靠色差而非投影分层。",
+      "品牌色换档：`--td-brand-color` 从 `#0052D9`（brand-color-7）切到 `#4582E6`（brand-color-8），hover 从 `#366EF4` 切到 `#2667D4`——不要在深色下沿用浅色品牌蓝。",
+      "文字层级保持「同一墨色 + alpha 分级」的结构，只是墨色从黑换成白：90% / 55% / 35% / 22%。",
+      "投影透明度在深色下整体提高（6% / 12% / 10% / 16% / 14% / 20%），弹窗内描边色从 `#DCDCDC` 换成 `#5E5E5E`，表格阴影色提高到 `rgba(0,0,0,55%)`。",
+      "组件 CSS 一律引用 `var(--td-*)`，不出现字面 hex——切换主题不需要第二份样式表。",
+      "结构、间距、字号、圆角在两版完全一致；深色只改色值。"
+    ]
   }
 }

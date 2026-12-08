@@ -215,6 +215,117 @@ font-family: Arial, Helvetica, sans-serif;
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="m-btns" role="group" aria-label="歌单操作">
+  <button type="button" class="u-btn u-btn_primary" aria-label="播放全部歌曲">
+    播放全部
+  </button>
+  <a href="/download" class="u-btn u-btn_primary u-btn_wide" role="button">
+    打开客户端
+  </a>
+  <button type="button" class="u-btn u-btn_outline" aria-label="添加到我的歌单">
+    添加
+  </button>
+  <button type="button" class="u-btn u-btn_primary u-btn_disabled"
+          disabled aria-disabled="true">
+    歌曲已下架
+  </button>
+  <button type="button" class="u-btn u-btn_primary u-btn_loading"
+          aria-busy="true" aria-live="polite">
+    <span class="u-btn__spinner" aria-hidden="true"></span>
+    <span class="u-btn__label">正在加入歌单</span>
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const css = `
+.u-btn{
+  height:30px; line-height:30px; padding:0 12px; border:0;
+  border-radius:18px; font-size:12px; text-align:center; cursor:pointer;
+  color:var(--nm-on-primary);
+  background-image:linear-gradient(90deg,var(--nm-grad-start) 0%,var(--nm-grad-end) 100%);
+}
+.u-btn_wide{ width:283px; }
+.u-btn_outline{
+  height:36px; line-height:36px; border-radius:36px; font-size:15px;
+  background-image:none; background:transparent;
+  border:1px solid var(--nm-outline-red); color:var(--nm-outline-red);
+}
+.u-btn_disabled{ color:var(--nm-text-disabled); pointer-events:none; }
+.u-btn_loading{ pointer-events:none; }
+`;
+
+export function NmButton({
+  variant = 'primary', wide = false, loading = false, disabled = false,
+  children = '播放全部', onClick, ...rest
+}) {
+  const cls = ['u-btn', `u-btn_${variant}`, wide && 'u-btn_wide',
+    loading && 'u-btn_loading', disabled && 'u-btn_disabled'].filter(Boolean).join(' ');
+  return (
+    <>
+      <style>{css}</style>
+      <button type="button" className={cls} disabled={disabled || loading}
+              aria-busy={loading || undefined} aria-disabled={disabled || undefined}
+              onClick={disabled || loading ? undefined : onClick} {...rest}>
+        {loading && <span className="u-btn__spinner" aria-hidden="true" />}
+        <span className="u-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  wide: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button type="button" class="u-btn"
+          :class="[`u-btn_${variant}`, wide && 'u-btn_wide', loading && 'u-btn_loading', disabled && 'u-btn_disabled']"
+          :disabled="disabled || loading"
+          :aria-busy="loading || undefined"
+          :aria-disabled="disabled || undefined"
+          @click="onClick">
+    <span v-if="loading" class="u-btn__spinner" aria-hidden="true"></span>
+    <span class="u-btn__label"><slot>播放全部</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.u-btn{
+  height:30px; line-height:30px; padding:0 12px; border:0;
+  border-radius:18px; font-size:12px; text-align:center; cursor:pointer;
+  color:var(--nm-on-primary);
+  background-image:linear-gradient(90deg,var(--nm-grad-start) 0%,var(--nm-grad-end) 100%);
+}
+.u-btn_wide{ width:283px; }
+.u-btn_outline{
+  height:36px; line-height:36px; border-radius:36px; font-size:15px;
+  background-image:none; background:transparent;
+  border:1px solid var(--nm-outline-red); color:var(--nm-outline-red);
+}
+.u-btn_disabled{ color:var(--nm-text-disabled); pointer-events:none; }
+</style>
+```
+
 - 渐变方向固定 90deg（从左到右），起点 #FF5A4C、终点 #FF1D12，不要改成垂直渐变。
 - 圆角 18px 恰好等于高度 30px 的一半以上，视觉上是胶囊；次级描边版圆角 36px 等于高度，是完美胶囊。
 - 按钮字号 12px 与 body 一致，不要抬到 14px——这是网易云音乐与多数现代设计系统的关键差异。
@@ -239,6 +350,32 @@ font-family: Arial, Helvetica, sans-serif;
 .u-title .tab a{color:#666666}
 .u-title .tab a.z-sel{color:#C20C0C}
 .u-title .tab .line{margin:0 10px;color:#C7C7C7}
+```
+
+**HTML 结构：**
+
+```html
+<div class="u-title">
+  <h3>推荐歌单</h3>
+  <div class="tab" role="tablist" aria-label="推荐歌单分类">
+    <a href="/discover/playlist" role="tab" aria-selected="true"
+       class="z-sel">全部</a>
+    <span class="line" aria-hidden="true">|</span>
+    <a href="/discover/playlist/huayu" role="tab" aria-selected="false">华语</a>
+    <span class="line" aria-hidden="true">|</span>
+    <a href="/discover/playlist/rock" role="tab" aria-selected="false">摇滚</a>
+  </div>
+  <a href="/discover/playlist" class="more" aria-label="查看全部推荐歌单">查看全部</a>
+</div>
+<div class="u-title-1">
+  <h3>最新音乐</h3>
+</div>
+<div class="u-title-3">
+  <h3>热门评论</h3>
+</div>
+<div class="u-title u-title-2">
+  <h3>不加红线的区块标题</h3>
+</div>
 ```
 
 - 红线固定 2px（不是 1px），颜色 #C20C0C，宽度随容器。
@@ -269,6 +406,133 @@ font-family: Arial, Helvetica, sans-serif;
 .m-table .odd td{background-color:#ECECEC}
 .m-table .js-dis *{color:#BBBBBB}
 .m-table .ply{width:17px;height:17px;margin-right:8px;cursor:pointer}
+```
+
+**HTML 结构：**
+
+```html
+<table class="m-table" role="table" aria-label="歌曲列表">
+  <caption class="u-visually-hidden">我喜欢的音乐，共 128 首</caption>
+  <thead>
+    <tr>
+      <th scope="col"><div class="wp">歌曲标题</div></th>
+      <th scope="col"><div class="wp">时长</div></th>
+      <th scope="col"><div class="wp">歌手</div></th>
+      <th scope="col"><div class="wp">专辑</div></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="even">
+      <td><span class="ply" role="button" aria-label="播放 起风了"></span>起风了</td>
+      <td>04:28</td>
+      <td><a href="/artist/1" class="s-fc7">买辣椒也用券</a></td>
+      <td><a href="/album/1" class="s-fc7">起风了</a></td>
+    </tr>
+    <tr class="odd">
+      <td><span class="ply" role="button" aria-label="播放 平凡之路"></span>平凡之路</td>
+      <td>05:01</td>
+      <td><a href="/artist/2" class="s-fc7">朴树</a></td>
+      <td><a href="/album/2" class="s-fc7">猎户星座</a></td>
+    </tr>
+    <tr class="even js-dis" aria-disabled="true">
+      <td><span class="ply" aria-hidden="true"></span>已下架的歌曲</td>
+      <td>—</td>
+      <td>未知歌手</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+**React：**
+
+```jsx
+const css = `
+.m-table{ width:100%; border:1px solid var(--nm-divider); border-collapse:collapse; table-layout:fixed; }
+.m-table th{ height:38px; background:var(--nm-table-even); color:var(--nm-text-2);
+  font-weight:normal; text-align:left; vertical-align:top; }
+.m-table td{ padding:6px 10px; line-height:18px; font-size:12px; color:var(--nm-text-1); }
+.m-table .even td{ background:var(--nm-table-even); }
+.m-table .odd td{ background:var(--nm-table-odd); }
+.m-table .js-dis *{ color:var(--nm-text-disabled); }
+`;
+
+export function NmSongTable({
+  songs = [{ title: '起风了', duration: '04:28', artist: '买辣椒也用券', album: '起风了' }],
+  loading = false, disabled = false, onPlay
+}) {
+  const rows = loading ? [] : songs;
+  return (
+    <>
+      <style>{css}</style>
+      <table className="m-table" aria-label="歌曲列表" aria-busy={loading || undefined}>
+        <thead>
+          <tr><th scope="col">歌曲标题</th><th scope="col">时长</th><th scope="col">歌手</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((s, i) => (
+            <tr key={s.title} className={[i % 2 ? 'odd' : 'even', disabled && 'js-dis'].join(' ')}
+                aria-disabled={disabled || undefined}>
+              <td>
+                <button type="button" className="ply" disabled={disabled || loading}
+                        aria-label={`播放 ${s.title}`} onClick={() => onPlay?.(s)}>{s.title}</button>
+              </td>
+              <td>{s.duration}</td>
+              <td>{s.artist}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  songs: { type: Array, default: () => [{ title: '起风了', duration: '04:28', artist: '买辣椒也用券' }] },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['play'])
+function onPlay (song) {
+  if (props.disabled || props.loading) return
+  emit('play', song)
+}
+</script>
+
+<template>
+  <table class="m-table" aria-label="歌曲列表" :aria-busy="loading || undefined">
+    <thead>
+      <tr><th scope="col">歌曲标题</th><th scope="col">时长</th><th scope="col">歌手</th></tr>
+    </thead>
+    <tbody>
+      <tr v-for="(s, i) in loading ? [] : songs" :key="s.title"
+          :class="[i % 2 ? 'odd' : 'even', disabled && 'js-dis']"
+          :aria-disabled="disabled || undefined">
+        <td>
+          <button type="button" class="ply" :disabled="disabled || loading"
+                  :aria-label="`播放 ${s.title}`" @click="onPlay(s)">{{ s.title }}</button>
+        </td>
+        <td>{{ s.duration }}</td>
+        <td>{{ s.artist }}</td>
+      </tr>
+    </tbody>
+  </table>
+</template>
+
+<style scoped>
+.m-table{ width:100%; border:1px solid var(--nm-divider); border-collapse:collapse; table-layout:fixed; }
+.m-table th{ height:38px; background:var(--nm-table-even); color:var(--nm-text-2);
+  font-weight:normal; text-align:left; vertical-align:top; }
+.m-table td{ padding:6px 10px; line-height:18px; font-size:12px; color:var(--nm-text-1); }
+.m-table .even td{ background:var(--nm-table-even); }
+.m-table .odd td{ background:var(--nm-table-odd); }
+.m-table .js-dis *{ color:var(--nm-text-disabled); }
+</style>
 ```
 
 - 外框 1px #D9D9D9，单元格之间不画竖线——官方表格只有外框与斑马纹。
@@ -306,6 +570,41 @@ font-family: Arial, Helvetica, sans-serif;
 .m-pbar .time{color:#797979;text-shadow:0 1px 0 #121212}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="m-playbar" role="region" aria-label="播放器">
+  <div class="btns" role="group" aria-label="播放控制">
+    <button type="button" class="prev" aria-label="上一首">上一首</button>
+    <button type="button" class="ply" aria-label="播放" aria-pressed="false">播放</button>
+    <button type="button" class="next" aria-label="下一首">下一首</button>
+  </div>
+  <div class="head">
+    <img src="/cover.jpg" alt="当前播放歌曲封面" width="34" height="34">
+  </div>
+  <div class="words">
+    <a href="/song/1" class="s-fc">起风了</a>
+    <span class="by"><a href="/artist/1">买辣椒也用券</a></span>
+  </div>
+  <div class="m-pbar" role="group" aria-label="播放进度">
+    <span class="time"><em>01:12</em> / 04:28</span>
+    <div class="barbg" role="slider" tabindex="0"
+         aria-label="播放进度" aria-valuemin="0" aria-valuemax="268" aria-valuenow="72">
+      <div class="rdy"></div>
+      <div class="cur"><span class="btn"></span></div>
+    </div>
+  </div>
+  <div class="m-pbar-vol" role="slider" tabindex="0"
+       aria-label="音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"></div>
+  <button type="button" class="list-btn" aria-label="打开播放列表"
+          aria-expanded="false" aria-controls="m-playlist">播放列表</button>
+  <ul id="m-playlist" class="list" aria-label="播放列表">
+    <li class="z-sel"><span class="col">起风了</span><span class="col">买辣椒也用券</span></li>
+    <li><span class="col">平凡之路</span><span class="col">朴树</span></li>
+  </ul>
+</div>
+```
+
 - 页面主体必须为播放条预留空间：官方 .g-bd 的 padding-bottom 为 126px（播放条 53px + 展开列表余量）。
 - 进度条宽度 493px 是官方固定值，与 78px 音量条并列。
 - 歌名文字带 text-shadow:0 1px 0 #171717，这是深色底上提升可读性的官方手法。
@@ -337,6 +636,108 @@ font-family: Arial, Helvetica, sans-serif;
 .m-srch .parent input{width:95%;background:transparent;color:#333333;line-height:16px}
 ```
 
+**HTML 结构：**
+
+```html
+<form class="m-srch" role="search" aria-label="站内搜索">
+  <label class="u-visually-hidden" for="nm-kw">搜索歌曲、歌手、专辑</label>
+  <div class="srchbg">
+    <span class="parent">
+      <input id="nm-kw" class="u-txt" type="search" placeholder="搜索歌曲、歌手、专辑"
+             autocomplete="off" aria-describedby="nm-kw-tip">
+    </span>
+  </div>
+  <p id="nm-kw-tip" class="u-tip" role="status" aria-live="polite">
+    输入歌名或歌手名开始搜索
+  </p>
+</form>
+<label class="u-visually-hidden" for="nm-nick">昵称</label>
+<input id="nm-nick" class="u-txt u-txt-err" type="text" value="我的名字超长了"
+       aria-invalid="true" aria-describedby="nm-nick-err">
+<p id="nm-nick-err" class="u-txt-err" role="alert">昵称不能超过 30 个字符</p>
+<input class="u-txt" type="text" value="不可编辑" disabled aria-disabled="true">
+```
+
+**React：**
+
+```jsx
+const css = `
+.u-txt{
+  height:19px; padding:5px 6px 6px; box-sizing:content-box;
+  border:1px solid var(--nm-border-input); border-radius:2px;
+  line-height:19px; font-size:12px; color:var(--nm-text-1);
+  background:var(--nm-bg-container);
+}
+.u-txt::placeholder{ color:var(--nm-text-2); }
+.u-txt-err{ border-color:var(--nm-error-border); color:var(--nm-accent-red); }
+.u-txt:disabled{ color:var(--nm-text-disabled); }
+`;
+
+export function NmInput({
+  value = '', placeholder = '搜索歌曲、歌手、专辑',
+  error = '', loading = false, disabled = false, onChange, ...rest
+}) {
+  const id = 'nm-' + placeholder.length;
+  return (
+    <>
+      <style>{css}</style>
+      <label className="u-visually-hidden" htmlFor={id}>{placeholder}</label>
+      <input id={id} className={error ? 'u-txt u-txt-err' : 'u-txt'} type="search"
+             value={value} placeholder={placeholder}
+             disabled={disabled || loading}
+             aria-invalid={error ? 'true' : undefined}
+             aria-busy={loading || undefined}
+             aria-disabled={disabled || undefined}
+             aria-describedby={error ? id + '-err' : undefined}
+             onChange={(e) => onChange?.(e.target.value)} {...rest} />
+      {error && <p id={id + '-err'} className="u-txt-err" role="alert">{error}</p>}
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  modelValue: { type: String, default: '' },
+  placeholder: { type: String, default: '搜索歌曲、歌手、专辑' },
+  error: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['update:modelValue'])
+const inputId = 'nm-input'
+function onInput (e) { emit('update:modelValue', e.target.value) }
+</script>
+
+<template>
+  <label class="u-visually-hidden" :for="inputId">{{ placeholder }}</label>
+  <input :id="inputId" :class="error ? 'u-txt u-txt-err' : 'u-txt'" type="search"
+         :value="modelValue" :placeholder="placeholder"
+         :disabled="disabled || loading"
+         :aria-invalid="error ? 'true' : undefined"
+         :aria-busy="loading || undefined"
+         :aria-disabled="disabled || undefined"
+         :aria-describedby="error ? inputId + '-err' : undefined"
+         @input="onInput">
+  <p v-if="error" :id="inputId + '-err'" class="u-txt-err" role="alert">{{ error }}</p>
+</template>
+
+<style scoped>
+.u-txt{
+  height:19px; padding:5px 6px 6px; box-sizing:content-box;
+  border:1px solid var(--nm-border-input); border-radius:2px;
+  line-height:19px; font-size:12px; color:var(--nm-text-1);
+  background:var(--nm-bg-container);
+}
+.u-txt::placeholder{ color:var(--nm-text-2); }
+.u-txt-err{ border-color:var(--nm-error-border); color:var(--nm-accent-red); }
+.u-txt:disabled{ color:var(--nm-text-disabled); }
+</style>
+```
+
 - 圆角只有 2px——这是网易云音乐与圆润风格产品的最大形态差异，不要抬到 6px / 8px。
 - 描边固定 #CDCDCD，错误态换成 #F08B8B（浅红）而不是直接换成品牌红。
 - 顶栏搜索框是例外：圆角 32px 的胶囊、白底、158×32px，挂在 70px 高的黑顶栏上。
@@ -365,10 +766,134 @@ font-family: Arial, Helvetica, sans-serif;
 .m-layer .alert{width:270px;height:30px;background:#FFEAEA;border:1px solid #F7AFAF;color:#666666;line-height:30px;text-align:center}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="m-layer" role="dialog" aria-modal="true" aria-labelledby="nm-layer-ttl">
+  <div class="zbar">
+    <h3 id="nm-layer-ttl" class="zttl">登录网易云音乐</h3>
+    <button type="button" class="zcls" aria-label="关闭弹层">关闭</button>
+  </div>
+  <div class="zcnt">
+    <div class="alert" role="alert">登录后可以同步歌单与播放记录</div>
+    <label class="u-visually-hidden" for="nm-phone">手机号</label>
+    <input id="nm-phone" class="u-txt" type="tel" placeholder="请输入手机号">
+    <label class="u-visually-hidden" for="nm-pwd">密码</label>
+    <input id="nm-pwd" class="u-txt" type="password" placeholder="请输入密码">
+  </div>
+  <div class="lybtc" role="group" aria-label="弹层操作">
+    <button type="button" class="u-btn u-btn_primary">登录</button>
+    <button type="button" class="u-btn u-btn_default">取消</button>
+  </div>
+</div>
+<div class="m-weblogin-toast-top" role="status" aria-live="polite">
+  <span class="text">登录成功</span>
+</div>
+<div class="m-weblogin-toast-center" role="status" aria-live="polite">
+  <span class="text">已添加到「我喜欢的音乐」</span>
+</div>
+```
+
 - 弹层标题栏是深色 #2D2D2D + 白字，与播放条/顶栏的深色世界统一——这是「红黑」气质的延伸。
 - 按钮区固定 #F7F7F7 + 上边框 1px #C6C6C6，与内容区白底形成层级。
 - Toast 有两种形态：顶部胶囊（rgba(0,0,0,0.6) + 15px 圆角）与居中卡片（6px 圆角 + 15px 文字）。
 - 弹层宽度有 7 个官方档位（285 / 442 / 480 / 530 / 570 / 620 / 750px），不要自造宽度。
+
+### 宿主环境规范
+
+网易云音乐 Web 端是**官方定宽布局**：`body min-width:982px`、`.g-bd` 宽 982px、官方两份 CSS 中**没有任何 `@media` 媒体查询**——窄屏是横向滚动而不是自适应。播放器 `.m-playbar` 与弹层的全部尺寸都是官方 CSS 实测值。
+
+#### 网易云 Web 定宽布局（官方可核实）
+
+以下数值全部来自官方 core CSS 与 pt_frame CSS 实测，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| body min-width | `982px` | 官方 pt_frame CSS：body min-width:982px，窄屏横向滚动，不做响应式 |
+| .g-bd 宽度 | `982px` | 页面主体固定宽 982px 居中 |
+| .g-bd padding-top | `75px` | 官方实测值：抵消 fixed 顶栏（顶栏 70px + 子导航 35px 的负 margin） |
+| .g-bd padding-bottom | `126px` | 官方实测值：给 53px 播放条与展开列表留空间 |
+| 顶栏 .m-top | `高 70px / .wrap 宽 1100px` | 官方实测值，背景 #242424，底边 1px #000000 |
+| 子导航 .m-subnav | `高 35px` | 官方实测值，背景 #C20C0C，底边 1px #A40011 |
+| 媒体查询 | `无（官方未声明任何 @media）` | 官方两份 CSS 均无媒体查询；App 端为独立设计体系，需人工复核 |
+| 页脚 .g-ft | `高 325px` | 官方实测值，背景 #F2F2F2，上边框 1px #D3D3D3 |
+
+```css
+/* 官方定宽：body min-width:982px，无任何 @media */
+body{ min-width:982px; background:var(--nm-bg-page); color:var(--nm-text-1); font-size:12px; }
+.m-top{ height:70px; background:var(--nm-topbar-bg); border-bottom:1px solid var(--nm-topbar-active-bg); }
+.m-top .wrap{ width:1100px; margin:0 auto; }
+.m-subnav{ height:35px; background:var(--nm-accent-red); border-bottom:1px solid var(--nm-subnav-red); }
+.g-bd{ width:982px; margin:0 auto; padding-top:75px; padding-bottom:126px; }
+.g-ft{ height:325px; background:var(--nm-footer-bg); border-top:1px solid var(--nm-footer-border); }
+```
+
+- 不要给网易云 Web 端加 `@media` 断点——官方 CSS 里一个都没有，窄屏就是横向滚动。
+- 页面主体必须留 `padding-bottom:126px`，否则内容会被 53px 播放条遮住。
+- `padding-top:75px` 是官方实测值，不要改成顶栏高度的简单相加。
+
+#### 播放器 .m-playbar 全部尺寸（官方实测）
+
+以下尺寸全部来自官方 core CSS 的 `.m-playbar` 系列，可直接复用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 播放条高度 | `53px` | 官方 .m-playbar height:53px，position:absolute / top:-53px |
+| 播放键 | `36×36px` | 官方 .m-playbar .btns .ply |
+| 其余控制键 | `28×28px` | 官方 .m-playbar .btns a，margin-right:8px、margin-top:5px |
+| 封面 | `34×34px` | 官方 .m-playbar .head 与 img 均 34×34px；遮罩 .mask 34×35px |
+| 进度条 | `493×9px` | 官方 .m-pbar 宽 493px；.barbg / .cur / .rdy 高 9px |
+| 进度滑块 | `22×24px` | 官方 .m-pbar .btn，top:-7px、right:-13px |
+| 音量条 | `78px 宽` | 官方 .m-pbar-vol 宽 78px，.barbg 高 9px |
+| 歌名区高度 | `28px` | 官方 .m-playbar .words height:28px line-height:28px，color:#E8E8E8 |
+| 播放列表 | `986×301px` | 官方 .m-playbar .list；.listhd 高 41px、.listbd 高 260px |
+| 歌词行高 | `32px` | 官方 .listlyric p height:32px，非当前句 #989898，当前句 #FFFFFF + 14px |
+
+```css
+.m-playbar{ position:fixed; left:0; bottom:0; width:100%; height:53px; background:var(--nm-topbar-bg); }
+.m-playbar .btns a{ display:block; float:left; width:28px; height:28px; margin-right:8px; margin-top:5px; }
+.m-playbar .btns .ply{ width:36px; height:36px; margin-top:0; }
+.m-playbar .head, .m-playbar .head img{ width:34px; height:34px; }
+.m-playbar .words{ height:28px; line-height:28px; color:var(--nm-player-text); }
+.m-pbar, .m-pbar .barbg{ width:493px; }
+.m-pbar .barbg, .m-pbar .cur, .m-pbar .rdy{ height:9px; }
+.m-pbar .btn{ position:absolute; top:-7px; right:-13px; width:22px; height:24px; }
+.m-pbar-vol{ width:78px; }
+.m-playbar .list{ width:986px; height:301px; }
+```
+
+- 53px 是官方固定高度，不要改；播放键 36×36 与控制键 28×28 的比例是官方视觉重心。
+- 进度条宽 493px 与音量条 78px 是官方固定值，与歌名区 28px 行高一起构成播放条的横向节奏。
+- 播放列表 986×301px 大于页面主体 982px，这是官方实测值，不要「修正」成 982。
+
+#### 弹层宽度档位与间距工具类（官方实测）
+
+弹层宽度有 7 个官方档位；间距只有 5/10/20/30/40/60px 六档工具类，**官方未声明 4px 或 8px 基准网格，需人工复核**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 弹层默认宽度 | `530px` | 官方 div.m-layer width:530px |
+| 弹层其余档位 | `285 / 442 / 480 / 570 / 620 / 750px` | 官方 -w1 ~ -w6 六个档位，不要自造宽度 |
+| 间距工具类 | `5 / 10 / 20 / 30 / 40 / 60px` | 官方 .f-mgt5~.f-mgt60、.f-pdb10 / .f-pdb20、.f-sep 5px、.f-mgl10 |
+| 表格单元格内边距 | `6px 10px` | 官方 .m-table td padding:6px 10px + line-height:18px |
+| 评论项内边距 | `15px 0` | 官方 .m-cmmt .cmmts .itm padding:15px 0 |
+| Toast 文案内边距 | `10px 15px` | 官方 .m-weblogin-toast .text；顶部 Toast 为 0 15px |
+| 间距基准单位 | `需人工复核` | 官方只提供六个工具类，未声明 4px 或 8px 基准网格 |
+
+```css
+.m-layer{ width:530px; border-radius:4px; border:none; box-shadow:0 5px 16px rgba(0,0,0,.3); background:var(--nm-bg-container); }
+.m-layer-w1{ width:285px; } .m-layer-w5{ width:442px; } .m-layer-w2{ width:480px; }
+.m-layer-w6{ width:570px; } .m-layer-w3{ width:620px; } .m-layer-w4{ width:750px; }
+
+.f-sep{ margin:0 5px; }
+.f-mgt5{ margin-top:5px; } .f-mgt10{ margin-top:10px; } .f-mgt20{ margin-top:20px; }
+.f-mgt30{ margin-top:30px; } .f-mgt40{ margin-top:40px; } .f-mgt60{ margin-top:60px; }
+.f-pdb10{ padding-bottom:10px; } .f-pdb20{ padding-bottom:20px; }
+```
+
+- 弹层宽度只能从 285 / 442 / 480 / 530 / 570 / 620 / 750px 七档里选，官方未定义自动降档规则。
+- 区块间距用 20 / 30 / 40 / 60px 四档，不要自造 24px / 48px。
+- 官方未声明 4px 或 8px 基准网格，**间距基准单位需人工复核**。
 
 ## 5. Layout Principles
 
@@ -426,6 +951,88 @@ font-family: Arial, Helvetica, sans-serif;
 | Level 6 下拉 | `box-shadow:0 4px 7px #555（实色阴影）+ border:1px solid #BEBEBE` | 下拉浮层（.u-lstlay） | [来源](https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css) |
 | 深色叠加 | `遮罩 #121212 opacity .5；选中行 rgba(0,0,0,0.3)；hover 行 rgba(0,0,0,0.4)` | 播放列表与展开面板的层级 | [来源](https://s2.music.126.net/web/s/core_155302b52fd84a92cce304f514058e35.css) |
 
+### 深色模式实现
+
+官方**没有独立深色 token 表**，但播放器与顶栏的深色世界有**官方实测值**：顶栏 #242424、导航文字 #CCC、登录 #ADADAD、选中黑 #000、歌名 #E8E8E8、歌手 #9B9B9B、时间 #797979、歌词非当前句 #989898、遮罩 #121212、弹层标题栏 #2D2D2D、深色页面 #282828。下面的深色 CSS **优先使用这些官方实测值**，其余（容器表面 #1F1F1F、分割线 #333333、输入框描边 #404040、强调红 #E33232、链接蓝 #5FA8DC）为**推导值，需人工复核**。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；播放器深色世界本身是官方常驻配色，不随主题切换
+
+```css
+/* 1. 浅色默认 —— 全部来自官方 CSS 实测 */
+:root{
+  --nm-accent-red: #C20C0C;        /* 官方 .s-fc6 等 8 处 */
+  --nm-grad-start: #FF5A4C;        /* 官方行动按钮渐变起点 */
+  --nm-grad-end: #FF1D12;          /* 官方行动按钮渐变终点 */
+  --nm-outline-red: #FF3A3A;       /* 官方描边红 */
+  --nm-subnav-red: #A40011;        /* 官方 .m-subnav 底边 */
+  --nm-link-blue: #0C73C2;         /* 官方 .s-fc7 */
+  --nm-bg-page: #F5F5F5;           /* 官方 pt_frame body */
+  --nm-bg-container: #FFFFFF;      /* 官方容器白 */
+  --nm-table-even: #F7F7F7;        /* 官方表头 / 偶数行 */
+  --nm-table-odd: #ECECEC;         /* 官方奇数行 */
+  --nm-text-1: #333333;            /* 官方 body */
+  --nm-text-2: #666666;            /* 官方 .s-fc4 */
+  --nm-text-disabled: #AEAEAE;     /* 官方 .s-fc8 */
+  --nm-border-input: #CDCDCD;      /* 官方 .u-txt */
+  --nm-divider: #D9D9D9;           /* 官方 .m-table */
+  --nm-error-border: #F08B8B;      /* 官方 .u-txt-err */
+  --nm-on-primary: #FFFFFF;
+}
+
+/* 2. 跟随系统深色 —— 带 [官方] 的是实测值，其余为推导值需人工复核 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --nm-bg-page: #282828;         /* [官方] .g-bd9 */
+    --nm-bg-container: #1F1F1F;    /* 推导值 */
+    --nm-table-even: #242424;      /* [官方] 顶栏黑复用 */
+    --nm-table-odd: #121212;       /* [官方] 遮罩黑复用 */
+    --nm-text-1: #E8E8E8;          /* [官方] 播放条歌名 */
+    --nm-text-2: #9B9B9B;          /* [官方] 播放条歌手 */
+    --nm-text-disabled: #989898;   /* [官方] 歌词非当前句 */
+    --nm-border-input: #404040;    /* 推导值 */
+    --nm-divider: #333333;         /* 推导值 */
+    --nm-accent-red: #E33232;      /* 推导值（官方内联错误红） */
+    --nm-link-blue: #5FA8DC;       /* 推导值 */
+    --nm-error-border: #F08B8B;    /* [官方] */
+    --nm-on-primary: #FFFFFF;
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='light']{
+  --nm-bg-page: #F5F5F5; --nm-bg-container: #FFFFFF; --nm-text-1: #333333;
+  --nm-text-2: #666666; --nm-text-disabled: #AEAEAE; --nm-divider: #D9D9D9;
+  --nm-border-input: #CDCDCD; --nm-table-even: #F7F7F7; --nm-table-odd: #ECECEC;
+  --nm-accent-red: #C20C0C; --nm-link-blue: #0C73C2;
+}
+:root[data-theme='dark']{
+  --nm-bg-page: #282828; --nm-bg-container: #1F1F1F; --nm-text-1: #E8E8E8;
+  --nm-text-2: #9B9B9B; --nm-text-disabled: #989898; --nm-divider: #333333;
+  --nm-border-input: #404040; --nm-table-even: #242424; --nm-table-odd: #121212;
+  --nm-accent-red: #E33232; --nm-link-blue: #5FA8DC;
+}
+
+/* 4. 组件只引用变量；播放器深色世界是官方常驻配色 */
+body{ background:var(--nm-bg-page); color:var(--nm-text-1); }
+.m-table{ border:1px solid var(--nm-divider); }
+.m-table th, .m-table .even td{ background:var(--nm-table-even); }
+.m-table .odd td{ background:var(--nm-table-odd); }
+.m-layer{ background:var(--nm-bg-container); box-shadow:0 5px 16px rgba(0,0,0,.3); }
+.m-layer .zbar{ background:#2D2D2D; }              /* [官方] */
+.m-top{ background:#242424; }                      /* [官方] */
+.m-playbar{ background:#242424; }                  /* [官方] */
+.m-playbar .words{ color:#E8E8E8; }                /* [官方] */
+.m-playbar .words .by{ color:#9B9B9B; }            /* [官方] */
+.m-pbar .time{ color:#797979; }                    /* [官方] */
+```
+
+- **官方实测深色值**：顶栏 `#242424`、导航文字 `#CCC`、登录 `#ADADAD`、选中黑 `#000`、歌名 `#E8E8E8`、歌手 `#9B9B9B`、时间 `#797979`、歌词非当前句 `#989898`、遮罩 `#121212`、弹层标题栏 `#2D2D2D`、深色页面 `#282828`——这些可直接引用。
+- **推导值需人工复核**：容器表面 `#1F1F1F`、分割线 `#333333`、输入框描边 `#404040`、深色强调红 `#E33232`、深色链接蓝 `#5FA8DC` 均为按官方实测值推算，非官方。
+- 播放器 `.m-playbar`、顶栏 `.m-top` 与弹层标题栏 `.zbar` 的深色是**官方常驻配色**，不随主题切换——它们在浅色页面里也是黑的。
+- 官方未公开独立深色 token 表，**深色完整体系为推导值，需人工复核**。
+- 浅色世界的中性灰阶（#333 / #666 / #AEAEAE / #CDCDCD / #D9D9D9）与深色世界（#E8E8E8 / #9B9B9B / #989898 / #333333）是两套，不是简单反相。
+- 强调红在深色下换档到 `#E33232`（官方内联错误红）以保证对比；行动按钮渐变 `#FF5A4C→#FF1D12` 两版不变。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -457,6 +1064,134 @@ font-family: Arial, Helvetica, sans-serif;
 - ❌ 不要在移动端假设自适应——官方 body min-width:982px，是定宽横向滚动。
 - ❌ 不要把播放条做成非固定或随意改高度——官方固定 53px，播放键 36×36px、进度条 493×9px。
 - ❌ 不要自造 22px / 26px / 34px 字号——官方字阶是 12 / 14 / 15 / 16 / 18 / 20 / 24 / 30px。
+
+### 正反例对比
+
+下面 5 条取自网易云音乐官方 CSS 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 强调红 #C20C0C 只出现在 8 个官方位置
+
+官方 core CSS 中 #C20C0C 的全部出现位置：.s-fc6 / .u-title border-bottom / .u-bread / .m-subnav / .m-nav .dot / .m-topmsg / .u-txt-err / .n-ltlst li a.z-slt。
+
+**✅ 正确：**
+
+```css
+.u-title{ border-bottom:2px solid #C20C0C; }
+.u-bread{ border-bottom:2px solid #C20C0C; }
+.m-subnav{ background-color:#C20C0C; }
+.m-nav .dot{ background:#C20C0C; }
+.m-topmsg{ background:#C20C0C; }
+.u-txt-err{ color:#C20C0C; }
+.n-ltlst li a.z-slt{ color:#C20C0C; }
+.s-fc6{ color:#C20C0C; }
+```
+
+**❌ 错误：**
+
+```css
+.g-bd{ background:#C20C0C; }
+.m-card{ background:#C20C0C; color:#FFFFFF; }
+.m-table tr:hover{ background:#C20C0C; }
+.u-btn{ background:#C20C0C; }
+.u-cover{ border:4px solid #C20C0C; }
+```
+
+**为什么：** 官方把 #C20C0C 严格限制在「正在播放 / 当前选中 / 出错」三类语义上，全部落在这 8 个选择器里。铺成背景色块会破坏「红色是信号不是主题」的契约：整屏最强饱和色一旦大面积出现，就再也无法指示选中与错误了。
+
+#### 行动按钮用官方渐变，不用纯色红
+
+官方所有「打开客户端 / 下载 / 查看更多」按钮共用 linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%)，高 30px、圆角 18px、字号 12px。
+
+**✅ 正确：**
+
+```css
+.u-btn{
+  height:30px; line-height:30px; border:0; border-radius:18px;
+  background-image:linear-gradient(90deg,#FF5A4C 0%,#FF1D12 100%);
+  color:#FFFFFF; font-size:12px; text-align:center;
+}
+.u-btn_wide{ width:283px; }
+```
+
+**❌ 错误：**
+
+```css
+.u-btn{
+  height:40px; border:0; border-radius:6px;
+  background:#C20C0C; color:#FFFFFF; font-size:14px; font-weight:600;
+}
+.u-btn:hover{ background:#E33232; }
+```
+
+**为什么：** 官方用三档红分工：#C20C0C 是语义强调，#FF5A4C→#FF1D12 渐变是行动按钮，#FF3A3A 是描边次级。写成纯色 #C20C0C 会把「操作」与「选中/出错」压成同一语义；同时 30px 高、18px 圆角、12px 字号是官方四份按钮选择器完全一致的参数，不能抬到 40px / 14px。
+
+#### 页面底 #F5F5F5 与 #F7F7F7 并存，不要统一
+
+#F5F5F5 是 pt_frame 的 body 背景；#F7F7F7 是 core CSS 的表格表头 / 偶数行 / 弹层按钮区背景。
+
+**✅ 正确：**
+
+```css
+body{ background:#F5F5F5; }                      /* pt_frame 页面底 */
+.m-table th{ background-color:#F7F7F7; }       /* 表头 */
+.m-table .even td{ background-color:#F7F7F7; }
+.m-layer .lybtc{ background:#F7F7F7; }         /* 弹层按钮区 */
+```
+
+**❌ 错误：**
+
+```css
+body{ background:#F7F7F7; }
+.m-table th{ background-color:#F5F5F5; }
+.m-table .even td{ background-color:#F5F5F5; }
+.m-layer .lybtc{ background:#F5F5F5; }
+```
+
+**为什么：** 两个浅灰在官方 CSS 里同时存在且各有用处：#F5F5F5 是全站页面底，#F7F7F7 是表格与弹层的次级表面。把它们统一成同一个值会让表格表头与页面底失去色差，斑马纹与弹层按钮区的层级也随之塌陷。
+
+#### 官方无任何绿色状态色，不要自造 success
+
+官方两份 CSS 中未出现任何绿色状态色（无 success / green 类），错误态只有两套红。
+
+**✅ 正确：**
+
+```css
+.u-err{ color:#E33232; }                       /* 内联错误文字 */
+.u-txt-err{ border-color:#F08B8B; color:#C20C0C; } /* 输入框错误 */
+.m-layer .alert{ background:#FFEAEA; border:1px solid #F7AFAF; color:#666666; }
+```
+
+**❌ 错误：**
+
+```css
+.u-ok{ color:#00B578; }
+.u-txt-ok{ border-color:#00B578; color:#00B578; }
+.m-layer .success{ background:#E8F8F2; border:1px solid #00B578; }
+```
+
+**为什么：** 官方 CSS 里根本没有绿色状态类——成功态在网易云音乐里不靠颜色表达，而是靠文案与 Toast。自造绿色会引入一套官方不存在的语义色，让「绿色=成功」成为全站唯一的彩色状态，破坏红黑中性的色彩世界；成功态配色**需人工复核**。
+
+#### 字体栈保持 Arial 优先，中文跟随系统
+
+官方 body 声明为 font-family:Arial, Helvetica, sans-serif，中文实际渲染字体取决于系统默认，官方未指定中文字体族。
+
+**✅ 正确：**
+
+```css
+body{ font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#333333; }
+.f-ff1{ font-family:simsun, serif; }
+.f-ff2{ font-family:"Microsoft Yahei", Arial, Helvetica, sans-serif; }
+.f-ff3{ font-family:Georgia, serif; }
+```
+
+**❌ 错误：**
+
+```css
+body{ font-family:"PingFang SC", "Noto Sans SC", "Inter", sans-serif; font-size:14px; }
+.u-title h3{ font-family:"Inter", sans-serif; font-weight:600; }
+```
+
+**为什么：** 官方只声明拉丁优先的 Arial / Helvetica 栈，中文回落到系统默认（Windows 微软雅黑/宋体、macOS 苹方），并另提供 .f-ff1 / .f-ff2 / .f-ff3 三个工具类。擅自指定中文字体族会让中文渲染脱离官方实际表现；**中文实际渲染字体取决于系统默认，官方未指定中文字体族，需人工复核**。
 
 ## 8. Responsive Behavior
 

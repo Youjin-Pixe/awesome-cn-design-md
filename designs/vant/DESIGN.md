@@ -201,6 +201,127 @@ font-family: avenir-heavy, "PingFang SC", helvetica neue, arial, sans-serif;
 .van-button--mini{ height:24px; padding:0 4px; font-size:10px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div role="group" aria-label="购买操作">
+  <button type="button" class="van-button van-button--primary van-button--normal">
+    <div class="van-button__content"><span class="van-button__text">立即购买</span></div>
+  </button>
+  <button type="button" class="van-button van-button--danger van-button--normal">
+    <div class="van-button__content"><span class="van-button__text">加入购物车</span></div>
+  </button>
+  <button type="button" class="van-button van-button--default van-button--normal">
+    <div class="van-button__content"><span class="van-button__text">查看详情</span></div>
+  </button>
+  <button type="button" class="van-button van-button--primary van-button--plain van-button--round">
+    <div class="van-button__content"><span class="van-button__text">领券购买</span></div>
+  </button>
+</div>
+<button type="button" class="van-button van-button--danger van-button--large van-button--block">
+  <div class="van-button__content"><span class="van-button__text">去结算（3 件）</span></div>
+</button>
+<button type="button" class="van-button van-button--primary van-button--loading van-button--normal"
+        aria-busy="true" aria-live="polite">
+  <div class="van-button__content">
+    <span class="van-button__loading">
+      <span class="van-loading van-loading--circular" aria-hidden="true">
+        <span class="van-loading__spinner van-loading__spinner--circular"></span>
+      </span>
+    </span>
+    <span class="van-button__text">正在提交</span>
+  </div>
+</button>
+<button type="button" class="van-button van-button--primary van-button--disabled van-button--normal"
+        disabled aria-disabled="true">
+  <div class="van-button__content"><span class="van-button__text">库存不足</span></div>
+</button>
+<button type="button" class="van-button van-button--primary van-button--small">32px 档</button>
+<button type="button" class="van-button van-button--primary van-button--mini">24px 档</button>
+```
+
+**React（社区包 vant-react，非官方）：**
+
+```jsx
+// 注意：Vant 官方只发布 Vue 包（npm `vant` 的 keywords 为 ui/vue/vue3/mobile）。
+// React 侧只有社区包 `vant-react`（npm 0.3.1，仓库 mxdi9i7/vant-react），
+// 它的类名前缀是 `vant-button` 而不是 `van-button`，样式入口是 `vant-react/dist/index.css`。
+import { Button } from 'vant-react';
+import 'vant-react/dist/index.css';
+
+// 主题定制：直接覆盖 Vant 的 CSS 变量（值取自本 spec 色板）
+const themeCss = `
+:root{
+  --van-blue: #1989FA;           /* --van-primary-color 的实际取值 */
+  --van-red: #EE0A24;            /* 危险 / 促销 */
+  --van-radius-md: 4px;
+}
+`;
+
+export default function BuyActions({ submitting, onBuy, onCart }) {
+  return (
+    <>
+      <style>{themeCss}</style>
+      <Button type="primary" size="normal" loading={submitting} onClick={onBuy}>
+        立即购买
+      </Button>
+      <Button type="danger" size="normal" onClick={onCart}>
+        加入购物车
+      </Button>
+      <Button type="default" size="normal">查看详情</Button>
+      <Button type="danger" size="large" block>
+        去结算（3 件）
+      </Button>
+      <Button type="primary" size="small" round plain>
+        领券购买
+      </Button>
+    </>
+  );
+}
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Button } from 'vant';
+import 'vant/lib/index.css';
+
+const submitting = ref(false);
+
+function submitOrder() {
+  submitting.value = true;
+  setTimeout(() => { submitting.value = false; }, 1500);
+}
+</script>
+
+<template>
+  <!-- 主题定制：覆盖 Vant 的 CSS 变量（值取自本 spec 色板），不改组件源码 -->
+  <van-button type="primary" size="normal" :loading="submitting" @click="submitOrder">
+    立即购买
+  </van-button>
+  <van-button type="danger" size="normal">加入购物车</van-button>
+  <van-button type="default" size="normal">查看详情</van-button>
+  <van-button type="primary" plain round size="normal">领券购买</van-button>
+  <van-button type="danger" size="large" block>去结算（3 件）</van-button>
+  <van-button type="primary" size="small">32px 档</van-button>
+  <van-button type="primary" size="mini">24px 档</van-button>
+  <van-button type="primary" size="normal" disabled>库存不足</van-button>
+</template>
+
+<style>
+:root{
+  --van-blue: #1989FA;   /* --van-primary-color 的实际取值，不是红色 */
+  --van-red: #EE0A24;    /* --van-danger-color，危险与促销 */
+  --van-green: #07C160;
+  --van-orange: #FF976A;
+  --van-radius-md: 4px;
+  --van-button-default-height: 44px;
+}
+</style>
+```
+
 - 高度四档：mini 24px、small 32px、normal/default 44px、large 50px（large 通栏）。
 - 水平 padding：mini `0 4px`、small `0 8px`、normal `0 15px`、default 无。
 - 字号：mini 10px、small 12px、normal 14px、default 16px。
@@ -239,6 +360,103 @@ Vant 最核心的列表组件。上下 padding 10px、行高 24px，左右 paddi
 .van-cell__label{ margin-top:4px; color:#969799; font-size:12px; line-height:18px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="van-cell-group van-hairline--top" role="group" aria-label="订单信息">
+  <div class="van-cell van-cell--clickable" role="button" tabindex="0">
+    <div class="van-cell__title">收货人</div>
+    <div class="van-cell__value"><span>张三丰</span></div>
+    <i class="van-icon van-icon-arrow van-cell__right-icon" aria-hidden="true"></i>
+  </div>
+  <div class="van-cell van-cell--clickable" role="button" tabindex="0">
+    <div class="van-cell__title">收货地址</div>
+    <div class="van-cell__value"><span>杭州市余杭区文一西路 969 号</span></div>
+    <i class="van-icon van-icon-arrow van-cell__right-icon" aria-hidden="true"></i>
+  </div>
+  <div class="van-cell van-cell--required">
+    <div class="van-cell__title">手机号码</div>
+    <div class="van-cell__value"><span>138 0000 0000</span></div>
+  </div>
+  <div class="van-cell van-cell--clickable van-cell--center" role="button" tabindex="0">
+    <i class="van-icon van-icon-cart-o van-cell__left-icon" aria-hidden="true"></i>
+    <div class="van-cell__title">
+      <span>配送方式</span>
+      <div class="van-cell__label">预计明天 14:00 前送达</div>
+    </div>
+    <div class="van-cell__value"><span>顺丰速运</span></div>
+    <i class="van-icon van-icon-arrow van-cell__right-icon" aria-hidden="true"></i>
+  </div>
+  <div class="van-cell van-cell--borderless van-cell--large">
+    <div class="van-cell__title">订单备注</div>
+    <div class="van-cell__value"><span>无需发票</span></div>
+  </div>
+</div>
+```
+
+**React（社区包 vant-react，非官方）：**
+
+```jsx
+// Vant 官方仅提供 Vue 包；React 侧社区包 `vant-react` 的 Cell
+// props 为 url / title / content / description / round（与官方 van-cell 差异较大）。
+import { Cell } from 'vant-react';
+import 'vant-react/dist/index.css';
+
+export default function OrderInfo({ address, phone }) {
+  return (
+    <>
+      <Cell title="收货人" content="张三丰" url="/order/address" />
+      <Cell title="收货地址" content={address} description="可修改配送地址" />
+      <Cell title="手机号码" content={phone} />
+      <Cell title="配送方式" content="顺丰速运" round />
+    </>
+  );
+}
+
+// 主题定制：官方 Cell 的变量在 Vue 包里，React 社区包用自己的 .vant-cell__* 类名。
+// :root{ --van-cell-text-color: #323233; --van-cell-border-color: #EBEDF0; }
+// :root{ --van-cell-active-color: #F2F3F5; }
+// 深色（仅官方 Vue 包支持）：.van-theme-dark{ --van-text-color: #F5F5F5; }
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { CellGroup, Cell } from 'vant';
+import 'vant/lib/index.css';
+
+defineProps({
+  address: { type: String, default: '杭州市余杭区文一西路 969 号' },
+  phone: { type: String, default: '138 0000 0000' },
+});
+</script>
+
+<template>
+  <van-cell-group>
+    <van-cell title="收货人" value="张三丰" is-link to="/order/address" />
+    <van-cell title="收货地址" :value="address" is-link />
+    <van-cell title="手机号码" :value="phone" required />
+    <van-cell title="配送方式" value="顺丰速运" label="预计明天 14:00 前送达" is-link center />
+    <van-cell title="订单备注" value="无需发票" :border="false" size="large" />
+  </van-cell-group>
+</template>
+
+<style>
+/* 主题定制：覆盖官方 --van-* 变量，不改 .van-cell 源码 */
+:root{
+  --van-cell-text-color: #323233;
+  --van-cell-value-color: #969799;
+  --van-cell-label-color: #969799;
+  --van-cell-border-color: #EBEDF0;
+  --van-cell-active-color: #F2F3F5;
+  --van-cell-vertical-padding: 10px;
+  --van-cell-horizontal-padding: 16px;
+  --van-cell-line-height: 24px;
+}
+</style>
+```
+
 - 左右图标尺寸 16px，左图标右间距 4px，右图标左间距 4px。
 - hairline 分割线左右各缩进 16px，与 cell padding 对齐；最后一个 cell 不画线。
 - large 变体把上下 padding 从 10px 提到 12px，标题字号升到 16px。
@@ -269,6 +487,130 @@ Vant 最核心的列表组件。上下 padding 10px、行高 24px，左右 paddi
 .van-card__price{ font-weight:600; font-size:12px; }
 .van-card__price-integer{ font-size:16px; font-family:var(--van-price-font); }
 .van-card__origin-price{ margin-left:5px; color:#969799; font-size:10px; text-decoration:line-through; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="van-card">
+  <div class="van-card__header">
+    <a class="van-card__thumb" href="/product/10086">
+      <img class="van-image__img" src="/static/goods-10086.jpg" alt="有机牛奶 250ml 整箱装">
+      <div class="van-card__tag">
+        <span class="van-tag van-tag--danger van-tag--mark">热销</span>
+      </div>
+    </a>
+    <div class="van-card__content">
+      <div>
+        <div class="van-card__title van-multi-ellipsis--l2">有机纯牛奶 250ml×12 盒 整箱装 冷链直达</div>
+        <div class="van-card__desc van-ellipsis">牧场直供 · 顺丰冷链 · 破损包赔</div>
+      </div>
+      <div class="van-card__bottom">
+        <div class="van-card__price">
+          <span class="van-card__price-currency">¥</span>
+          <span class="van-card__price-integer">59</span>.<span class="van-card__price-decimal">90</span>
+        </div>
+        <div class="van-card__origin-price">¥ 79.00</div>
+        <div class="van-card__num">x2</div>
+      </div>
+    </div>
+  </div>
+  <div class="van-card__footer">
+    <button type="button" class="van-button van-button--default van-button--small">加入购物车</button>
+    <button type="button" class="van-button van-button--danger van-button--small">立即购买</button>
+  </div>
+</div>
+```
+
+**React（社区包 vant-react，非官方）：**
+
+```jsx
+// Vant 官方没有 React 版 Card；社区包 `vant-react` 也不含 Card 组件，
+// 这里用官方类名（van-card / van-card__*）手写等价 DOM，样式仍走官方变量。
+// 官方 Vue 包请用下一段 <van-card>。
+import 'vant/lib/index.css';
+
+export default function GoodsCard({ goods }) {
+  return (
+    <div className="van-card">
+      <div className="van-card__header">
+        <a className="van-card__thumb" href={`/product/${goods.id}`}>
+          <img className="van-image__img" src={goods.thumb} alt={goods.title} />
+        </a>
+        <div className="van-card__content">
+          <div>
+            <div className="van-card__title van-multi-ellipsis--l2">{goods.title}</div>
+            <div className="van-card__desc van-ellipsis">{goods.desc}</div>
+          </div>
+          <div className="van-card__bottom">
+            <div className="van-card__price">
+              <span className="van-card__price-currency">¥</span>
+              <span className="van-card__price-integer">{goods.priceInt}</span>
+              <span className="van-card__price-decimal">.{goods.priceDec}</span>
+            </div>
+            <div className="van-card__origin-price">¥ {goods.originPrice}</div>
+            <div className="van-card__num">x{goods.num}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 主题定制：:root{ --van-card-background: #F7F8FA; --van-card-text-color: #323233; }
+//          :root{ --van-card-desc-color: #969799; --van-card-thumb-size: 88px; }
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { Card, Button, Tag } from 'vant';
+import 'vant/lib/index.css';
+
+const goods = {
+  id: 10086,
+  title: '有机纯牛奶 250ml×12 盒 整箱装 冷链直达',
+  desc: '牧场直供 · 顺丰冷链 · 破损包赔',
+  thumb: '/static/goods-10086.jpg',
+  price: '59.90',
+  originPrice: '79.00',
+  num: 2,
+};
+</script>
+
+<template>
+  <van-card
+    tag="热销"
+    :num="goods.num"
+    :price="goods.price"
+    :desc="goods.desc"
+    :title="goods.title"
+    :thumb="goods.thumb"
+    :origin-price="goods.originPrice"
+    currency="¥"
+  >
+    <template #tags>
+      <van-tag type="danger" plain>限时</van-tag>
+    </template>
+    <template #footer>
+      <van-button size="small">加入购物车</van-button>
+      <van-button size="small" type="danger">立即购买</van-button>
+    </template>
+  </van-card>
+</template>
+
+<style>
+/* 主题定制：覆盖官方 --van-card-* 变量，不改 .van-card 源码 */
+:root{
+  --van-card-background: #F7F8FA;      /* 卡片与页面同色，靠色差分组 */
+  --van-card-text-color: #323233;
+  --van-card-desc-color: #969799;
+  --van-card-thumb-size: 88px;
+  --van-card-title-line-height: 16px;
+  --van-card-price-integer-font-size: 16px;
+}
+</style>
 ```
 
 - content 区 `min-height: 88px`，与缩略图等高，保证价格行底部对齐。
@@ -307,6 +649,27 @@ Vant 最核心的列表组件。上下 padding 10px、行高 24px，左右 paddi
 .van-tag--round{ border-radius:999px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div role="group" aria-label="促销标签">
+  <span class="van-tag van-tag--danger">限时</span>
+  <span class="van-tag van-tag--primary">新品</span>
+  <span class="van-tag van-tag--success">包邮</span>
+  <span class="van-tag van-tag--warning">满减</span>
+  <span class="van-tag van-tag--default">已售罄</span>
+</div>
+<span class="van-tag van-tag--danger van-tag--plain">会员价</span>
+<span class="van-tag van-tag--primary van-tag--medium">满 199 减 20</span>
+<span class="van-tag van-tag--danger van-tag--large">跨店满减</span>
+<span class="van-tag van-tag--danger van-tag--round">直播间专享</span>
+<span class="van-tag van-tag--danger van-tag--mark">热销</span>
+<span class="van-tag van-tag--primary van-tag--medium">
+  <span>已选规格</span>
+  <i class="van-icon van-icon-cross van-tag__close" role="button" tabindex="0" aria-label="移除已选规格"></i>
+</span>
+```
+
 - 默认档 padding `0 4px`、medium 档 `2px 6px`、large 档 `4px 8px`。
 - plain 变体用 `::before` 伪元素画 1px `currentColor` 边框，圆角继承。
 - 关闭图标左间距 2px。
@@ -338,6 +701,29 @@ Vant 最核心的列表组件。上下 padding 10px、行高 24px，左右 paddi
 @media (max-width:321px){ .van-dialog{ width:90%; } }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="van-overlay" aria-hidden="true"></div>
+<div class="van-popup van-popup--center van-dialog" role="dialog" aria-modal="true"
+     aria-labelledby="van-dialog-title" tabindex="0">
+  <div class="van-dialog__header" id="van-dialog-title">确认提交订单</div>
+  <div class="van-dialog__content">
+    <div class="van-dialog__message van-dialog__message--has-title">
+      共 3 件商品，合计 ¥ 128.80。提交后订单将进入「待发货」状态，是否继续？
+    </div>
+  </div>
+  <div class="van-dialog__footer van-hairline--top">
+    <button type="button" class="van-button van-dialog__cancel">
+      <div class="van-button__content"><span class="van-button__text">再看看</span></div>
+    </button>
+    <button type="button" class="van-button van-dialog__confirm">
+      <div class="van-button__content"><span class="van-button__text">确认提交</span></div>
+    </button>
+  </div>
+</div>
+```
+
 - 无标题时 message 的上下 padding 都是 26px；有标题时上 padding 降到 8px。
 - isolated header（无正文）padding 为 `24px 0`。
 - round-button 变体把按钮变成胶囊组，footer 高度自适应。
@@ -363,6 +749,41 @@ Vant 最核心的列表组件。上下 padding 10px、行高 24px，左右 paddi
 .van-nav-bar__left,.van-nav-bar__right{ position:absolute; top:0; bottom:0; display:flex; align-items:center; padding:0 16px; font-size:14px; }
 .van-nav-bar__text{ color:#1989FA; }
 .van-tabbar{ display:flex; width:100%; height:50px; background:#fff; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="van-nav-bar" role="navigation" aria-label="商品详情">
+  <div class="van-nav-bar__content">
+    <div class="van-nav-bar__left">
+      <i class="van-icon van-icon-arrow-left van-nav-bar__arrow" role="button" tabindex="0" aria-label="返回"></i>
+      <span class="van-nav-bar__text">返回</span>
+    </div>
+    <div class="van-nav-bar__title van-ellipsis">商品详情</div>
+    <div class="van-nav-bar__right">
+      <span class="van-nav-bar__text">分享</span>
+    </div>
+  </div>
+</div>
+<div class="van-tabbar van-tabbar--fixed" role="tablist" aria-label="主导航">
+  <div class="van-tabbar-item van-tabbar-item--active" role="tab" aria-selected="true" tabindex="0">
+    <div class="van-tabbar-item__icon"><i class="van-icon van-icon-home-o" aria-hidden="true"></i></div>
+    <div class="van-tabbar-item__text">首页</div>
+  </div>
+  <div class="van-tabbar-item" role="tab" aria-selected="false" tabindex="0">
+    <div class="van-tabbar-item__icon"><i class="van-icon van-icon-apps-o" aria-hidden="true"></i></div>
+    <div class="van-tabbar-item__text">分类</div>
+  </div>
+  <div class="van-tabbar-item" role="tab" aria-selected="false" tabindex="0">
+    <div class="van-tabbar-item__icon"><i class="van-icon van-icon-cart-o" aria-hidden="true"></i></div>
+    <div class="van-tabbar-item__text">购物车</div>
+  </div>
+  <div class="van-tabbar-item" role="tab" aria-selected="false" tabindex="0">
+    <div class="van-tabbar-item__icon"><i class="van-icon van-icon-user-o" aria-hidden="true"></i></div>
+    <div class="van-tabbar-item__text">我的</div>
+  </div>
+</div>
 ```
 
 - 导航栏标题最大宽 60%，超出走省略。
@@ -397,10 +818,139 @@ Field 复用 Cell 的行高与 padding，输入控件本身无边框、透明背
 .van-field__clear,.van-field__right-icon{ font-size:18px; padding:0 8px; margin-right:-8px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="van-cell-group">
+  <div class="van-cell van-field van-field--disabled">
+    <div class="van-cell__title van-field__label van-field__label--required">
+      <label for="van-field-name">收货人</label>
+    </div>
+    <div class="van-cell__value van-field__value">
+      <div class="van-field__body">
+        <input id="van-field-name" type="text" class="van-field__control"
+               placeholder="请填写收货人姓名" maxlength="20">
+        <i class="van-icon van-icon-clear van-field__clear" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+  <div class="van-cell van-field">
+    <div class="van-cell__title van-field__label">
+      <label for="van-field-phone">手机号码</label>
+    </div>
+    <div class="van-cell__value van-field__value">
+      <div class="van-field__body">
+        <input id="van-field-phone" type="tel" class="van-field__control van-field__control--error"
+               value="1380000" aria-invalid="true" aria-describedby="van-field-phone-msg">
+      </div>
+    </div>
+    <div class="van-field__error-message" id="van-field-phone-msg" role="alert">
+      手机号码应为 11 位数字
+    </div>
+  </div>
+  <div class="van-cell van-field">
+    <div class="van-cell__title van-field__label">
+      <label for="van-field-note">订单备注</label>
+    </div>
+    <div class="van-cell__value van-field__value">
+      <div class="van-field__body">
+        <input id="van-field-note" type="text" class="van-field__control"
+               placeholder="选填，可填写配送要求" maxlength="50">
+      </div>
+      <div class="van-field__word-limit">0/50</div>
+    </div>
+  </div>
+</div>
+```
+
 - label 默认宽 `6.2em`（随字号缩放），可切 `center` / `right` / `top` 对齐。
 - textarea 最小高度 60px（`--van-field-text-area-min-height`）。
 - 清除与右侧图标 18px，用负 margin 抵消 padding，让点击热区外扩 8px。
 - 字数统计与错误信息都是 12px，但颜色不同（`#646566` vs `#EE0A24`）。
+
+### 宿主环境规范
+
+Vant 是官方开源的 Vue 3 移动端组件库（npm `vant` latest `4.10.2`，keywords 为 ui / vue / vue3 / mobile），宿主环境这一章讲的是**主题定制机制**：全部 token 以 `--van-*` CSS 变量声明在 `:root` 上，运行时通过 `ConfigProvider` 的 `themeVars` 覆盖，键名做 camelCase → kebab-case 转换后加上 `--van-` 前缀。**最关键的一条：`--van-primary-color` 的实际取值是 `--van-blue: #1989FA`，红色 `#EE0A24` 承担的是危险 / 促销语义**。深色由 `.van-theme-dark` 类切换，但官方只覆盖文字、边框、激活态与三级背景，红蓝绿橙与灰阶不换档。断点只有一条 `@media (max-width: 321px)`（对话框宽 320px → 90%），全库零 `:hover`，只有 `:active` 遮罩与 Cell 的 `#F2F3F5`。
+
+#### 主题定制：ConfigProvider 与 --van-* 变量体系
+
+以下变量名与取值全部来自官方 `packages/vant/src/style/css-variables.less` 与各组件 `index.less`，以及官方产物 `vant@4.10.2/lib/index.css`，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| ConfigProvider | `themeVars / themeVarsDark / themeVarsLight / themeVarsScope` | `mapThemeVarsToCSSVars()` 把 `primaryColor` 之类的 camelCase 键转成 `--van-primary-color`（`insertDash` + `kebabCase`）；`themeVarsScope: 'local'` 写在包裹元素上，`'global'` 同步到 `document.documentElement` |
+| 深色开关 | `documentElement.classList.add('van-theme-' + theme)` | `ConfigProvider` 的 `theme` prop（'light' | 'dark'）在 `documentElement` 上加 `van-theme-light` / `van-theme-dark` 类 |
+| 默认主色 | `--van-primary-color: var(--van-blue)` | 官方源码里 primary 指向蓝色 `#1989FA`，**不是红色**；红色是 `--van-red: #EE0A24` = `--van-danger-color` |
+| 促销 / 危险红 | `--van-red: #EE0A24` | `--van-danger-color`、`--van-tag-danger-color`、`--van-field-required-mark-color`、`--van-cell-required-color` 都指向它 |
+| 促销渐变 | `--van-gradient-red: linear-gradient(to right, #FF6034, #EE0A24)` | 按钮传 `color` 时用 `background` 而非 `background-color`，因此渐变可用；含 gradient 时边框被置 0 |
+| 灰阶八级 | `gray-1 #F7F8FA … gray-8 #323233` | 扁平命名无色阶生成机制；`--van-text-color` = gray-8、`--van-text-color-2` = gray-6、`--van-text-color-3` = gray-5、`--van-border-color` = gray-3、`--van-active-color` = gray-2 |
+| 唯一断点 | `@media (max-width: 321px)` | 官方只声明这一条（`dialog/index.less`），把 `--van-dialog-small-screen-width`（90%）应用到对话框；另有 Calendar 的 `max-width: 350px` 字号微调 |
+| hover | `全库无 :hover` | 官方 `lib/index.css` 中 `:hover` 出现 0 次；按压反馈只有按钮 `::before` 黑色 10% 遮罩与 Cell 的 `--van-active-color` #F2F3F5 |
+| 样式入口 | `vant/lib/index.css` | 已验证可下载（199,570 字节），含 `:root,:host` 与 `.van-theme-dark` 两类变量块 |
+
+```css
+/* 运行时主题定制：ConfigProvider 的 themeVars 会被写成 --van-* 变量 */
+:root{
+  --van-blue: #1989FA;        /* --van-primary-color 的实际取值 */
+  --van-red: #EE0A24;         /* 危险 / 促销 / 必填星号 */
+  --van-green: #07C160;
+  --van-orange: #FF976A;
+  --van-radius-md: 4px;       /* 按钮圆角 */
+  --van-radius-lg: 8px;       /* 商品图圆角 */
+  --van-button-default-height: 44px;
+  --van-disabled-opacity: 0.5;
+}
+
+/* 深色：官方 .van-theme-dark 只覆盖这 8 项 */
+.van-theme-dark{
+  --van-text-color: #F5F5F5;
+  --van-text-color-2: #707070;
+  --van-text-color-3: #4D4D4D;
+  --van-border-color: #3A3A3C;
+  --van-active-color: #3A3A3C;
+  --van-background: #000000;
+  --van-background-2: #1C1C1E;
+  --van-background-3: #37363B;
+}
+```
+
+- `--van-primary-color` 官方就是 `--van-blue`（`#1989FA`）。把红色当主色覆盖到 primary 上，会让导航栏文字、链接、主按钮、对话框确认按钮同时变成危险色。
+- `ConfigProvider` 的 `themeVars` 键名是 camelCase：`primaryColor` → `--van-primary-color`，`buttonDefaultHeight` → `--van-button-default-height`（`insertDash` 负责在字母与数字之间补连字符，如 `gray1` → `gray-1`）。
+- 深色模式官方 `.van-theme-dark` 只覆盖 8 个变量（文字三档 + 边框 + 激活态 + 背景三档），红蓝绿橙与 `--van-gray-1..8` 不换档——这是官方原值，不要自己补。
+- Vant 没有 hover：所有按压态要么是按钮 `::before` 黑色遮罩 opacity 0→0.1，要么是 Cell 背景切到 `--van-active-color`（`#F2F3F5`）。
+- 全库零 `box-shadow`，层级只靠「页面 `#F7F8FA` + 容器 `#FFFFFF`」色差、1px `#DCDEE0` 边框与 0.5px hairline（`transform: scaleY(0.5)`）。
+
+#### 官方包接入与类名前缀
+
+Vant 官方只发布 Vue 包；React 侧只有社区包 `vant-react`（npm `0.3.1`，仓库 `mxdi9i7/vant-react`），它的类名前缀是 `vant-*` 而非 `van-*`，且不含 Card / Dialog 等组件，属**需人工复核**的第三方实现。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| Vue 3 包 | `vant` | npm latest `4.10.2`（`main` lib/vant.cjs.js、`module` es/index.mjs）；`keywords` 为 ui / vue / vue3 / mobile / frontend / component |
+| Vue 样式 | `vant/lib/index.css` | 已验证可下载；`:root,:host` 声明全部 `--van-*` 变量 |
+| 组件标签 | `<van-button> / <van-cell> / <van-card>` | `createNamespace('button')` 生成 `van-button` 与 `van-button--primary` / `van-button__content` 这套 BEM 类名 |
+| 图标 | `van-icon van-icon-*` | 官方内置字体图标：`van-icon-arrow`、`van-icon-arrow-left`、`van-icon-clear`、`van-icon-cross`、`van-icon-cart-o`、`van-icon-home-o` 等 |
+| React 侧 | `vant-react（社区，非官方）` | npm `0.3.1`，`main` dist/index.js、`module` dist/index.modern.js、`peerDependencies` 为 `react ^16.0.0`；导出 Button / Cell / Field / Tag / Navbar / Popup / Search 等，**不含 Card / Dialog / Tabbar**，类名为 `vant-button` 等 |
+| 类名不可改 | `van-* 前缀` | `bem()` 由 `createNamespace` 统一生成，组件的按压遮罩、hairline、plain 描边都挂在这些类名上 |
+
+```css
+/* 接入：样式先引入，业务侧只覆盖变量 */
+@import 'vant/lib/index.css';
+
+/* 业务主题（等价于 ConfigProvider themeVars={{ primaryColor: '#1989FA' }}） */
+:root{
+  --van-primary-color: #1989FA;
+  --van-danger-color: #EE0A24;
+  --van-radius-md: 4px;
+}
+
+/* 按需引入时每个组件有独立样式入口 */
+/* import 'vant/es/button/style'; */
+```
+
+- Vant 官方仓库（`vant-ui/vant`）下没有任何 React 包，`packages/` 只有 vant / vant-cli / vant-icons / vant-use 等 Vue 相关目录。
+- 如果必须用 React，官方类名仍可复用：手写 `van-card` / `van-card__thumb` 这套 DOM + 引入 `vant/lib/index.css` 即可拿到官方样式，组件逻辑（价格拆分、角标）自己实现。
+- 定制主题永远走 `--van-*` 变量覆盖，不要改 `.van-button--primary { background: ... }` 这类组件样式。
 
 ## 5. Layout Principles
 
@@ -454,6 +1004,61 @@ Vant 是零阴影体系。全部组件（按钮、单元格、商品卡、标签
 | Popup（弹层） | `背景 var(--van-background-2) + transition: transform 0.3s + 圆角 16px` | 底部/居中/侧边弹层，靠位移与圆角建立层级，无阴影 | [来源](https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/popup/index.less) |
 | Opacity（禁用） | `opacity: var(--van-disabled-opacity) 0.5` | 禁用按钮、禁用导航栏左右区 | [来源](https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less) |
 
+### 深色模式实现
+
+Vant 的深色模式是**官方独立声明的 `.van-theme-dark` 变量块**，由 `ConfigProvider` 的 `theme` prop 在 `documentElement` 上加 `van-theme-dark` 类触发。**必须注意它的覆盖范围有限**：官方只覆盖文字三档（`#F5F5F5` / `#707070` / `#4D4D4D`）、边框与激活态（`#3A3A3C`）、三级背景（`#000000` / `#1C1C1E` / `#37363B`）共 8 个变量；**红 `#EE0A24`、蓝 `#1989FA`、绿 `#07C160`、橙 `#FF976A` 四个品牌色与 `--van-gray-1..8` 八级灰阶在深色下不换档**。所以深色模式在 Vant 里的定位是「夜间不刺眼」，不是一套完整的品牌重塑；下面 CSS 里深色块只写官方声明的 8 项，其余变量沿用 `:root` 的浅色值。
+
+**切换策略：** prefers-color-scheme 跟随系统 + 手动覆盖（html[data-theme='light'|'dark'] 加 van-theme-dark 类，优先级高于系统）
+
+```css
+/* 1. 浅色默认（官方 :root,:host 值） */
+:root{
+  --van-text-color: #323233; --van-text-color-2: #969799; --van-text-color-3: #C8C9CC;
+  --van-border-color: #EBEDF0; --van-active-color: #F2F3F5;
+  --van-background: #F7F8FA; --van-background-2: #FFFFFF; --van-background-3: #FFFFFF;
+  /* 品牌色与灰阶：深浅两版一致，官方深色不换档 */
+  --van-blue: #1989FA; --van-red: #EE0A24;
+  --van-green: #07C160; --van-orange: #FF976A;
+  --van-radius-md: 4px;
+}
+
+/* 2. 跟随系统深色：只覆盖官方 .van-theme-dark 声明的 8 项 */
+@media (prefers-color-scheme: dark){
+  html:not([data-theme='light']){
+    --van-text-color: #F5F5F5; --van-text-color-2: #707070; --van-text-color-3: #4D4D4D;
+    --van-border-color: #3A3A3C; --van-active-color: #3A3A3C;
+    --van-background: #000000; --van-background-2: #1C1C1E; --van-background-3: #37363B;
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+html[data-theme='light']{
+  --van-text-color: #323233; --van-text-color-2: #969799; --van-text-color-3: #C8C9CC;
+  --van-border-color: #EBEDF0; --van-active-color: #F2F3F5;
+  --van-background: #F7F8FA; --van-background-2: #FFFFFF; --van-background-3: #FFFFFF;
+}
+html[data-theme='dark']{
+  --van-text-color: #F5F5F5; --van-text-color-2: #707070; --van-text-color-3: #4D4D4D;
+  --van-border-color: #3A3A3C; --van-active-color: #3A3A3C;
+  --van-background: #000000; --van-background-2: #1C1C1E; --van-background-3: #37363B;
+}
+
+/* 4. 组件只引用变量 */
+body{ background: var(--van-background); color: var(--van-text-color); }
+.van-cell{ background: var(--van-background-2); }
+.van-cell::after{ border-bottom-color: var(--van-border-color); }
+.van-nav-bar, .van-tabbar{ background: var(--van-background-2); }
+.van-dialog{ background: var(--van-background-2); }
+```
+
+- **覆盖范围有限是官方原值，不是遗漏**：`.van-theme-dark` 官方只声明 8 个变量——文字 `#F5F5F5` / `#707070` / `#4D4D4D`、边框与激活态 `#3A3A3C`、背景 `#000000` / `#1C1C1E` / `#37363B`。
+- **红蓝绿橙与灰阶不换档**：`--van-red` `#EE0A24`、`--van-blue` `#1989FA`、`--van-green` `#07C160`、`--van-orange` `#FF976A` 与 `--van-gray-1..8` 在深浅两版完全一致，官方刻意不重算。
+- 深色不是纯黑反色：页面是 `#000000`，一级容器 `#1C1C1E`，三级容器 `#37363B`，靠色差而非阴影分层（全库零 `box-shadow`）。
+- 辅助文字在深色下比浅色更暗（`#969799 → #707070`、`#C8C9CC → #4D4D4D`），这是官方原值而非常规提亮，实际可读性**需人工复核**。
+- 另有两个组件级深色覆盖：`--van-button-plain-background: transparent`（plain 按钮去掉白底）与 `--van-number-keyboard-background` 系列（键盘用 gray-8 / gray-7 / gray-6）。
+- `ConfigProvider` 的 `themeVarsDark` / `themeVarsLight` 可在不改 CSS 的前提下分别给两版追加变量；`themeVarsScope: 'global'` 会同步到 `documentElement`。
+- 结构、间距、字号、圆角在两版完全一致，深色只改色值；组件 CSS 一律引用 `var(--van-*)`，不出现字面 hex。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -483,6 +1088,175 @@ Vant 是零阴影体系。全部组件（按钮、单元格、商品卡、标签
 - ❌ 不要把商品卡背景设成白色。官方 `--van-card-background` 是页面色 `#F7F8FA`。
 - ❌ 不要用位移/缩放做按钮按压反馈。官方是黑色 10% 遮罩。
 - ❌ 不要在正文写 `font-family: PingFang SC` 开头。官方栈是 `-apple-system` 优先。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。重点：主题定制走 `--van-*` 变量覆盖、类名与 DOM 层级不能改、深色只能按官方 `.van-theme-dark` 的范围切换、不要把组件库 token 与 App 品牌 token 混用、`--van-primary-color` 是蓝色不是红色。
+
+#### 主题定制覆盖 --van-* 变量，不改组件源码
+
+Vant 官方把全部 token 声明在 `:root` 上，`ConfigProvider` 的 `themeVars` 本质也是写这些变量。
+
+**✅ 正确：**
+
+```css
+/* 覆盖变量：所有类型与状态自动跟随 */
+:root{
+  --van-blue: #1989FA;          /* --van-primary-color 的实际取值 */
+  --van-red: #EE0A24;           /* 危险 / 促销 */
+  --van-green: #07C160;
+  --van-orange: #FF976A;
+  --van-radius-md: 4px;
+  --van-button-default-height: 44px;
+}
+.van-button--primary{ background: var(--van-primary-color); }
+```
+
+**❌ 错误：**
+
+```css
+/* 直接改组件样式：plain / disabled / loading 三个变体全错 */
+.van-button--primary{ background: #1989FA; border-color: #1989FA; }
+.van-button--danger{ background: #EE0A24; border-color: #EE0A24; }
+.van-button--plain{ background: #FFFFFF; color: #1989FA; }
+.van-button--disabled{ opacity: 0.4; }
+```
+
+**为什么：** Vant 的 plain 变体靠 `background: var(--van-button-plain-background)` + `currentColor` 描边，disabled 靠 `opacity: var(--van-disabled-opacity)`（0.5），按压靠 `::before` 黑色遮罩。硬编码组件样式会让 plain 在深色下仍是白底（官方深色是 `transparent`），也会把禁用态从 0.5 改成别的透明度，破坏全库一致性。
+
+#### 类名与 DOM 层级不能改
+
+Vant 的 hairline、按压遮罩、plain 描边全部挂在固定类名与固定层级上。
+
+**✅ 正确：**
+
+```css
+/* 保持官方层级：button > __content > __text */
+<button class="van-button van-button--danger van-button--normal">
+  <div class="van-button__content">
+    <span class="van-button__text">立即购买</span>
+  </div>
+</button>
+/* 样式只在外层加 */
+.van-button--danger{ width: 100%; }
+```
+
+**❌ 错误：**
+
+```css
+/* 拆掉 __content 层级：按压遮罩与图标间距失效 */
+<button class="van-button van-button--danger">立即购买</button>
+.van-button{ padding: 12px 24px; background: #EE0A24; color: #FFFFFF; }
+.van-button::before{ display: none; }
+```
+
+**为什么：** `van-button__content` 负责 flex 居中与 `--van-padding-base`（4px）的图标文字间距，按压遮罩 `::before` 的圆角是 `inherit` 并铺满整个按钮。去掉 `__content` 后图标与文字会贴在一起，自己写的 padding 又会盖掉官方按档位（normal `0 15px` / small `0 8px` / mini `0 4px`）的间距；把 `::before` 干掉等于删掉 Vant 唯一的按压反馈。
+
+#### 深色只按官方 .van-theme-dark 的范围切换
+
+官方 `.van-theme-dark` 只覆盖 8 个变量：文字三档、边框、激活态、背景三档。红蓝绿橙与 `--van-gray-1..8` 不换档。
+
+**✅ 正确：**
+
+```css
+/* 只覆盖官方声明的那 8 项，其余保持浅色值 */
+.van-theme-dark{
+  --van-text-color: #F5F5F5;
+  --van-text-color-2: #707070;
+  --van-text-color-3: #4D4D4D;
+  --van-border-color: #3A3A3C;
+  --van-active-color: #3A3A3C;
+  --van-background: #000000;
+  --van-background-2: #1C1C1E;
+  --van-background-3: #37363B;
+}
+/* 品牌色与灰阶沿用 :root 值，不动 */
+```
+
+**❌ 错误：**
+
+```css
+/* 自行反色：把浅色灰阶与状态色搬进深色块，官方没有这组值 */
+.van-theme-dark{
+  --van-gray-1: #323233;
+  --van-gray-8: #F7F8FA;
+  --van-red: #FF6034;          /* 促销渐变起点当品牌红 */
+  --van-blue: #FF976A;         /* 警示橙当主色 */
+  --van-background: #1C1C1E;
+  --van-background-2: #37363B;
+  --van-border-color: #646566;
+}
+```
+
+**为什么：** Vant 的深色模式定位是「夜间不刺眼」，不是一套完整的品牌重塑：官方刻意让红 `#EE0A24`、蓝 `#1989FA`、绿 `#07C160`、橙 `#FF976A` 与八级灰阶保持原值，只把文字、边框、激活态与三级背景换掉。自行反色会得到官方没有的色值，且灰阶翻转后 `--van-text-color-3`（`#4D4D4D`）等官方特意调暗的档位会被覆盖，深色下可读性无法保证。
+
+#### --van-primary-color 是蓝色，不要当红色用
+
+官方源码 `--van-primary-color: var(--van-blue)`；红色是 `--van-danger-color`。
+
+**✅ 正确：**
+
+```css
+/* 主色走蓝，红色只给促销 / 价格 / 危险 / 必填星号 */
+:root{
+  --van-primary-color: #1989FA;   /* = --van-blue */
+  --van-danger-color: #EE0A24;    /* = --van-red */
+}
+.van-nav-bar__text{ color: var(--van-primary-color); }
+.van-dialog__confirm{ color: var(--van-primary-color); }
+.van-button--danger{ background: var(--van-danger-color); }
+.van-field__label--required::before{ color: var(--van-red); }
+```
+
+**❌ 错误：**
+
+```css
+/* 把红色当主色：导航、链接、对话框确认按钮全变危险色 */
+:root{ --van-primary-color: #EE0A24; }
+.van-nav-bar__text{ color: var(--van-primary-color); }
+.van-dialog__confirm{ color: var(--van-primary-color); }
+.van-button--primary{ background: var(--van-primary-color); }
+.van-field__label--required::before{ color: var(--van-primary-color); }
+```
+
+**为什么：** Vant 的红蓝分工是刻意的：`--van-primary-color` 承担「可操作」（导航栏左右文字、链接、主按钮、对话框确认按钮），`--van-red` 承担「促销与危险」（价格、限时标签、删除按钮、必填星号）。把 primary 改成红色后，「取消 / 确认」这类中性操作会与「删除 / 立即购买」在颜色上无法区分，用户失去判断依据。
+
+#### 组件库 token 与 App 品牌 token 分层，不要混用
+
+`--van-*` 是组件库的内部契约（被 Button / Cell / NavBar / Dialog / Tag 共用），App 自己的品牌 token 应单独命名并单向映射。
+
+**✅ 正确：**
+
+```css
+/* App 品牌 token 单独一层，单向映射到 Vant token */
+:root{
+  --app-brand: #EE0A24;
+  --app-action: #1989FA;
+  --app-surface: #FFFFFF;
+  --app-page: #F7F8FA;
+  /* 单向映射：组件吃组件库 token */
+  --van-danger-color: var(--app-brand);
+  --van-primary-color: var(--app-action);
+  --van-background-2: var(--app-surface);
+  --van-background: var(--app-page);
+}
+```
+
+**❌ 错误：**
+
+```css
+/* 直接改写组件库 token，并塞进组件样式 */
+:root{
+  --van-red: #FF6034;        /* 促销渐变起点取代品牌红 */
+  --van-blue: #FF976A;       /* 警示橙取代主色蓝 */
+  --van-radius-md: 16px;     /* 弹层圆角当按钮圆角 */
+  --van-font-size-md: 16px;  /* 破坏 14/20 的字号行高绑定 */
+}
+.van-button{ border-radius: 16px; font-size: 16px; }
+.van-cell{ font-size: 16px; }
+```
+
+**为什么：** `--van-red` 在官方内部同时是 `--van-danger-color`、`--van-tag-danger-color`、`--van-field-required-mark-color`、`--van-cell-required-color`；`--van-blue` 同时是 primary、链接色、导航文字色。直接改写等于让促销、危险、必填星号、导航同时变色。而 `--van-font-size-md`（14px）与行高档是一一绑定的（md 14/20、sm 12/18、xs 10/14、lg 16/22），单独改字号会让 Cell 的 24px 行高与 10px 纵向 padding 关系失配。
 
 ## 8. Responsive Behavior
 

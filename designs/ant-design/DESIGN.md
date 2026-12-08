@@ -227,6 +227,108 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica N
 .ant-btn[disabled]{ background:rgba(0,0,0,.04); border-color:#d9d9d9; color:rgba(0,0,0,.25); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="ant-btn-group" role="group" aria-label="订单操作">
+  <button type="button" class="ant-btn ant-btn-primary ant-btn-default">
+    <span>立即购买</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-default">
+    <span>加入购物车</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-dashed ant-btn-default">
+    <span>稍后再看</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-primary ant-btn-dangerous">
+    <span>取消订单</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-text" aria-label="查看物流">
+    <span>查看物流</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-link" aria-label="查看账单详情">
+    <span>查看账单详情</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-primary" disabled aria-disabled="true">
+    <span>余额不足</span>
+  </button>
+  <button type="button" class="ant-btn ant-btn-primary ant-btn-loading"
+          aria-busy="true" aria-live="polite">
+    <span class="ant-btn-loading-icon" aria-hidden="true"></span>
+    <span>正在提交</span>
+  </button>
+</div>
+<button type="button" class="ant-btn ant-btn-primary ant-btn-lg ant-btn-block">
+  <span>确认收货</span>
+</button>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Button, ConfigProvider } from 'antd';
+
+export default function Demo() {
+  return (
+    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>
+      <Button type="primary" loading={false}>立即购买</Button>
+      <Button type="default">加入购物车</Button>
+      <Button type="dashed">稍后再看</Button>
+      <Button type="primary" danger>取消订单</Button>
+      <Button type="text">查看物流</Button>
+      <Button type="link" href="/bill/detail">查看账单详情</Button>
+      <Button type="primary" disabled>余额不足</Button>
+      <Button type="primary" size="large" block>确认收货</Button>
+    </ConfigProvider>
+  );
+}
+
+// 改 seed 一个值 → 10 档色阶与 hover / active / border / bg / text 全部重算
+// export const BrandTheme = {
+//   token: { colorPrimary: '#1677FF', borderRadius: 6, controlHeight: 32, fontSize: 14 },
+//   components: { Button: { fontWeight: 400 } }
+// };
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Button, ConfigProvider } from 'ant-design-vue';
+
+const loading = ref(false);
+const theme = {
+  token: {
+    colorPrimary: '#1677FF',
+    borderRadius: 6,
+    controlHeight: 32,
+    fontSize: 14,
+  },
+};
+function onBuy() {
+  loading.value = true;
+  setTimeout(() => { loading.value = false; }, 800);
+}
+</script>
+
+<template>
+  <ConfigProvider :theme="theme">
+    <Button type="primary" :loading="loading" @click="onBuy">立即购买</Button>
+    <Button type="default">加入购物车</Button>
+    <Button type="dashed">稍后再看</Button>
+    <Button type="primary" danger>取消订单</Button>
+    <Button type="text">查看物流</Button>
+    <Button type="primary" size="large" block>确认收货</Button>
+  </ConfigProvider>
+</template>
+
+<style>
+/* 组件 CSS 变量由 ConfigProvider 注入，类名与 DOM 层级保持官方原样 */
+.ant-btn{ height: 32px; padding-inline: 15px; border-radius: 6px; }
+</style>
+```
+
 - 三档高度：SM 24px、默认 32px、LG 40px（`controlHeight × 0.75 / 1 / 1.25`）。
 - 三档字号：SM 14px、默认 14px、LG 16px（`contentFontSizeSM` / `contentFontSize` / `contentFontSizeLG`）。
 - 三档横向内边距：SM 7px（`8 - lineWidth`）、默认 15px、LG 15px。
@@ -262,6 +364,104 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica N
 .ant-input::placeholder{ color: rgba(0,0,0,.25); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="ant-form-item">
+  <label class="ant-form-item-label" for="ad-input-name" id="ad-label-name">
+    <span class="ant-form-item-required" aria-hidden="true">*</span>收货人
+  </label>
+  <div class="ant-form-item-control">
+    <span class="ant-input-affix-wrapper ant-input-affix-wrapper-lg">
+      <span class="ant-input-prefix" aria-hidden="true"></span>
+      <input id="ad-input-name" class="ant-input" type="text"
+             placeholder="请输入收货人姓名"
+             aria-labelledby="ad-label-name"
+             aria-required="true" aria-invalid="false" autocomplete="name">
+      <span class="ant-input-suffix" aria-hidden="true"></span>
+    </span>
+    <div class="ant-form-item-explain ant-form-item-explain-error" role="alert">
+      请输入收货人姓名
+    </div>
+  </div>
+</div>
+<div class="ant-input-group-wrapper">
+  <div class="ant-input-group">
+    <span class="ant-input-group-addon">订单号</span>
+    <input class="ant-input" type="text" value="TB202611200001"
+           aria-label="订单号" readonly>
+  </div>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Input, Form, ConfigProvider } from 'antd';
+
+export default function AddressForm() {
+  return (
+    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>
+      <Form layout="vertical">
+        <Form.Item
+          label="收货人"
+          name="receiver"
+          rules={[{ required: true, message: '请输入收货人姓名' }]}
+        >
+          <Input placeholder="请输入收货人姓名" allowClear maxLength={20} />
+        </Form.Item>
+        <Form.Item label="订单号" name="orderNo">
+          <Input addonBefore="订单号" defaultValue="TB202611200001" readOnly />
+        </Form.Item>
+        <Form.Item label="备注" name="remark" validateStatus="error" help="请输入备注">
+          <Input.TextArea rows={3} status="error" placeholder="选填" />
+        </Form.Item>
+      </Form>
+    </ConfigProvider>
+  );
+}
+
+// 聚焦反馈是 2px 外环（controlOutlineWidth = lineWidth × 2），不是改边框色
+// token: { controlOutlineWidth: 2, colorPrimary: '#1677FF', colorError: '#FF4D4F' }
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { reactive } from 'vue';
+import { Input, Form, ConfigProvider } from 'ant-design-vue';
+
+const form = reactive({ receiver: '', orderNo: 'TB202611200001', remark: '' });
+const theme = { token: { colorPrimary: '#1677FF', borderRadius: 6, controlHeight: 32 } };
+
+function onFinish(values) {
+  console.log('提交', values);
+}
+</script>
+
+<template>
+  <ConfigProvider :theme="theme">
+    <Form layout="vertical" :model="form" @finish="onFinish">
+      <Form.Item label="收货人" name="receiver"
+                 :rules="[{ required: true, message: '请输入收货人姓名' }]">
+        <Input v-model:value="form.receiver" placeholder="请输入收货人姓名" allow-clear />
+      </Form.Item>
+      <Form.Item label="订单号" name="orderNo">
+        <Input v-model:value="form.orderNo" addon-before="订单号" readonly />
+      </Form.Item>
+    </Form>
+  </ConfigProvider>
+</template>
+
+<style>
+/* 官方：padding-block 由 (controlHeight - fontSize × lineHeight) / 2 - lineWidth 反推 */
+.ant-input{ height: 32px; padding-block: 4px; padding-inline: 11px; }
+.ant-input:hover{ border-color: var(--ant-color-primary-hover); }
+.ant-input:focus{ border-color: var(--ant-color-primary); box-shadow: 0 0 0 2px rgba(5,145,255,.1); }
+</style>
+```
+
 - 横向内边距：默认 11px（`paddingSM 12 - lineWidth 1`）、SM 7px（`controlPaddingHorizontalSM 8 - 1`）、LG 11px。
 - 纵向内边距由 `(controlHeight - fontSize × lineHeight) / 2 - lineWidth` 算出并保留一位小数。
 - 前后置标签（addon）背景 `addonBg` = `colorFillAlter` `rgba(0,0,0,0.02)`。
@@ -284,6 +484,33 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica N
 .ant-card-head-title{ font-size:16px; }               /* headerFontSize = fontSizeLG */
 .ant-card-body{ padding: 24px; }                      /* bodyPadding = paddingLG */
 .ant-card-small .ant-card-body{ padding: 12px; }       /* bodyPaddingSM 固定 12 */
+```
+
+**HTML 结构：**
+
+```html
+<div class="ant-card ant-card-bordered">
+  <div class="ant-card-head">
+    <div class="ant-card-head-title">收货信息</div>
+    <div class="ant-card-extra">
+      <a class="ant-btn ant-btn-link" href="/address/edit">编辑</a>
+    </div>
+  </div>
+  <div class="ant-card-body">
+    <p class="ant-typography">收货人：张小明</p>
+    <p class="ant-typography ant-typography-secondary">浙江省杭州市余杭区文一西路 969 号</p>
+  </div>
+  <ul class="ant-card-actions">
+    <li><span>设为默认</span></li>
+    <li><span>删除地址</span></li>
+  </ul>
+</div>
+<div class="ant-card ant-card-small ant-card-bordered">
+  <div class="ant-card-head">
+    <div class="ant-card-head-title">物流轨迹</div>
+  </div>
+  <div class="ant-card-body">包裹已到达杭州转运中心</div>
+</div>
 ```
 
 - 头部高度公式：`fontSizeLG × lineHeightLG + padding × 2` = 16×1.5+32 = 56px。
@@ -312,6 +539,105 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica N
 .ant-modal-footer{ background: transparent; padding: 0; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="ant-modal-root">
+  <div class="ant-modal-mask" aria-hidden="true"></div>
+  <div class="ant-modal-wrap" role="dialog" aria-modal="true"
+       aria-labelledby="ad-modal-title" aria-describedby="ad-modal-body">
+    <div class="ant-modal" role="document">
+      <div class="ant-modal-content">
+        <button type="button" class="ant-modal-close" aria-label="关闭">
+          <span class="ant-modal-close-x" aria-hidden="true"></span>
+        </button>
+        <div class="ant-modal-header">
+          <div class="ant-modal-title" id="ad-modal-title">确认删除该收货地址？</div>
+        </div>
+        <div class="ant-modal-body" id="ad-modal-body">
+          <p>删除后该地址将不再出现在结算页，此操作不可撤销。</p>
+        </div>
+        <div class="ant-modal-footer">
+          <button type="button" class="ant-btn ant-btn-default"><span>取消</span></button>
+          <button type="button" class="ant-btn ant-btn-primary"><span>确认删除</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { useState } from 'react';
+import { Modal, Button, ConfigProvider, theme } from 'antd';
+
+export default function DeleteConfirm() {
+  const [open, setOpen] = useState(false);
+  return (
+    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>
+      <Button type="primary" danger onClick={() => setOpen(true)}>删除地址</Button>
+      <Modal
+        open={open}
+        title="确认删除该收货地址？"
+        onOk={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        okText="确认删除"
+        cancelText="取消"
+        maskClosable={false}
+      >
+        <p>删除后该地址将不再出现在结算页，此操作不可撤销。</p>
+      </Modal>
+    </ConfigProvider>
+  );
+}
+
+// 深色用官方算法，不要手写深色 hex：
+// <ConfigProvider theme={{ algorithm: theme.darkAlgorithm, token: { colorPrimary: '#1677FF' } }}>
+// → colorPrimary #1668DC / colorBgContainer #141414 / colorBgElevated #1F1F1F
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Modal, Button, ConfigProvider } from 'ant-design-vue';
+
+const open = ref(false);
+const themeConfig = { token: { colorPrimary: '#1677FF', borderRadiusLG: 8 } };
+
+function onOk() { open.value = false; }
+function onCancel() { open.value = false; }
+</script>
+
+<template>
+  <ConfigProvider :theme="themeConfig">
+    <Button type="primary" danger @click="open = true">删除地址</Button>
+    <Modal
+      v-model:open="open"
+      title="确认删除该收货地址？"
+      ok-text="确认删除"
+      cancel-text="取消"
+      :mask-closable="false"
+      @ok="onOk"
+      @cancel="onCancel"
+    >
+      <p>删除后该地址将不再出现在结算页，此操作不可撤销。</p>
+    </Modal>
+  </ConfigProvider>
+</template>
+
+<style>
+/* 官方默认（非 wireframe）：header padding 20px 24px，body / footer padding 0 */
+.ant-modal-content{ background: var(--ant-color-bg-elevated); border-radius: 8px; }
+.ant-modal-header{ padding: 20px 24px; }
+.ant-modal-body{ padding: 0; }
+.ant-modal-footer{ background: transparent; padding: 0; }
+</style>
+```
+
 - 标题字号 `titleFontSize` = `fontSizeHeading5` 16px，行高 `titleLineHeight` = `lineHeightHeading5` 1.5。
 - 头部高度 `modalHeaderHeight` = 标题行高 + 上下 padding。
 - 默认（非线框）模式下 body 与 footer 的 padding 都是 0，间距由业务内容自行控制。
@@ -337,6 +663,36 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica N
 .ant-menu-dark .ant-menu-item{ background:#001529; color:rgba(255,255,255,.85); }
 .ant-menu-dark .ant-menu-item-selected{ background:#1677ff; color:#fff; }
 .ant-menu-inline-collapsed{ width:80px; }
+```
+
+**HTML 结构：**
+
+```html
+<nav class="ant-menu ant-menu-light ant-menu-inline" role="menu"
+     aria-label="系统导航" style="width: 200px;">
+  <div class="ant-menu-item ant-menu-item-selected" role="menuitem"
+       aria-selected="true" tabindex="0">
+    <span class="ant-menu-item-icon" aria-hidden="true"></span>
+    <span class="ant-menu-title-content">订单管理</span>
+  </div>
+  <div class="ant-menu-item" role="menuitem" aria-selected="false" tabindex="-1">
+    <span class="ant-menu-item-icon" aria-hidden="true"></span>
+    <span class="ant-menu-title-content">商品管理</span>
+  </div>
+  <div class="ant-menu-submenu ant-menu-submenu-inline" role="none">
+    <div class="ant-menu-submenu-title" role="menuitem" aria-expanded="true"
+         aria-haspopup="true" tabindex="0">
+      <span class="ant-menu-item-icon" aria-hidden="true"></span>
+      <span class="ant-menu-title-content">数据报表</span>
+      <i class="ant-menu-submenu-arrow" aria-hidden="true"></i>
+    </div>
+    <ul class="ant-menu-sub ant-menu-inline" role="menu">
+      <li class="ant-menu-item" role="menuitem" aria-selected="false" tabindex="-1">
+        <span class="ant-menu-title-content">销售日报</span>
+      </li>
+    </ul>
+  </div>
+</nav>
 ```
 
 - 项高 `itemHeight` = `controlHeightLG` 40px。
@@ -367,6 +723,109 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica N
 .ant-table-wrapper{ border-radius: 8px; }   /* headerBorderRadius = borderRadiusLG */
 ```
 
+**HTML 结构：**
+
+```html
+<div class="ant-table-wrapper">
+  <table class="ant-table ant-table-bordered" role="table" aria-label="订单列表">
+    <thead class="ant-table-thead">
+      <tr>
+        <th class="ant-table-cell ant-table-cell-ellipsis" scope="col"
+            aria-sort="ascending">
+          <span class="ant-table-column-title">订单号</span>
+          <span class="ant-table-column-sorter" aria-hidden="true"></span>
+        </th>
+        <th class="ant-table-cell" scope="col">收货人</th>
+        <th class="ant-table-cell" scope="col">金额</th>
+      </tr>
+    </thead>
+    <tbody class="ant-table-tbody">
+      <tr class="ant-table-row ant-table-row-selected" aria-selected="true">
+        <td class="ant-table-cell">TB202611200001</td>
+        <td class="ant-table-cell">张小明</td>
+        <td class="ant-table-cell">¥ 299.00</td>
+      </tr>
+      <tr class="ant-table-row">
+        <td class="ant-table-cell">TB202611200002</td>
+        <td class="ant-table-cell">李小红</td>
+        <td class="ant-table-cell">¥ 1,280.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Table, Tag, ConfigProvider } from 'antd';
+
+const columns = [
+  { title: '订单号', dataIndex: 'orderNo', key: 'orderNo', sorter: (a, b) => a.orderNo.localeCompare(b.orderNo) },
+  { title: '收货人', dataIndex: 'receiver', key: 'receiver' },
+  { title: '金额', dataIndex: 'amount', key: 'amount', align: 'right' },
+  {
+    title: '状态',
+    dataIndex: 'status',
+    key: 'status',
+    render: (s) => <Tag color={s === 'done' ? 'success' : 'warning'}>{s === 'done' ? '已完成' : '待付款'}</Tag>,
+  },
+];
+
+const data = [
+  { key: '1', orderNo: 'TB202611200001', receiver: '张小明', amount: '¥ 299.00', status: 'done' },
+  { key: '2', orderNo: 'TB202611200002', receiver: '李小红', amount: '¥ 1,280.00', status: 'pending' },
+];
+
+export default function OrderTable() {
+  return (
+    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>
+      <Table columns={columns} dataSource={data} rowSelection={{}} size="default" />
+    </ConfigProvider>
+  );
+}
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { Table, Tag, ConfigProvider } from 'ant-design-vue';
+
+const columns = [
+  { title: '订单号', dataIndex: 'orderNo', key: 'orderNo', sorter: true },
+  { title: '收货人', dataIndex: 'receiver', key: 'receiver' },
+  { title: '金额', dataIndex: 'amount', key: 'amount', align: 'right' },
+  { title: '状态', dataIndex: 'status', key: 'status' },
+];
+const data = [
+  { key: '1', orderNo: 'TB202611200001', receiver: '张小明', amount: '¥ 299.00', status: 'done' },
+  { key: '2', orderNo: 'TB202611200002', receiver: '李小红', amount: '¥ 1,280.00', status: 'pending' },
+];
+const themeConfig = { token: { colorPrimary: '#1677FF', borderRadiusLG: 8 } };
+</script>
+
+<template>
+  <ConfigProvider :theme="themeConfig">
+    <Table :columns="columns" :data-source="data" row-key="key">
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'status'">
+          <Tag :color="record.status === 'done' ? 'success' : 'warning'">
+            {{ record.status === 'done' ? '已完成' : '待付款' }}
+          </Tag>
+        </template>
+      </template>
+    </Table>
+  </ConfigProvider>
+</template>
+
+<style>
+/* 表头与行 hover 共用 #FAFAFA（colorFillAlter 叠到 colorBgContainer） */
+.ant-table-thead > tr > th{ background: #fafafa; padding: 16px; }
+.ant-table-tbody > tr > td{ padding: 16px; }
+</style>
+```
+
 - 表头圆角 `headerBorderRadius` = `borderRadiusLG` 8px。
 - 单元格上下与左右内边距都取 `padding` 16px（middle 档取 `paddingSM` 12px）。
 - 表头与行 hover 共用同一个 `#FAFAFA`（都来自 `colorFillAlter` 叠加）。
@@ -392,11 +851,129 @@ Layout 的 Header 高 = `controlHeight × 2` = 64px；Tag 的高度为 `auto`，
 .ant-tag{ height:auto; font-size:12px; line-height:20px; border-radius:4px; padding-inline:7px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="ant-layout" style="min-height: 100vh;">
+  <header class="ant-layout-header" role="banner">
+    <div class="ant-typography ant-typography-strong" style="color: #FFFFFF;">订单中心</div>
+  </header>
+  <div class="ant-layout">
+    <aside class="ant-layout-sider ant-layout-sider-dark" style="width: 200px;"
+           aria-label="侧边导航"></aside>
+    <main class="ant-layout-content" role="main">
+      <div class="ant-tag-group" role="group" aria-label="订单状态">
+        <span class="ant-tag ant-tag-blue">进行中</span>
+        <span class="ant-tag ant-tag-success">已完成</span>
+        <span class="ant-tag ant-tag-warning">待付款</span>
+        <span class="ant-tag ant-tag-error">已取消</span>
+        <span class="ant-tag ant-tag-default">已归档</span>
+      </div>
+    </main>
+  </div>
+  <footer class="ant-layout-footer" role="contentinfo">
+    © 2026 示例站点
+  </footer>
+</div>
+```
+
 - Header 高 = `controlHeight × 2` = 64px，且 `line-height` 同步设为 64px。
 - Header 横向内边距 = `paddingInline`（= `padding` 16px）。
 - Sider 折叠触发条高 48px，零宽触发高 `controlHeightLG` 40px。
 - Tag 行高由 `lineHeightSM × fontSizeSM` 算出为 20px，不是固定值。
 - Tag 圆角用 `borderRadiusSM` 4px，与按钮的 6px 区分。
+
+### 宿主环境规范
+
+Ant Design 桌面版的宿主环境就是浏览器 + React / Vue 运行时，**没有小程序宿主这一层**。它的「主题定制机制」不是覆盖 Less 变量，而是 `ConfigProvider` + `theme` 的三层 token 派生：设计师只写十几个 seed token（`colorPrimary` / `fontSize` / `borderRadius` / `controlHeight` / `sizeUnit` / `sizeStep` / `motionUnit` …），`genColorMapToken` / `genFontMapToken` / `genSizeMapToken` / `genControlHeight` / `genCommonMapToken` 五个生成器把它们展开成上千个 map token 与 alias token，最后由组件消费。
+
+#### ConfigProvider + theme：Seed → Map → Alias 三层派生
+
+以下机制与数值全部来自 `ant-design` 官方仓库（`components/theme/`），可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 第 1 层 Seed | `colorPrimary / fontSize / borderRadius / controlHeight …` | `themes/seed.ts` 声明的十几个手写值：`colorPrimary: '#1677ff'`、`fontSize: 14`、`borderRadius: 6`、`controlHeight: 32`、`sizeUnit: 4`、`sizeStep: 4`、`motionUnit: 0.1` |
+| 第 2 层 Map | `genColorMapToken / genFontMapToken / genSizeMapToken …` | 五个生成器把 seed 展开成 map token：`colorPrimaryBg / BgHover / Border / BorderHover / Hover / Active / TextHover / Text / TextActive`、`fontSizeSM/LG/XL`、`sizeXXS…sizeXXL` |
+| 第 3 层 Alias | `components/theme/util/alias.ts` | 把 map token 复用为语义 alias：`paddingXXS…paddingXL`、`colorSplit`、`controlOutline`、`colorBgTextHover` 等 |
+| 色阶生成算法 | `@ant-design/colors generate()` | HSV 空间派生 10 档：向上 5 个浅色（hueStep 2、saturationStep 0.16、brightnessStep 0.05），向下 4 个深色（saturationStep 0.05、brightnessStep 0.15） |
+| 中性色派生 | `colorTextBase alpha + FastColor.darken()` | 文字四级 alpha 0.88 / 0.65 / 0.45 / 0.25；背景与边框用 `FastColor.darken()`：colorBgLayout = darken(4) = `#F5F5F5`、colorBorder = darken(15) = `#D9D9D9`、colorBorderSecondary = darken(6) = `#F0F0F0` |
+| 深色切换 | `algorithm: theme.darkAlgorithm` | `themes/dark/` 独立实现：`presetDarkPalettes` 预置色板替代 `generate()`、档位映射反转、`getSolidColor` 从 `darken` 换成 `lighten` |
+| 基准值 | `14px 正文 / 6px 圆角 / 32px 控件高 / 4px 尺寸单位` | `fontSize` 14 → 10 级字阶 `14 × e^(i/5)`；`borderRadius` 6 → XS 2 / SM 4 / LG 8；`controlHeight` 32 → SM 24 / XS 16 / LG 40；`sizeUnit` 4 × `sizeStep` 4 → 4/8/12/16/20/24/32/48 |
+
+```css
+/* 主题定制入口：ConfigProvider 的 theme，不是改源码 */
+import { ConfigProvider, theme } from 'antd';
+
+<ConfigProvider
+  theme={{
+    token: {                 // 第 1 层 seed
+      colorPrimary: '#1677FF',
+      fontSize: 14,
+      borderRadius: 6,
+      controlHeight: 32,
+      sizeUnit: 4,
+      sizeStep: 4,
+      motionUnit: 0.1,
+    },
+    components: {            // 组件级 token 覆盖（可选）
+      Button: { fontWeight: 400 },
+      Modal: { borderRadiusLG: 8 },
+    },
+    algorithm: theme.defaultAlgorithm,   // 深色换成 theme.darkAlgorithm
+  }}
+>
+  <App />
+</ConfigProvider>
+```
+
+- 改主色只改 `colorPrimary` 一个 seed，`colorPrimaryHover` / `Active` / `Bg` / `Border` / `Text*` 共 10 档全部由 `generate()` 重算。
+- 不要手写 10 档色阶：官方值 `#E6F4FF / #BAE0FF / #91CAFF / #69B1FF / #4096FF / #1677FF / #0958D9 / #003EB3 / #002C8C / #001D66` 是 `generate('#1677ff')` 的输出，换 seed 就会整体变化。
+- 文字色不要写灰阶 hex：`colorText` / `Secondary` / `Tertiary` / `Quaternary` 是 `colorTextBase` 加 alpha 0.88 / 0.65 / 0.45 / 0.25 派生。
+- 组件类名（`ant-btn` / `ant-input` / `ant-card` / `ant-modal`）与 DOM 层级由组件自身渲染，不要改；定制只走 `theme.token` / `theme.components`。
+
+#### 官方 10 档色阶与语义映射（官方可核实）
+
+`genColorMapToken` 把 10 档依次映射为 Bg / BgHover / Border / BorderHover / Hover / Base / Active / TextHover / Text / TextActive，其中第 8/9/10 档复用第 5/6/7 档（`8: colors[4]`、`9: colors[5]`、`10: colors[6]`）。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 第 1 档 → colorPrimaryBg | `#E6F4FF` | 主色浅底；`controlItemBgActive`、Menu 选中项背景、按钮 light 底 |
+| 第 2 档 → colorPrimaryBgHover | `#BAE0FF` | 主色浅底 hover；`controlItemBgActiveHover` |
+| 第 3 档 → colorPrimaryBorder | `#91CAFF` | 主色描边；按钮 light active 底 |
+| 第 4 档 → colorPrimaryBorderHover | `#69B1FF` | 主色描边 hover |
+| 第 5 档 → colorPrimaryHover | `#4096FF` | 主按钮 hover、default 按钮 hover 边框与文字 |
+| 第 6 档 → colorPrimary | `#1677FF` | 品牌主色；主按钮底、链接、选中菜单项文字 |
+| 第 7 档 → colorPrimaryActive | `#0958D9` | 主按钮 active、default 按钮 active 边框与文字 |
+| 第 8/9/10 档 → TextHover / Text / TextActive | `#4096FF / #1677FF / #0958D9` | 复用第 5/6/7 档 |
+| 中性文字 | `rgba(0,0,0,0.88) / 0.65 / 0.45 / 0.25` | colorText / Secondary / Tertiary / Quaternary |
+| 中性背景与边框 | `#F5F5F5 / #FFFFFF / #D9D9D9 / #F0F0F0` | colorBgLayout / colorBgContainer / colorBorder / colorBorderSecondary |
+
+```css
+/* 深浅两套都由算法派生，业务侧只声明 seed */
+:root{
+  /* 浅色（defaultAlgorithm） */
+  --ant-color-primary: #1677FF;
+  --ant-color-primary-hover: #4096FF;
+  --ant-color-primary-active: #0958D9;
+  --ant-color-primary-bg: #E6F4FF;
+  --ant-color-primary-border: #91CAFF;
+  --ant-color-text: rgba(0,0,0,0.88);
+  --ant-color-text-secondary: rgba(0,0,0,0.65);
+  --ant-color-text-tertiary: rgba(0,0,0,0.45);
+  --ant-color-text-quaternary: rgba(0,0,0,0.25);
+  --ant-color-bg-layout: #F5F5F5;
+  --ant-color-bg-container: #FFFFFF;
+  --ant-color-border: #D9D9D9;
+  --ant-color-border-secondary: #F0F0F0;
+  --ant-color-split: rgba(5,5,5,0.06);
+  --ant-control-outline: rgba(5,145,255,0.1);
+}
+```
+
+- 这些 hex 是 `generate('#1677ff')` 在当前算法参数下的输出，不是可以随手改的常量；换 seed 后必须重新用 `getDesignToken()` 读取。
+- `colorSplit` `rgba(5,5,5,0.06)` 与 `controlOutline` `rgba(5,145,255,0.1)` 是 alias 层用 `getAlphaColor()` 叠出来的，同样不要手写。
+- 深色下 `controlOutline` 变成 `rgba(23,117,249,0.31)`、`colorErrorOutline` 变成 `rgba(238,38,56,0.11)`，是算法派生而不是反相。
 
 ## 5. Layout Principles
 
@@ -457,6 +1034,73 @@ Ant Design 桌面版有完整的四档投影，全部由 `colorShadow`（默认 
 | Focus Outline | `0 0 0 2px rgba(5,145,255,0.1)` | 输入框聚焦外环（`activeShadow`，宽度 `controlOutlineWidth` 2px） | [来源](https://raw.githubusercontent.com/ant-design/ant-design/master/components/input/style/token.ts) |
 | Scrim（蒙层） | `rgba(0,0,0,0.45)` | Modal / Drawer 蒙层（`colorBgMask`） | [来源](https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts) |
 
+### 深色模式实现
+
+Ant Design 桌面版的深色是**算法派生**而不是反色：`themes/dark/colors.ts` 用 `presetDarkPalettes` 预置色板替代 `generate()`，`generateColorPalettes` 的档位映射被反转（`5: colors[6]`、`6: colors[5]`、`7: colors[4]`），`colorBgBase` 默认 `#000`、`colorTextBase` 默认 `#fff`，`getSolidColor` 从 `darken` 换成 `lighten`。结果是深色下 `colorPrimary` 从 `#1677FF` **压暗**到 `#1668DC`、`colorBgContainer` `#141414`、`colorBgElevated` `#1F1F1F`、`colorBgLayout` `#000000` —— 主色压暗而不是提亮，与 `ant-design-mobile` 把主色提亮到 `#3086FF` 的方向相反。正确做法是给 `ConfigProvider` 传 `algorithm: theme.darkAlgorithm`，不要手写深色 hex。
+
+**切换策略：** ConfigProvider `algorithm: theme.darkAlgorithm`（官方算法派生）+ `prefers-color-scheme` / `[data-theme]` 手动覆盖 CSS 变量（仅用于脱离 antd 运行时的静态页面）
+
+```css
+/* 1. 官方推荐：交给算法派生（React 运行时），不要手写深色 hex
+   import { ConfigProvider, theme } from 'antd';
+   <ConfigProvider theme={{ algorithm: theme.darkAlgorithm, token: { colorPrimary: '#1677FF' } }}>
+     <App />
+   </ConfigProvider>                                   */
+
+/* 2. 浅色默认（defaultAlgorithm 派生值） */
+:root{
+  --ant-color-primary: #1677FF;        --ant-color-primary-hover: #4096FF;
+  --ant-color-primary-active: #0958D9; --ant-color-primary-bg: #E6F4FF;
+  --ant-color-primary-border: #91CAFF; --ant-control-outline: rgba(5,145,255,0.1);
+  --ant-color-text: rgba(0,0,0,0.88);          --ant-color-text-secondary: rgba(0,0,0,0.65);
+  --ant-color-text-tertiary: rgba(0,0,0,0.45); --ant-color-text-quaternary: rgba(0,0,0,0.25);
+  --ant-color-bg-layout: #F5F5F5;   --ant-color-bg-container: #FFFFFF;
+  --ant-color-bg-elevated: #FFFFFF; --ant-color-border: #D9D9D9;
+  --ant-color-border-secondary: #F0F0F0;
+}
+
+/* 3. 跟随系统深色（darkAlgorithm 派生值，主色压暗而非提亮） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --ant-color-primary: #1668DC;        --ant-color-primary-hover: #3C89E8;
+    --ant-color-primary-active: #1554AD; --ant-color-primary-bg: #15325B;
+    --ant-color-primary-border: #15325B; --ant-control-outline: rgba(23,117,249,0.31);
+    --ant-color-text: rgba(255,255,255,0.85);          --ant-color-text-secondary: rgba(255,255,255,0.65);
+    --ant-color-text-tertiary: rgba(255,255,255,0.45); --ant-color-text-quaternary: rgba(255,255,255,0.25);
+    --ant-color-bg-layout: #000000;   --ant-color-bg-container: #141414;
+    --ant-color-bg-elevated: #1F1F1F; --ant-color-border: #424242;
+    --ant-color-border-secondary: #303030;
+  }
+}
+
+/* 4. 手动覆盖（优先级高于系统） */
+:root[data-theme='dark']{
+  --ant-color-primary: #1668DC;        --ant-color-primary-hover: #3C89E8;
+  --ant-color-primary-active: #1554AD; --ant-color-primary-bg: #15325B;
+  --ant-color-primary-border: #15325B; --ant-control-outline: rgba(23,117,249,0.31);
+  --ant-color-text: rgba(255,255,255,0.85);          --ant-color-text-secondary: rgba(255,255,255,0.65);
+  --ant-color-text-tertiary: rgba(255,255,255,0.45); --ant-color-text-quaternary: rgba(255,255,255,0.25);
+  --ant-color-bg-layout: #000000;   --ant-color-bg-container: #141414;
+  --ant-color-bg-elevated: #1F1F1F; --ant-color-border: #424242;
+  --ant-color-border-secondary: #303030;
+}
+:root[data-theme='light']{ color-scheme: light; }
+
+/* 5. 组件只引用变量 */
+body{ background: var(--ant-color-bg-layout); color: var(--ant-color-text); }
+.ant-card{ background: var(--ant-color-bg-container); }
+.ant-modal-content{ background: var(--ant-color-bg-elevated); }
+.ant-btn-primary{ background: var(--ant-color-primary); color: var(--ant-color-text-light-solid); }
+```
+
+- **必须用算法派生**：深色下所有值由 `themes/dark/` 重新计算，手写 hex 会在换 seed 时整体失配。
+- 主色方向是**压暗**：`#1677FF` → `#1668DC`、hover `#3C89E8`、active `#1554AD`；`ant-design-mobile` 的 `#3086FF` 是提亮，两者方向相反，不要互相照搬。
+- 背景靠色阶分层不靠阴影：`colorBgLayout` `#000000` / `colorBgContainer` `#141414` / `colorBgElevated` `#1F1F1F` / `colorBorder` `#424242`；深色 `colorShadow` 是 `rgba(255,255,255,0.2)`，阴影 alpha 被压到 0.01–0.024 几乎不可见。
+- 文字 alpha 从黑墨换白墨并微调：0.88/0.65/0.45/0.25 → 0.85/0.65/0.45/0.25；填充 `rgba(0,0,0,0.15|0.06|0.04|0.02)` → `rgba(255,255,255,0.18|0.12|0.08|0.04)`。
+- 功能色同步换档：成功 `#52C41A` → `#49AA19`、警告 `#FAAD14` → `#D89614`、错误 `#FF4D4F` → `#DC4446`。
+- 聚焦外环 `controlOutline` 从 `rgba(5,145,255,0.1)` 变成 `rgba(23,117,249,0.31)`；`colorBgMask` 保持 `rgba(0,0,0,0.45)`。
+- 结构、尺寸（14px / 6px / 32px / 4px 单位）与浅色完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -488,6 +1132,124 @@ Ant Design 桌面版有完整的四档投影，全部由 `colorShadow`（默认 
 - ❌ 不要在深色模式依赖阴影分层：官方深色 `colorShadow` 是 `rgba(255,255,255,0.2)`，阴影 alpha 被压到 0.01–0.024，几乎不可见。
 - ❌ 不要给 Modal 加 body / footer 内边距：默认非线框模式下 `bodyPadding` 与 `footerPadding` 都是 0。
 - ❌ 不要忽略 `wireframe` 开关：开启后 Modal 与卡片的内边距会整体改回 V4 风格。
+
+### 正反例对比
+
+下面 4 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 主题定制走 ConfigProvider，不改源码也不硬编码色阶
+
+Ant Design 的主题入口是 `theme.token`，10 档色阶由 `generate()` 派生。
+
+**✅ 正确：**
+
+```css
+<ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>
+  <App />
+</ConfigProvider>
+
+/* 组件只读语义 token */
+.ant-btn-primary{ background: var(--ant-color-primary); }
+.ant-btn-primary:hover{ background: var(--ant-color-primary-hover); }
+```
+
+**❌ 错误：**
+
+```css
+/* 手写 10 档 + 覆盖组件样式 */
+.ant-btn-primary{ background: #1677FF !important; }
+.ant-btn-primary:hover{ background: #4096FF !important; }
+.ant-btn-primary:active{ background: #0958D9 !important; }
+.my-brand .ant-btn{ border-radius: 6px; }
+```
+
+**为什么：** 手写色阶会在换 seed 时与算法脱节：`colorPrimaryHover` 是 `generate()` 的第 5 档，换主色后必须重算。`!important` 还会盖掉组件自身由 alias token 派生的阴影（`primaryShadow` 0 2px 0 rgba(5,145,255,0.1)）与聚焦外环。
+
+#### 类名与 DOM 层级照官方，不自造包裹层
+
+`ant-btn` / `ant-input-affix-wrapper` / `ant-card-head` / `ant-modal-content` 是官方结构。
+
+**✅ 正确：**
+
+```css
+<button type="button" class="ant-btn ant-btn-primary ant-btn-lg ant-btn-block">
+  <span>确认收货</span>
+</button>
+```
+
+**❌ 错误：**
+
+```css
+<div class="my-btn-wrap">
+  <button class="ant-btn primary large">
+    确认收货
+  </button>
+</div>
+```
+
+**为什么：** `ant-btn-lg` / `ant-btn-block` 是官方 size 修饰类，内边距与高度由 `controlHeight` 与 `paddingContentHorizontal - lineWidth` 反推（默认 15px）。自造包裹层会打断 `iconGap`（`marginXS` 8px）与 loading 图标的居中计算，也让 `ConfigProvider` 注入的 CSS 变量继承链失效。
+
+#### 深色用 `theme.darkAlgorithm`，不手写深色 hex、不用反相
+
+官方深色是独立算法：`presetDarkPalettes` + 档位映射反转 + `lighten` 替代 `darken`。
+
+**✅ 正确：**
+
+```css
+import { ConfigProvider, theme } from 'antd';
+
+<ConfigProvider theme={{
+  algorithm: theme.darkAlgorithm,
+  token: { colorPrimary: '#1677FF' },
+}}>
+  <App />
+</ConfigProvider>
+/* → colorPrimary #1668DC / colorBgContainer #141414 / colorBgElevated #1F1F1F */
+```
+
+**❌ 错误：**
+
+```css
+[data-theme='dark']{ filter: invert(1) hue-rotate(180deg); }
+[data-theme='dark'] .ant-btn-primary{ background: #3086FF; }
+[data-theme='dark'] .ant-card{ background: #1a1a1a; }
+```
+
+**为什么：** 反相会把品牌色变成橙褐色并打乱 alpha 文字层级。官方深色算法把主色**压暗**到 `#1668DC`（`#1677FF` → `#1668DC`），与 `ant-design-mobile` 把主色**提亮**到 `#3086FF` 的方向相反；背景走 `colorBgBase` `#000` + `lighten`：`#141414` 容器 / `#1F1F1F` 浮层 / `#424242` 边框。手写 `#3086FF` 是把移动版做法搬到桌面版。
+
+#### 不要把组件库 token 与 App 品牌 token 混为一谈
+
+`--ant-*` 是 antd 注入的 alias token；App 自己的品牌色应另起变量名。
+
+**✅ 正确：**
+
+```css
+/* antd 侧：只改 seed */
+<ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>
+  <App />
+</ConfigProvider>
+
+/* App 侧：独立的品牌变量 */
+:root{
+  --app-brand: #1677FF;
+  --app-brand-pressed: #0958D9;
+}
+.app-hero{ background: var(--app-brand); }
+```
+
+**❌ 错误：**
+
+```css
+/* 直接改 antd 的 alias 变量 */
+:root{
+  --ant-color-primary: #FF6A00;
+  --ant-color-primary-hover: #FF8A3D;
+  --ant-color-bg-container: #FFF7F0;
+}
+.ant-layout-header{ background: var(--ant-color-primary); }
+```
+
+**为什么：** `--ant-*` 由 `ConfigProvider` 按当前 algorithm 运行时注入，手工改写会在下次渲染或切到 `darkAlgorithm` 时被覆盖，而且 hover / active / bg / border 不会跟着重算。App 品牌色应走自己的变量，或通过 `theme.token.colorPrimary` 交给算法统一派生。
 
 ## 8. Responsive Behavior
 

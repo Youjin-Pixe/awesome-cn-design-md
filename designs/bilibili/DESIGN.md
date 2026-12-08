@@ -203,6 +203,172 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 .bl-btn--ghost:hover{background:#E3E5E7}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="bili-btn-area" role="group" aria-label="视频操作">
+  <button type="button" class="bili-btn bili-btn--blue" aria-label="登录哔哩哔哩">
+    登录
+  </button>
+  <button type="button" class="bili-btn bili-btn--pink" aria-label="关注 UP 主 老番茄">
+    关注
+  </button>
+  <button type="button" class="bili-btn bili-btn--ghost" aria-label="稍后再看">
+    稍后再看
+  </button>
+  <button type="button" class="bili-btn bili-btn--blue bili-btn--disabled"
+          disabled aria-disabled="true">
+    请先登录
+  </button>
+  <button type="button" class="bili-btn bili-btn--pink bili-btn--loading"
+          aria-busy="true" aria-live="polite">
+    <span class="bili-btn__spinner" aria-hidden="true"></span>
+    <span class="bili-btn__label">正在投币</span>
+  </button>
+</div>
+<div class="bili-btn-row" role="group" aria-label="页头站点操作">
+  <a class="bili-header__upload" href="/upload" role="button">
+    <span class="bili-header__upload-icon" aria-hidden="true">⬆</span>
+    <span class="bili-header__upload-text">投稿</span>
+  </a>
+  <button type="button" class="bili-header__vip" aria-label="开通大会员">
+    大会员
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.bili-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:var(--v_height_md); padding:0 16px; border:0;
+  border-radius:var(--v_radius_md);                 /* 8px */
+  font-size:var(--v_fs_4); font-weight:500; line-height:20px;
+  color:var(--v_text_on_brand); cursor:pointer;
+  transition:background-color .3s;
+}
+.bili-btn--blue{ background:var(--v_brand_blue); }
+.bili-btn--blue:hover{ background:var(--v_brand_blue_hover); }
+.bili-btn--blue:active{ background:var(--v_brand_blue_active); }
+.bili-btn--blue:disabled{ background:var(--v_brand_blue_disabled); cursor:not-allowed; }
+.bili-btn--pink{ background:var(--v_brand_pink); }
+.bili-btn--pink:hover{ background:var(--v_brand_pink_hover); }
+.bili-btn--pink:active{ background:var(--v_brand_pink_active); }
+.bili-btn--pink:disabled{ background:var(--v_brand_pink_disabled); cursor:not-allowed; }
+.bili-btn--ghost{
+  background:var(--v_bg2); color:var(--v_text2);
+  border:1px solid var(--v_line_light);
+}
+.bili-btn--ghost:hover{ background:var(--v_graph_bg_thick); color:var(--v_text1); }
+.bili-btn--disabled,.bili-btn:disabled{ cursor:not-allowed; }
+.bili-btn--loading{ pointer-events:none; }
+.bili-btn__spinner{
+  width:12px; height:12px; border-radius:50%;
+  border:2px solid var(--v_text_on_brand); border-right-color:transparent;
+  animation:bili-spin .8s linear infinite;
+}
+@keyframes bili-spin{ to{ transform:rotate(360deg); } }
+`;
+
+export function BiliButton({
+  tone = 'blue', loading = false, disabled = false,
+  children, onClick, ...rest
+}) {
+  const cls = [
+    'bili-btn', `bili-btn--${tone}`,
+    loading && 'bili-btn--loading',
+    disabled && 'bili-btn--disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="bili-btn__spinner" aria-hidden="true" />}
+        <span className="bili-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  tone: { type: String, default: 'blue' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="bili-btn"
+    :class="[
+      `bili-btn--${tone}`,
+      loading && 'bili-btn--loading',
+      disabled && 'bili-btn--disabled'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="bili-btn__spinner" aria-hidden="true"></span>
+    <span class="bili-btn__label"><slot>登录</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.bili-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:var(--v_height_md); padding:0 16px; border:0;
+  border-radius:var(--v_radius_md);
+  font-size:var(--v_fs_4); font-weight:500; line-height:20px;
+  color:var(--v_text_on_brand); cursor:pointer;
+  transition:background-color .3s;
+}
+.bili-btn--blue{ background:var(--v_brand_blue); }
+.bili-btn--blue:hover{ background:var(--v_brand_blue_hover); }
+.bili-btn--blue:active{ background:var(--v_brand_blue_active); }
+.bili-btn--blue:disabled{ background:var(--v_brand_blue_disabled); cursor:not-allowed; }
+.bili-btn--pink{ background:var(--v_brand_pink); }
+.bili-btn--pink:hover{ background:var(--v_brand_pink_hover); }
+.bili-btn--pink:active{ background:var(--v_brand_pink_active); }
+.bili-btn--pink:disabled{ background:var(--v_brand_pink_disabled); cursor:not-allowed; }
+.bili-btn--ghost{
+  background:var(--v_bg2); color:var(--v_text2);
+  border:1px solid var(--v_line_light);
+}
+.bili-btn--ghost:hover{ background:var(--v_graph_bg_thick); color:var(--v_text1); }
+.bili-btn--loading{ pointer-events:none; }
+.bili-btn__spinner{
+  width:12px; height:12px; border-radius:50%;
+  border:2px solid var(--v_text_on_brand); border-right-color:transparent;
+  animation:bili-spin .8s linear infinite;
+}
+@keyframes bili-spin{ to{ transform:rotate(360deg); } }
+</style>
+```
+
 - 按钮圆角固定 8px（--v_radius_md），不随尺寸变化。
 - 过渡时长 300ms，仅过渡 background-color。
 - 图标与文字间距 6px。
@@ -226,6 +392,184 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 .bili-video-card__info--bottom{margin-top:4px;color:#9499A0;font-size:13px;line-height:17px;display:flex;align-items:center}
 ```
 
+**HTML 结构：**
+
+```html
+<article class="bili-video-card" aria-labelledby="bili-v-1-title">
+  <a class="bili-video-card__link" href="/video/BV1xx411c7mD"
+     aria-label="【4K】动画名场面混剪，播放 12.4 万，弹幕 3,201">
+    <div class="bili-video-card__image">
+      <div class="bili-video-card__image--wrap">
+        <img class="bili-video-card__cover" src="/cover/BV1xx411c7mD.jpg"
+             alt="动画名场面混剪封面" loading="lazy">
+      </div>
+      <div class="bili-video-card__stats" aria-hidden="true">
+        <span class="bili-video-card__play">12.4万</span>
+        <span class="bili-video-card__danmaku">3201</span>
+      </div>
+      <span class="bili-video-card__duration">03:42</span>
+    </div>
+    <h3 class="bili-video-card__title" id="bili-v-1-title">
+      【4K】动画名场面混剪，全程高能
+    </h3>
+    <div class="bili-video-card__info--bottom">
+      <span class="bili-video-card__up">UP 主 老番茄</span>
+      <span class="bili-video-card__date">· 11-20</span>
+    </div>
+  </a>
+</article>
+<article class="bili-video-card bili-video-card--loading" aria-busy="true" aria-label="加载中">
+  <div class="bili-video-card__image">
+    <div class="bili-video-card__image--wrap bili-skeleton"></div>
+  </div>
+  <p class="bili-video-card__title bili-skeleton">新番时间表整理</p>
+  <p class="bili-video-card__info--bottom bili-skeleton">UP 主 · 加载中</p>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `
+.bili-video-card{ display:block; background:transparent; border:0; box-shadow:none; }
+.bili-video-card__image{ position:relative; border-radius:var(--v_radius); overflow:hidden; }
+.bili-video-card__image--wrap{
+  padding-top:var(--v_cover_ratio);            /* 56.25% */
+  border-radius:inherit; background-color:var(--v_bg3);
+}
+.bili-video-card__stats{
+  position:absolute; left:0; right:0; bottom:0; height:38px;
+  padding:16px 8px 6px; display:flex; align-items:center; justify-content:space-between;
+  background-image:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8));
+  color:var(--v_text_on_brand); font-size:var(--v_fs_5);
+}
+.bili-video-card__title{
+  margin:0 0 3px; height:44px; overflow:hidden;
+  color:var(--v_text1); font-size:var(--v_title_fs); font-weight:500;
+  line-height:var(--v_title_lh);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  transition:color .2s linear;
+}
+.bili-video-card:hover .bili-video-card__title{ color:var(--v_brand_blue); }
+.bili-video-card__info--bottom{
+  margin-top:4px; display:flex; align-items:center;
+  color:var(--v_text3); font-size:var(--v_subtitle_fs); line-height:var(--v_subtitle_lh);
+}
+.bili-video-card--loading{ pointer-events:none; }
+.bili-skeleton{ background:var(--v_bg3); color:transparent; border-radius:var(--v_radius_sm); }
+`;
+
+export function BiliVideoCard({
+  title = '【4K】动画名场面混剪，全程高能',
+  up = '老番茄', play = '12.4万', danmaku = '3201',
+  date = '11-20', cover, href = '/video/BV1xx411c7mD',
+  loading = false, disabled = false,
+}) {
+  const cls = ['bili-video-card', loading && 'bili-video-card--loading']
+    .filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className={cls} aria-busy={loading || undefined}>
+        <a className="bili-video-card__link" href={disabled ? undefined : href}
+           aria-disabled={disabled || undefined}
+           aria-label={`${title}，播放 ${play}，弹幕 ${danmaku}`}>
+          <div className="bili-video-card__image">
+            <div className={`bili-video-card__image--wrap${loading ? ' bili-skeleton' : ''}`}>
+              {!loading && cover && (
+                <img className="bili-video-card__cover" src={cover} alt={title} loading="lazy" />
+              )}
+            </div>
+            <div className="bili-video-card__stats" aria-hidden="true">
+              <span className="bili-video-card__play">{play}</span>
+              <span className="bili-video-card__danmaku">{danmaku}</span>
+            </div>
+          </div>
+          <h3 className="bili-video-card__title">{title}</h3>
+          <div className="bili-video-card__info--bottom">
+            <span className="bili-video-card__up">UP 主 {up}</span>
+            <span className="bili-video-card__date">· {date}</span>
+          </div>
+        </a>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '【4K】动画名场面混剪，全程高能' },
+  up: { type: String, default: '老番茄' },
+  play: { type: String, default: '12.4万' },
+  danmaku: { type: String, default: '3201' },
+  date: { type: String, default: '11-20' },
+  cover: { type: String, default: '' },
+  href: { type: String, default: '/video/BV1xx411c7mD' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <article class="bili-video-card" :class="{ 'bili-video-card--loading': loading }"
+           :aria-busy="loading || undefined">
+    <a class="bili-video-card__link" :href="disabled ? undefined : href"
+       :aria-disabled="disabled || undefined"
+       :aria-label="`${title}，播放 ${play}，弹幕 ${danmaku}`">
+      <div class="bili-video-card__image">
+        <div class="bili-video-card__image--wrap" :class="{ 'bili-skeleton': loading }">
+          <img v-if="!loading && cover" class="bili-video-card__cover"
+               :src="cover" :alt="title" loading="lazy">
+        </div>
+        <div class="bili-video-card__stats" aria-hidden="true">
+          <span class="bili-video-card__play">{{ play }}</span>
+          <span class="bili-video-card__danmaku">{{ danmaku }}</span>
+        </div>
+      </div>
+      <h3 class="bili-video-card__title">{{ title }}</h3>
+      <div class="bili-video-card__info--bottom">
+        <span class="bili-video-card__up">UP 主 {{ up }}</span>
+        <span class="bili-video-card__date">· {{ date }}</span>
+      </div>
+    </a>
+  </article>
+</template>
+
+<style scoped>
+.bili-video-card{ display:block; background:transparent; border:0; box-shadow:none; }
+.bili-video-card__image{ position:relative; border-radius:var(--v_radius); overflow:hidden; }
+.bili-video-card__image--wrap{
+  padding-top:var(--v_cover_ratio); border-radius:inherit;
+  background-color:var(--v_bg3);
+}
+.bili-video-card__stats{
+  position:absolute; left:0; right:0; bottom:0; height:38px;
+  padding:16px 8px 6px; display:flex; align-items:center; justify-content:space-between;
+  background-image:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8));
+  color:var(--v_text_on_brand); font-size:var(--v_fs_5);
+}
+.bili-video-card__title{
+  margin:0 0 3px; height:44px; overflow:hidden;
+  color:var(--v_text1); font-size:var(--v_title_fs); font-weight:500;
+  line-height:var(--v_title_lh);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  transition:color .2s linear;
+}
+.bili-video-card:hover .bili-video-card__title{ color:var(--v_brand_blue); }
+.bili-video-card__info--bottom{
+  margin-top:4px; display:flex; align-items:center;
+  color:var(--v_text3); font-size:var(--v_subtitle_fs); line-height:var(--v_subtitle_lh);
+}
+.bili-video-card--loading{ pointer-events:none; }
+.bili-skeleton{ background:var(--v_bg3); color:transparent; border-radius:var(--v_radius_sm); }
+</style>
+```
+
 - 封面比例由 --cover-radio: 56.25% 锁定，禁止写死高度。
 - 统计数字必须叠在黑色渐变上，保证白字对比度。
 - 卡片之间间距 20px，不加边框、不加阴影。
@@ -247,6 +591,186 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 .bl-search:disabled{background:#F6F7F8;color:#C9CCD0}
 ```
 
+**HTML 结构：**
+
+```html
+<form class="bili-search" role="search" aria-label="搜索视频、番剧、UP主">
+  <label class="bili-search__label" for="bili-search-input">搜索视频、番剧、UP主</label>
+  <input class="bili-search__input" id="bili-search-input" type="search" name="keyword"
+         placeholder="搜索视频、番剧、UP主" autocomplete="off"
+         aria-describedby="bili-search-hint" aria-controls="bili-search-list"
+         aria-expanded="false">
+  <button type="submit" class="bili-search__btn" aria-label="搜索">
+    <span class="bili-search__icon" aria-hidden="true">🔍</span>
+  </button>
+</form>
+<p class="bili-search__hint" id="bili-search-hint">按回车搜索，支持 UP 主昵称与 BV 号</p>
+<ul class="bili-search__list" id="bili-search-list" role="listbox" aria-label="搜索建议">
+  <li class="bili-search__item" role="option" aria-selected="false">老番茄 全部视频</li>
+  <li class="bili-search__item" role="option" aria-selected="false">新番时间表</li>
+  <li class="bili-search__item" role="option" aria-selected="false">BV1xx411c7mD</li>
+</ul>
+<input class="bili-search__input bili-search__input--disabled" type="search"
+       value="登录后可搜索历史" disabled aria-disabled="true" aria-label="搜索不可用">
+```
+
+**React：**
+
+```jsx
+const searchCss = `
+.bili-search{
+  display:flex; align-items:center; gap:8px;
+  height:var(--v_height_md); padding:0 8px;
+  border:2px solid transparent; border-radius:var(--v_radius);   /* 6px */
+  background:var(--v_graph_bg_thick);                              /* #E3E5E7 */
+  color:var(--v_text1); font-size:var(--v_fs_4);
+  transition:background-color .3s, border-color .3s;
+}
+.bili-search:focus-within{
+  background:var(--v_bg1); border-color:var(--v_brand_blue); outline:none;
+}
+.bili-search__input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:inherit; font-size:inherit; line-height:20px;
+}
+.bili-search__input::placeholder{ color:var(--v_text3); }
+.bili-search__input:disabled{ color:var(--v_text_disabled); cursor:not-allowed; }
+.bili-search__btn{
+  height:100%; padding:0 12px; border:0; border-radius:0;
+  background:transparent; color:var(--v_text2); cursor:pointer;
+}
+.bili-search__btn:hover{ background:var(--v_graph_bg_thick); }
+.bili-search__btn:disabled{ color:var(--v_text_disabled); cursor:not-allowed; }
+.bili-search--loading .bili-search__btn{ pointer-events:none; opacity:.6; }
+.bili-search--disabled{ background:var(--v_bg2); }
+`;
+
+export function BiliSearch({
+  placeholder = '搜索视频、番剧、UP主', defaultValue = '',
+  loading = false, disabled = false, onSubmit, onChange, ...rest
+}) {
+  const cls = [
+    'bili-search',
+    loading && 'bili-search--loading',
+    disabled && 'bili-search--disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{searchCss}</style>
+      <form className={cls} role="search" aria-label="搜索视频、番剧、UP主"
+            onSubmit={(e) => { e.preventDefault(); if (!disabled && !loading) onSubmit?.(e); }}>
+        <label className="bili-search__label" htmlFor="bili-search-input" hidden>
+          搜索视频、番剧、UP主
+        </label>
+        <input
+          id="bili-search-input"
+          className="bili-search__input"
+          type="search"
+          name="keyword"
+          placeholder={placeholder}
+          defaultValue={defaultValue}
+          disabled={disabled}
+          aria-disabled={disabled || undefined}
+          aria-busy={loading || undefined}
+          autoComplete="off"
+          onChange={onChange}
+          {...rest}
+        />
+        <button type="submit" className="bili-search__btn"
+                disabled={disabled || loading} aria-label="搜索">
+          <span className="bili-search__icon" aria-hidden="true">🔍</span>
+        </button>
+      </form>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+import { ref } from 'vue'
+
+const props = withDefaults(defineProps({
+  placeholder: { type: String, default: '搜索视频、番剧、UP主' },
+  modelValue: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['update:modelValue', 'submit'])
+const inner = ref(props.modelValue)
+function onInput (e) {
+  inner.value = e.target.value
+  emit('update:modelValue', inner.value)
+}
+function onSubmit () {
+  if (props.disabled || props.loading) return
+  emit('submit', inner.value)
+}
+</script>
+
+<template>
+  <form
+    class="bili-search"
+    :class="{ 'bili-search--loading': loading, 'bili-search--disabled': disabled }"
+    role="search"
+    aria-label="搜索视频、番剧、UP主"
+    @submit.prevent="onSubmit"
+  >
+    <label class="bili-search__label" for="bili-search-input" hidden>
+      搜索视频、番剧、UP主
+    </label>
+    <input
+      id="bili-search-input"
+      class="bili-search__input"
+      type="search"
+      name="keyword"
+      :placeholder="placeholder"
+      :value="inner"
+      :disabled="disabled"
+      :aria-disabled="disabled || undefined"
+      :aria-busy="loading || undefined"
+      autocomplete="off"
+      @input="onInput"
+    >
+    <button type="submit" class="bili-search__btn"
+            :disabled="disabled || loading" aria-label="搜索">
+      <span class="bili-search__icon" aria-hidden="true">🔍</span>
+    </button>
+  </form>
+</template>
+
+<style scoped>
+.bili-search{
+  display:flex; align-items:center; gap:8px;
+  height:var(--v_height_md); padding:0 8px;
+  border:2px solid transparent; border-radius:var(--v_radius);
+  background:var(--v_graph_bg_thick); color:var(--v_text1);
+  font-size:var(--v_fs_4);
+  transition:background-color .3s, border-color .3s;
+}
+.bili-search:focus-within{
+  background:var(--v_bg1); border-color:var(--v_brand_blue); outline:none;
+}
+.bili-search__input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:inherit; font-size:inherit; line-height:20px;
+}
+.bili-search__input::placeholder{ color:var(--v_text3); }
+.bili-search__input:disabled{ color:var(--v_text_disabled); cursor:not-allowed; }
+.bili-search__btn{
+  height:100%; padding:0 12px; border:0; border-radius:0;
+  background:transparent; color:var(--v_text2); cursor:pointer;
+}
+.bili-search__btn:hover{ background:var(--v_graph_bg_thick); }
+.bili-search__btn:disabled{ color:var(--v_text_disabled); cursor:not-allowed; }
+.bili-search--loading .bili-search__btn{ pointer-events:none; opacity:.6; }
+.bili-search--disabled{ background:var(--v_bg2); }
+</style>
+```
+
 - 聚焦态用 2px 透明边框预留位，避免布局抖动。
 - 圆角 6px（--v_radius），与缩略图同档。
 
@@ -263,6 +787,34 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 ```css
 .bl-channel{height:30px;line-height:30px;padding:0 12px;border:1px solid #F1F2F3;border-radius:6px;background:#F6F7F8;color:#61666D;font-size:14px;transition:background-color .3s,color .3s}
 .bl-channel:hover{background:#E3E5E7;color:#18191C}
+```
+
+**HTML 结构：**
+
+```html
+<nav class="bili-channel-nav" aria-label="内容分区">
+  <ul class="bili-channel-nav__list" role="list">
+    <li class="bili-channel-nav__item">
+      <a class="bili-channel is-active" href="/anime" aria-current="page">追番</a>
+    </li>
+    <li class="bili-channel-nav__item">
+      <a class="bili-channel" href="/game">游戏</a>
+    </li>
+    <li class="bili-channel-nav__item">
+      <a class="bili-channel" href="/music">音乐</a>
+    </li>
+    <li class="bili-channel-nav__item">
+      <a class="bili-channel" href="/tech">科技</a>
+    </li>
+    <li class="bili-channel-nav__item">
+      <a class="bili-channel" href="/live">直播</a>
+    </li>
+  </ul>
+</nav>
+<button type="button" class="bili-channel bili-channel--more" aria-expanded="false"
+        aria-controls="bili-channel-more">
+  全部分区
+</button>
 ```
 
 - 胶囊高度 30px，与按钮 32px 刻意错开一级。
@@ -286,6 +838,24 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 .bl-count{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#F85A54;color:#FFFFFF;font-size:11px;line-height:16px;text-align:center}
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="bili-tag-list" aria-label="视频标签">
+  <li class="bili-tag bili-tag--solid">番剧</li>
+  <li class="bili-tag bili-tag--subtle">高能推荐</li>
+  <li class="bili-tag bili-tag--outline">追番中</li>
+</ul>
+<button type="button" class="bili-icon-btn" aria-label="消息，5 条未读">
+  <span class="bili-icon-btn__icon" aria-hidden="true">✉</span>
+  <span class="bili-count" role="status" aria-live="polite">5</span>
+</button>
+<p class="bili-tag-note">
+  <span class="bili-tag bili-tag--subtle">1万点赞</span>
+  <span class="bili-tag-note__text">运营标签仅用于内容语义，不上按钮</span>
+</p>
+```
+
 - 标签高度 18px，字号 12px，是全站最小的可读单元。
 - 数字角标底色固定 #F85A54，不随主题变化。
 
@@ -304,8 +874,173 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 .bl-popover--lg{width:328px;padding:24px}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="bili-popover" role="dialog" aria-modal="false"
+     aria-labelledby="bili-pop-title">
+  <h3 class="bili-popover__title" id="bili-pop-title">播放设置</h3>
+  <ul class="bili-popover__list" role="menu">
+    <li class="bili-popover__item" role="menuitem" tabindex="0">
+      <span class="bili-popover__label">清晰度</span>
+      <span class="bili-popover__value">1080P 高码率</span>
+    </li>
+    <li class="bili-popover__item" role="menuitem" tabindex="0">
+      <span class="bili-popover__label">弹幕开关</span>
+      <span class="bili-popover__value" aria-pressed="true">已开启</span>
+    </li>
+    <li class="bili-popover__item" role="menuitem" tabindex="0">
+      <span class="bili-popover__label">倍速</span>
+      <span class="bili-popover__value">1.0x</span>
+    </li>
+  </ul>
+</div>
+<div class="bili-popover bili-popover--lg" role="dialog" aria-label="UP 主信息">
+  <p class="bili-popover__desc">老番茄 · 粉丝 1,234 万 · 获赞 8,765 万</p>
+  <button type="button" class="bili-btn bili-btn--pink">关注</button>
+</div>
+```
+
 - 浮层圆角 12px（--v_radius_xl），比按钮与卡片更大。
 - 不使用描边，仅用阴影区分层级。
+
+### 宿主环境规范
+
+哔哩哔哩的产品形态是「B 站 Web（b-style v5 主题）+ B 站小程序」两层，两层的**主色口径不同且都是现役**。Web 端主色是 `#00AEEC`（`--brand_blue` / `Lb5`），而**小程序官方文档里 `navigationBarBackgroundColor` / `tabBar.selectedColor` 的默认值是 `#FB7299`**——这不是「旧版遗留」，因为 `#FB7299` 在官方首页 CSS 中实测出现 4 次且全部在 `.bili-header` 命名空间下（投稿按钮、搜索按钮、直播标签、VIP 入口），是页头站点级操作的固定底色。**关键：`#FB7299` 不进 b-style token 体系**——b-style 的粉是 `#FF6699`（`--brand_pink` / `Pi5`）。三套粉/蓝并行存在，选错是最常见的生成失误。
+
+#### B 站小程序（官方文档可核实）
+
+本块数值来自 B 站小程序官方文档（`miniapp.bilibili.com/miniprogram-docs`），属于**官方一手值**；但小程序端的设计 token 体系（字号、间距、圆角）官方未公开，**需人工复核**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| navigationBarBackgroundColor | `#FB7299` | **官方小程序文档默认值**。与 Web 主色 `#00AEEC` 不同，两个都现役。**不要改成 `#00AEEC`** |
+| tabBar.selectedColor | `#FB7299` | **官方小程序文档默认值**。与 Web 端 `--brand_pink`（`#FF6699`）也不同——小程序用的是页头粉 `#FB7299` |
+| tabBar 图标尺寸 | `81px × 81px（文件 ≤ 40kb）` | 官方文档建议值。**注意这是小程序原生 tabBar 图标规格，不是 Web 端尺寸** |
+| DarkMode 适配 | `官方支持（darkmode 能力页）` | B 站小程序官方文档设有独立的 DarkMode 适配章节。**但官方未公开小程序深色 token 具体值，需人工复核**；Web 端深色值见 `html.bili_dark` 块 |
+| rpx 换算 | `1rpx = 屏宽 / 750` | 小程序通用约定以 750rpx 为设计稿基准；B 站官方文档未声明此值，**需人工复核** |
+| 正文基准字号 | `需人工复核` | 官方小程序文档未公开字号 token。Web 端 `--v_fs_4: 14px` 是否直接映射到小程序**未确认，需人工复核** |
+| 导航栏高度 / 胶囊避让 | `需人工复核` | 官方小程序文档未在本 spec 的来源中记录；实现上应通过 `wx.getMenuButtonBoundingClientRect()` 实测后避让，不要硬编码 |
+| 底部安全区 | `env(safe-area-inset-bottom)` | 小程序宿主层约定；官方文档未声明，**需人工复核** |
+
+```css
+/* 小程序端：导航栏与 tabBar 用官方默认粉 #FB7299，不用 Web 主色 */
+.bili-mp-page{
+  --status-bar-height: 0px;  /* 由 wx.getWindowInfo().statusBarHeight 注入 */
+  padding-top: var(--status-bar-height);
+  background: var(--v_bg1);
+  color: var(--v_text1);
+}
+/* 对应 app.json 中的 navigationBarBackgroundColor: "#FB7299" */
+.bili-mp-navbar{
+  height: calc(44px + var(--status-bar-height));   /* 44px 需人工复核 */
+  padding-top: var(--status-bar-height);
+  background: #FB7299;
+  color: #FFFFFF;
+}
+/* 对应 app.json 中的 tabBar.selectedColor: "#FB7299" */
+.bili-mp-tabbar{
+  height: calc(50px + env(safe-area-inset-bottom, 0px));   /* 50px 需人工复核 */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--v_bg1);
+  border-top: 1px solid var(--v_line_regular);
+}
+.bili-mp-tabbar__item.is-active{ color: #FB7299; }
+.bili-mp-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }
+```
+
+- **小程序端的主色是 `#FB7299`（官方文档默认值），不是 Web 端的 `#00AEEC`。** 两个都现役，不要统一。
+- **更不要用 b-style 的 `#FF6699` 覆盖小程序的 `#FB7299`**——它们是两套并行的粉，官方首页 CSS 里 `#FB7299` 实测 4 处仍在使用。
+- 小程序 tabBar 图标按官方建议用 81px × 81px（≤40kb），不要照抄 Web 端的 24px 图标。
+- 小程序端有官方 DarkMode 适配能力，但**官方未公开深色 token 具体值，需人工复核**；Web 端深色值（`html.bili_dark`）不能直接假设在小程序生效。
+- 自定义导航栏必须同时容纳状态栏与右上角胶囊；用 `wx.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。
+
+#### B 站 Web（官方 b-style v5 token 可核实）
+
+以下 token 全部来自官方首页 CSS `index-c5e37698.css` 的 `:root` 声明（2026-11 实抓），可直接引用。**注意官方是「区间式」媒体查询，不是单点 `min-width` 累加。**
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 主色 --brand_blue / --v_brand_blue | `#00AEEC（= Lb5）` | 官方 `--brand_blue: var(--Lb5)`，`--Lb5: #00AEEC`；同时 `--v_brand_blue: var(--brand_blue, #00AEEC)` |
+| 第二品牌色 --brand_pink | `#FF6699（= Pi5）` | b-style 的粉。**与页头 `#FB7299` 是两套并行的粉，不要混用** |
+| 三态语义别名 --v_brand_blue_hover/active/disabled | `#40C5F1 / #008AC5 / #80DAF6` | **官方 `:root` 显式声明的语义别名**（`var(--brand_blue_hover, #40C5F1)` 等），**不是推导** |
+| 三态语义别名 --v_brand_pink_hover/active/disabled | `#FF8CB0 / #E84B85 / #FFB3CA` | **官方 `:root` 显式声明的语义别名**，不是推导 |
+| 文字三态 --v_text_hover/active/disabled | `#797F87 / #61666D / #C9CCD0` | **官方语义别名**（本文此前未收录，本次补充） |
+| 线条三态 --v_line_bolder_hover/active/disabled | `#E3E5E7 / #AEB3B9 / #F1F2F3` | **官方语义别名**（本文此前未收录，本次补充） |
+| 组件高度 --v_height_xs~xl | `16 / 24 / 32 / 40 / 48px` | **官方五档高度**。按钮与搜索框用 `--v_height_md: 32px` |
+| 圆角 --v_radius / _sm / _md / _lg / _xl | `6 / 4 / 8 / 10 / 12px` | **官方五档圆角**。但 **`--v_radius_lg`（10px）官方全文只定义、无任何选择器消费**——「10px 用于哪个组件」在官方 CSS 中无答案，**需人工复核** |
+| 间距刻度（15 档） | `5 / 6 / 8 / 10 / 12 / 14 / 15 / 16 / 18 / 20 / 22 / 24 / 25 / 26 / 4px` | **官方 `:root` 声明的 15 档间距体系**（`--v_xs:5px` / `--v_xxs:6px` / `--v_smx:8px` / `--v_sm:10px` / `--v_xsm:12px` / `--v_mdx:14px` / `--v_md:15px` / `--v_xmd:16px` / `--v_lgx:18px` / `--v_lg:20px` / `--v_xlg:22px` / `--v_xlx:24px` / `--v_xl:25px` / `--v_xxl:26px` / `--v_xsx:4px`）。**注意不是常规的 4/8/12/16/20/24 六档**——本 spec 的 `layout.spacing` 与 `layout.whitespace` 中「禁止出现 13px、18px 这类零散值」与官方实际刻度表冲突 |
+| 封面比例 --cover-radio | `56.25%（16:10）` | 官方声明。封面高度由 `padding-top: 56.25%` 锁定，**禁止写死高度** |
+| 官方断点（区间式媒体查询） | `1100 / 1140 / 1300 / 1367 / 1400 / 1560 / 1701 / 2060 / 2200px` | **官方是「min-width + max-width 配对」的区间式查询**，例如 `@media(min-width:1100px)and (max-width:1366.9px)`（48 处）、`@media(min-width:2200px)`（44 处）、`@media(min-width:1701px)and (max-width:2199.9px)`（41 处）、`@media(max-width:1099.9px)`（41 处）、`@media(min-width:1367px)and (max-width:1700.9px)`（38 处）、`@media(min-width:2060px)`（16 处）、`@media(min-width:1400px)and (max-width:1559.9px)`（15 处）、`@media(min-width:1560px)and (max-width:2059.9px)`（15 处）、`@media(min-width:1140px)and (max-width:1299.9px)`（12 处）、`@media(max-width:1139.9px)`（10 处）、`@media(min-width:1300px)and (max-width:1399.9px)`（9 处）、`@media(max-width:1279.9px)`（7 处）、`@media(max-width:1440px)`（1 处）、`@media(max-width:1759px)`（1 处） |
+| 页面最大宽度 | `1759px` | 官方 `@media(max-width:1759px)` 1 处。主体内容区在 1440px 档位内收敛 |
+| 页头 `#FB7299` 的 4 处实测 | `投稿 / 搜索 / 直播标签 / VIP` | ① `.bili-header .header-upload-entry{width:90px;height:34px;border-radius:8px;background:#fb7299;color:#fff;font-weight:500;font-size:14px;line-height:20px;transition:background-color .3s}`（hover 变 `#FC8BAB`）；② `.bili-header .center-search-container .center-search__icon{height:40px;background:#fb7299}`；③ `.bili-header .header-history-live__tag--red{background:#fb7299}`；④ `.bili-header .avatar-panel-popover .vip-item__link{border-radius:4px;background-color:#fb7299;font-size:12px}`。**全部在 `.bili-header` 命名空间下，不进 b-style token 体系** |
+| 官方 secondary 按钮实测 | `height 31px / 12px 字号` | 官方 `.primary-btn{height:31px;border-radius:8px;padding:7px 12px;font-size:12px;border:1px solid var(--line_regular);background-color:var(--bg1_float)}`，hover `var(--graph_bg_thick)`，active `var(--line_regular)` + `transform:scale(.95)`。**注意高度是 31px 而非 32px，字号 12px（≥2200px 时升到 14px）** |
+| 移动端 App 断点与触控尺寸 | `需人工复核` | 官方首页 CSS 未定义移动端触控尺寸；小程序端仅公开 tabBar 图标建议尺寸 81px × 81px。**44×44px 触控下限为推荐值，官方未公开，需人工复核** |
+
+```css
+/* 直接引用官方 b-style token，不硬编码 hex */
+:root{
+  /* 官方 b-style 原始 token */
+  --brand_blue: #00AEEC;  --brand_blue_hover: #40C5F1;
+  --brand_blue_active: #008AC5;  --brand_blue_disabled: #80DAF6;
+  --brand_pink: #FF6699;  --brand_pink_hover: #FF8CB0;
+  --brand_pink_active: #E84B85;  --brand_pink_disabled: #FFB3CA;
+  --bg1: #FFFFFF;  --bg2: #F6F7F8;  --bg3: #F1F2F3;
+  --graph_bg_thick: #E3E5E7;
+  --text1: #18191C;  --text2: #61666D;  --text3: #9499A0;  --text4: #C9CCD0;
+  --line_light: #F1F2F3;  --line_regular: #E3E5E7;  --line_bold: #C9CCD0;
+  --text_hover: #797F87;  --text_active: #61666D;  --text_disabled: #C9CCD0;
+  --line_bolder_hover: #E3E5E7;  --line_bolder_active: #AEB3B9;
+  --line_bolder_disabled: #F1F2F3;
+  --v_height_xs: 16px; --v_height_sm: 24px; --v_height_md: 32px;
+  --v_height_lg: 40px; --v_height_xl: 48px;
+  --v_radius: 6px; --v_radius_sm: 4px; --v_radius_md: 8px;
+  --v_radius_lg: 10px;  /* 官方仅定义、全文无消费 */
+  --v_radius_xl: 12px;
+  --v_fs_1: 24px; --v_fs_2: 18px; --v_fs_3: 16px;
+  --v_fs_4: 14px; --v_fs_5: 13px; --v_fs_6: 12px;
+  --v_cover_ratio: 56.25%;
+
+  /* 官方 b-style 语义别名（组件层引用这一组） */
+  --v_brand_blue: var(--brand_blue, #00AEEC);
+  --v_brand_blue_hover: var(--brand_blue_hover, #40C5F1);
+  --v_brand_blue_active: var(--brand_blue_active, #008AC5);
+  --v_brand_blue_disabled: var(--brand_blue_disabled, #80DAF6);
+  --v_brand_pink: var(--brand_pink, #FF6699);
+  --v_brand_pink_hover: var(--brand_pink_hover, #FF8CB0);
+  --v_brand_pink_active: var(--brand_pink_active, #E84B85);
+  --v_brand_pink_disabled: var(--brand_pink_disabled, #FFB3CA);
+  --v_text_hover: var(--text_hover, #797F87);
+  --v_text_active: var(--text_active, #61666D);
+  --v_text_disabled: var(--text_disabled, #C9CCD0);
+  --v_line_bolder_hover: var(--line_bolder_hover, #E3E5E7);
+  --v_line_bolder_active: var(--line_bolder_active, #AEB3B9);
+  --v_line_bolder_disabled: var(--line_bolder_disabled, #F1F2F3);
+  --v_bg1: var(--bg1); --v_bg2: var(--bg2); --v_bg3: var(--bg3);
+  --v_graph_bg_thick: var(--graph_bg_thick);
+  --v_text1: var(--text1); --v_text2: var(--text2); --v_text3: var(--text3);
+  --v_line_light: var(--line_light); --v_line_regular: var(--line_regular);
+  --v_text_on_brand: #FFFFFF;
+
+  /* 卡片标题 / 元信息（随视口升档，官方实测） */
+  --v_title_fs: 15px; --v_title_lh: 22px;
+  --v_subtitle_fs: 13px; --v_subtitle_lh: 17px;
+}
+@media (min-width: 2200px){
+  :root{
+    --v_title_fs: 16px; --v_title_lh: 24px;
+    --v_subtitle_fs: 14px; --v_subtitle_lh: 19px;
+  }
+}
+```
+
+- **写组件时优先引用 `--v_*` 语义别名，不要直接写 `--brand_blue`。** 官方自己就是这么做的——`--v_brand_blue_hover: var(--brand_blue_hover, #40C5F1)` 这种带 fallback 的双层结构是 b-style 的设计。
+- **间距不要用常规 4/8/12/16/20/24 六档。** 官方是 15 档（5/6/8/10/12/14/15/16/18/20/22/24/25/26/4px），包含 5px、6px、10px、14px、15px、18px、22px、25px、26px 这些「非常规」值。
+- **`--v_radius_lg`（10px）官方全文无消费。** 不要为了「用上五档圆角」而硬给它分配组件——官方自己都没用。
+- **断点写成区间式**（`min-width` + `max-width` 配对），不要写成单点 `min-width` 累加。官方 14 条媒体查询里绝大多数是区间。
+- **页头 `#FB7299` 不进 b-style token。** 它只在 `.bili-header` 命名空间下使用（投稿 90×34px 圆角 8px / 14px / 500 / hover `#FC8BAB`、搜索按钮、直播标签、VIP 入口），复刻页头时照抄 `#FB7299`，复刻组件时用 `--v_brand_pink`（`#FF6699`）。
+- **官方 secondary 按钮高度是 31px、字号 12px**，不是 32px / 14px；`≥2200px` 时字号才升到 14px。
+- 移动端 App 的断点、栅格与触控尺寸官方未公开，**需人工复核**；不要把 Web 端的 `--v_height_*` 直接当移动端触控尺寸。
 
 ## 5. Layout Principles
 
@@ -359,6 +1094,108 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 | 浮起（大） | `0 0 30px rgba(0,0,0,.1)` | 页头下拉、popover、卡片浮层（实测最高频） | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 | 浮起（超大） | `0 8px 40px rgba(0,0,0,.1)` | 大面板与模态框 | [来源](https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-c5e37698.css) |
 
+### 深色模式实现
+
+哔哩哔哩的深色模式是**官方完整提供的一套双套色阶**——b-style v5 在同一份 CSS 里同时给出浅色 `:root` 与深色 `html.bili_dark` 两个块，**基础色（bg / text / line / 品牌色 / 状态色）全部是官方实测值，非推导**。**但有一处必须说清：hover / active 的语义别名（`--v_brand_blue_hover` 等）在 `html.bili_dark` 块中未被重定义**，因此深色下它们会回退到 `:root` 的静态 fallback（即浅色值 `#40C5F1` 等）——这意味着**官方 CSS 在深色模式下并未提供 hover/active 的语义别名**。下文的深色 hover/active 是**按官方深色色阶取值**（`Lb4 #006996` / `Lb6 #2C9CC8`），色阶值本身是官方实测，但「hover 取 Lb6、active 取 Lb4」这个映射规则是本文推断，**需人工复核**。
+
+**切换策略：** 官方机制：`html.bili_dark` 类名切换（b-style 提供完整 light/dark 双套色阶）。本节额外提供 `prefers-color-scheme` + `[data-theme]` 手动覆盖的标准包装，供非 b-style 项目使用
+
+```css
+/* 1. 浅色默认（全部为官方 :root 实测值） */
+:root{
+  --bg1: #FFFFFF;  --bg2: #F6F7F8;  --bg3: #F1F2F3;
+  --graph_bg_thick: #E3E5E7;
+  --text1: #18191C; --text2: #61666D; --text3: #9499A0; --text4: #C9CCD0;
+  --line_light: #F1F2F3; --line_regular: #E3E5E7; --line_bold: #C9CCD0;
+  --brand_blue: #00AEEC;  --brand_blue_hover: #40C5F1;
+  --brand_blue_active: #008AC5;  --brand_blue_disabled: #80DAF6;
+  --brand_pink: #FF6699;  --brand_pink_hover: #FF8CB0;
+  --brand_pink_active: #E84B85;  --brand_pink_disabled: #FFB3CA;
+  --success_green: #2AC864; --stress_red: #F85A54;
+  --operate_orange: #FF661A; --pay_yellow: #FFB027;
+  --v_radius: 6px; --v_radius_md: 8px; --v_radius_xl: 12px;
+  --v_height_md: 32px; --v_cover_ratio: 56.25%;
+  --v_text_on_brand: #FFFFFF;
+}
+
+/* 2. 官方深色块 html.bili_dark —— 基础色为官方实测值 */
+html.bili_dark{
+  --bg1: #17181A;  --bg2: #101011;  --bg3: #0A0B0C;
+  --text1: #E7E9EB; --text2: #A2A7AE; --text3: #757A81; --text4: #46494D;
+  --line_regular: #2F3134;
+  --brand_blue: #0087BD;          /* 官方深色 Lb5 */
+  --brand_pink: #D44E7D;          /* 官方深色 Pi5 */
+  --success_green: #1FA251;
+  --stress_red: #D1403E;
+  --operate_orange: #E1540D;
+  --pay_yellow: #DB8700;
+  /* 官方深色色阶（hover/active 的取值来源，色阶值为官方实测） */
+  --Lb4: #006996;  --Lb5: #0087BD;  --Lb6: #2C9CC8;
+  --Pi4: #A73E65;  --Pi5: #D44E7D;  --Pi6: #DC6D94;
+  /* 语义别名：官方未在深色块重定义，此处按官方色阶补齐（映射规则需人工复核） */
+  --brand_blue_hover: var(--Lb6);    /* #2C9CC8 */
+  --brand_blue_active: var(--Lb4);   /* #006996 */
+  --brand_pink_hover: var(--Pi6);    /* #DC6D94 */
+  --brand_pink_active: var(--Pi4);   /* #A73E65 */
+}
+
+/* 3. 跟随系统深色（非 b-style 项目的等价包装） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --bg1: #17181A;  --bg2: #101011;  --bg3: #0A0B0C;
+    --text1: #E7E9EB; --text2: #A2A7AE; --text3: #757A81; --text4: #46494D;
+    --line_regular: #2F3134;
+    --brand_blue: #0087BD;  --brand_blue_hover: #2C9CC8;  --brand_blue_active: #006996;
+    --brand_pink: #D44E7D;  --brand_pink_hover: #DC6D94;  --brand_pink_active: #A73E65;
+    --success_green: #1FA251;  --stress_red: #D1403E;
+    --operate_orange: #E1540D; --pay_yellow: #DB8700;
+  }
+}
+
+/* 4. 手动覆盖（优先级高于系统） */
+:root[data-theme='dark']{
+  --bg1: #17181A;  --bg2: #101011;  --bg3: #0A0B0C;
+  --text1: #E7E9EB; --text2: #A2A7AE; --text3: #757A81; --text4: #46494D;
+  --line_regular: #2F3134;
+  --brand_blue: #0087BD;  --brand_blue_hover: #2C9CC8;  --brand_blue_active: #006996;
+  --brand_pink: #D44E7D;  --brand_pink_hover: #DC6D94;  --brand_pink_active: #A73E65;
+  --success_green: #1FA251;  --stress_red: #D1403E;
+  --operate_orange: #E1540D; --pay_yellow: #DB8700;
+}
+:root[data-theme='light']{
+  --bg1: #FFFFFF;  --bg2: #F6F7F8;  --bg3: #F1F2F3;
+  --text1: #18191C; --text2: #61666D; --text3: #9499A0; --text4: #C9CCD0;
+  --line_regular: #E3E5E7;
+  --brand_blue: #00AEEC;  --brand_blue_hover: #40C5F1;  --brand_blue_active: #008AC5;
+  --brand_pink: #FF6699;  --brand_pink_hover: #FF8CB0;  --brand_pink_active: #E84B85;
+  --success_green: #2AC864;  --stress_red: #F85A54;
+  --operate_orange: #FF661A; --pay_yellow: #FFB027;
+}
+
+/* 5. 组件只引用变量，切换主题不需要第二份样式表 */
+body{ background: var(--bg3); color: var(--text1); }
+.bili-video-card{ background: transparent; border: 0; box-shadow: none; }
+.bili-video-card__image--wrap{ background-color: var(--bg3); }
+.bili-video-card__title{ color: var(--text1); }
+.bili-video-card:hover .bili-video-card__title{ color: var(--brand_blue); }
+.bili-video-card__info--bottom{ color: var(--text3); }
+.bili-btn--blue{ background: var(--brand_blue); color: var(--v_text_on_brand); }
+.bili-btn--blue:hover{ background: var(--brand_blue_hover); }
+.bili-btn--blue:active{ background: var(--brand_blue_active); }
+.bili-search{ background: var(--graph_bg_thick); color: var(--text1); }
+.bili-search:focus-within{ background: var(--bg1); border-color: var(--brand_blue); }
+.bili-popover{ background: var(--bg1); box-shadow: 0 0 30px rgba(0,0,0,.1); }
+```
+
+- **哪些是官方值：** `html.bili_dark` 块中的 bg1 `#17181A` / bg2 `#101011` / bg3 `#0A0B0C`、text1 `#E7E9EB` / text2 `#A2A7AE` / text3 `#757A81` / text4 `#46494D`、line_regular `#2F3134`、brand_blue `#0087BD`、brand_pink `#D44E7D`、success_green `#1FA251`、stress_red `#D1403E`、operate_orange `#E1540D`、pay_yellow `#DB8700`，以及深色色阶 `Lb4 #006996` / `Lb5 #0087BD` / `Lb6 #2C9CC8`、`Pi4 #A73E65` / `Pi5 #D44E7D` / `Pi6 #DC6D94` —— **全部为官方首页 CSS 实测值，非推导**。
+- **哪些是推导：** 深色下的 hover/active 语义映射——`brand_blue_hover → Lb6 #2C9CC8`、`brand_blue_active → Lb4 #006996`、`brand_pink_hover → Pi6 #DC6D94`、`brand_pink_active → Pi4 #A73E65`。**色阶值本身是官方的，但「hover 取更亮一级、active 取更暗一级」这个映射规则是本文推断，需人工复核。**
+- **为什么必须推导：** 官方 `html.bili_dark` 块**未重定义** `--v_brand_blue_hover` 等语义别名，因此深色下它们会回退到 `:root` 的静态 fallback（浅色值 `#40C5F1` 等）——**官方 CSS 在深色模式下并未提供 hover/active 的语义别名**。若直接引用而不补齐，深色下的 hover 会跳回浅色蓝。
+- **深色不是纯黑：** 页面骨架 `#0A0B0C` / 次级表面 `#101011` / 卡片与浮层 `#17181A`，三级都在近黑区间内但逐级抬亮；文字 `#E7E9EB` 不是纯白而是略带暖灰的浅色。
+- **深色下品牌色整体压暗一档：** 主色从 `#00AEEC` 降到 `#0087BD`，粉从 `#FF6699` 降到 `#D44E7D`——这是官方在深色色阶里做的选择，不要自行反相或提亮。
+- **页头粉 `#FB7299` 不参与深色切换。** 它不属于 b-style token 体系，只在 `.bili-header` 命名空间下使用；**官方深色块未给出它的深色版本，需人工复核**。
+- 组件 CSS 一律引用 `var(--bg*)` / `var(--text*)` / `var(--brand_*)`，不出现字面 hex——这样切换主题不需要第二份样式表。
+- 结构、间距、字号、圆角在两版完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -387,6 +1224,185 @@ font-family: -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, Arial
 - ❌ 不要使用 5px、7px、15px 这类不在刻度上的圆角与间距。
 - ❌ 不要在浮层上同时使用描边和阴影，浮层只靠阴影。
 - ❌ 不要用灰色做 disabled 按钮底，官方用的是同色阶浅档。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 主色 #00AEEC 与页头粉 #FB7299 用途不同，不要混用
+
+`#FB7299` 在官方首页 CSS 中实测出现 4 次，**全部在 `.bili-header` 命名空间下**（投稿按钮、搜索按钮、直播标签、VIP 入口），是页头站点级操作的固定底色，**不进 b-style token 体系**——b-style 的粉是 `#FF6699`。
+
+**✅ 正确：**
+
+```css
+/* 组件层：引用 b-style 语义别名 */
+.bili-btn--blue{ background: var(--v_brand_blue); }   /* #00AEEC */
+.bili-btn--pink{ background: var(--v_brand_pink); }   /* #FF6699 */
+
+/* 页头层：照抄官方 .bili-header 的固定底色 */
+.bili-header .header-upload-entry{
+  width: 90px; height: 34px; border-radius: var(--v_radius_md);
+  background: #FB7299; color: #fff;
+  font-size: var(--v_fs_4); font-weight: 500; line-height: 20px;
+  transition: background-color .3s;
+}
+.bili-header .header-upload-entry:hover{ background-color: #FC8BAB; }
+```
+
+**❌ 错误：**
+
+```css
+/* 把页头粉当组件主色 */
+.bili-btn--pink{ background: #FB7299; }
+
+/* 把组件粉当页头底色 */
+.bili-header .header-upload-entry{ background: #FF6699; }
+
+/* 把 Web 主色搬到页头投稿按钮 */
+.bili-header .header-upload-entry{ background: #00AEEC; }
+```
+
+**为什么：** B 站同时存在**三套粉/蓝**：`#00AEEC`（Web 主色 `--brand_blue`）、`#FF6699`（b-style `--brand_pink`）、`#FB7299`（页头站点级 + 小程序文档默认值）。它们不是新旧替代关系，而是**按命名空间分工**：`--brand_blue` / `--brand_pink` 属于 token 体系，出现在任何组件上；`#FB7299` 只属于 `.bili-header` 这一层。混用会立刻暴露「这不是 B 站」——因为真实页头的投稿按钮是 `#FB7299` 而不是 `#FF6699`。
+
+#### hover / active / disabled 用官方语义别名，不要自己推导
+
+官方 `:root` 显式声明了 `--v_brand_blue_hover: var(--brand_blue_hover, #40C5F1)` 等一整套语义别名，**它们是官方值，不是本文按色阶推导的**。
+
+**✅ 正确：**
+
+```css
+.bili-btn--blue{ background: var(--v_brand_blue); }
+.bili-btn--blue:hover{ background: var(--v_brand_blue_hover); }       /* #40C5F1 */
+.bili-btn--blue:active{ background: var(--v_brand_blue_active); }    /* #008AC5 */
+.bili-btn--blue:disabled{ background: var(--v_brand_blue_disabled); } /* #80DAF6 */
+
+.bili-text-link{ color: var(--v_text1); }
+.bili-text-link:hover{ color: var(--v_text_hover); }     /* #797F87 */
+.bili-text-link:active{ color: var(--v_text_active); }   /* #61666D */
+.bili-text-link:disabled{ color: var(--v_text_disabled); } /* #C9CCD0 */
+```
+
+**❌ 错误：**
+
+```css
+.bili-btn--blue{ background: #00AEEC; }
+.bili-btn--blue:hover{ background: #33BEFA; }      /* 自行提亮，非官方 */
+.bili-btn--blue:active{ background: #0095CC; }     /* 自行压暗，非官方 */
+.bili-btn--blue:disabled{ background: #CCCCCC; }   /* 用灰色做 disabled，官方用同色阶浅档 */
+
+.bili-text-link:hover{ color: #999999; }
+.bili-text-link:active{ color: #666666; }
+```
+
+**为什么：** b-style 的三态值全部**从既有色阶取值**：hover 变亮一级（`Lb4` / `Pi4`）、active 变深一级（`Lb6` / `Pi6`）、disabled 取浅档（`Lb3` / `Pi3`）。自行用 HSL 提亮/压暗会落在色阶之外，与站内其它组件不匹配。**尤其是 disabled：官方用的是同色阶浅档 `#80DAF6` / `#FFB3CA`，而不是灰色**——这是 B 站和大多数中文站最不一样的一点。文字与线条的三态同理，官方有 `--v_text_hover/active/disabled` 与 `--v_line_bolder_hover/active/disabled` 两组语义别名。
+
+#### 间距用官方 15 档，不是常规 6 档
+
+官方 `:root` 声明的间距刻度是 15 档：`--v_xs:5px` / `--v_xxs:6px` / `--v_smx:8px` / `--v_sm:10px` / `--v_xsm:12px` / `--v_mdx:14px` / `--v_md:15px` / `--v_xmd:16px` / `--v_lgx:18px` / `--v_lg:20px` / `--v_xlg:22px` / `--v_xlx:24px` / `--v_xl:25px` / `--v_xxl:26px` / `--v_xsx:4px`。
+
+**✅ 正确：**
+
+```css
+/* 引用官方 15 档间距 token */
+.bili-video-card__info--bottom{ margin-top: var(--v_xsx); }   /* 4px */
+.bili-video-card__stats{ padding: 16px var(--v_smx) 6px; } /* 8px / 6px */
+.bili-video-grid{ gap: var(--v_lg); }                     /* 20px */
+.bili-popover--lg{ padding: var(--v_xlx); }               /* 24px */
+.bili-popover{ padding: var(--v_xsm) 0; }                  /* 12px */
+```
+
+**❌ 错误：**
+
+```css
+/* 套用常规 6 档体系 */
+.bili-video-card__info--bottom{ margin-top: 4px; }
+.bili-video-card__stats{ padding: 16px 8px 6px; }
+.bili-video-grid{ gap: 16px; }        /* 官方栅格间距是 20px，不是 16px */
+.bili-popover--lg{ padding: 32px; }   /* 32px 不在官方 15 档刻度里 */
+.bili-popover{ padding: 12px 0; }
+.bili-btn{ gap: 6px; }
+```
+
+**为什么：** B 站的间距体系比常规的 4/8/12/16/20/24 六档**密得多**——它有 15 档，包含 5px、6px、10px、14px、15px、18px、22px、25px、26px 这些「非常规」值。这是为了在 20px 栅格间距与 44px 标题区之间做更细的微调（标题与元信息之间只留 4px，信息区与封面之间留 8px）。套用常规六档会让间距分布变粗，卡片内部的呼吸感立刻不对。
+
+#### 视频卡片零边框零阴影，浮层才允许阴影
+
+官方 CSS 中视频卡片、频道胶囊、搜索框全部在同一平面上，靠背景灰阶差（`#FFFFFF` / `#F6F7F8` / `#F1F2F3` / `#E3E5E7`）与 1px 描边区分，**不使用任何阴影**。
+
+**✅ 正确：**
+
+```css
+.bili-video-card{
+  background: transparent;
+  border: 0;
+  box-shadow: none;              /* 内容平面化 */
+}
+.bili-video-card__image{
+  border-radius: var(--v_radius);  /* 6px */
+  overflow: hidden;
+}
+.bili-video-card__image--wrap{
+  padding-top: var(--v_cover_ratio);   /* 56.25%，禁止写死高度 */
+  background-color: var(--v_bg3);
+}
+.bili-popover{
+  background: var(--v_bg1);
+  border-radius: var(--v_radius_xl);   /* 12px */
+  box-shadow: 0 0 30px rgba(0,0,0,.1);  /* 浮层才允许 */
+  border: 0;
+}
+```
+
+**❌ 错误：**
+
+```css
+.bili-video-card{
+  background: #FFFFFF;
+  border: 1px solid #E3E5E7;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  border-radius: 8px;
+}
+.bili-video-card__image{ height: 140px; }   /* 写死高度，破坏 16:10 */
+.bili-popover{
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E3E5E7;                /* 浮层不描边 */
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);    /* 阴影范围太小 */
+}
+```
+
+**为什么：** B 站的深度体系是「内容平面化、操作浮起化」：**用阴影的出现与否区分「内容」与「操作」**。卡片加阴影会把 10~14 张卡片同时抬起来，页面底色 `#F1F2F3` 提供的 20px 灰底间隙就失去意义了。浮层的阴影特征是「大范围、低透明度、零偏移」（`0 0 30px rgba(0,0,0,.1)`），而不是常见的 `0 4px 12px` 带 y 偏移的投影。另外浮层不能同时用描边和阴影——官方浮层只靠阴影。
+
+#### --v_radius_lg（10px）官方只定义、无消费，不要硬派用途
+
+官方 `:root` 声明了 `--v_radius: 6px; --v_radius_sm: 4px; --v_radius_md: 8px; --v_radius_lg: 10px; --v_radius_xl: 12px`，但**全文检索 `var(--v_radius_lg)` 命中数为 0**——没有任何选择器消费它。
+
+**✅ 正确：**
+
+```css
+/* 只用官方实际消费的四档圆角 */
+.bili-video-card__image{ border-radius: var(--v_radius); }      /* 6px 缩略图 */
+.bili-channel{ border-radius: var(--v_radius); }               /* 6px 胶囊 */
+.bili-btn{ border-radius: var(--v_radius_md); }                 /* 8px 按钮 */
+.bili-search{ border-radius: var(--v_radius); }                 /* 6px 搜索框 */
+.bili-tag{ border-radius: var(--v_radius_sm); }                  /* 4px 标签 */
+.bili-popover{ border-radius: var(--v_radius_xl); }              /* 12px 浮层 */
+```
+
+**❌ 错误：**
+
+```css
+/* 为了「用满五档」而硬给 10px 派用途 */
+.bili-panel{ border-radius: var(--v_radius_lg); }   /* 官方无此用法 */
+.bili-modal{ border-radius: var(--v_radius_lg); }
+.bili-card{ border-radius: var(--v_radius_lg); }
+
+/* 或者干脆写死 10px */
+.bili-panel{ border-radius: 10px; }
+```
+
+**为什么：** 「五档圆角」是 `:root` 的**声明数**，不是**使用数**。官方 CSS 全文没有任何选择器消费 `var(--v_radius_lg)`——这说明 10px 在现行线上样式里是一个**预留而未启用**的档位。给它硬派用途等于凭空发明官方没有的规则；如果确实需要 10px，应先确认官方设计规范，**需人工复核**。同类元素必须落在同一档上（缩略图与胶囊 6px、按钮与浮层 8px、面板 12px、标签 4px），这是官方实际表现出来的规律。
 
 ## 8. Responsive Behavior
 

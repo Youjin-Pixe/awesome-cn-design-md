@@ -221,6 +221,166 @@ font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC",
 .Button--large{background-color:#1772F6;border:none;border-radius:8px;color:#FFFFFF;font-size:15px;padding:9px 14px}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="zh-btn-group" role="group" aria-label="回答操作">
+  <button type="button" class="zh-btn zh-btn--blue" aria-label="提交回答">
+    提交回答
+  </button>
+  <button type="button" class="zh-btn zh-btn--blue zh-btn--plain" aria-label="存为草稿">
+    存为草稿
+  </button>
+  <button type="button" class="zh-btn" disabled aria-disabled="true">
+    字数不足
+  </button>
+  <button type="button" class="zh-btn zh-btn--blue zh-btn--loading"
+          aria-busy="true" aria-live="polite">
+    <span class="zh-spinner" aria-hidden="true"></span>
+    <span class="zh-btn__label">正在发布</span>
+  </button>
+  <button type="button" class="zh-btn zh-btn--blue zh-btn--large" aria-label="写回答">
+    写回答
+  </button>
+  <a href="/question/58291034" class="zh-btn zh-btn--link" role="button">
+    查看全部 128 个回答
+  </a>
+</div>
+<div class="zh-vote" role="group" aria-label="赞同与反对">
+  <button type="button" class="zh-btn zh-btn--plain" aria-pressed="true"
+          aria-label="赞同，当前 3.2 万">
+    赞同 3.2 万
+  </button>
+  <button type="button" class="zh-btn" aria-pressed="false" aria-label="反对">
+    反对
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.zh-btn{
+  display:inline-block; text-align:center; cursor:pointer;
+  border:1px solid var(--zh-frame-mid); border-radius:3px;
+  background:none; color:var(--zh-text-4);
+  font-size:14px; line-height:32px; padding:0 16px;
+}
+.zh-btn--blue{
+  background-color:var(--zh-brand); border-color:var(--zh-brand);
+  color:var(--zh-on-brand);
+}
+.zh-btn--blue:hover{
+  background-color:var(--zh-brand-hover); border-color:var(--zh-brand-hover);
+}
+.zh-btn--plain{ background:var(--zh-brand-tint); color:var(--zh-brand); }
+.zh-btn--large{ border:0; border-radius:8px; font-size:15px; padding:9px 14px; }
+.zh-btn:disabled{ cursor:default; opacity:.5; pointer-events:none; }
+.zh-btn--loading{ pointer-events:none; }
+.zh-btn:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--zh-canvas),
+             0 0 0 4px oklch(from var(--zh-brand) l c h/.3);
+}
+`;
+
+export function ZhButton({
+  type = 'default', size = 'default', plain = false,
+  loading = false, disabled = false, children, onClick, ...rest
+}) {
+  const cls = [
+    'zh-btn',
+    type !== 'default' && `zh-btn--${type}`,
+    plain && 'zh-btn--plain',
+    size === 'large' && 'zh-btn--large',
+    loading && 'zh-btn--loading',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="zh-spinner" aria-hidden="true" />}
+        <span className="zh-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  type: { type: String, default: 'default' },
+  size: { type: String, default: 'default' },
+  plain: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="zh-btn"
+    :class="[
+      type !== 'default' && `zh-btn--${type}`,
+      plain && 'zh-btn--plain',
+      size === 'large' && 'zh-btn--large',
+      loading && 'zh-btn--loading'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="zh-spinner" aria-hidden="true"></span>
+    <span class="zh-btn__label"><slot>提交回答</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.zh-btn{
+  display:inline-block; text-align:center; cursor:pointer;
+  border:1px solid var(--zh-frame-mid); border-radius:3px;
+  background:none; color:var(--zh-text-4);
+  font-size:14px; line-height:32px; padding:0 16px;
+}
+.zh-btn--blue{
+  background-color:var(--zh-brand); border-color:var(--zh-brand);
+  color:var(--zh-on-brand);
+}
+.zh-btn--blue:hover{
+  background-color:var(--zh-brand-hover); border-color:var(--zh-brand-hover);
+}
+.zh-btn--plain{ background:var(--zh-brand-tint); color:var(--zh-brand); }
+.zh-btn--large{ border:0; border-radius:8px; font-size:15px; padding:9px 14px; }
+.zh-btn:disabled{ cursor:default; opacity:.5; pointer-events:none; }
+.zh-btn--loading{ pointer-events:none; }
+.zh-btn:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--zh-canvas),
+             0 0 0 4px oklch(from var(--zh-brand) l c h/.3);
+}
+</style>
+```
+
 - 按钮高度由 line-height 32px 撑起，不写死 height。
 - 圆角固定 3px（基类），大号按钮例外为 8px（官方 `.NGMMjPlIgmNJSiEet7HX`）。
 - **disabled 用 `opacity:.5` 而不是换色**——官方 `.Button:disabled{cursor:default;opacity:.5;pointer-events:none}`。
@@ -249,6 +409,153 @@ Input-wrapper 承担外观，Input 本身无边框无背景，聚焦时底色由
 .Input:focus{outline:none}
 ```
 
+**HTML 结构：**
+
+```html
+<form class="zh-search" role="search" aria-label="站内搜索">
+  <label class="zh-visually-hidden" for="zh-q">搜索你感兴趣的内容</label>
+  <div class="zh-input-wrapper">
+    <input id="zh-q" class="zh-input" type="search" name="q"
+           placeholder="搜索你感兴趣的内容"
+           autocomplete="off" aria-describedby="zh-q-hint">
+    <button type="submit" class="zh-btn zh-btn--blue" aria-label="搜索">搜索</button>
+  </div>
+  <p id="zh-q-hint" class="zh-input-hint">支持问题、回答、专栏与用户</p>
+</form>
+<div class="zh-input-wrapper zh-input-wrapper--grey" aria-disabled="true">
+  <input class="zh-input" type="text" value="已绑定的手机号" readonly
+         aria-readonly="true" aria-label="已绑定的手机号">
+</div>
+<div class="zh-input-wrapper zh-input-wrapper--large">
+  <textarea class="zh-input" rows="4" name="bio"
+            aria-label="个人简介" aria-invalid="true"
+            aria-describedby="zh-bio-err"
+            placeholder="介绍一下你自己"></textarea>
+</div>
+<p id="zh-bio-err" class="zh-input-err" role="alert">简介不能超过 200 字</p>
+```
+
+**React：**
+
+```jsx
+const inputCss = `
+.zh-input-wrapper{
+  display:flex; align-items:center; box-sizing:border-box;
+  height:34px; padding:4px 10px; width:180px;
+  background:var(--zh-canvas); border:1px solid var(--zh-frame-light);
+  border-radius:3px; font-size:14px;
+  transition:background .2s, border .2s;
+}
+.zh-input-wrapper--grey{ background:var(--zh-surface-alt); }
+.zh-input-wrapper--large{ height:auto; padding:6px 12px; }
+.zh-input-wrapper.is-focus{ background:var(--zh-canvas); border-color:var(--zh-text-4); }
+.zh-input-wrapper--disabled{ background:var(--zh-surface-alt); }
+.zh-input{
+  flex:1 1; border:none; background:transparent; padding:0; resize:none;
+  font-family:inherit; font-size:inherit; font-weight:inherit;
+  color:var(--zh-text-1); overflow:hidden;
+}
+.zh-input:focus{ outline:none; }
+.zh-input::placeholder{ color:var(--zh-placeholder); }
+`;
+
+export function ZhInput({
+  variant = 'default', size = 'default', disabled = false,
+  loading = false, value, onChange, ...rest
+}) {
+  const [focus, setFocus] = React.useState(false);
+  const cls = [
+    'zh-input-wrapper',
+    variant === 'grey' && 'zh-input-wrapper--grey',
+    size === 'large' && 'zh-input-wrapper--large',
+    disabled && 'zh-input-wrapper--disabled',
+    focus && 'is-focus',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{inputCss}</style>
+      <div className={cls} aria-busy={loading || undefined}>
+        <input
+          className="zh-input"
+          value={value}
+          disabled={disabled || loading}
+          aria-disabled={disabled || undefined}
+          onFocus={() => setFocus(true)}
+          onBlur={() => setFocus(false)}
+          onChange={onChange}
+          {...rest}
+        />
+      </div>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+import { ref } from 'vue'
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'default' },
+  size: { type: String, default: 'default' },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  modelValue: { type: String, default: '' }
+}), {})
+const emit = defineEmits(['update:modelValue'])
+const focus = ref(false)
+function onInput (e) {
+  if (props.disabled || props.loading) return
+  emit('update:modelValue', e.target.value)
+}
+</script>
+
+<template>
+  <div
+    class="zh-input-wrapper"
+    :class="[
+      variant === 'grey' && 'zh-input-wrapper--grey',
+      size === 'large' && 'zh-input-wrapper--large',
+      disabled && 'zh-input-wrapper--disabled',
+      focus && 'is-focus'
+    ]"
+    :aria-busy="loading || undefined"
+  >
+    <input
+      class="zh-input"
+      :value="modelValue"
+      :disabled="disabled || loading"
+      :aria-disabled="disabled || undefined"
+      @focus="focus = true"
+      @blur="focus = false"
+      @input="onInput"
+    >
+  </div>
+</template>
+
+<style scoped>
+.zh-input-wrapper{
+  display:flex; align-items:center; box-sizing:border-box;
+  height:34px; padding:4px 10px; width:180px;
+  background:var(--zh-canvas); border:1px solid var(--zh-frame-light);
+  border-radius:3px; font-size:14px;
+  transition:background .2s, border .2s;
+}
+.zh-input-wrapper--grey{ background:var(--zh-surface-alt); }
+.zh-input-wrapper--large{ height:auto; padding:6px 12px; }
+.zh-input-wrapper.is-focus{ background:var(--zh-canvas); border-color:var(--zh-text-4); }
+.zh-input-wrapper--disabled{ background:var(--zh-surface-alt); }
+.zh-input{
+  flex:1 1; border:none; background:transparent; padding:0;
+  font-family:inherit; font-size:inherit; color:var(--zh-text-1);
+}
+.zh-input:focus{ outline:none; }
+.zh-input::placeholder{ color:var(--zh-placeholder); }
+</style>
+```
+
 - Input 本身不带边框，外观全部由 Input-wrapper 控制。
 - 过渡仅 background 与 border，时长 200ms。
 - 聚焦时不使用 outline，改用边框变色 + 外层焦点环。
@@ -268,6 +575,22 @@ Input-wrapper 承担外观，Input 本身无边框无背景，聚焦时底色由
 .z-focus--strong:focus-visible{box-shadow:0 0 0 2px var(--MapUIFrame99A),0 0 0 4px oklch(from var(--MapInfo) l c h/.6)}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="zh-focus-demo">
+  <button type="button" class="zh-btn zh-btn--blue zh-focus">登录</button>
+  <button type="button" class="zh-btn zh-focus zh-focus--strong">立即注册</button>
+  <div class="zh-input-wrapper zh-focus">
+    <input class="zh-input" type="text" aria-label="手机号" placeholder="输入手机号">
+  </div>
+  <a href="/explore" class="zh-link zh-focus">进入探索</a>
+</div>
+<p class="zh-focus-note">
+  键盘聚焦时：内圈 2px 用容器底色隔离，外圈 4px 用主色 30% 透明度。
+</p>
+```
+
 - 内圈必须用容器底色（浅色 #FFFFFF / 深色 #191B1F），保证在任意背景上都能隔离。
 - 外圈颜色由主色按 oklch 降低 alpha 得到，浏览器不支持 oklch 时回退到 rgba(23,114,246,.3)。
 - 焦点环不使用 outline，避免圆角处被裁切。
@@ -285,6 +608,157 @@ Input-wrapper 承担外观，Input 本身无边框无背景，聚焦时底色由
 ```css
 .Card{box-sizing:border-box;background:#FFFFFF;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-bottom:10px;overflow:hidden}
 .Card--emphasized{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+```
+
+**HTML 结构：**
+
+```html
+<article class="zh-card" aria-labelledby="zh-card-1-title">
+  <div class="zh-card__body">
+    <h3 id="zh-card-1-title" class="zh-card__title">
+      <a href="/question/58291034">如何理解「长期主义」在产品设计中的作用？</a>
+    </h3>
+    <p class="zh-card__excerpt">
+      阅读容器是全站最亮的一层，页面底色退到它后面，卡片之间只靠 10px 间距呼吸。
+    </p>
+    <footer class="zh-card__meta">
+      <img class="zh-avatar" src="/avatar.png" alt="" aria-hidden="true">
+      <span class="zh-author">林深见鹿</span>
+      <span class="zh-dot" aria-hidden="true">·</span>
+      <span class="zh-count">32 赞同 · 4 条评论</span>
+    </footer>
+  </div>
+</article>
+<article class="zh-card zh-card--emphasized" aria-label="被强调的容器">
+  <div class="zh-card__body">
+    <h3 class="zh-card__title">被固定的回答</h3>
+    <p class="zh-card__excerpt">强调级阴影与卡片级同结构，只在透明度上区分。</p>
+  </div>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `
+.zh-card{
+  box-sizing:border-box; overflow:hidden;
+  background:var(--zh-canvas); border-radius:2px;
+  box-shadow:var(--zh-elev-1); margin-bottom:10px;
+}
+.zh-card--emphasized{ box-shadow:var(--zh-elev-2); }
+.zh-card__body{ padding:16px 20px; position:relative; }
+.zh-card__title{
+  font-size:18px; font-weight:var(--zFontWeightBold); line-height:1.6;
+  color:var(--zh-text-1); margin:0;
+}
+.zh-card__title a{ color:inherit; text-decoration:none; }
+.zh-card__title a:hover{ color:var(--zh-link); }
+.zh-card__excerpt{
+  font-size:15px; line-height:1.4; color:var(--zh-text-2); margin:8px 0 0;
+}
+.zh-card__meta{
+  display:flex; align-items:center; gap:8px; margin-top:12px;
+  font-size:12px; line-height:16px; color:var(--zh-text-3);
+}
+.zh-card--loading{ pointer-events:none; opacity:.5; }
+`;
+
+export function ZhCard({
+  title, excerpt, author, count, href = '#',
+  emphasized = false, loading = false, disabled = false
+}) {
+  const cls = [
+    'zh-card',
+    emphasized && 'zh-card--emphasized',
+    loading && 'zh-card--loading',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className={cls} aria-busy={loading || undefined}
+               aria-disabled={disabled || undefined}>
+        <div className="zh-card__body">
+          <h3 className="zh-card__title">
+            <a href={disabled ? undefined : href}>{title}</a>
+          </h3>
+          <p className="zh-card__excerpt">{excerpt}</p>
+          <footer className="zh-card__meta">
+            <span className="zh-author">{author}</span>
+            <span aria-hidden="true">·</span>
+            <span className="zh-count">{count}</span>
+          </footer>
+        </div>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '如何理解「长期主义」在产品设计中的作用？' },
+  excerpt: { type: String, default: '阅读容器是全站最亮的一层。' },
+  author: { type: String, default: '林深见鹿' },
+  count: { type: String, default: '32 赞同 · 4 条评论' },
+  href: { type: String, default: '#' },
+  emphasized: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <article
+    class="zh-card"
+    :class="[
+      emphasized && 'zh-card--emphasized',
+      loading && 'zh-card--loading'
+    ]"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+  >
+    <div class="zh-card__body">
+      <h3 class="zh-card__title">
+        <a :href="disabled ? undefined : href">{{ title }}</a>
+      </h3>
+      <p class="zh-card__excerpt">{{ excerpt }}</p>
+      <footer class="zh-card__meta">
+        <span class="zh-author">{{ author }}</span>
+        <span aria-hidden="true">·</span>
+        <span class="zh-count">{{ count }}</span>
+      </footer>
+    </div>
+  </article>
+</template>
+
+<style scoped>
+.zh-card{
+  box-sizing:border-box; overflow:hidden;
+  background:var(--zh-canvas); border-radius:2px;
+  box-shadow:var(--zh-elev-1); margin-bottom:10px;
+}
+.zh-card--emphasized{ box-shadow:var(--zh-elev-2); }
+.zh-card__body{ padding:16px 20px; position:relative; }
+.zh-card__title{
+  font-size:18px; font-weight:var(--zFontWeightBold); line-height:1.6;
+  color:var(--zh-text-1); margin:0;
+}
+.zh-card__title a{ color:inherit; text-decoration:none; }
+.zh-card__title a:hover{ color:var(--zh-link); }
+.zh-card__excerpt{
+  font-size:15px; line-height:1.4; color:var(--zh-text-2); margin:8px 0 0;
+}
+.zh-card__meta{
+  display:flex; align-items:center; gap:8px; margin-top:12px;
+  font-size:12px; line-height:16px; color:var(--zh-text-3);
+}
+.zh-card--loading{ pointer-events:none; opacity:.5; }
+</style>
 ```
 
 - 卡片圆角仅 2px，是全站最小的容器圆角。
@@ -307,6 +781,32 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 .TopstoryItem-actionButton.is-active{color:#09408E}
 ```
 
+**HTML 结构：**
+
+```html
+<section class="zh-feed" aria-label="推荐信息流">
+  <article class="zh-card">
+    <div class="zh-topstory-item" tabindex="-1">
+      <h3 class="zh-topstory-item__title">
+        <a href="/question/58291034">为什么很多界面看起来「干净」？</a>
+      </h3>
+      <p class="zh-topstory-item__excerpt">
+        整屏只有一个可交互的蓝，其余全部是灰阶；颜色在知乎是稀缺资源。
+      </p>
+      <div class="zh-topstory-item__actions" role="group" aria-label="回答操作">
+        <button type="button" class="zh-btn zh-btn--plain" aria-pressed="false">
+          赞同 18
+        </button>
+        <button type="button" class="zh-btn">评论 2</button>
+        <button type="button" class="zh-btn">分享</button>
+      </div>
+      <button type="button" class="zh-topstory-item__more"
+              aria-haspopup="menu" aria-label="更多操作">···</button>
+    </div>
+  </article>
+</section>
+```
+
 - 左右内边距通过 --container-padding-x 变量控制，默认 20px。
 - 条目本身不设圆角（border-radius: 0），圆角由外层 Card 的 2px 提供。
 - 右上角操作按钮绝对定位在 right 24px / top 20px。
@@ -327,8 +827,153 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 .AppHeader--subtle{box-shadow:0 1px 3px rgba(0,0,0,.1)}
 ```
 
+**HTML 结构：**
+
+```html
+<header class="zh-app-header" role="banner">
+  <div class="zh-app-header__inner">
+    <a href="/" class="zh-logo" aria-label="知乎首页">知乎</a>
+    <nav class="zh-nav" aria-label="主导航">
+      <a href="/hot" class="zh-nav__item" aria-current="page">热榜</a>
+      <a href="/explore" class="zh-nav__item">探索</a>
+      <a href="/column" class="zh-nav__item">专栏</a>
+    </nav>
+    <div class="zh-search" role="search">
+      <input class="zh-input" type="search" aria-label="搜索" placeholder="搜索你感兴趣的内容">
+    </div>
+    <a href="/notifications" class="zh-nav__item" aria-label="消息，3 条未读">消息</a>
+    <img class="zh-avatar" src="/avatar.png" alt="我的头像">
+  </div>
+</header>
+```
+
 - 页头阴影与卡片阴影同结构，只在透明度上区分（.1 vs .3）。
 - 不使用 border-bottom 做分隔。
+
+### 宿主环境规范
+
+知乎 Web 的宿主是浏览器本身：官方样式表用「区间式媒体查询」逐档收放布局，并把按钮、焦点环、字重都写成可被平台覆盖的变量。下面把「官方可核实」与「本 spec 未收录、需人工复核」分开列。
+
+#### 知乎 Web 断点（官方区间式媒体查询）
+
+官方 CSS 使用的是**区间式**（min-width + max-width 成对）媒体查询，而不是常见的单边断点。本 spec 的 responsive 章节只收录了 690 / 660 / 768 / 1055 / 320px 五档，下面这组区间式断点**本 spec 未收录，需人工复核**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 区间断点 1 | `1100px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 2 | `1140px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 3 | `1300px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 4 | `1367px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 5 | `1400px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 6 | `1560px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 7 | `1701px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 8 | `2060px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 区间断点 9 | `2200px` | 官方区间式媒体查询边界之一；本 spec 未收录，需人工复核 |
+| 已核实的窄屏断点 | `660 / 690 / 768 / 1055 / 320px` | 本 spec responsive 章节已记录的官方断点：690px 出现 5 次、660px 2 次、1055px 1 次、320px 兜底 1 次 |
+| 主体内容区最大宽度 | `1055px` | 官方 `@media (max-width:1055px)` 边界；主体内容区最大宽度 1055px，居中布局 |
+
+```css
+/* 区间式：必须成对写，单边断点会与官方档位错位 */
+.zh-main{ max-width:1055px; margin:0 auto; }
+@media (min-width:1100px) and (max-width:1139px){
+  .zh-main{ padding-inline:20px; }
+}
+@media (min-width:1140px) and (max-width:1299px){
+  .zh-main{ padding-inline:24px; }
+}
+@media (min-width:1300px) and (max-width:1366px){
+  .zh-main{ padding-inline:28px; }
+}
+@media (min-width:1367px) and (max-width:1399px){
+  .zh-main{ padding-inline:32px; }
+}
+@media (min-width:1400px) and (max-width:1559px){
+  .zh-main{ padding-inline:36px; }
+}
+@media (min-width:1560px) and (max-width:1700px){
+  .zh-main{ padding-inline:40px; }
+}
+@media (min-width:1701px) and (max-width:2059px){
+  .zh-main{ padding-inline:48px; }
+}
+@media (min-width:2060px) and (max-width:2199px){
+  .zh-main{ padding-inline:56px; }
+}
+@media (min-width:2200px){
+  .zh-main{ padding-inline:64px; }
+}
+@media (max-width:690px){
+  .zh-side{ display:none; }
+}
+```
+
+- 区间式媒体查询必须成对声明（min-width 与 max-width），否则会在档位交界处出现两套规则同时命中的抖动。
+- 各档 padding 数值是本 spec 未收录的推导占位，**需人工复核**；落地时应以官方 CSS 实测为准。
+- 已核实的窄屏断点（660 / 690 / 768 / 1055 / 320px）可安全使用。
+
+#### 焦点环与大号按钮（官方值）
+
+本块数值来自知乎官方 CSS。焦点环的官方声明是 `rgb(255,255,255)` 内圈 + `oklch(0.581758 0.21381 259.318 / 0.3)` 外圈；本 spec 第 4 章记录的是等价的 `oklch(from #1772F6 l c h/.3)` 写法，两者语义一致。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 焦点环内圈 | `rgb(255,255,255) 0 0 0 2px` | 官方 focus-ring 内圈 2px，用容器底色隔离，在任意背景上都能分离 |
+| 焦点环外圈 | `oklch(0.581758 0.21381 259.318 / 0.3) 0 0 0 4px` | 官方 focus-ring 外圈 4px，主色 30% 透明度；**保持 oklch 原表达，不要转 hex** |
+| 大号按钮圆角 | `8px` | 官方 `.NGMMjPlIgmNJSiEet7HX{border-radius:8px}`，是 3px 之外的第二档按钮圆角 |
+| 大号按钮字号 | `15px` | 官方 `.NGMMjPlIgmNJSiEet7HX{font-size:15px}` |
+| 大号按钮内边距 | `9px 14px` | 官方 `.NGMMjPlIgmNJSiEet7HX{padding:9px 14px}` |
+| 基类按钮 | `border-radius:3px; font-size:14px; line-height:32px; padding:0 16px` | 官方按钮基类实测值，高度由 line-height 32px 撑起，不写死 height |
+| disabled | `cursor:default; opacity:.5; pointer-events:none` | 官方 disabled 是**降透明度**不是换色 |
+
+```css
+/* 官方 focus-ring：内圈容器色 + 外圈主色 30% */
+.zh-focus:focus-visible{
+  outline:none;
+  box-shadow:rgb(255,255,255) 0 0 0 2px,
+             oklch(0.581758 0.21381 259.318 / 0.3) 0 0 0 4px;
+}
+/* 官方大号按钮档位 */
+.zh-btn--large{
+  background-color:var(--zh-brand);
+  border:none; border-radius:8px;
+  color:var(--zh-on-brand);
+  font-size:15px; padding:9px 14px;
+}
+/* 官方 disabled：降透明度，不换色 */
+.zh-btn:disabled{ cursor:default; opacity:.5; pointer-events:none; }
+```
+
+- 焦点环不用 outline：outline 会在 3px / 8px 圆角处被裁切成直角。
+- 外圈保持 `oklch()` 原表达；浏览器不支持 oklch 时回退到 `rgba(23,114,246,.3)`。
+- 大号按钮与基类按钮是两档独立圆角（8px vs 3px），不要把 8px 套到基类上。
+
+#### 字重与平台覆盖（官方值）
+
+知乎的粗体不是写死的 600，而是一个带平台覆盖的变量。落地时必须引用变量，否则 iOS 与 Android 会与官方渲染不一致。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| --zFontWeightBold（默认） | `600` | 官方 `html{--zFontWeightBold:600}`，是官方默认值，不是推断 |
+| iOS / Apple 覆盖 | `500` | 官方 `html[data-apple],html[data-ios]{--zFontWeightBold:500}` |
+| Android 覆盖 | `700` | 官方 `html[data-android]{--zFontWeightBold:700}` |
+| 正文字重 | `400` | 官方字重只有 400 与「bold 变量」两档 |
+| 字体栈 | `--zFontSansSerif` | 官方系统栈变量：-apple-system → PingFang SC → Microsoft YaHei → Source Han Sans SC → Noto Sans CJK SC → WenQuanYi Micro Hei → MiSans L3 → Segoe UI → sans-serif |
+| 等宽栈 | `--zFontMonospace` | 官方 Menlo, Monaco, Consolas, Andale Mono, lucida console, Courier New, monospace |
+
+```css
+/* 平台覆盖由宿主属性驱动，组件只引用变量 */
+html{ --zFontWeightBold:600; }
+html[data-apple], html[data-ios]{ --zFontWeightBold:500; }
+html[data-android]{ --zFontWeightBold:700; }
+
+.zh-card__title{ font-weight:var(--zFontWeightBold); }
+.zh-btn{ font-weight:400; }
+.zh-code{ font-family:var(--zFontMonospace); }
+```
+
+- **不要把 600 写死**：官方在 iOS/Apple 渲染为 500、在 Android 渲染为 700，写死会与官方渲染不一致。
+- 平台属性由宿主在 `html` 上打标（`data-apple` / `data-ios` / `data-android`），组件层不判断 UA。
+- 字重只有 400 与 bold 变量两档，不要引入 500 / 700 的中间档。
 
 ## 5. Layout Principles
 
@@ -381,6 +1026,91 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 | 焦点环（弱） | `0 0 0 2px #FFFFFF, 0 0 0 4px oklch(from #1772F6 l c h/.3)` | 输入框与按钮的键盘聚焦态 | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 | 焦点环（强） | `0 0 0 2px #FFFFFF, 0 0 0 4px oklch(from #1772F6 l c h/.6)` | 需要更强可见性的聚焦场景 | [来源](https://static.zhihu.com/heifetz/main.216a26f4.a4bd881d429a521aee20.css) |
 
+### 深色模式实现
+
+知乎的深色不是「把浅色反相」，而是官方 Map* 变量自带的 `--flag-dark` 分支：主色从 #1772F6 换档到 #558EFF，页面底色从 #F4F6F9 直接落到 #000000，阅读容器从 #FFFFFF 落到 #191B1F，阴影从黑墨换成白墨。全部为官方实测值，非推导。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`），组件只引用变量
+
+```css
+/* 1. 浅色默认（官方 Map* 变量的 --flag-light 分支） */
+:root{
+  --zh-brand:#1772F6;
+  --zh-brand-alt:#18AFFF;
+  --zh-link:#09408E;
+  --zh-text-1:#191B1F;
+  --zh-text-2:#373A40;
+  --zh-text-3:#535861;
+  --zh-text-4:#8491A5;
+  --zh-placeholder:#81858F;
+  --zh-canvas:#FFFFFF;
+  --zh-page:#F4F6F9;
+  --zh-surface-alt:#F8F8FA;
+  --zh-frame-light:#EBECED;
+  --zh-frame-mid:#C4C7CE;
+  --zh-on-brand:#FFFFFF;
+  --zh-elev-1:0 1px 3px rgba(25,27,31,.1);
+  --zh-elev-2:0 1px 3px rgba(25,27,31,.3);
+}
+
+/* 2. 跟随系统深色（官方 --flag-dark 分支） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --zh-brand:#558EFF;
+    --zh-brand-alt:#5DBFFF;
+    --zh-link:#5271B0;
+    --zh-text-1:#FFFFFF;
+    --zh-text-2:#C2C6CF;
+    --zh-text-3:#C2C6CF;
+    --zh-text-4:#929AAB;
+    --zh-placeholder:#9196A1;
+    --zh-canvas:#191B1F;
+    --zh-page:#000000;
+    --zh-surface-alt:#212429;
+    --zh-frame-light:#282B30;
+    --zh-frame-mid:#282B30;
+    --zh-on-brand:#191B1F;
+    --zh-elev-1:0 1px 3px hsla(0,0%,100%,.1);
+    --zh-elev-2:0 1px 3px hsla(0,0%,100%,.3);
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='light']{
+  --zh-brand:#1772F6; --zh-link:#09408E;
+  --zh-text-1:#191B1F; --zh-text-2:#373A40;
+  --zh-canvas:#FFFFFF; --zh-page:#F4F6F9;
+  --zh-frame-light:#EBECED; --zh-frame-mid:#C4C7CE;
+  --zh-elev-1:0 1px 3px rgba(25,27,31,.1);
+}
+:root[data-theme='dark']{
+  --zh-brand:#558EFF; --zh-link:#5271B0;
+  --zh-text-1:#FFFFFF; --zh-text-2:#C2C6CF;
+  --zh-canvas:#191B1F; --zh-page:#000000;
+  --zh-frame-light:#282B30; --zh-frame-mid:#282B30;
+  --zh-elev-1:0 1px 3px hsla(0,0%,100%,.1);
+}
+
+/* 4. 组件只引用变量；oklch 表达式保持原样 */
+body{ background:var(--zh-page); color:var(--zh-text-1); }
+.zh-card{ background:var(--zh-canvas); box-shadow:var(--zh-elev-1); }
+.zh-btn--blue{ background-color:var(--zh-brand); color:var(--zh-on-brand); }
+.zh-btn--blue:hover{ background-color:oklch(from var(--zh-brand) calc(l * .92) c h); }
+.zh-input-wrapper{ background:var(--zh-canvas); border-color:var(--zh-frame-light); }
+.zh-focus:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--zh-canvas),
+             0 0 0 4px oklch(from var(--zh-brand) l c h/.3);
+}
+```
+
+- 深色页面底是纯黑 #000000、阅读容器是 #191B1F、次级表面 #212429、描边 #282B30——四级都在近黑区间内，靠亮度而非色相分层。
+- 主色换档：#1772F6 → #558EFF、备选浅蓝 #18AFFF → #5DBFFF、链接 #09408E → #5271B0；hover 的官方深色 hex 是 #467DED。
+- **深色阴影官方是白色 10%（`hsla(0,0%,100%,.1)`），不是 `rgba(0,0,0,.1)`**——黑墨阴影在纯黑底上不可见。
+- `oklch()` 相对色彩表达式在深浅两版**保持原样**：它跟随 `--zh-brand` 变量自动换档，不要转成固定 hex。
+- 焦点环内圈必须用容器色变量（浅色 #FFFFFF / 深色 #191B1F），写死白色会在深色下变成一圈刺眼的白环。
+- 结构、间距、字阶、圆角在两版完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -409,6 +1139,171 @@ TopstoryItem：16px 上下、20px 左右内边距的卡片内容区。
 - ❌ 不要在 hover 时改变元素尺寸或位置，官方 hover 只改颜色。
 - ❌ 不要把字重 600 写死为唯一值——官方在 iOS/Apple 平台用 500、Android 用 700，必须走 `var(--zFontWeightBold)`。
 - ❌ 不要在深色模式沿用 `rgba(0,0,0,.1)` 阴影——官方深色阴影是白色 10%（`hsla(0,0%,100%,.1)`）。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### hover / pressed 保持官方 oklch 与 color(display-p3) 原表达
+
+官方在 `@supports (color:lab(...))` 下用相对色彩语法表达「亮度降 8%」，并同时给出 `color(display-p3)` 加强版。
+
+**✅ 正确：**
+
+```css
+.zh-btn--blue{
+  background-color:var(--zh-brand);
+}
+.zh-btn--blue:hover{
+  /* 官方 hex 先行，oklch 相对色彩作为增强 */
+  background-color:var(--zh-brand-hover);
+  background-color:color(display-p3 .15546 .38118 .86881);
+}
+@supports (color:lab(0% 0 0)){
+  .zh-btn--blue:hover{
+    background-color:oklch(from var(--zh-brand) calc(l * .92) c h);
+  }
+}
+```
+
+**❌ 错误：**
+
+```css
+.zh-btn--blue:hover{
+  /* 把 oklch 相对色彩手工换算成一个固定 hex */
+  background-color:#1A6AE0;
+  filter:brightness(.92);
+}
+.zh-btn--blue:active{
+  background-color:#0F4FB0;
+}
+```
+
+**为什么：** `oklch(from X calc(l*.92) c h)` 的语义是「在 OKLCH 空间里把亮度降到 92%」，它会跟着主色变量一起换档——主色换成深色模式的 #558EFF 时，hover 自动跟着变。手工换算成固定 hex 会在换主色时失效，而 `filter:brightness()` 会连文字和子元素一起压暗。
+
+#### 官方 hex 是官方值，不是换算结果
+
+`#0063E4` / `#467DED` / `#758195` / `#82899A` / `#DD3E4A` / `#00A063` 都是官方 CSS 自己声明的 hex。
+
+**✅ 正确：**
+
+```css
+/* 官方 --flag-light / --flag-dark 成对声明 */
+.zh-btn--blue:hover{
+  background-color:var(--flag-light,#0063E4);
+  background-color:var(--flag-dark,#467DED);
+}
+.zh-btn--grey:hover{
+  background-color:var(--flag-light,#758195);
+  background-color:var(--flag-dark,#82899A);
+}
+.zh-btn--red:hover{ background-color:#DD3E4A; }
+.zh-btn--green:hover{ background-color:#00A063; }
+```
+
+**❌ 错误：**
+
+```css
+.zh-btn--blue:hover{ background-color:#1772F6; opacity:.9; }
+.zh-btn--grey:hover{ background-color:#8491A5; opacity:.85; }
+.zh-btn--red:hover{ background-color:#F05159; opacity:.88; }
+.zh-btn--green:hover{ background-color:#12B370; opacity:.88; }
+```
+
+**为什么：** 官方直接给了每个 hover 的 hex 成对值（浅色 / 深色），不需要「用主色乘透明度」去近似。用主色加透明度会得到第三个色阶——在深色模式下主色本身已经换档（#1772F6 → #558EFF），近似值会跟着偏，而官方的 #467DED 是独立校验过的深色值。
+
+#### disabled 是降透明度，不是换色
+
+官方 `.FEfUrdfMIKpQDJDqkjte:disabled{cursor:default;opacity:.5;pointer-events:none}`。
+
+**✅ 正确：**
+
+```css
+.zh-btn:disabled{
+  cursor:default;
+  opacity:.5;
+  pointer-events:none;
+}
+.zh-vote-btn:disabled:hover{
+  background:var(--zh-surface-alt);
+}
+```
+
+**❌ 错误：**
+
+```css
+.zh-btn:disabled{
+  background-color:#EBECED;
+  color:#C4C7CE;
+  border-color:#EBECED;
+  cursor:not-allowed;
+}
+```
+
+**为什么：** 换色会把 disabled 拉进灰阶体系，等于凭空多出一档语义色（灰按钮与禁用按钮变得无法区分）。降透明度保留原按钮的色彩身份，同时在任意背景上都能表达「不可点」，并且 `pointer-events:none` 让 hover / active 链彻底断开。
+
+#### 深色阴影是白色 10%，不是黑色 10%
+
+官方 `--v396244108:var(--flag-light,0 -1px 3px rgba(25,27,31,.1)) var(--flag-dark,0 -1px 3px hsla(0,0%,100%,.1))`。
+
+**✅ 正确：**
+
+```css
+.zh-card{
+  box-shadow:var(--flag-light,0 1px 3px rgba(25,27,31,.1));
+  box-shadow:var(--flag-dark,0 -1px 3px hsla(0,0%,100%,.1));
+}
+.zh-card--emphasized{
+  box-shadow:0 1px 3px rgba(25,27,31,.3);
+}
+.zh-app-header--sticky{
+  box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+```
+
+**❌ 错误：**
+
+```css
+.zh-card{ box-shadow:0 1px 3px rgba(0,0,0,.1); }
+.zh-card--emphasized{ box-shadow:0 1px 3px rgba(0,0,0,.3); }
+.zh-app-header--sticky{ box-shadow:0 1px 3px rgba(0,0,0,.3); }
+/* 深色下沿用同一份黑墨阴影 */
+```
+
+**为什么：** 深色底（#000000 / #191B1F）上黑墨阴影完全不可见，卡片与页面的分层会直接消失。官方深色侧改用白色 10% 的 `hsla(0,0%,100%,.1)`——在暗底上等价于一层极弱的高光描边，正是这层白墨让卡片在深色下仍能被「托起来」。
+
+#### 焦点环用双层 box-shadow，不用 outline
+
+官方 focus-ring 是内圈 2px 容器色 + 外圈 4px 主色 30% 透明度。
+
+**✅ 正确：**
+
+```css
+.zh-focus:focus-visible{
+  outline:none;
+  box-shadow:rgb(255,255,255) 0 0 0 2px,
+             oklch(0.581758 0.21381 259.318 / 0.3) 0 0 0 4px;
+}
+.zh-focus--strong:focus-visible{
+  box-shadow:rgb(255,255,255) 0 0 0 2px,
+             oklch(0.581758 0.21381 259.318 / 0.6) 0 0 0 4px;
+}
+```
+
+**❌ 错误：**
+
+```css
+.zh-focus:focus-visible{
+  outline:2px solid #1772F6;
+  outline-offset:2px;
+}
+.zh-focus--strong:focus-visible{
+  outline:3px solid #1772F6;
+  outline-offset:3px;
+}
+```
+
+**为什么：** 知乎的按钮圆角是 3px、大号按钮是 8px，outline 不跟随圆角，会在圆角处被裁成直角并压住相邻元素。内圈 2px 容器色负责把焦点环与元素本体隔开（否则外圈 30% 透明度会与按钮底色糊在一起），外圈 4px 才是真正可见的焦点提示。
 
 ## 8. Responsive Behavior
 

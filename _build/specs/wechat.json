@@ -9,8 +9,21 @@
       "表面层级极浅：页面底色 `#EDEDED`（`--weui-BG-0`）、卡片/单元格 `#FFFFFF`（`--weui-BG-2`）、分组背景 `#F7F7F7`（`--weui-BG-1`）。层级差来自「灰底 + 白卡」的色阶，而不是阴影——WeUI 全部组件里几乎没有 box-shadow，只有 Android 皮肤下的对话框带 `0 6px 30px 0 rgba(0,0,0,0.1)`。",
       "文字不用纯黑。标题是 `rgba(0,0,0,0.9)`，正文/描述是 `rgba(0,0,0,0.55)`，时间戳与占位符是 `rgba(0,0,0,0.3)`，分割线是 `rgba(0,0,0,0.1)`。这是一套「透明度即语义」的体系：同一个黑墨通过 alpha 分级，让信息主次一眼可读。"
     ],
-    "keywords": ["克制", "工具化", "白底", "细线分隔", "单一强调色", "17px 正文", "8px 圆角"],
-    "mood": ["安静", "可信", "无侵入", "高信息密度但不拥挤"],
+    "keywords": [
+      "克制",
+      "工具化",
+      "白底",
+      "细线分隔",
+      "单一强调色",
+      "17px 正文",
+      "8px 圆角"
+    ],
+    "mood": [
+      "安静",
+      "可信",
+      "无侵入",
+      "高信息密度但不拥挤"
+    ],
     "density": "中高。单屏可容纳 8–10 个 56px 单元格，行内 16px 留白，信息以列表为主、无大图。",
     "philosophy": [
       "界面是容器不是主角：用户来读消息和联系人，不是来看设计。",
@@ -36,98 +49,405 @@
         "title": "品牌与功能色",
         "note": "",
         "colors": [
-          {"name": "Brand / 主色", "hex": "#07C160", "role": "主操作按钮、当前 tab、链接强调、搜索光标色", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Brand Hover", "hex": "#38CD7F", "role": "`--weui-BRAND-120`，品牌色的提亮档，用于深色主题的 hover", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-          {"name": "Brand Active", "hex": "#06AE56", "role": "`--weui-TEXTGREEN`，主按钮按压态、文本型绿色", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Brand Deep", "hex": "#059A4C", "role": "`--weui-BRAND-80`，深色主题下的按压/强调", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Brand Tint", "hex": "#B4ECCE", "role": "`--weui-BRAND-170`，绿色提示背景、浅绿底色", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Link", "hex": "#576B95", "role": "`--weui-LINK`，正文链接、对话框按钮文字（微信蓝灰，不是纯蓝）", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"}
+          {
+            "name": "Brand / 主色",
+            "hex": "#07C160",
+            "role": "主操作按钮、当前 tab、链接强调、搜索光标色",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Brand Hover",
+            "hex": "#38CD7F",
+            "role": "`--weui-BRAND-120`，品牌色的提亮档，用于深色主题的 hover",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+          },
+          {
+            "name": "Brand Active",
+            "hex": "#06AE56",
+            "role": "`--weui-TEXTGREEN`，主按钮按压态、文本型绿色",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Brand Deep",
+            "hex": "#059A4C",
+            "role": "`--weui-BRAND-80`，深色主题下的按压/强调",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Brand Tint",
+            "hex": "#B4ECCE",
+            "role": "`--weui-BRAND-170`，绿色提示背景、浅绿底色",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Link",
+            "hex": "#576B95",
+            "role": "`--weui-LINK`，正文链接、对话框按钮文字（微信蓝灰，不是纯蓝）",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          }
         ]
       },
       {
         "title": "状态色",
         "note": "",
         "colors": [
-          {"name": "Red / 警告", "hex": "#FA5151", "role": "`--weui-RED`，错误、删除、warn 按钮、警示提示", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Orange", "hex": "#FA9D3B", "role": "`--weui-ORANGE`，橙色标签、提醒", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Yellow", "hex": "#FFC300", "role": "`--weui-YELLOW`，收藏/星标、警示强调", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Green", "hex": "#91D300", "role": "`--weui-GREEN`，与品牌绿区分的草绿，用于成功状态色", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "LightGreen", "hex": "#95EC69", "role": "`--weui-LIGHTGREEN`，聊天气泡绿（自己发送的消息）", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Blue", "hex": "#10AEFF", "role": "`--weui-BLUE`，信息标签、链接色备选", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Indigo", "hex": "#1485EE", "role": "`--weui-INDIGO`，深蓝强调", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Purple", "hex": "#6467F0", "role": "`--weui-PURPLE`，紫标签", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "OrangeRed", "hex": "#FF6146", "role": "`--weui-ORANGERED`，强警示", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"}
+          {
+            "name": "Red / 警告",
+            "hex": "#FA5151",
+            "role": "`--weui-RED`，错误、删除、warn 按钮、警示提示",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Orange",
+            "hex": "#FA9D3B",
+            "role": "`--weui-ORANGE`，橙色标签、提醒",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Yellow",
+            "hex": "#FFC300",
+            "role": "`--weui-YELLOW`，收藏/星标、警示强调",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Green",
+            "hex": "#91D300",
+            "role": "`--weui-GREEN`，与品牌绿区分的草绿，用于成功状态色",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "LightGreen",
+            "hex": "#95EC69",
+            "role": "`--weui-LIGHTGREEN`，聊天气泡绿（自己发送的消息）",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Blue",
+            "hex": "#10AEFF",
+            "role": "`--weui-BLUE`，信息标签、链接色备选",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Indigo",
+            "hex": "#1485EE",
+            "role": "`--weui-INDIGO`，深蓝强调",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Purple",
+            "hex": "#6467F0",
+            "role": "`--weui-PURPLE`，紫标签",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "OrangeRed",
+            "hex": "#FF6146",
+            "role": "`--weui-ORANGERED`，强警示",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          }
         ]
       },
       {
         "title": "背景与表面",
         "note": "",
         "colors": [
-          {"name": "BG-0 页面底色", "hex": "#EDEDED", "role": "`--weui-BG-0`，页面级底色、搜索栏底色", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "BG-1 分组底色", "hex": "#F7F7F7", "role": "`--weui-BG-1`，分组容器、反色表单背景", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "BG-2 卡片/单元格", "hex": "#FFFFFF", "role": "`--weui-BG-2`，单元格、面板、对话框、导航栏表面", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "BG-3", "hex": "#F7F7F7", "role": "`--weui-BG-3`，次级表面", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "BG-4", "hex": "#4C4C4C", "role": "`--weui-BG-4`，深色实心表面（Toast 类）", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "BG-COLOR-ACTIVE", "hex": "#ECECEC", "role": "单元格/导航项按压态背景", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/color.less"},
-          {"name": "Material NavBar", "hex": "rgba(237,237,237,0.94)", "role": "`--weui-MATERIAL-NAVIGATIONBAR`，毛玻璃导航栏", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Material Toolbar", "hex": "rgba(246,246,246,0.82)", "role": "`--weui-MATERIAL-TOOLBAR`，工具栏材质", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"}
+          {
+            "name": "BG-0 页面底色",
+            "hex": "#EDEDED",
+            "role": "`--weui-BG-0`，页面级底色、搜索栏底色",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "BG-1 分组底色",
+            "hex": "#F7F7F7",
+            "role": "`--weui-BG-1`，分组容器、反色表单背景",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "BG-2 卡片/单元格",
+            "hex": "#FFFFFF",
+            "role": "`--weui-BG-2`，单元格、面板、对话框、导航栏表面",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "BG-3",
+            "hex": "#F7F7F7",
+            "role": "`--weui-BG-3`，次级表面",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "BG-4",
+            "hex": "#4C4C4C",
+            "role": "`--weui-BG-4`，深色实心表面（Toast 类）",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "BG-COLOR-ACTIVE",
+            "hex": "#ECECEC",
+            "role": "单元格/导航项按压态背景",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/color.less"
+          },
+          {
+            "name": "Material NavBar",
+            "hex": "rgba(237,237,237,0.94)",
+            "role": "`--weui-MATERIAL-NAVIGATIONBAR`，毛玻璃导航栏",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Material Toolbar",
+            "hex": "rgba(246,246,246,0.82)",
+            "role": "`--weui-MATERIAL-TOOLBAR`，工具栏材质",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          }
         ]
       },
       {
         "title": "文字与线条（alpha 分级）",
         "note": "微信不定义离散灰阶，而是同一黑墨的四档 alpha。这是它信息层级清晰的核心机制。",
         "colors": [
-          {"name": "FG-0 标题", "hex": "rgba(0,0,0,0.9)", "role": "主标题、单元格标题、正文强调", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "FG-1 描述", "hex": "rgba(0,0,0,0.55)", "role": "正文描述、对话框正文、未选中 tab", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "FG-2 提示", "hex": "rgba(0,0,0,0.3)", "role": "时间戳、表单缺省值、占位符、搜索图标", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "FG-3 细线", "hex": "rgba(0,0,0,0.1)", "role": "分割线、描边输入框边框", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "FG-4 禁用文字", "hex": "rgba(0,0,0,0.15)", "role": "禁用按钮文字", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "FG-5 禁用底/次按钮", "hex": "rgba(0,0,0,0.05)", "role": "default 按钮底色、禁用按钮底色", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "SEPARATOR-0", "hex": "rgba(0,0,0,0.1)", "role": "`--weui-SEPARATOR-0`，常规分割线", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "SEPARATOR-1", "hex": "rgba(0,0,0,0.15)", "role": "`--weui-SEPARATOR-1`，强分割线", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "OVERLAY 蒙层", "hex": "rgba(0,0,0,0.5)", "role": "`--weui-OVERLAY`，弹层蒙层", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-          {"name": "Active Mask", "hex": "rgba(0,0,0,0.15)", "role": "`@weuiActiveMaskBlack`，按钮按压遮罩（另 `--weui-BTN-ACTIVE-MASK: rgba(0,0,0,0.2)`）", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/color.less"}
+          {
+            "name": "FG-0 标题",
+            "hex": "rgba(0,0,0,0.9)",
+            "role": "主标题、单元格标题、正文强调",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "FG-1 描述",
+            "hex": "rgba(0,0,0,0.55)",
+            "role": "正文描述、对话框正文、未选中 tab",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "FG-2 提示",
+            "hex": "rgba(0,0,0,0.3)",
+            "role": "时间戳、表单缺省值、占位符、搜索图标",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "FG-3 细线",
+            "hex": "rgba(0,0,0,0.1)",
+            "role": "分割线、描边输入框边框",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "FG-4 禁用文字",
+            "hex": "rgba(0,0,0,0.15)",
+            "role": "禁用按钮文字",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "FG-5 禁用底/次按钮",
+            "hex": "rgba(0,0,0,0.05)",
+            "role": "default 按钮底色、禁用按钮底色",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "SEPARATOR-0",
+            "hex": "rgba(0,0,0,0.1)",
+            "role": "`--weui-SEPARATOR-0`，常规分割线",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "SEPARATOR-1",
+            "hex": "rgba(0,0,0,0.15)",
+            "role": "`--weui-SEPARATOR-1`，强分割线",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "OVERLAY 蒙层",
+            "hex": "rgba(0,0,0,0.5)",
+            "role": "`--weui-OVERLAY`，弹层蒙层",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+          },
+          {
+            "name": "Active Mask",
+            "hex": "rgba(0,0,0,0.15)",
+            "role": "`@weuiActiveMaskBlack`，按钮按压遮罩（另 `--weui-BTN-ACTIVE-MASK: rgba(0,0,0,0.2)`）",
+            "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/color.less"
+          }
         ]
       }
     ],
     "dark": {
       "note": "WeUI 的深色主题是独立声明的一套变量，不是简单反色：背景从 `#EDEDED/#FFFFFF` 切到 `#111/#191919`，文字墨色从黑切到白，品牌绿与红色保持不变，蓝色系在深色下换档。",
       "pairs": [
-        {"name": "页面底色", "light": "#EDEDED", "dark": "#111111", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "分组底色", "light": "#F7F7F7", "dark": "#1E1E1E", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "卡片/单元格", "light": "#FFFFFF", "dark": "#191919", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "次级表面", "light": "#F7F7F7", "dark": "#202020", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "标题文字", "light": "rgba(0,0,0,0.9)", "dark": "rgba(255,255,255,0.8)", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "描述文字", "light": "rgba(0,0,0,0.55)", "dark": "rgba(255,255,255,0.5)", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "提示文字", "light": "rgba(0,0,0,0.3)", "dark": "rgba(255,255,255,0.3)", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "分割线", "light": "rgba(0,0,0,0.1)", "dark": "rgba(255,255,255,0.05)", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "按压遮罩", "light": "rgba(0,0,0,0.1)", "dark": "rgba(255,255,255,0.1)", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "蒙层", "light": "rgba(0,0,0,0.5)", "dark": "rgba(0,0,0,0.8)", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "链接", "light": "#576B95", "dark": "#7D90A9", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "Orange", "light": "#FA9D3B", "dark": "#C87D2F", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "Yellow", "light": "#FFC300", "dark": "#CC9C00", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"},
-        {"name": "Green", "light": "#91D300", "dark": "#74A800", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"}
+        {
+          "name": "页面底色",
+          "light": "#EDEDED",
+          "dark": "#111111",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "分组底色",
+          "light": "#F7F7F7",
+          "dark": "#1E1E1E",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "卡片/单元格",
+          "light": "#FFFFFF",
+          "dark": "#191919",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "次级表面",
+          "light": "#F7F7F7",
+          "dark": "#202020",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "标题文字",
+          "light": "rgba(0,0,0,0.9)",
+          "dark": "rgba(255,255,255,0.8)",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "描述文字",
+          "light": "rgba(0,0,0,0.55)",
+          "dark": "rgba(255,255,255,0.5)",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "提示文字",
+          "light": "rgba(0,0,0,0.3)",
+          "dark": "rgba(255,255,255,0.3)",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "分割线",
+          "light": "rgba(0,0,0,0.1)",
+          "dark": "rgba(255,255,255,0.05)",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "按压遮罩",
+          "light": "rgba(0,0,0,0.1)",
+          "dark": "rgba(255,255,255,0.1)",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "蒙层",
+          "light": "rgba(0,0,0,0.5)",
+          "dark": "rgba(0,0,0,0.8)",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "链接",
+          "light": "#576B95",
+          "dark": "#7D90A9",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "Orange",
+          "light": "#FA9D3B",
+          "dark": "#C87D2F",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "Yellow",
+          "light": "#FFC300",
+          "dark": "#CC9C00",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        },
+        {
+          "name": "Green",
+          "light": "#91D300",
+          "dark": "#74A800",
+          "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/dark.less"
+        }
       ]
     },
     "flat": [
-      {"name": "Brand", "hex": "#07C160", "role": "主色 / 主按钮 / 当前 tab"},
-      {"name": "Brand Active", "hex": "#06AE56", "role": "主按钮按压态"},
-      {"name": "Brand Tint", "hex": "#B4ECCE", "role": "绿色浅底"},
-      {"name": "Link", "hex": "#576B95", "role": "正文链接 / 对话框按钮"},
-      {"name": "Red", "hex": "#FA5151", "role": "错误 / 删除 / warn"},
-      {"name": "Orange", "hex": "#FA9D3B", "role": "提醒标签"},
-      {"name": "Yellow", "hex": "#FFC300", "role": "星标 / 警示"},
-      {"name": "LightGreen", "hex": "#95EC69", "role": "聊天气泡绿"},
-      {"name": "Blue", "hex": "#10AEFF", "role": "信息标签"},
-      {"name": "BG-0", "hex": "#EDEDED", "role": "页面底色"},
-      {"name": "BG-1", "hex": "#F7F7F7", "role": "分组底色"},
-      {"name": "BG-2", "hex": "#FFFFFF", "role": "卡片 / 单元格"},
-      {"name": "BG-ACTIVE", "hex": "#ECECEC", "role": "按压态背景"},
-      {"name": "FG-0", "hex": "rgba(0,0,0,0.9)", "role": "标题文字"},
-      {"name": "FG-1", "hex": "rgba(0,0,0,0.55)", "role": "描述文字"},
-      {"name": "FG-2", "hex": "rgba(0,0,0,0.3)", "role": "提示 / 占位符"},
-      {"name": "SEPARATOR", "hex": "rgba(0,0,0,0.1)", "role": "分割线"},
-      {"name": "FG-5", "hex": "rgba(0,0,0,0.05)", "role": "次按钮底 / 禁用底"}
+      {
+        "name": "Brand",
+        "hex": "#07C160",
+        "role": "主色 / 主按钮 / 当前 tab"
+      },
+      {
+        "name": "Brand Active",
+        "hex": "#06AE56",
+        "role": "主按钮按压态"
+      },
+      {
+        "name": "Brand Tint",
+        "hex": "#B4ECCE",
+        "role": "绿色浅底"
+      },
+      {
+        "name": "Link",
+        "hex": "#576B95",
+        "role": "正文链接 / 对话框按钮"
+      },
+      {
+        "name": "Red",
+        "hex": "#FA5151",
+        "role": "错误 / 删除 / warn"
+      },
+      {
+        "name": "Orange",
+        "hex": "#FA9D3B",
+        "role": "提醒标签"
+      },
+      {
+        "name": "Yellow",
+        "hex": "#FFC300",
+        "role": "星标 / 警示"
+      },
+      {
+        "name": "LightGreen",
+        "hex": "#95EC69",
+        "role": "聊天气泡绿"
+      },
+      {
+        "name": "Blue",
+        "hex": "#10AEFF",
+        "role": "信息标签"
+      },
+      {
+        "name": "BG-0",
+        "hex": "#EDEDED",
+        "role": "页面底色"
+      },
+      {
+        "name": "BG-1",
+        "hex": "#F7F7F7",
+        "role": "分组底色"
+      },
+      {
+        "name": "BG-2",
+        "hex": "#FFFFFF",
+        "role": "卡片 / 单元格"
+      },
+      {
+        "name": "BG-ACTIVE",
+        "hex": "#ECECEC",
+        "role": "按压态背景"
+      },
+      {
+        "name": "FG-0",
+        "hex": "rgba(0,0,0,0.9)",
+        "role": "标题文字"
+      },
+      {
+        "name": "FG-1",
+        "hex": "rgba(0,0,0,0.55)",
+        "role": "描述文字"
+      },
+      {
+        "name": "FG-2",
+        "hex": "rgba(0,0,0,0.3)",
+        "role": "提示 / 占位符"
+      },
+      {
+        "name": "SEPARATOR",
+        "hex": "rgba(0,0,0,0.1)",
+        "role": "分割线"
+      },
+      {
+        "name": "FG-5",
+        "hex": "rgba(0,0,0,0.05)",
+        "role": "次按钮底 / 禁用底"
+      }
     ]
   },
   "typography": {
@@ -135,14 +455,70 @@
     "digits": "",
     "family_note": "WeUI 声明的是 `@weuiFontEN: system-ui, -apple-system, \"Helvetica Neue\"` + `@weuiFontCN: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\"`，即**跟随系统字体**，不引入品牌字体文件。拉丁字符走系统西文，中文走苹方/冬青黑体/微软雅黑。生成界面时不要写 `font-family: Inter` 之类——微信没有品牌字体的概念。",
     "scale": [
-      {"token": "Dialog Title (Android)", "size": "22px", "weight": "500", "lh": "1.4", "usage": "Android 皮肤对话框标题", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tips/weui-dialog.less"},
-      {"token": "H1 (article)", "size": "22px", "weight": "500", "lh": "1.4", "usage": "文章页大标题（居中）", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"},
-      {"token": "H2 (article)", "size": "20px", "weight": "500", "lh": "1.4", "usage": "文章页二级标题", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"},
-      {"token": "Body / Cell Title", "size": "17px", "weight": "400", "lh": "1.4", "usage": "全局正文与单元格标题基准字号；按钮文字、导航项、对话框标题与正文、搜索框输入", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"},
-      {"token": "Panel Header", "size": "15px", "weight": "500", "lh": "1.4", "usage": "面板标题（`weui-panel__hd`）", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-panel/weui-panel.less"},
-      {"token": "Cell Tips / Mini Btn", "size": "14px", "weight": "400", "lh": "1.4", "usage": "单元格辅助说明文字、小号按钮文字（`@weuiBtnMiniFontSize`）", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"},
-      {"token": "Article Body", "size": "17px", "weight": "400", "lh": "1.6", "usage": "长文正文（`weui-article`，行高放宽到 1.6）", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"},
-      {"token": "Tabbar Label", "size": "10px", "weight": "400", "lh": "1.4", "usage": "底部标签栏文字", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tab/weui-tabbar.less"}
+      {
+        "token": "Dialog Title (Android)",
+        "size": "22px",
+        "weight": "500",
+        "lh": "1.4",
+        "usage": "Android 皮肤对话框标题",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tips/weui-dialog.less"
+      },
+      {
+        "token": "H1 (article)",
+        "size": "22px",
+        "weight": "500",
+        "lh": "1.4",
+        "usage": "文章页大标题（居中）",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"
+      },
+      {
+        "token": "H2 (article)",
+        "size": "20px",
+        "weight": "500",
+        "lh": "1.4",
+        "usage": "文章页二级标题",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"
+      },
+      {
+        "token": "Body / Cell Title",
+        "size": "17px",
+        "weight": "400",
+        "lh": "1.4",
+        "usage": "全局正文与单元格标题基准字号；按钮文字、导航项、对话框标题与正文、搜索框输入",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"
+      },
+      {
+        "token": "Panel Header",
+        "size": "15px",
+        "weight": "500",
+        "lh": "1.4",
+        "usage": "面板标题（`weui-panel__hd`）",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-panel/weui-panel.less"
+      },
+      {
+        "token": "Cell Tips / Mini Btn",
+        "size": "14px",
+        "weight": "400",
+        "lh": "1.4",
+        "usage": "单元格辅助说明文字、小号按钮文字（`@weuiBtnMiniFontSize`）",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"
+      },
+      {
+        "token": "Article Body",
+        "size": "17px",
+        "weight": "400",
+        "lh": "1.6",
+        "usage": "长文正文（`weui-article`，行高放宽到 1.6）",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"
+      },
+      {
+        "token": "Tabbar Label",
+        "size": "10px",
+        "weight": "400",
+        "lh": "1.4",
+        "usage": "底部标签栏文字",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tab/weui-tabbar.less"
+      }
     ],
     "principles": [
       "**17px 是微信的正文基准**（`@weuiCellFontSize: 17px`）。按钮、导航项、对话框、搜索框全部对齐 17px，层级靠字重与 alpha 而不是靠字号拉开。",
@@ -157,11 +533,26 @@
       "title": "按钮 Button",
       "intro": "WeUI 按钮是固定高度 + 固定圆角的块级元素。尺寸由 `--weui-BTN-HEIGHT` 系列变量控制：48 / 40 / 32。",
       "states": [
-        {"state": "default（primary）", "desc": "背景 `--weui-BRAND` `#07C160`，文字 `#FFFFFF`，字重 500，17px"},
-        {"state": "hover", "desc": "桌面端无独立 hover 色；Web 端 hover 一般保持 default 视觉，按压才变色"},
-        {"state": "active", "desc": "叠加 `--weui-BTN-ACTIVE-MASK: rgba(0,0,0,0.2)` 遮罩（等效约 `#06AE56`）；primary 另有 `--weui-TEXTGREEN` 语义"},
-        {"state": "disabled", "desc": "背景 `--weui-FG-5` `rgba(0,0,0,0.05)`，文字 `--weui-FG-4` `rgba(0,0,0,0.15)`，不叠加按压遮罩"},
-        {"state": "loading", "desc": "按钮内嵌 loading 图标，按压遮罩不生效"}
+        {
+          "state": "default（primary）",
+          "desc": "背景 `--weui-BRAND` `#07C160`，文字 `#FFFFFF`，字重 500，17px"
+        },
+        {
+          "state": "hover",
+          "desc": "桌面端无独立 hover 色；Web 端 hover 一般保持 default 视觉，按压才变色"
+        },
+        {
+          "state": "active",
+          "desc": "叠加 `--weui-BTN-ACTIVE-MASK: rgba(0,0,0,0.2)` 遮罩（等效约 `#06AE56`）；primary 另有 `--weui-TEXTGREEN` 语义"
+        },
+        {
+          "state": "disabled",
+          "desc": "背景 `--weui-FG-5` `rgba(0,0,0,0.05)`，文字 `--weui-FG-4` `rgba(0,0,0,0.15)`，不叠加按压遮罩"
+        },
+        {
+          "state": "loading",
+          "desc": "按钮内嵌 loading 图标，按压遮罩不生效"
+        }
       ],
       "css": ".weui-btn{\n  min-width: 184px; max-width: 280px;\n  height: 48px; padding: 12px 24px;\n  font-size: 17px; font-weight: 500; line-height: 1.41;\n  border-radius: 8px; color:#fff; background:var(--weui-BRAND);\n}\n.weui-btn:active::before{ background: rgba(0,0,0,.2); }\n.weui-btn_disabled{ background: rgba(0,0,0,.05); color: rgba(0,0,0,.15); }",
       "bullets": [
@@ -170,15 +561,37 @@
         "圆角固定 8px（`@weuiBtnBorderRadius: 8px`），不做胶囊形。",
         "小号按钮 `@weuiBtnMiniHeight: 32px` + `14px` 文字；中号 40px。",
         "单元格内按钮（`.weui-btn_cell`）高度 56px，与 cell 同高。"
+      ],
+      "html": "<div class=\"weui-btn-area\" role=\"group\" aria-label=\"支付操作\">\n  <button type=\"button\" class=\"weui-btn weui-btn_primary\" aria-label=\"确认支付\">\n    确认支付\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_default\" aria-label=\"稍后再说\">\n    稍后再说\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_warn\" aria-label=\"删除聊天记录\">\n    删除聊天记录\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_primary weui-btn_disabled\"\n          disabled aria-disabled=\"true\">\n    余额不足\n  </button>\n  <button type=\"button\" class=\"weui-btn weui-btn_primary weui-btn_loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"weui-loading weui-loading_transparent\" aria-hidden=\"true\"></span>\n    <span class=\"weui-btn__label\">正在支付</span>\n  </button>\n  <a href=\"/bill/detail\" class=\"weui-btn weui-btn_link\" role=\"button\">\n    查看账单详情\n  </a>\n</div>\n<div class=\"weui-cells\">\n  <div class=\"weui-cell weui-cell_btn\">\n    <button type=\"button\" class=\"weui-btn weui-btn_cell weui-btn_primary\">\n      允许朋友查看我的朋友圈\n    </button>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const btnCss = `\n.weui-btn{\n  display:block; min-width:184px; max-width:280px; margin:0 auto;\n  height:48px; padding:12px 24px; border:0; border-radius:8px;\n  font-size:17px; font-weight:500; line-height:1.41;\n  color:var(--weui-FG-0); background:var(--weui-FG-5);\n}\n.weui-btn_primary{ background:var(--weui-BRAND); color:#FFFFFF; }\n.weui-btn_warn{ background:var(--weui-RED); color:#FFFFFF; }\n.weui-btn:active::before{ background:var(--weui-BTN-ACTIVE-MASK); }\n.weui-btn_disabled{ background:var(--weui-FG-5); color:var(--weui-FG-4); }\n.weui-btn_loading{ opacity:1; pointer-events:none; }\n`;\n\nexport function WeuiButton({\n  type = 'primary', size = 'default', block = false,\n  loading = false, disabled = false, children, onClick, ...rest\n}) {\n  const cls = [\n    'weui-btn', `weui-btn_${type}`,\n    size !== 'default' && `weui-btn_${size}`,\n    block && 'weui-btn_block',\n    loading && 'weui-btn_loading',\n    disabled && 'weui-btn_disabled',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{btnCss}</style>\n      <button\n        type=\"button\"\n        className={cls}\n        disabled={disabled || loading}\n        aria-busy={loading || undefined}\n        aria-disabled={disabled || undefined}\n        onClick={disabled || loading ? undefined : onClick}\n        {...rest}\n      >\n        {loading && <span className=\"weui-loading weui-loading_transparent\" aria-hidden=\"true\" />}\n        <span className=\"weui-btn__label\">{children}</span>\n      </button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  type: { type: String, default: 'primary' },\n  size: { type: String, default: 'default' },\n  block: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button\n    type=\"button\"\n    class=\"weui-btn\"\n    :class=\"[\n      `weui-btn_${type}`,\n      size !== 'default' && `weui-btn_${size}`,\n      block && 'weui-btn_block',\n      loading && 'weui-btn_loading',\n      disabled && 'weui-btn_disabled'\n    ]\"\n    :disabled=\"disabled || loading\"\n    :aria-busy=\"loading || undefined\"\n    :aria-disabled=\"disabled || undefined\"\n    @click=\"onClick\"\n  >\n    <span v-if=\"loading\" class=\"weui-loading weui-loading_transparent\" aria-hidden=\"true\"></span>\n    <span class=\"weui-btn__label\"><slot>确认支付</slot></span>\n  </button>\n</template>\n\n<style scoped>\n.weui-btn{\n  display:block; min-width:184px; max-width:280px; margin:0 auto;\n  height:48px; padding:12px 24px; border:0; border-radius:8px;\n  font-size:17px; font-weight:500; line-height:1.41;\n  color:var(--weui-FG-0); background:var(--weui-FG-5);\n}\n.weui-btn_primary{ background:var(--weui-BRAND); color:#FFFFFF; }\n.weui-btn_warn{ background:var(--weui-RED); color:#FFFFFF; }\n.weui-btn:active::before{ background:var(--weui-BTN-ACTIVE-MASK); }\n.weui-btn_disabled{ background:var(--weui-FG-5); color:var(--weui-FG-4); }\n.weui-btn_loading{ pointer-events:none; }\n</style>"
+        }
       ]
     },
     {
       "title": "单元格 Cell（列表项）",
       "intro": "微信最核心的列表组件。默认高 56px，左侧图标/标题、右侧值/箭头。",
       "states": [
-        {"state": "default", "desc": "背景 `--weui-BG-2` `#FFFFFF`，上下各 1px 发丝线（`rgba(0,0,0,0.1)`）"},
-        {"state": "active", "desc": "背景 `--weui-BG-COLOR-ACTIVE` `#ECECEC`（点击态，`setTapColor`）"},
-        {"state": "disabled / readonly", "desc": "不响应点击态，文字降到 `--weui-FG-2`"}
+        {
+          "state": "default",
+          "desc": "背景 `--weui-BG-2` `#FFFFFF`，上下各 1px 发丝线（`rgba(0,0,0,0.1)`）"
+        },
+        {
+          "state": "active",
+          "desc": "背景 `--weui-BG-COLOR-ACTIVE` `#ECECEC`（点击态，`setTapColor`）"
+        },
+        {
+          "state": "disabled / readonly",
+          "desc": "不响应点击态，文字降到 `--weui-FG-2`"
+        }
       ],
       "css": ".weui-cell{\n  padding: 16px;            /* @weuiCellGapV / @weuiCellGapH */\n  min-height: 56px;         /* @weuiCellHeight */\n  background: var(--weui-BG-2);\n  font-size: 17px;\n}\n.weui-cell:active{ background:#ECECEC; }\n.weui-cells{ margin-top: 8px; }  /* @weuiCellsMarginTop */",
       "bullets": [
@@ -186,30 +599,65 @@
         "反色表单（`.weui-cells__group_form-primary`）外层 `margin-top: 32px`、整组 `border-radius: 8px`。",
         "表单分组标题（`.weui-cells__title`）`margin: 24px 0 8px`，左右 padding 32px。",
         "提示文字（`.weui-cells__tips`）`margin-top: 8px`，颜色 `--weui-FG-2`；警告态 `.weui-cells__tips_warn` 用 `--weui-RED`。"
+      ],
+      "html": "<div class=\"weui-cells weui-cells_after-title\" role=\"list\" aria-label=\"设置项\">\n  <div class=\"weui-cell weui-cell_access\" role=\"listitem\">\n    <div class=\"weui-cell__hd\">\n      <img class=\"weui-cell__icon\" src=\"/static/icon-safe.svg\" alt=\"\" aria-hidden=\"true\" width=\"24\" height=\"24\">\n    </div>\n    <div class=\"weui-cell__bd\">\n      <p class=\"weui-cell__title\">账号与安全</p>\n      <p class=\"weui-cell__desc\">密码、手机号、登录设备管理</p>\n    </div>\n    <div class=\"weui-cell__ft\" aria-label=\"当前状态\">已保护</div>\n  </div>\n  <div class=\"weui-cell weui-cell_access\" role=\"listitem\">\n    <div class=\"weui-cell__bd\">\n      <p class=\"weui-cell__title\">新消息通知</p>\n    </div>\n    <div class=\"weui-cell__ft\">\n      <input class=\"weui-switch\" type=\"checkbox\" id=\"sw-notify\" checked\n             role=\"switch\" aria-checked=\"true\" aria-label=\"新消息通知\">\n      <label class=\"weui-switch__label\" for=\"sw-notify\" aria-hidden=\"true\"></label>\n    </div>\n  </div>\n  <div class=\"weui-cell weui-cell_warn\" role=\"listitem\">\n    <div class=\"weui-cell__hd\">\n      <label class=\"weui-label\" for=\"nickname\">昵称</label>\n    </div>\n    <div class=\"weui-cell__bd\">\n      <input class=\"weui-input\" id=\"nickname\" type=\"text\" value=\"带空格的名字\"\n             aria-invalid=\"true\" aria-describedby=\"nickname-tip\">\n    </div>\n  </div>\n</div>\n<p class=\"weui-cells__tips weui-cells__tips_warn\" id=\"nickname-tip\" role=\"alert\">\n  昵称不能包含空格\n</p>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "export function WeuiCell({\n  title, desc = '', value = '', icon = '', href,\n  warn = false, disabled = false, onClick\n}) {\n  const cls = [\n    'weui-cell',\n    href && 'weui-cell_access',\n    warn && 'weui-cell_warn',\n    disabled && 'weui-cell_disabled',\n  ].filter(Boolean).join(' ');\n  const inner = (\n    <>\n      {icon && (\n        <div className=\"weui-cell__hd\">\n          <img className=\"weui-cell__icon\" src={icon} alt=\"\" aria-hidden=\"true\" width=\"24\" height=\"24\" />\n        </div>\n      )}\n      <div className=\"weui-cell__bd\">\n        <p className=\"weui-cell__title\">{title}</p>\n        {desc && <p className=\"weui-cell__desc\">{desc}</p>}\n      </div>\n      <div className=\"weui-cell__ft\">{value}</div>\n    </>\n  );\n  if (href && !disabled) {\n    return <a className={cls} href={href} onClick={onClick}>{inner}</a>;\n  }\n  return (\n    <div className={cls} role=\"listitem\" aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick}>\n      {inner}\n    </div>\n  );\n}\n\nexport const weuiCellCss = `\n.weui-cell{\n  display:flex; align-items:center; min-height:56px; padding:16px;\n  background:var(--weui-BG-2); font-size:17px; color:var(--weui-FG-0);\n  position:relative;\n}\n.weui-cell::after{\n  content:''; position:absolute; left:0; right:0; bottom:0; height:1px;\n  background:var(--weui-SEPARATOR-0);\n  transform:scaleY(.5); transform-origin:0 100%;\n}\n.weui-cell:active{ background:var(--weui-BG-COLOR-ACTIVE); }\n.weui-cell_warn .weui-cell__title,\n.weui-cell_warn .weui-input{ color:var(--weui-RED); }\n.weui-cell_disabled{ color:var(--weui-FG-2); pointer-events:none; }\n.weui-cell__bd{ flex:1; }\n.weui-cell__desc{ font-size:14px; color:var(--weui-FG-1); }\n.weui-cell__ft{ font-size:14px; color:var(--weui-FG-2); }\n`;"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  title: { type: String, required: true },\n  desc: { type: String, default: '' },\n  value: { type: String, default: '' },\n  icon: { type: String, default: '' },\n  href: { type: String, default: '' },\n  warn: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <a v-if=\"href && !disabled\" class=\"weui-cell weui-cell_access\"\n     :class=\"{ 'weui-cell_warn': warn }\" :href=\"href\" @click=\"onClick\">\n    <div v-if=\"icon\" class=\"weui-cell__hd\">\n      <img class=\"weui-cell__icon\" :src=\"icon\" alt=\"\" aria-hidden=\"true\" width=\"24\" height=\"24\">\n    </div>\n    <div class=\"weui-cell__bd\">\n      <p class=\"weui-cell__title\">{{ title }}</p>\n      <p v-if=\"desc\" class=\"weui-cell__desc\">{{ desc }}</p>\n    </div>\n    <div class=\"weui-cell__ft\">{{ value }}</div>\n  </a>\n  <div v-else class=\"weui-cell\" role=\"listitem\"\n       :class=\"{ 'weui-cell_warn': warn, 'weui-cell_disabled': disabled }\"\n       :aria-disabled=\"disabled || undefined\" @click=\"onClick\">\n    <div v-if=\"icon\" class=\"weui-cell__hd\">\n      <img class=\"weui-cell__icon\" :src=\"icon\" alt=\"\" aria-hidden=\"true\" width=\"24\" height=\"24\">\n    </div>\n    <div class=\"weui-cell__bd\">\n      <p class=\"weui-cell__title\">{{ title }}</p>\n      <p v-if=\"desc\" class=\"weui-cell__desc\">{{ desc }}</p>\n    </div>\n    <div class=\"weui-cell__ft\">{{ value }}</div>\n  </div>\n</template>\n\n<style scoped>\n.weui-cell{\n  display:flex; align-items:center; min-height:56px; padding:16px;\n  background:var(--weui-BG-2); font-size:17px; color:var(--weui-FG-0);\n  position:relative;\n}\n.weui-cell::after{\n  content:''; position:absolute; left:0; right:0; bottom:0; height:1px;\n  background:var(--weui-SEPARATOR-0);\n  transform:scaleY(.5); transform-origin:0 100%;\n}\n.weui-cell:active{ background:var(--weui-BG-COLOR-ACTIVE); }\n.weui-cell_warn .weui-cell__title{ color:var(--weui-RED); }\n.weui-cell_disabled{ color:var(--weui-FG-2); pointer-events:none; }\n.weui-cell__bd{ flex:1; }\n.weui-cell__desc{ font-size:14px; color:var(--weui-FG-1); }\n.weui-cell__ft{ font-size:14px; color:var(--weui-FG-2); }\n</style>"
+        }
       ]
     },
     {
       "title": "面板 Panel",
       "intro": "带标题的分组容器，用于「我」页、设置页的分组。",
       "states": [
-        {"state": "default", "desc": "背景 `--weui-BG-2` `#FFFFFF`，上下发丝线，`margin-top: 10px`"},
-        {"state": "first-child", "desc": "`margin-top: 0`"}
+        {
+          "state": "default",
+          "desc": "背景 `--weui-BG-2` `#FFFFFF`，上下发丝线，`margin-top: 10px`"
+        },
+        {
+          "state": "first-child",
+          "desc": "`margin-top: 0`"
+        }
       ],
       "css": ".weui-panel{ background: var(--weui-BG-2); margin-top:10px; }\n.weui-panel__hd{ padding:16px 16px 13px; font-size:15px; font-weight:500; color:var(--weui-FG-0); }\n.weui-panel__hd::after{ left:15px; }  /* 分割线左侧缩进 */",
       "bullets": [
         "面板头底部分割线左侧缩进 15px，与正文内容对齐。",
         "面板内的 `.weui-cells` 不再画底部线（避免与面板底线重复）。"
-      ]
+      ],
+      "html": "<section class=\"weui-panel\" aria-labelledby=\"panel-services\">\n  <div class=\"weui-panel__hd\" id=\"panel-services\">服务</div>\n  <div class=\"weui-panel__bd\">\n    <div class=\"weui-media-box weui-media-box_small-appmsg\">\n      <div class=\"weui-media-box__hd\">\n        <img class=\"weui-media-box__thumb\" src=\"/static/icon-pay.svg\" alt=\"\" aria-hidden=\"true\" width=\"40\" height=\"40\">\n      </div>\n      <div class=\"weui-media-box__bd\">\n        <h4 class=\"weui-media-box__title\">收付款</h4>\n        <p class=\"weui-media-box__desc\">向商家付款、面对面收款</p>\n      </div>\n    </div>\n    <div class=\"weui-media-box weui-media-box_small-appmsg\">\n      <div class=\"weui-media-box__hd\">\n        <img class=\"weui-media-box__thumb\" src=\"/static/icon-card.svg\" alt=\"\" aria-hidden=\"true\" width=\"40\" height=\"40\">\n      </div>\n      <div class=\"weui-media-box__bd\">\n        <h4 class=\"weui-media-box__title\">卡包</h4>\n        <p class=\"weui-media-box__desc\">银行卡、会员卡、优惠券</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"weui-panel__ft\">\n    <a class=\"weui-cell weui-cell_access weui-cell_link\" href=\"/services\">\n      <div class=\"weui-cell__bd\">查看全部服务</div>\n      <div class=\"weui-cell__ft weui-cell__ft_in-access\" aria-hidden=\"true\"></div>\n    </a>\n  </div>\n</section>"
     },
     {
       "title": "对话框 Dialog",
       "intro": "居中模态框。宽 320px（视口 ≥352px 时），圆角 12px，按钮通栏并排。",
       "states": [
-        {"state": "default 按钮", "desc": "文字 `--weui-FG-HALF` `rgba(0,0,0,0.9)`"},
-        {"state": "primary 按钮", "desc": "文字 `--weui-LINK` `#576B95`"},
-        {"state": "warn 按钮", "desc": "文字 `--weui-RED` `#FA5151`"},
-        {"state": "disabled 按钮", "desc": "文字 `--weui-FG-2` `rgba(0,0,0,0.3)`"},
-        {"state": "active 按钮", "desc": "背景 `--weui-BG-COLOR-ACTIVE` `#ECECEC`"}
+        {
+          "state": "default 按钮",
+          "desc": "文字 `--weui-FG-HALF` `rgba(0,0,0,0.9)`"
+        },
+        {
+          "state": "primary 按钮",
+          "desc": "文字 `--weui-LINK` `#576B95`"
+        },
+        {
+          "state": "warn 按钮",
+          "desc": "文字 `--weui-RED` `#FA5151`"
+        },
+        {
+          "state": "disabled 按钮",
+          "desc": "文字 `--weui-FG-2` `rgba(0,0,0,0.3)`"
+        },
+        {
+          "state": "active 按钮",
+          "desc": "背景 `--weui-BG-COLOR-ACTIVE` `#ECECEC`"
+        }
       ],
       "css": ".weui-dialog{ width:320px; border-radius:12px; background:var(--weui-BG-2); }\n.weui-dialog__hd{ padding:32px 24px 16px; }\n.weui-dialog__title{ font-size:17px; font-weight:500; line-height:1.4; }\n.weui-dialog__bd{ padding:0 24px; margin-bottom:32px; font-size:17px; color:var(--weui-FG-1); }\n.weui-dialog__btn{ flex:1; padding:20px 8px; font-size:17px; font-weight:500; }",
       "bullets": [
@@ -217,56 +665,111 @@
         "底部按钮区高约 64px，按钮间用左侧发丝线分隔。",
         "Android 皮肤（`.weui-skin_android`）改为左对齐 + 标题 22px + 底部按钮右对齐，并带 `box-shadow: 0 6px 30px 0 rgba(0,0,0,0.1)` —— 这是 WeUI 中几乎唯一的阴影。",
         "纵向排布变体（`.weui-dialog_btn-wrap`）把按钮改为上下堆叠。"
+      ],
+      "html": "<div class=\"weui-mask\" aria-hidden=\"true\"></div>\n<div class=\"weui-dialog\" role=\"alertdialog\" aria-modal=\"true\"\n     aria-labelledby=\"dlg-title\" aria-describedby=\"dlg-desc\">\n  <div class=\"weui-dialog__hd\">\n    <strong class=\"weui-dialog__title\" id=\"dlg-title\">确认支付</strong>\n  </div>\n  <div class=\"weui-dialog__bd\" id=\"dlg-desc\">\n    将向「街角咖啡」支付 28.00 元，支付后将无法退款。\n  </div>\n  <div class=\"weui-dialog__ft\">\n    <button type=\"button\" class=\"weui-dialog__btn weui-dialog__btn_default\"\n            aria-label=\"取消支付\">取消</button>\n    <button type=\"button\" class=\"weui-dialog__btn weui-dialog__btn_primary\"\n            aria-label=\"确认支付\">确认支付</button>\n  </div>\n</div>\n<div class=\"weui-dialog weui-skin_android\" role=\"alertdialog\" aria-modal=\"true\"\n     aria-labelledby=\"dlg2-title\">\n  <div class=\"weui-dialog__hd\">\n    <strong class=\"weui-dialog__title\" id=\"dlg2-title\">删除聊天记录</strong>\n  </div>\n  <div class=\"weui-dialog__bd\">删除后本机将不再保留这段对话。</div>\n  <div class=\"weui-dialog__ft\">\n    <button type=\"button\" class=\"weui-dialog__btn weui-dialog__btn_default\">取消</button>\n    <button type=\"button\" class=\"weui-dialog__btn weui-dialog__btn_warn\">删除</button>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "export function WeuiDialog({\n  open = false, title, description,\n  cancelText = '取消', confirmText = '确认', warn = false, loading = false,\n  onCancel, onConfirm\n}) {\n  if (!open) return null;\n  return (\n    <div className=\"weui-dialog__wrap\">\n      <div className=\"weui-mask\" aria-hidden=\"true\" onClick={onCancel} />\n      <div className=\"weui-dialog\" role=\"alertdialog\" aria-modal=\"true\"\n           aria-labelledby=\"weui-dlg-title\" aria-describedby=\"weui-dlg-desc\">\n        <div className=\"weui-dialog__hd\">\n          <strong className=\"weui-dialog__title\" id=\"weui-dlg-title\">{title}</strong>\n        </div>\n        <div className=\"weui-dialog__bd\" id=\"weui-dlg-desc\">{description}</div>\n        <div className=\"weui-dialog__ft\">\n          <button type=\"button\" className=\"weui-dialog__btn weui-dialog__btn_default\"\n                  onClick={onCancel}>{cancelText}</button>\n          <button type=\"button\"\n                  className={`weui-dialog__btn ${warn ? 'weui-dialog__btn_warn' : 'weui-dialog__btn_primary'}`}\n                  aria-busy={loading || undefined}\n                  onClick={loading ? undefined : onConfirm}>{confirmText}</button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport const weuiDialogCss = `\n.weui-mask{ position:fixed; inset:0; background:var(--weui-OVERLAY); }\n.weui-dialog{ width:320px; margin:0 auto; border-radius:12px; background:var(--weui-BG-2); }\n.weui-dialog__hd{ padding:32px 24px 16px; text-align:center; }\n.weui-dialog__title{ font-size:17px; font-weight:500; line-height:1.4; color:var(--weui-FG-0); }\n.weui-dialog__bd{ padding:0 24px; margin-bottom:32px; font-size:17px; color:var(--weui-FG-1); }\n.weui-dialog__ft{ display:flex; position:relative; }\n.weui-dialog__btn{ flex:1; padding:20px 8px; font-size:17px; font-weight:500; border:0; background:none; }\n.weui-dialog__btn_default{ color:var(--weui-FG-0); }\n.weui-dialog__btn_primary{ color:var(--weui-LINK); }\n.weui-dialog__btn_warn{ color:var(--weui-RED); }\n.weui-dialog__btn:active{ background:var(--weui-BG-COLOR-ACTIVE); }\n`;"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  open: { type: Boolean, default: false },\n  title: { type: String, default: '' },\n  description: { type: String, default: '' },\n  cancelText: { type: String, default: '取消' },\n  confirmText: { type: String, default: '确认' },\n  warn: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['cancel', 'confirm'])\n</script>\n\n<template>\n  <div v-if=\"open\" class=\"weui-dialog__wrap\">\n    <div class=\"weui-mask\" aria-hidden=\"true\" @click=\"emit('cancel')\"></div>\n    <div class=\"weui-dialog\" role=\"alertdialog\" aria-modal=\"true\"\n         aria-labelledby=\"weui-dlg-title\" aria-describedby=\"weui-dlg-desc\">\n      <div class=\"weui-dialog__hd\">\n        <strong class=\"weui-dialog__title\" id=\"weui-dlg-title\">{{ title }}</strong>\n      </div>\n      <div class=\"weui-dialog__bd\" id=\"weui-dlg-desc\">{{ description }}</div>\n      <div class=\"weui-dialog__ft\">\n        <button type=\"button\" class=\"weui-dialog__btn weui-dialog__btn_default\"\n                @click=\"emit('cancel')\">{{ cancelText }}</button>\n        <button type=\"button\" class=\"weui-dialog__btn\"\n                :class=\"warn ? 'weui-dialog__btn_warn' : 'weui-dialog__btn_primary'\"\n                :aria-busy=\"loading || undefined\"\n                @click=\"loading || emit('confirm')\">{{ confirmText }}</button>\n      </div>\n    </div>\n  </div>\n</template>\n\n<style scoped>\n.weui-mask{ position:fixed; inset:0; background:var(--weui-OVERLAY); }\n.weui-dialog{ width:320px; margin:0 auto; border-radius:12px; background:var(--weui-BG-2); }\n.weui-dialog__hd{ padding:32px 24px 16px; text-align:center; }\n.weui-dialog__title{ font-size:17px; font-weight:500; line-height:1.4; color:var(--weui-FG-0); }\n.weui-dialog__bd{ padding:0 24px; margin-bottom:32px; font-size:17px; color:var(--weui-FG-1); }\n.weui-dialog__ft{ display:flex; }\n.weui-dialog__btn{ flex:1; padding:20px 8px; font-size:17px; font-weight:500; border:0; background:none; }\n.weui-dialog__btn_default{ color:var(--weui-FG-0); }\n.weui-dialog__btn_primary{ color:var(--weui-LINK); }\n.weui-dialog__btn_warn{ color:var(--weui-RED); }\n.weui-dialog__btn:active{ background:var(--weui-BG-COLOR-ACTIVE); }\n</style>"
+        }
       ]
     },
     {
       "title": "搜索栏 SearchBar",
       "intro": "顶部搜索框。输入框高 36px、圆角 6px，栏体上下 padding 10px。",
       "states": [
-        {"state": "default（未聚焦）", "desc": "栏体背景 `--weui-BG-0` `#EDEDED`，输入框背景 `--weui-BG-2` `#FFFFFF`，居中显示占位文字 `--weui-FG-2`"},
-        {"state": "focusing", "desc": "栏体左 padding 变为 16px，占位隐藏，出现「取消」按钮（`--weui-LINK`），输入光标色为品牌绿"},
-        {"state": "outlined", "desc": "栏体背景改 `--weui-BG-2`，输入框改为描边（`--weui-FG-3`），右侧出现搜索按钮 15px"},
-        {"state": "homepage", "desc": "栏体 padding `12px 20px`，输入框圆角 8px，内 padding 12px 16px"}
+        {
+          "state": "default（未聚焦）",
+          "desc": "栏体背景 `--weui-BG-0` `#EDEDED`，输入框背景 `--weui-BG-2` `#FFFFFF`，居中显示占位文字 `--weui-FG-2`"
+        },
+        {
+          "state": "focusing",
+          "desc": "栏体左 padding 变为 16px，占位隐藏，出现「取消」按钮（`--weui-LINK`），输入光标色为品牌绿"
+        },
+        {
+          "state": "outlined",
+          "desc": "栏体背景改 `--weui-BG-2`，输入框改为描边（`--weui-FG-3`），右侧出现搜索按钮 15px"
+        },
+        {
+          "state": "homepage",
+          "desc": "栏体 padding `12px 20px`，输入框圆角 8px，内 padding 12px 16px"
+        }
       ],
       "css": ".weui-search-bar{ padding:10px 12px; background:var(--weui-BG-0); }\n.weui-search-bar__form{ border-radius:6px; background:var(--weui-BG-2); }\n.weui-search-bar__input{ font-size:17px; caret-color:#07C160; }\n.weui-search-bar_homepage .weui-search-bar__form{ border-radius:8px; }",
       "bullets": [
         "输入框高 36px（`@weuiSearchInputHeight`），上下 padding 各 6px。",
         "光标色是品牌绿（`caret-color: @weuiColorPrimary`）——这是微信的一个细节特征。",
         "取消按钮 17px、颜色 `--weui-LINK`；outlined 变体里为 15px。"
-      ]
+      ],
+      "html": "<div class=\"weui-search-bar\" role=\"search\">\n  <form class=\"weui-search-bar__form\" action=\"/search\" method=\"get\">\n    <div class=\"weui-search-bar__box\">\n      <i class=\"weui-icon-search\" aria-hidden=\"true\"></i>\n      <input class=\"weui-search-bar__input\" type=\"search\" name=\"q\"\n             id=\"search-input\" placeholder=\"搜索\" autocomplete=\"off\"\n             aria-label=\"搜索联系人、聊天记录、公众号\">\n      <button type=\"button\" class=\"weui-icon-clear\" aria-label=\"清空输入\" hidden></button>\n    </div>\n    <label class=\"weui-search-bar__label\" for=\"search-input\" id=\"search-label\">\n      <i class=\"weui-icon-search\" aria-hidden=\"true\"></i>\n      <span>搜索</span>\n    </label>\n  </form>\n  <button type=\"button\" class=\"weui-search-bar__cancel-btn\" aria-label=\"取消搜索\">取消</button>\n</div>\n<ul class=\"weui-search-result\" role=\"listbox\" aria-label=\"搜索结果\">\n  <li class=\"weui-search-result__item\" role=\"option\">\n    <span class=\"weui-search-result__item-title\">文件传输助手</span>\n  </li>\n  <li class=\"weui-search-result__item\" role=\"option\">\n    <span class=\"weui-search-result__item-title\">朋友圈</span>\n  </li>\n</ul>"
     },
     {
       "title": "导航栏 NavBar / 标签栏 TabBar",
       "intro": "顶部分段导航高 56px，底部标签栏高 60px。",
       "states": [
-        {"state": "navbar item default", "desc": "文字 17px，背景 `--weui-BG-2`"},
-        {"state": "navbar item active", "desc": "背景 `--weui-BG-COLOR-ACTIVE` `#ECECEC`"},
-        {"state": "navbar item on", "desc": "背景保持 `--weui-BG-COLOR-ACTIVE`（微信分段导航用背景色表示选中，不加下划线）"},
-        {"state": "tabbar item default", "desc": "图标 24px + 文字 10px，颜色 `--weui-FG-1`"},
-        {"state": "tabbar item on", "desc": "图标与文字统一变品牌绿 `--weui-BRAND` `#07C160`"}
+        {
+          "state": "navbar item default",
+          "desc": "文字 17px，背景 `--weui-BG-2`"
+        },
+        {
+          "state": "navbar item active",
+          "desc": "背景 `--weui-BG-COLOR-ACTIVE` `#ECECEC`"
+        },
+        {
+          "state": "navbar item on",
+          "desc": "背景保持 `--weui-BG-COLOR-ACTIVE`（微信分段导航用背景色表示选中，不加下划线）"
+        },
+        {
+          "state": "tabbar item default",
+          "desc": "图标 24px + 文字 10px，颜色 `--weui-FG-1`"
+        },
+        {
+          "state": "tabbar item on",
+          "desc": "图标与文字统一变品牌绿 `--weui-BRAND` `#07C160`"
+        }
       ],
       "css": ".weui-navbar{ height:56px; background:var(--weui-BG-2); }\n.weui-navbar__item{ padding:16px 0; font-size:17px; }\n.weui-tabbar{ height:60px; background:var(--weui-BG-1); }\n.weui-tabbar__item{ padding:8px 0; }\n.weui-tabbar__label{ font-size:10px; line-height:1.4; }\n.weui-bar__item_on .weui-tabbar__label{ color:#07C160; }",
       "bullets": [
         "标签栏项上下 padding 8px，并叠加 `env(safe-area-inset-bottom)` 适配全面屏。",
         "标签栏文字 10px、图标 24px，图标与文字间距 2px。",
         "标签栏顶部有 1px 发丝线，背景是 `--weui-BG-1` `#F7F7F7`（不是纯白）。"
-      ]
+      ],
+      "html": "<nav class=\"weui-navbar\" aria-label=\"聊天分类\">\n  <ul class=\"weui-navbar__items\" role=\"tablist\">\n    <li class=\"weui-navbar__item weui-navbar__item_on\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\">\n      全部\n    </li>\n    <li class=\"weui-navbar__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">\n      未读\n    </li>\n    <li class=\"weui-navbar__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">\n      群聊\n    </li>\n  </ul>\n</nav>\n<nav class=\"weui-tabbar\" aria-label=\"主导航\">\n  <a class=\"weui-tabbar__item weui-bar__item_on\" href=\"/chats\" role=\"tab\" aria-selected=\"true\">\n    <span class=\"weui-tabbar__icon\" aria-hidden=\"true\"></span>\n    <span class=\"weui-tabbar__label\">微信</span>\n    <span class=\"weui-badge\" aria-label=\"3 条未读\">3</span>\n  </a>\n  <a class=\"weui-tabbar__item\" href=\"/contacts\" role=\"tab\" aria-selected=\"false\">\n    <span class=\"weui-tabbar__icon\" aria-hidden=\"true\"></span>\n    <span class=\"weui-tabbar__label\">通讯录</span>\n  </a>\n  <a class=\"weui-tabbar__item\" href=\"/discover\" role=\"tab\" aria-selected=\"false\">\n    <span class=\"weui-tabbar__icon\" aria-hidden=\"true\"></span>\n    <span class=\"weui-tabbar__label\">发现</span>\n  </a>\n  <a class=\"weui-tabbar__item\" href=\"/me\" role=\"tab\" aria-selected=\"false\">\n    <span class=\"weui-tabbar__icon\" aria-hidden=\"true\"></span>\n    <span class=\"weui-tabbar__label\">我</span>\n  </a>\n</nav>"
     },
     {
       "title": "表单控件 Form Controls",
       "intro": "",
       "states": [
-        {"state": "input default", "desc": "透明背景、无边框，文字 17px，占位符 `--weui-FG-2`"},
-        {"state": "input warn", "desc": "文字变 `--weui-RED` `#FA5151`（`.weui-cell_warn`）"},
-        {"state": "switch on", "desc": "轨道高 32px，开启色为品牌绿"},
-        {"state": "vcode button", "desc": "圆角 6px，背景 `--weui-FG-5`，文字 16px，禁用态文字 `--weui-FG-4`"}
+        {
+          "state": "input default",
+          "desc": "透明背景、无边框，文字 17px，占位符 `--weui-FG-2`"
+        },
+        {
+          "state": "input warn",
+          "desc": "文字变 `--weui-RED` `#FA5151`（`.weui-cell_warn`）"
+        },
+        {
+          "state": "switch on",
+          "desc": "轨道高 32px，开启色为品牌绿"
+        },
+        {
+          "state": "vcode button",
+          "desc": "圆角 6px，背景 `--weui-FG-5`，文字 16px，禁用态文字 `--weui-FG-4`"
+        }
       ],
       "css": ".weui-input{ font-size:17px; color:var(--weui-FG-0); }\n.weui-cell_warn .weui-input{ color:#FA5151; }\n.weui-vcode-btn{ border-radius:6px; font-size:16px; padding:0 12px; background:var(--weui-FG-5); }",
       "bullets": [
         "输入框不带边框，依赖单元格的上下发丝线成组。",
         "开关高 32px（`@weuiSwitchHeight`）。",
         "上传器缩略图 96px、间距 8px、边框 1px。"
-      ]
+      ],
+      "html": "<div class=\"weui-cells weui-cells_form\" role=\"group\" aria-label=\"完善资料\">\n  <div class=\"weui-cell\">\n    <div class=\"weui-cell__hd\">\n      <label class=\"weui-label\" for=\"f-name\">姓名</label>\n    </div>\n    <div class=\"weui-cell__bd\">\n      <input class=\"weui-input\" id=\"f-name\" type=\"text\" placeholder=\"请输入真实姓名\" required>\n    </div>\n  </div>\n  <div class=\"weui-cell weui-cell_warn\">\n    <div class=\"weui-cell__hd\">\n      <label class=\"weui-label\" for=\"f-phone\">手机号</label>\n    </div>\n    <div class=\"weui-cell__bd\">\n      <input class=\"weui-input\" id=\"f-phone\" type=\"tel\" inputmode=\"numeric\"\n             value=\"1380000\" aria-invalid=\"true\" aria-describedby=\"f-phone-tip\">\n    </div>\n    <div class=\"weui-cell__ft\">\n      <button type=\"button\" class=\"weui-vcode-btn\" disabled aria-disabled=\"true\">获取验证码</button>\n    </div>\n  </div>\n  <div class=\"weui-cell\">\n    <div class=\"weui-cell__bd\">\n      <label class=\"weui-label\" for=\"f-remark\">备注</label>\n    </div>\n    <div class=\"weui-cell__ft\">\n      <textarea class=\"weui-textarea\" id=\"f-remark\" rows=\"2\"\n                placeholder=\"选填，最多 60 字\" maxlength=\"60\"></textarea>\n    </div>\n  </div>\n</div>\n<p class=\"weui-cells__tips weui-cells__tips_warn\" id=\"f-phone-tip\" role=\"alert\">\n  手机号格式不正确\n</p>\n<div class=\"weui-uploader\">\n  <ul class=\"weui-uploader__files\" role=\"list\" aria-label=\"已上传的照片\">\n    <li class=\"weui-uploader__file\" role=\"listitem\">\n      <img src=\"/upload/1.jpg\" alt=\"身份证正面\" width=\"96\" height=\"96\">\n    </li>\n  </ul>\n  <button type=\"button\" class=\"weui-uploader__input-box\" aria-label=\"添加照片\"></button>\n</div>"
     }
   ],
   "layout": {
@@ -275,14 +778,54 @@
       "分组之间用 8px–32px 的纵向间距区分层级：普通面板 `margin-top: 10px`，表单组 `margin-top: 24px`，反色表单组 `margin-top: 32px`。文章页则完全不同——`padding: 48px 24px`，段落间距 24px，章节间距 48px/32px/24px 三级递减。"
     ],
     "spacing": [
-      {"token": "xs", "value": "4px", "usage": "图标与文字间、标签内间距", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-searchbar/weui-searchbar.less"},
-      {"token": "sm", "value": "6px", "usage": "搜索框内上下 padding", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-searchbar/weui-searchbar.less"},
-      {"token": "md", "value": "8px", "usage": "单元格组间距（`@weuiCellsMarginTop`）、上传器间距", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"},
-      {"token": "lg", "value": "12px", "usage": "搜索栏左右 padding、开关 cell padding", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-searchbar/weui-searchbar.less"},
-      {"token": "xl", "value": "16px", "usage": "单元格上下左右 padding、页面安全边距、面板头 padding", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"},
-      {"token": "2xl", "value": "24px", "usage": "对话框左右 padding、表单组上间距、按钮左右 padding", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-dialog.less"},
-      {"token": "3xl", "value": "32px", "usage": "对话框头部上 padding、反色表单组上间距、底部按钮区上下 padding", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-dialog.less"},
-      {"token": "4xl", "value": "48px", "usage": "文章页上下 padding、章节间距", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"}
+      {
+        "token": "xs",
+        "value": "4px",
+        "usage": "图标与文字间、标签内间距",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-searchbar/weui-searchbar.less"
+      },
+      {
+        "token": "sm",
+        "value": "6px",
+        "usage": "搜索框内上下 padding",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-searchbar/weui-searchbar.less"
+      },
+      {
+        "token": "md",
+        "value": "8px",
+        "usage": "单元格组间距（`@weuiCellsMarginTop`）、上传器间距",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"
+      },
+      {
+        "token": "lg",
+        "value": "12px",
+        "usage": "搜索栏左右 padding、开关 cell padding",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-searchbar/weui-searchbar.less"
+      },
+      {
+        "token": "xl",
+        "value": "16px",
+        "usage": "单元格上下左右 padding、页面安全边距、面板头 padding",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-cell.less"
+      },
+      {
+        "token": "2xl",
+        "value": "24px",
+        "usage": "对话框左右 padding、表单组上间距、按钮左右 padding",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-dialog.less"
+      },
+      {
+        "token": "3xl",
+        "value": "32px",
+        "usage": "对话框头部上 padding、反色表单组上间距、底部按钮区上下 padding",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/variable/weui-dialog.less"
+      },
+      {
+        "token": "4xl",
+        "value": "48px",
+        "usage": "文章页上下 padding、章节间距",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-page/weui-article.less"
+      }
     ],
     "grid": [
       "单列满宽布局，无多列栅格。列表项 `flex` 两端对齐：左侧 `.weui-cell__hd`，中间 `.weui-cell__bd`（`flex:1`），右侧 `.weui-cell__ft`。",
@@ -305,12 +848,42 @@
       "唯一的阴影出现在 Android 皮肤的对话框上：`0 6px 30px 0 rgba(0,0,0,0.1)`。这是一个明确的历史分支设计（iOS 皮肤用无阴影 + 蒙层），生成界面时不要把它推广到卡片。"
     ],
     "levels": [
-      {"level": "Flat（0）", "treatment": "none", "use": "默认。按钮、单元格、面板、标签栏、导航栏全部无阴影", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-cell/weui-cells__group.less"},
-      {"level": "Hairline（0.5px）", "treatment": "1px border + transform: scaleY(0.5)，色 rgba(0,0,0,0.1)", "use": "列表分隔、面板上下边、导航栏底边、对话框按钮分隔", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-      {"level": "Fill（背景色阶）", "treatment": "#EDEDED → #F7F7F7 → #FFFFFF 三级", "use": "页面 / 分组 / 卡片 的层级分离", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-      {"level": "Scrim（蒙层）", "treatment": "rgba(0,0,0,0.5)", "use": "弹层、ActionSheet、Toast 的背景蒙层", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"},
-      {"level": "Dialog（Android 皮肤）", "treatment": "0 6px 30px 0 rgba(0,0,0,0.1)", "use": "仅 `.weui-skin_android` 下的对话框", "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tips/weui-dialog.less"},
-      {"level": "Material（毛玻璃）", "treatment": "背景 rgba(237,237,237,0.94) + backdrop blur", "use": "导航栏、工具栏、附件栏的半透明材质", "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"}
+      {
+        "level": "Flat（0）",
+        "treatment": "none",
+        "use": "默认。按钮、单元格、面板、标签栏、导航栏全部无阴影",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-cell/weui-cells__group.less"
+      },
+      {
+        "level": "Hairline（0.5px）",
+        "treatment": "1px border + transform: scaleY(0.5)，色 rgba(0,0,0,0.1)",
+        "use": "列表分隔、面板上下边、导航栏底边、对话框按钮分隔",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+      },
+      {
+        "level": "Fill（背景色阶）",
+        "treatment": "#EDEDED → #F7F7F7 → #FFFFFF 三级",
+        "use": "页面 / 分组 / 卡片 的层级分离",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+      },
+      {
+        "level": "Scrim（蒙层）",
+        "treatment": "rgba(0,0,0,0.5)",
+        "use": "弹层、ActionSheet、Toast 的背景蒙层",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+      },
+      {
+        "level": "Dialog（Android 皮肤）",
+        "treatment": "0 6px 30px 0 rgba(0,0,0,0.1)",
+        "use": "仅 `.weui-skin_android` 下的对话框",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tips/weui-dialog.less"
+      },
+      {
+        "level": "Material（毛玻璃）",
+        "treatment": "背景 rgba(237,237,237,0.94) + backdrop blur",
+        "use": "导航栏、工具栏、附件栏的半透明材质",
+        "source": "https://github.com/Tencent/weui/blob/master/src/style/base/theme/vars/light.less"
+      }
     ]
   },
   "dos": [
@@ -341,9 +914,24 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "小屏手机", "width": "< 352px", "layout": "对话框左右各贴 16px 边", "notes": "按钮、单元格尺寸不变"},
-      {"name": "标准手机", "width": "≥ 352px", "layout": "对话框固定 320px 居中；列表满宽", "notes": "微信主要形态"},
-      {"name": "平板 / 桌面 Web", "width": "≥ 768px", "layout": "列表仍满宽或由外层容器限宽", "notes": "WeUI 未定义桌面栅格；桌面适配由业务层决定"}
+      {
+        "name": "小屏手机",
+        "width": "< 352px",
+        "layout": "对话框左右各贴 16px 边",
+        "notes": "按钮、单元格尺寸不变"
+      },
+      {
+        "name": "标准手机",
+        "width": "≥ 352px",
+        "layout": "对话框固定 320px 居中；列表满宽",
+        "notes": "微信主要形态"
+      },
+      {
+        "name": "平板 / 桌面 Web",
+        "width": "≥ 768px",
+        "layout": "列表仍满宽或由外层容器限宽",
+        "notes": "WeUI 未定义桌面栅格；桌面适配由业务层决定"
+      }
     ],
     "touch": [
       "主按钮高 48px（`--weui-BTN-HEIGHT`），中号 40px，小号 32px。",
@@ -362,19 +950,71 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--weui-BRAND", "value": "#07C160", "role": "主色 / 主按钮 / 当前 tab"},
-      {"var": "--weui-TEXTGREEN", "value": "#06AE56", "role": "主按钮按压态"},
-      {"var": "--weui-LINK", "value": "#576B95", "role": "链接 / 对话框按钮文字"},
-      {"var": "--weui-RED", "value": "#FA5151", "role": "错误 / 删除 / warn 按钮"},
-      {"var": "--weui-BG-0", "value": "#EDEDED", "role": "页面底色"},
-      {"var": "--weui-BG-1", "value": "#F7F7F7", "role": "分组底色 / 标签栏背景"},
-      {"var": "--weui-BG-2", "value": "#FFFFFF", "role": "卡片 / 单元格 / 对话框"},
-      {"var": "--weui-BG-COLOR-ACTIVE", "value": "#ECECEC", "role": "按压态背景"},
-      {"var": "--weui-FG-0", "value": "rgba(0,0,0,0.9)", "role": "标题文字"},
-      {"var": "--weui-FG-1", "value": "rgba(0,0,0,0.55)", "role": "描述文字"},
-      {"var": "--weui-FG-2", "value": "rgba(0,0,0,0.3)", "role": "提示 / 占位符"},
-      {"var": "--weui-SEPARATOR-0", "value": "rgba(0,0,0,0.1)", "role": "发丝分割线"},
-      {"var": "--weui-FG-5", "value": "rgba(0,0,0,0.05)", "role": "次按钮底 / 禁用底"}
+      {
+        "var": "--weui-BRAND",
+        "value": "#07C160",
+        "role": "主色 / 主按钮 / 当前 tab"
+      },
+      {
+        "var": "--weui-TEXTGREEN",
+        "value": "#06AE56",
+        "role": "主按钮按压态"
+      },
+      {
+        "var": "--weui-LINK",
+        "value": "#576B95",
+        "role": "链接 / 对话框按钮文字"
+      },
+      {
+        "var": "--weui-RED",
+        "value": "#FA5151",
+        "role": "错误 / 删除 / warn 按钮"
+      },
+      {
+        "var": "--weui-BG-0",
+        "value": "#EDEDED",
+        "role": "页面底色"
+      },
+      {
+        "var": "--weui-BG-1",
+        "value": "#F7F7F7",
+        "role": "分组底色 / 标签栏背景"
+      },
+      {
+        "var": "--weui-BG-2",
+        "value": "#FFFFFF",
+        "role": "卡片 / 单元格 / 对话框"
+      },
+      {
+        "var": "--weui-BG-COLOR-ACTIVE",
+        "value": "#ECECEC",
+        "role": "按压态背景"
+      },
+      {
+        "var": "--weui-FG-0",
+        "value": "rgba(0,0,0,0.9)",
+        "role": "标题文字"
+      },
+      {
+        "var": "--weui-FG-1",
+        "value": "rgba(0,0,0,0.55)",
+        "role": "描述文字"
+      },
+      {
+        "var": "--weui-FG-2",
+        "value": "rgba(0,0,0,0.3)",
+        "role": "提示 / 占位符"
+      },
+      {
+        "var": "--weui-SEPARATOR-0",
+        "value": "rgba(0,0,0,0.1)",
+        "role": "发丝分割线"
+      },
+      {
+        "var": "--weui-FG-5",
+        "value": "rgba(0,0,0,0.05)",
+        "role": "次按钮底 / 禁用底"
+      }
     ],
     "quick_type": [
       "字体：`system-ui, -apple-system, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif`（跟随系统，无品牌字体）",
@@ -387,15 +1027,42 @@
       "字重只用 400 与 500"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "height:48px; padding:12px 24px; font-size:17px; font-weight:500; color:#fff; background:#07C160; border-radius:8px; border:0;"},
-      {"name": "次按钮", "css": "height:48px; padding:12px 24px; font-size:17px; font-weight:500; color:rgba(0,0,0,.9); background:rgba(0,0,0,.05); border-radius:8px; border:0;"},
-      {"name": "禁用按钮", "css": "background:rgba(0,0,0,.05); color:rgba(0,0,0,.15); cursor:not-allowed;"},
-      {"name": "列表单元格", "css": "display:flex; align-items:center; min-height:56px; padding:16px; background:#fff; font-size:17px; color:rgba(0,0,0,.9); border-bottom:1px solid rgba(0,0,0,.1);"},
-      {"name": "发丝分割线", "css": "height:1px; background:rgba(0,0,0,.1); transform:scaleY(.5); transform-origin:0 100%;"},
-      {"name": "对话框", "css": "width:320px; border-radius:12px; background:#fff; overflow:hidden;"},
-      {"name": "搜索框", "css": "height:36px; border-radius:6px; background:#fff; font-size:17px; border:0; caret-color:#07C160;"},
-      {"name": "标签栏", "css": "display:flex; height:60px; background:#F7F7F7; border-top:1px solid rgba(0,0,0,.1);"},
-      {"name": "标签栏选中项", "css": "color:#07C160; font-size:10px; line-height:1.4;"}
+      {
+        "name": "主按钮",
+        "css": "height:48px; padding:12px 24px; font-size:17px; font-weight:500; color:#fff; background:#07C160; border-radius:8px; border:0;"
+      },
+      {
+        "name": "次按钮",
+        "css": "height:48px; padding:12px 24px; font-size:17px; font-weight:500; color:rgba(0,0,0,.9); background:rgba(0,0,0,.05); border-radius:8px; border:0;"
+      },
+      {
+        "name": "禁用按钮",
+        "css": "background:rgba(0,0,0,.05); color:rgba(0,0,0,.15); cursor:not-allowed;"
+      },
+      {
+        "name": "列表单元格",
+        "css": "display:flex; align-items:center; min-height:56px; padding:16px; background:#fff; font-size:17px; color:rgba(0,0,0,.9); border-bottom:1px solid rgba(0,0,0,.1);"
+      },
+      {
+        "name": "发丝分割线",
+        "css": "height:1px; background:rgba(0,0,0,.1); transform:scaleY(.5); transform-origin:0 100%;"
+      },
+      {
+        "name": "对话框",
+        "css": "width:320px; border-radius:12px; background:#fff; overflow:hidden;"
+      },
+      {
+        "name": "搜索框",
+        "css": "height:36px; border-radius:6px; background:#fff; font-size:17px; border:0; caret-color:#07C160;"
+      },
+      {
+        "name": "标签栏",
+        "css": "display:flex; height:60px; background:#F7F7F7; border-top:1px solid rgba(0,0,0,.1);"
+      },
+      {
+        "name": "标签栏选中项",
+        "css": "color:#07C160; font-size:10px; line-height:1.4;"
+      }
     ],
     "prompts": [
       "做一个微信风格的设置页：页面底色 `#EDEDED`，分组卡片 `#FFFFFF`、圆角 8px、上下 1px 发丝线 `rgba(0,0,0,0.1)`；每个列表项高 56px、左右 padding 16px、标题 17px `rgba(0,0,0,0.9)`、右侧值 14px `rgba(0,0,0,0.55)`、右箭头 `rgba(0,0,0,0.3)`；底部一个 48px 高的主按钮，背景 `#07C160`、圆角 8px、白色 17px 文字。全页不出现任何阴影和第二个饱和色。",
@@ -487,16 +1154,176 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "微信支付", "text": "卡片底色 #FFFFFF，压在 #EDEDED 页面上完成分层，无阴影。", "foot": "面板"},
-      {"title": "服务通知", "text": "正文 17px / 描述 14px rgba(0,0,0,0.55)。", "foot": "单元格"},
-      {"title": "朋友圈", "text": "发丝线 rgba(0,0,0,0.1) + scaleY(0.5)。", "foot": "列表"}
+      {
+        "title": "微信支付",
+        "text": "卡片底色 #FFFFFF，压在 #EDEDED 页面上完成分层，无阴影。",
+        "foot": "面板"
+      },
+      {
+        "title": "服务通知",
+        "text": "正文 17px / 描述 14px rgba(0,0,0,0.55)。",
+        "foot": "单元格"
+      },
+      {
+        "title": "朋友圈",
+        "text": "发丝线 rgba(0,0,0,0.1) + scaleY(0.5)。",
+        "foot": "列表"
+      }
     ],
-    "tabs": ["微信", "通讯录", "发现", "我"],
-    "tags": ["全部", "未读", "群聊", "公众号"],
+    "tabs": [
+      "微信",
+      "通讯录",
+      "发现",
+      "我"
+    ],
+    "tags": [
+      "全部",
+      "未读",
+      "群聊",
+      "公众号"
+    ],
     "nav_title": "微信",
     "primary_label": "立即支付",
     "secondary_label": "稍后再说",
     "ghost_label": "查看详情",
     "placeholder": "搜索"
+  },
+  "host_env": {
+    "intro": "WeUI 的设计值是以 CSS px 声明的 Web 规范（`@weuiCellFontSize: 17px` 等）。落到微信小程序宿主时，尺寸体系会被 `rpx` 与安全区重写一遍——下面区分「WeUI 官方可核实」与「小程序宿主约定、需人工复核」两类数值。",
+    "blocks": [
+      {
+        "title": "微信小程序（宿主环境约定）",
+        "note": "本块的数值属于小程序宿主层约定，WeUI 官方仓库未声明，**需人工复核**；WeUI 侧可核实的值在下一块。",
+        "rows": [
+          {
+            "key": "设计稿宽度",
+            "value": "750rpx",
+            "desc": "小程序通用约定以 750rpx 为设计稿基准；WeUI 官方仓库未声明此值，**需人工复核**"
+          },
+          {
+            "key": "rpx 换算",
+            "value": "1rpx = 屏宽 / 750",
+            "desc": "在 375px 宽设备上 2rpx = 1px，因此 WeUI 的 17px 正文对应 34rpx。宿主约定，**需人工复核**"
+          },
+          {
+            "key": "自定义导航栏高度",
+            "value": "44px + 状态栏高度",
+            "desc": "状态栏高度由 `wx.getWindowInfo().statusBarHeight` 读取后写入 CSS 变量；44px 为宿主约定值，**需人工复核**"
+          },
+          {
+            "key": "胶囊按钮安全区",
+            "value": "需人工复核",
+            "desc": "右上角胶囊的具体宽高与右边距未在本 spec 的来源中记录，**需人工复核**；实现上应通过 `wx.getMenuButtonBoundingClientRect()` 实测后避让，而不是硬编码"
+          },
+          {
+            "key": "tabBar 高度",
+            "value": "50px",
+            "desc": "小程序原生 tabBar 的默认高度为宿主约定值，WeUI 的 Web 标签栏是 60px，两者不一致；**需人工复核**"
+          },
+          {
+            "key": "底部安全区",
+            "value": "env(safe-area-inset-bottom)",
+            "desc": "全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；WeUI 标签栏自身也声明了这一叠加（见「导航栏 / 标签栏」组件）"
+          }
+        ],
+        "css": "/* 宿主层：状态栏 + 导航栏 + tabBar 的安全区合成 */\n.page{\n  --status-bar-height: 0px;  /* 由 wx.getWindowInfo().statusBarHeight 注入 */\n  padding-top: var(--status-bar-height);\n  background: var(--weui-BG-0);\n}\n.weui-navbar-custom{\n  height: calc(44px + var(--status-bar-height));\n  padding-top: var(--status-bar-height);\n  background: var(--weui-BG-2);\n  border-bottom: 1px solid var(--weui-SEPARATOR-0);\n}\n.weui-tabbar{\n  height: calc(50px + env(safe-area-inset-bottom, 0px));\n  padding-bottom: env(safe-area-inset-bottom, 0px);\n  background: var(--weui-BG-1);\n}\n.weui-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }",
+        "bullets": [
+          "小程序端不要直接照抄 WeUI 的 px 值：先用 750rpx 设计稿换算，17px 正文 → 34rpx，56px 单元格 → 112rpx。",
+          "自定义导航栏必须同时容纳状态栏与右上角胶囊；用 `wx.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。",
+          "底部固定元素（tabBar、底部按钮区、Toast）一律叠加 `env(safe-area-inset-bottom)`。",
+          "WeUI Web 的标签栏高 60px、小程序原生 tabBar 约定 50px，两者不可混用。"
+        ]
+      },
+      {
+        "title": "WeUI Web / H5（官方可核实）",
+        "note": "以下数值全部来自 WeUI 官方仓库的 less 变量，可直接引用。",
+        "rows": [
+          {
+            "key": "页面安全边距",
+            "value": "16px",
+            "desc": "列表页左右安全边距，与单元格左右 padding 一致（`--weui-cellPaddingLR`）"
+          },
+          {
+            "key": "单元格高度",
+            "value": "56px",
+            "desc": "上下 padding 各 16px（`@weuiCellGapV` / `@weuiCellGapH`）"
+          },
+          {
+            "key": "按钮高度档",
+            "value": "48 / 40 / 32px",
+            "desc": "`--weui-BTN-HEIGHT` 系列，主按钮不低于 48px"
+          },
+          {
+            "key": "对话框宽度",
+            "value": "320px（视口 ≥352px）",
+            "desc": "小于 352px 时退化为左右各留 16px 贴边"
+          },
+          {
+            "key": "导航栏 / 标签栏",
+            "value": "56px / 60px",
+            "desc": "顶部分段导航 56px，底部标签栏 60px（不含安全区）"
+          },
+          {
+            "key": "桌面适配",
+            "value": "未定义",
+            "desc": "WeUI 没有内置响应式栅格；桌面端由外层容器 `max-width` 限宽模拟手机视口"
+          }
+        ],
+        "css": ".app{ max-width: 480px; margin: 0 auto; background: var(--weui-BG-0); }\n@media (min-width: 768px){\n  .app{ max-width: 480px; box-shadow: none; }\n}",
+        "bullets": [
+          "Web 版与手机版共用同一套字号：17px 正文在所有断点不缩放。",
+          "桌面端只用外层限宽，不引入栅格系统——WeUI 未定义桌面栅格。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "分割线用 alpha 发丝线，不用实色灰",
+        "note": "微信的分割线是 `rgba(0,0,0,0.1)` + `scaleY(0.5)`。",
+        "good": ".weui-cell::after{\n  content:''; position:absolute; left:0; right:0; bottom:0;\n  height:1px; background:var(--weui-SEPARATOR-0);\n  transform:scaleY(.5); transform-origin:0 100%;\n}",
+        "bad": ".weui-cell::after{\n  content:''; position:absolute; left:0; right:0; bottom:0;\n  height:1px; background:#E5E5E5;\n}",
+        "why": "微信的信息层级靠「同一黑墨的 alpha 分级」，分割线是最弱的一档（0.1）。换成实色灰后它会变成一条独立的色阶，在深色模式下也无法平滑换档，而 alpha 体系可以整体映射到 `rgba(255,255,255,0.05)`。"
+      },
+      {
+        "title": "标题用 rgba(0,0,0,0.9)，不用纯黑",
+        "good": ".weui-cell__title{\n  font-size:17px; font-weight:500;\n  color:var(--weui-FG-0);        /* rgba(0,0,0,0.9) */\n}\n.weui-cell__desc{\n  font-size:14px; color:var(--weui-FG-1);  /* rgba(0,0,0,0.55) */\n}",
+        "bad": ".weui-cell__title{\n  font-size:17px; font-weight:500;\n  color:#000000;\n}\n.weui-cell__desc{\n  font-size:14px; color:#888888;\n}",
+        "why": "纯黑与实色灰会脱离微信的 alpha 语义体系：标题与描述之间的主次不再由透明度表达，深色模式下也没法整体换档（深色侧是 `rgba(255,255,255,0.8)` / `0.5`）。"
+      },
+      {
+        "title": "层级用背景色阶，不用 box-shadow",
+        "good": ".page{ background:var(--weui-BG-0); }   /* #EDEDED */\n.weui-panel{\n  background:var(--weui-BG-2);   /* #FFFFFF */\n  border-radius:8px;\n  box-shadow:none;\n}",
+        "bad": ".page{ background:#FFFFFF; }\n.weui-panel{\n  background:#FFFFFF;\n  border-radius:8px;\n  box-shadow:0 4px 16px rgba(0,0,0,.12);\n}",
+        "why": "WeUI 全库只有 Android 皮肤对话框带 `0 6px 30px 0 rgba(0,0,0,0.1)`。给卡片加阴影等于凭空引入第二套分层机制，与「灰底 + 白卡」的色阶体系冲突。"
+      },
+      {
+        "title": "按压反馈是纯颜色变化，不用位移或缩放",
+        "good": ".weui-cell:active{ background:var(--weui-BG-COLOR-ACTIVE); }  /* #ECECEC */\n.weui-btn:active::before{\n  content:''; position:absolute; inset:0;\n  border-radius:8px; background:var(--weui-BTN-ACTIVE-MASK);  /* rgba(0,0,0,.2) */\n}",
+        "bad": ".weui-cell:active{ transform:scale(.98); }\n.weui-btn:active{ transform:translateY(1px) scale(.97); }",
+        "why": "微信的按压态是「叠加一层黑墨遮罩」或「背景切到 #ECECEC」，是颜色语义而非物理动效。位移/缩放会让密集列表在滚动中产生抖动，也不是 WeUI 的语言。"
+      },
+      {
+        "title": "字重只用 400 / 500，字体跟随系统",
+        "good": ".weui-article{\n  font-family: system-ui, -apple-system, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif;\n  font-size:17px; font-weight:400; line-height:1.6;\n}\n.weui-dialog__title{ font-weight:500; }",
+        "bad": ".weui-article{\n  font-family: \"Inter\", \"Roboto\", sans-serif;\n  font-size:17px; font-weight:700; letter-spacing:-.2px;\n}",
+        "why": "微信没有品牌字体——WeUI 声明的是系统西文 + 苹方/冬青黑体/微软雅黑。引入 700 字重会打破「只有 400 与 500」的层级契约，也会让中文回退到不确定的字体。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "WeUI 的深色主题是**独立声明的一套变量**，不是把浅色值反相：背景从 `#EDEDED / #FFFFFF` 切到 `#111 / #191919`，墨色从黑切到白，品牌绿 `#07C160` 与红色 `#FA5151` 保持不变，链接色从 `#576B95` 换档到 `#7D90A9`。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）",
+    "css": "/* 1. 浅色默认 */\n:root{\n  --weui-BRAND: #07C160;\n  --weui-LINK: #576B95;\n  --weui-BG-0: #EDEDED;\n  --weui-BG-1: #F7F7F7;\n  --weui-BG-2: #FFFFFF;\n  --weui-FG-0: rgba(0,0,0,0.9);\n  --weui-FG-1: rgba(0,0,0,0.55);\n  --weui-SEPARATOR-0: rgba(0,0,0,0.1);\n}\n\n/* 2. 跟随系统深色 */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --weui-BRAND: #07C160;\n    --weui-LINK: #7D90A9;\n    --weui-BG-0: #111111;\n    --weui-BG-1: #1E1E1E;\n    --weui-BG-2: #191919;\n    --weui-FG-0: rgba(255,255,255,0.8);\n    --weui-FG-1: rgba(255,255,255,0.5);\n    --weui-SEPARATOR-0: rgba(255,255,255,0.05);\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='light']{\n  --weui-BRAND: #07C160;\n  --weui-LINK: #576B95;\n  --weui-BG-0: #EDEDED;\n  --weui-BG-1: #F7F7F7;\n  --weui-BG-2: #FFFFFF;\n  --weui-FG-0: rgba(0,0,0,0.9);\n  --weui-FG-1: rgba(0,0,0,0.55);\n  --weui-SEPARATOR-0: rgba(0,0,0,0.1);\n}\n:root[data-theme='dark']{\n  --weui-BRAND: #07C160;\n  --weui-LINK: #7D90A9;\n  --weui-BG-0: #111111;\n  --weui-BG-1: #1E1E1E;\n  --weui-BG-2: #191919;\n  --weui-FG-0: rgba(255,255,255,0.8);\n  --weui-FG-1: rgba(255,255,255,0.5);\n  --weui-SEPARATOR-0: rgba(255,255,255,0.05);\n}\n\n/* 4. 组件只引用变量 */\nbody{ background:var(--weui-BG-0); color:var(--weui-FG-0); }\n.weui-cell{ background:var(--weui-BG-2); }\n.weui-tabbar{ background:var(--weui-BG-1); }\n.weui-btn_primary{ background:var(--weui-BRAND); color:#FFFFFF; }\n.weui-cell::after{ background:var(--weui-SEPARATOR-0); }",
+    "bullets": [
+      "深色不是纯黑：`#111` 页面底 / `#1E1E1E` 分组 / `#191919` 卡片 / `#202020` 次级表面，四级都在近黑区间内。",
+      "品牌绿与红色**不换档**——`#07C160` 与 `#FA5151` 在深浅两版完全一致。",
+      "链接色 `#576B95` → `#7D90A9`、橙色 `#FA9D3B` → `#C87D2F`、黄色 `#FFC300` → `#CC9C00`、草绿 `#91D300` → `#74A800` 会在深色下提亮以保证对比。",
+      "按压遮罩从黑墨换成白墨：`rgba(0,0,0,0.1)` → `rgba(255,255,255,0.1)`；蒙层加深到 `rgba(0,0,0,0.8)`。",
+      "组件 CSS 一律引用 `var(--weui-*)`，不出现字面 hex——这样切换主题不需要第二份样式表。",
+      "结构、间距、字号在两版完全一致；深色只改色值。"
+    ]
   }
 }

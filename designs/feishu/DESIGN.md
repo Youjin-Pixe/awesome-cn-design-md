@@ -235,6 +235,121 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 .msg-card .note{font-size:12px;color:#646A73;line-height:18px;margin-top:16px}
 ```
 
+**HTML 结构：**
+
+```html
+<article class="lark-msg-card" aria-labelledby="mc-title">
+  <h3 id="mc-title" class="lark-msg-card__title">版本发布通知</h3>
+  <div class="lark-msg-card__body">
+    <p class="lark-msg-card__text">客户端 7.2.0 已灰度发布，覆盖 20% 用户。</p>
+    <p class="lark-msg-card__text">
+      变更详情见 <a href="/changelog/7-2-0" class="lark-link">更新日志</a>
+    </p>
+    <ul class="lark-msg-card__list" aria-label="变更要点">
+      <li>修复文档协作偶发丢失光标</li>
+      <li>审批流支持批量转交</li>
+    </ul>
+  </div>
+  <p class="lark-msg-card__note">发布人：李四 · 2026-11-20 09:24</p>
+  <div class="lark-msg-card__actions" role="group" aria-label="卡片操作">
+    <button type="button" class="lark-btn lark-btn_primary">查看详情</button>
+    <button type="button" class="lark-btn lark-btn_text">稍后提醒</button>
+  </div>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `:root{ --lark-n900: #1F2329; --lark-n600: #646A73; --lark-n300: #DEE0E3; --lark-n000: #FFFFFF; --lark-blue-600: #1456F0; --lark-blue-700: #1C4CBA; }
+.lark-msg-card{ background: var(--lark-n000); border-radius: 8px; /* Radius-M 卡片 Card */ border: 1px solid var(--lark-n300); /* N300 卡片描边 */ padding: 12px 16px; /* 内容与容器边距 12px */ }
+.lark-msg-card__title{ margin: 0; font-size: 16px; font-weight: 500; line-height: 24px; color: var(--lark-n900); }
+.lark-msg-card__title.is-color{ color: var(--lark-blue-600); }
+.lark-msg-card__body{ margin-top: 12px; } /* 标题与内容间距 12px */
+.lark-msg-card__text{ margin: 0 0 16px; /* 组件间距 16px */ font-size: 14px; line-height: 22px; color: var(--lark-n900); }
+.lark-msg-card__text a{ color: var(--lark-blue-700); }
+.lark-msg-card__note{ margin-top: 16px; font-size: 12px; line-height: 18px; color: var(--lark-n600); }
+.lark-msg-card__actions{ display: flex; gap: 12px; margin-top: 16px; }`;
+
+export function LarkMessageCard({
+  title, colorTitle = false, note = '', actions = [], loading = false,
+  children, ...rest
+}) {
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className="lark-msg-card" aria-busy={loading || undefined} {...rest}>
+        <h3 className={`lark-msg-card__title${colorTitle ? ' is-color' : ''}`}>
+          {title}
+        </h3>
+        <div className="lark-msg-card__body">{children}</div>
+        {note && <p className="lark-msg-card__note">{note}</p>}
+        {actions.length > 0 && (
+          <div className="lark-msg-card__actions" role="group" aria-label="卡片操作">
+            {actions.map(a => (
+              <button key={a.key} type="button"
+                className={`lark-btn lark-btn_${a.variant || 'default'}`}
+                disabled={a.disabled || loading}
+                aria-disabled={a.disabled || undefined}
+                onClick={a.disabled || loading ? undefined : a.onClick}>
+                {a.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '' },
+  colorTitle: { type: Boolean, default: false },
+  note: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  actions: { type: Array, default: () => [] }
+}), {})
+const emit = defineEmits(['action'])
+function onAction (key, disabled) {
+  if (disabled || props.loading) return
+  emit('action', key)
+}
+</script>
+
+<template>
+  <article class="lark-msg-card" :aria-busy="loading || undefined">
+    <h3 class="lark-msg-card__title" :class="{ 'is-color': colorTitle }">
+      {{ title }}
+    </h3>
+    <div class="lark-msg-card__body"><slot>版本 7.2.0 已灰度发布</slot></div>
+    <p v-if="note" class="lark-msg-card__note">{{ note }}</p>
+    <div v-if="actions.length" class="lark-msg-card__actions"
+         role="group" aria-label="卡片操作">
+      <button v-for="a in actions" :key="a.key" type="button" class="lark-btn"
+        :class="`lark-btn_${a.variant || 'default'}`"
+        :disabled="a.disabled || loading"
+        :aria-disabled="a.disabled || undefined"
+        @click="onAction(a.key, a.disabled)">{{ a.label }}</button>
+    </div>
+  </article>
+</template>
+
+<style scoped>
+:root{ --lark-n900: #1F2329; --lark-n600: #646A73; --lark-n300: #DEE0E3; --lark-n000: #FFFFFF; --lark-blue-600: #1456F0; --lark-blue-700: #1C4CBA; }
+.lark-msg-card{ background: var(--lark-n000); border-radius: 8px; /* Radius-M 卡片 Card */ border: 1px solid var(--lark-n300); padding: 12px 16px; }
+.lark-msg-card__title{ margin: 0; font-size: 16px; font-weight: 500; line-height: 24px; color: var(--lark-n900); }
+.lark-msg-card__title.is-color{ color: var(--lark-blue-600); }
+.lark-msg-card__body{ margin-top: 12px; }
+.lark-msg-card__note{ margin-top: 16px; font-size: 12px; line-height: 18px; color: var(--lark-n600); }
+.lark-msg-card__actions{ display: flex; gap: 12px; margin-top: 16px; }
+</style>
+```
+
 - 标题与内容间距固定 12px，内容区组件之间固定 16px——这两个数字是官方明文，不要改成 8px / 12px。
 - 彩色标题不要每张卡片都用，官方明确警告「以免重复高亮失去重点强调的作用」。
 - 文本列表样式被官方限定为「小字号灰色文本」，字号 12px、颜色 #646A73，不可改成正文色。
@@ -271,6 +386,108 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 .btn[disabled]{color:#BBBFC4;border-color:#BBBFC4;cursor:not-allowed}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="lark-btn-group" role="group" aria-label="文档操作">
+  <button type="button" class="lark-btn lark-btn_primary">保存文档</button>
+  <button type="button" class="lark-btn lark-btn_default">取消</button>
+  <button type="button" class="lark-btn lark-btn_default" disabled
+          aria-disabled="true">无编辑权限</button>
+  <button type="button" class="lark-btn lark-btn_primary lark-btn_loading"
+          aria-busy="true" aria-live="polite">
+    <span class="lark-btn__spinner" aria-hidden="true"></span>
+    <span class="lark-btn__label">正在保存</span>
+  </button>
+</div>
+<div class="lark-btn-group lark-btn-group_small" role="group" aria-label="表格操作">
+  <button type="button" class="lark-btn lark-btn_sm lark-btn_default">筛选</button>
+  <button type="button" class="lark-btn lark-btn_sm lark-btn_default">导出</button>
+</div>
+```
+
+**React：**
+
+```jsx
+/* 飞书 N 色阶与 blue 家族 token（值取自官方色彩页与卡片颜色枚举） */
+const btnCss = `:root{ --lark-n900: #1F2329; --lark-n400: #BBBFC4; --lark-n350: #D0D3D6; --lark-n000: #FFFFFF; --lark-blue-600: #1456F0; --lark-hover-fill: rgba(31,35,41,0.08); --lark-press-fill: rgba(31,35,41,0.12); }
+.lark-btn{ height: 32px; padding: 0 12px; /* Medium 32px 官方明文 */ border-radius: 6px; /* Radius-S 官方明文 */ border: 1px solid var(--lark-n350); /* Border 1 可交互控件描边 */ background: var(--lark-n000); color: var(--lark-n900); font-size: 14px; font-weight: 500; line-height: 22px; cursor: pointer; }
+.lark-btn_primary{ background: var(--lark-blue-600); border-color: var(--lark-blue-600); color: var(--lark-n000); }
+.lark-btn_text{ background: transparent; border-color: transparent; color: var(--lark-blue-600); }
+.lark-btn_text:hover{ background: var(--lark-hover-fill); }
+.lark-btn_text:active{ background: var(--lark-press-fill); }
+.lark-btn_lg{ height: 40px; }
+.lark-btn_sm{ height: 28px; }
+.lark-btn_xs{ height: 24px; }
+.lark-btn[disabled]{ color: var(--lark-n400); border-color: var(--lark-n400); cursor: not-allowed; }
+.lark-btn_loading{ pointer-events: none; }`;
+
+export function LarkButton({
+  variant = 'default', size = 'md', loading = false, disabled = false,
+  children, onClick, ...rest
+}) {
+  const cls = ['lark-btn', `lark-btn_${variant}`,
+    size !== 'md' && `lark-btn_${size}`,
+    loading && 'lark-btn_loading'].filter(Boolean).join(' ');
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button type="button" className={cls} disabled={disabled || loading}
+        aria-busy={loading || undefined} aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick} {...rest}>
+        {loading && <span className="lark-btn__spinner" aria-hidden="true" />}
+        <span className="lark-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'default' },
+  size: { type: String, default: 'md' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button type="button" class="lark-btn"
+    :class="[`lark-btn_${variant}`, size !== 'md' && `lark-btn_${size}`,
+             loading && 'lark-btn_loading']"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined" @click="onClick">
+    <span v-if="loading" class="lark-btn__spinner" aria-hidden="true"></span>
+    <span class="lark-btn__label"><slot>保存文档</slot></span>
+  </button>
+</template>
+
+<style scoped>
+/* 飞书 N 色阶与 blue 家族 token */
+:root{ --lark-n900: #1F2329; --lark-n400: #BBBFC4; --lark-n350: #D0D3D6; --lark-n000: #FFFFFF; --lark-blue-600: #1456F0; --lark-hover-fill: rgba(31,35,41,0.08); --lark-press-fill: rgba(31,35,41,0.12); }
+.lark-btn{ height: 32px; padding: 0 12px; /* Medium 32px 官方明文 */ border-radius: 6px; /* Radius-S 官方明文 */ border: 1px solid var(--lark-n350); background: var(--lark-n000); color: var(--lark-n900); font-size: 14px; font-weight: 500; line-height: 22px; cursor: pointer; }
+.lark-btn_primary{ background: var(--lark-blue-600); border-color: var(--lark-blue-600); color: var(--lark-n000); }
+.lark-btn_text{ background: transparent; border-color: transparent; color: var(--lark-blue-600); }
+.lark-btn_text:hover{ background: var(--lark-hover-fill); }
+.lark-btn_text:active{ background: var(--lark-press-fill); }
+.lark-btn_lg{ height: 40px; }
+.lark-btn_sm{ height: 28px; }
+.lark-btn_xs{ height: 24px; }
+.lark-btn[disabled]{ color: var(--lark-n400); border-color: var(--lark-n400); cursor: not-allowed; }
+.lark-btn_loading{ pointer-events: none; }
+</style>
+```
+
 - 基础按钮 Medium 是 32px，图标按钮 Medium 是 28px——两套官方梯度并存，不要混用。
 - 按钮圆角固定 Radius-S 6px，官方把「矩形按钮、输入框、全局提示」归为同一圆角档。
 - 可交互控件描边用 N350 #D0D3D6（官方色彩页 Border 1），不是 N400。
@@ -298,6 +515,31 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 .card.is-s2{box-shadow:0 2px 4px -4px rgba(31,35,39,0.02)}
 .card.is-s3{box-shadow:0 3px 6px -6px rgba(31,35,39,0.05)}
 .card.is-dragging{opacity:.95;box-shadow:0 3px 6px -6px rgba(31,35,39,0.05)}
+```
+
+**HTML 结构：**
+
+```html
+<section class="lark-card lark-card_s1" aria-labelledby="card-title">
+  <header class="lark-card__header">
+    <h3 id="card-title" class="lark-card__title">本月考勤概览</h3>
+    <span class="lark-card__meta">2026-11-01 ~ 11-30</span>
+  </header>
+  <div class="lark-card__body">
+    <p class="lark-card__text">出勤 21 天，迟到 1 次，加班 6 小时。</p>
+    <ul class="lark-card__list" aria-label="考勤明细">
+      <li>迟到 1 次（11-08）</li>
+      <li>加班 6 小时（11-15）</li>
+    </ul>
+  </div>
+  <footer class="lark-card__footer">
+    <button type="button" class="lark-btn lark-btn_text">查看明细</button>
+  </footer>
+</section>
+<section class="lark-card lark-card_no-shadow" aria-label="无投影卡片">
+  <p class="lark-card__text">官方明文：投影如已足够区分层级，可不增加描边或分割线。</p>
+  <p class="lark-card__note">卡片间距：带投影 16px，不带投影 12px。</p>
+</section>
 ```
 
 - 官方投影参数表（PC 端 shadow-down，色值 #1F2327）：S1 X0/Y1/Blur2/Spread-2/2%；S2 X0/Y2/Blur4/Spread-4/2%；S3 X0/Y3/Blur6/Spread-6/5%；S4 X0/Y4/Blur8/Spread-8/6%；S5 X0/Y6/Blur12/Spread-10/，S5 transparency 为 6%（官方明文）。
@@ -333,6 +575,122 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 .input[disabled]{color:#BBBFC4;border-color:#BBBFC4;background:#EFF0F1}
 ```
 
+**HTML 结构：**
+
+```html
+<form class="lark-form" aria-label="新建日程">
+  <label class="lark-field">
+    <span class="lark-field__label" id="lf-title">日程标题</span>
+    <input type="text" class="lark-input" name="title"
+           placeholder="请输入日程标题" aria-describedby="lf-title-hint">
+    <span class="lark-field__hint" id="lf-title-hint">最多 50 个字</span>
+  </label>
+  <label class="lark-field">
+    <span class="lark-field__label" id="lf-time">开始时间</span>
+    <input type="text" class="lark-input lark-input_lg is-error" name="time"
+           value="25:00" aria-invalid="true" aria-describedby="lf-time-err">
+    <span class="lark-field__error" id="lf-time-err" role="alert">
+      时间格式不正确
+    </span>
+  </label>
+  <label class="lark-field">
+    <span class="lark-field__label">备注</span>
+    <textarea class="lark-input lark-textarea" name="remark"
+              placeholder="补充说明（选填）"></textarea>
+  </label>
+  <input type="text" class="lark-input lark-input_sm" value="只读字段"
+         readonly aria-readonly="true">
+  <input type="text" class="lark-input" value="不可编辑" disabled
+         aria-disabled="true">
+</form>
+```
+
+**React：**
+
+```jsx
+const inputCss = `:root{ --lark-n900: #1F2329; --lark-n500: #8F959E; --lark-n400: #BBBFC4; --lark-n350: #D0D3D6; --lark-n200: #EFF0F1; --lark-n000: #FFFFFF; --lark-blue-600: #1456F0; --lark-error: #F54A45; }
+.lark-field{ display: block; margin-bottom: 16px; }
+.lark-field__label{ display: block; margin-bottom: 4px; font-size: 14px; line-height: 22px; color: var(--lark-n900); }
+.lark-input{ height: 32px; padding: 0 12px; /* 官方三档之一 32px */ min-width: 240px; max-width: 600px; /* 官方明文 */ border-radius: 6px; /* Radius-S 官方明文 */ border: 1px solid var(--lark-n350); background: var(--lark-n000); color: var(--lark-n900); font-size: 14px; line-height: 22px; }
+.lark-input_sm{ height: 28px; }
+.lark-input_lg{ height: 40px; }
+.lark-textarea{ height: 92px; padding: 8px 12px; }
+.lark-input::placeholder{ color: var(--lark-n500); }
+.lark-input:focus{ border-color: var(--lark-blue-600); outline: 0; }
+.lark-input.is-error{ border-color: var(--lark-error); }
+.lark-input[disabled]{ color: var(--lark-n400); border-color: var(--lark-n400); background: var(--lark-n200); /* Disable Fill 官方明文 */ }
+.lark-field__error{ color: var(--lark-error); font-size: 12px; }`;
+
+export function LarkInput({
+  size = 'md', error = '', hint = '', loading = false, disabled = false,
+  label, id, ...rest
+}) {
+  const cls = ['lark-input', size !== 'md' && `lark-input_${size}`,
+    error && 'is-error'].filter(Boolean).join(' ');
+  const ids = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean);
+  return (
+    <>
+      <style>{inputCss}</style>
+      <label className="lark-field">
+        {label && <span className="lark-field__label">{label}</span>}
+        <input id={id} className={cls} disabled={disabled || loading}
+          aria-invalid={error ? 'true' : undefined}
+          aria-busy={loading || undefined}
+          aria-describedby={ids.length ? ids.join(' ') : undefined} {...rest} />
+        {hint && <span className="lark-field__hint" id={`${id}-hint`}>{hint}</span>}
+        {error && <span className="lark-field__error" id={`${id}-err`}
+          role="alert">{error}</span>}
+      </label>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  modelValue: { type: [String, Number], default: '' },
+  size: { type: String, default: 'md' },
+  error: { type: String, default: '' },
+  hint: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  label: { type: String, default: '' }
+}), {})
+const emit = defineEmits(['update:modelValue'])
+function onInput (e) { emit('update:modelValue', e.target.value) }
+</script>
+
+<template>
+  <label class="lark-field">
+    <span v-if="label" class="lark-field__label">{{ label }}</span>
+    <input class="lark-input"
+      :class="[size !== 'md' && `lark-input_${size}`, error && 'is-error']"
+      :value="modelValue" :disabled="disabled || loading"
+      :aria-invalid="error ? 'true' : undefined"
+      :aria-busy="loading || undefined" @input="onInput">
+    <span v-if="hint" class="lark-field__hint">{{ hint }}</span>
+    <span v-if="error" class="lark-field__error" role="alert">{{ error }}</span>
+  </label>
+</template>
+
+<style scoped>
+:root{ --lark-n900: #1F2329; --lark-n500: #8F959E; --lark-n400: #BBBFC4; --lark-n350: #D0D3D6; --lark-n200: #EFF0F1; --lark-n000: #FFFFFF; --lark-blue-600: #1456F0; --lark-error: #F54A45; }
+.lark-field{ display: block; margin-bottom: 16px; }
+.lark-field__label{ display: block; margin-bottom: 4px; font-size: 14px; line-height: 22px; color: var(--lark-n900); }
+.lark-input{ height: 32px; padding: 0 12px; min-width: 240px; max-width: 600px; border-radius: 6px; border: 1px solid var(--lark-n350); background: var(--lark-n000); color: var(--lark-n900); font-size: 14px; line-height: 22px; }
+.lark-input_sm{ height: 28px; }
+.lark-input_lg{ height: 40px; }
+.lark-input::placeholder{ color: var(--lark-n500); }
+.lark-input:focus{ border-color: var(--lark-blue-600); outline: 0; }
+.lark-input.is-error{ border-color: var(--lark-error); }
+.lark-input[disabled]{ color: var(--lark-n400); border-color: var(--lark-n400); background: var(--lark-n200); }
+.lark-field__error{ color: var(--lark-error); font-size: 12px; }
+</style>
+```
+
 - 输入框高度官方明确给出三档 28 / 32 / 40px，不是推荐值。
 - 输入框最小宽度 240px、最大宽度 600px 是官方明文，不要让输入框无限撑满。
 - disabled 态背景是 Background 1 #EFF0F1，官方色彩页背景色表写明「输入框 disable 态时的背景色」。
@@ -364,6 +722,34 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 .list-item .ico{color:#8F959E}
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="lark-list" role="list" aria-label="审批列表">
+  <li class="lark-list-item" role="listitem">
+    <span class="lark-list-item__title">张三提交的请假申请</span>
+    <span class="lark-list-item__sub">2026-11-20 · 待审批</span>
+  </li>
+  <li class="lark-list-item is-selected" role="listitem" aria-current="true">
+    <span class="lark-list-item__title">李四提交的报销申请</span>
+    <span class="lark-list-item__sub">2026-11-19 · 已通过</span>
+  </li>
+  <li class="lark-list-item" role="listitem">
+    <span class="lark-list-item__title">王五提交的出差申请</span>
+    <span class="lark-list-item__sub">2026-11-18 · 已退回</span>
+  </li>
+</ul>
+<table class="lark-table" aria-label="考勤明细">
+  <caption class="lark-table__caption">11 月考勤明细</caption>
+  <thead>
+    <tr><th scope="col">日期</th><th scope="col">状态</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>11-19</td><td>正常</td></tr>
+  </tbody>
+</table>
+```
+
 - 官方列表页给出的选中背景是 #3370FF 8%，与品牌色 #1456F0 不同——两个蓝在官方文档中并存（#3370ff 同时是小程序功能色 Info_B500）。
 - hover 与 press 分别是 N900 的 8% 与 12%，分割线是 15%，三档透明度递增关系必须保持。
 - 行高 48px 仍为推荐值：官方只公开了表格的三档行高（基础 12px / 紧凑 8px / 宽松 16px padding），未公开通用列表项行高。
@@ -392,10 +778,191 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 .btn-link:hover{color:#1C4CBA}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="lark-text-actions" role="group" aria-label="文档操作">
+  <button type="button" class="lark-btn-text">创建副本</button>
+  <button type="button" class="lark-btn-text">删除</button>
+  <button type="button" class="lark-btn-text" disabled aria-disabled="true">
+    移出空间
+  </button>
+</div>
+<p class="lark-rich-text">
+  正文中的飞书链接统一识别为
+  <a href="/doc/abc" class="lark-btn-link">产品需求文档</a>
+  ，点击可直达。
+</p>
+<div class="lark-text-actions" role="group" aria-label="多组文字按钮">
+  <button type="button" class="lark-btn-link">编辑</button>
+  <button type="button" class="lark-btn-link">分享</button>
+  <button type="button" class="lark-btn-link">复制链接</button>
+</div>
+```
+
 - 官方明文：Button_Text 用于弱优先级的行动操作（创建、删除等）与飞书 URL 统一识别的内容场景（文档、多维表格链接）。
 - 官方明文：Button_Link 用于页面空间紧凑、文本内联或同时出现多组文字按钮需节约空间的场景。
 - 官方明文：Link 除富文本、IM 发消息等指定场景外不推荐使用。
 - 文字按钮的交互热区大于内容区域——不要把 padding 设成 0。
+
+### 宿主环境规范
+
+飞书的宿主环境主要落在两处：**飞书小程序**（开放平台 gadget 宿主）与**消息卡片**（IM 里渲染的卡片 JSON）。与钉钉「协议不固定色值」相反，飞书对这两处都给出了确定数值——因此下面的块里绝大多数都是官方明文，只有小程序宿主的 rpx 换算、导航栏与安全区属于宿主约定、标为「需人工复核」。
+
+#### 飞书小程序宿主（gadget）
+
+本块中 N 色阶、4px 基准与功能色代号来自官方小程序样式页，可直接引用；设计稿宽度、rpx 换算、导航栏与安全区属于小程序宿主层约定，官方样式页未声明，**需人工复核**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 间距基准 | `4px` | 官方小程序样式页明文「在设计上，以 4px 为元素单位进行扩展」 |
+| 间距阶梯 | `4 / 8 / 12 / 16 / 20 / 24px` | 官方小程序样式页间距阶梯图明文 |
+| 中性色代号 | `N1000 ~ N00 共 15 档` | 官方小程序样式页中性色图给出全量 hex：N1000 #000000 / N950 #0F1114 / N900 #1F2329 / N800 #2B2F36 / N700 #373C43 / N650 #51565D / N600 #646A73 / N500 #8F959E / N400 #BBBFC4 / N350 #D0D3D6 / N300 #DEE0E3 / N200 #EFF0F1 / N100 #F2F3F5 / N50 #F5F6F7 / N00 #FFFFFF |
+| 小程序功能色代号 | `Error_R500 / Warning_O500 / Success_G500 / Info_B500` | 官方小程序样式页功能色图明文：#F54A45 / #FF8800 / #34C724 / #3370FF |
+| 描边档位 | `1px / 0.5px` | 官方样式页给出 Mobile @1x 组件与 0.5px 描边档位 |
+| 分割线 / hover / press / focus | `N900 15% / 8% / 12% / 12%` | 官方小程序样式页图文明文；N900 = #1F2329；disabled 为 N400 #BBBFC4 |
+| 中性色透明度梯度 | `5 / 10 / 15 / 20 / 30 / 40 / 50 / 60 / 69 / 80 / 89%` | 官方色彩页明文，且限定只能用 #1F2329 与 #FFFFFF 两个色号 |
+| 设计稿宽度 / rpx 换算 | `需人工复核` | 官方小程序样式页未声明设计稿基准宽度与 rpx 换算规则；实现上应按宿主 `px` 直接声明并让宿主处理缩放，**需人工复核** |
+| 自定义导航栏高度 | `需人工复核` | 官方样式页未给出小程序导航栏高度与胶囊避让尺寸，**需人工复核**；应通过宿主 API 实测而不是硬编码 |
+| 底部安全区 | `需人工复核` | 官方样式页未声明安全区处理方式，**需人工复核**；建议用 `env(safe-area-inset-bottom)` 叠加 |
+
+```css
+/* 小程序宿主：4px 基准 + N 色阶 token */
+:root{
+  --lark-n900: #1F2329;
+  --lark-n600: #646A73;
+  --lark-n500: #8F959E;
+  --lark-n400: #BBBFC4;
+  --lark-n350: #D0D3D6;
+  --lark-n300: #DEE0E3;
+  --lark-n200: #EFF0F1;
+  --lark-n100: #F2F3F5;
+  --lark-n50: #F5F6F7;
+  --lark-n00: #FFFFFF;
+  --lark-blue-600: #1456F0;
+  /* 官方透明度梯度：只用 #1F2329 与 #FFFFFF 两个色号 */
+  --lark-divider: rgba(31,35,41,0.15);
+  --lark-hover-fill: rgba(31,35,41,0.08);
+  --lark-press-fill: rgba(31,35,41,0.12);
+}
+.gadget-page{ background: var(--lark-n00); color: var(--lark-n900); }
+.gadget-cell{
+  padding: 16px;                    /* 4px 基准：4/8/12/16/20/24 */
+  background: var(--lark-n00);
+  border-bottom: 1px solid var(--lark-divider);
+}
+.gadget-cell:active{ background: var(--lark-press-fill); }
+.gadget-cell__hint{ color: var(--lark-n500); font-size: 12px; line-height: 20px; }
+```
+
+- 小程序端**不要自己换算 rpx**：官方样式页给的是 px 值与 4px 基准，宿主层的缩放由框架处理；rpx 基准宽度官方未声明，需人工复核。
+- 中性色透明度只能用 #1F2329 与 #FFFFFF 两个色号（官方明文），自定义透明度时不要引入第三个灰。
+- hover / press / focus 三档是 N900 的 8% / 12% / 12%，分割线是 15%——四档必须保持递增关系。
+- 小程序功能色代号（Error_R500 等）与设计语言页的功能色（文字态 #32A645 等）是两套并存体系，引用时要说明用的是哪一套。
+
+#### 消息卡片规范（官方明文，IM 宿主）
+
+飞书为消息卡片单独出了设计规范，本块全部数值均为官方明文，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 卡片标题 | `16px / Medium / 24px 行高` | 官方消息卡片规范明文；颜色 #1F2329 |
+| 卡片正文 | `14px / Regular / 22px 行高` | 官方消息卡片规范明文；颜色 #1F2329 |
+| 卡片备注 | `12px / #646A73` | 官方消息卡片规范明文；文本列表也被官方限定为 12px #646A73 小字号灰色文本 |
+| 标题与内容间距 | `12px` | 官方明文，不要改成 8px |
+| 组件间距 | `16px` | 官方明文，内容区组件之间固定 16px |
+| 正文超链接色 | `#1C4CBA` | 官方消息卡片规范明文；正文内链接不用品牌色 #1456F0 |
+| 卡片圆角档位 | `4 / 6 / 8 / 10px + 全圆角` | 官方样式页 Radius-XS/S/M/L/XL 五档；**同一界面不超过 2 种圆角**（官方明文） |
+| 卡片间距 | `带投影 16px / 不带投影 12px` | 官方卡片页明文 |
+| 卡片描边 | `N300 #DEE0E3 / 1px inside 内描边` | 官方卡片页明文；N300 即 Border 2 卡片描边 |
+| 内容与容器边距 | `12px` | 官方卡片页「内容与容器边距建议 12px」 |
+| 拖拽态 | `透明度 95% + Shadow-L-down` | 官方卡片页明文 |
+| 卡片文本尺寸枚举 | `heading-0 30px ~ x-small 10px` | 官方 plain-text 组件文档明文：heading-0 30 / heading-1 24 / heading-2 20 / heading-3 18 / heading-4 16 / normal 14 / medium 14 / small 12 / x-small 10px |
+
+```css
+/* 消息卡片：官方数值直接落地 */
+.lark-msg-card{
+  background: #FFFFFF;
+  border-radius: 8px;                 /* Radius-M 卡片 Card */
+  border: 1px solid #DEE0E3;          /* N300 卡片描边，1px 内描边 */
+  padding: 12px 16px;                 /* 内容与容器边距 12px */
+  margin-bottom: 16px;                /* 带投影卡片间距 16px */
+}
+.lark-msg-card_no-shadow{ margin-bottom: 12px; }   /* 不带投影 12px */
+.lark-msg-card__title{
+  margin: 0;
+  font-size: 16px; font-weight: 500; line-height: 24px;
+  color: #1F2329;
+}
+.lark-msg-card__body{ margin-top: 12px; }          /* 标题与内容 12px */
+.lark-msg-card__text{
+  margin: 0 0 16px;                                /* 组件间距 16px */
+  font-size: 14px; font-weight: 400; line-height: 22px;
+  color: #1F2329;
+}
+.lark-msg-card__text a{ color: #1C4CBA; }          /* 超链接 #1C4CBA */
+.lark-msg-card__note{
+  margin-top: 16px;
+  font-size: 12px; line-height: 18px; color: #646A73;
+}
+```
+
+- 标题 16px Medium、正文 14px、备注 12px #646A73 是官方明文三档，不要为了「好看」把备注提到 13px。
+- 标题与内容 12px、组件间距 16px 这两个数字是官方明文，与卡片外边距（带投影 16px / 不带 12px）是三组不同的间距，不要互相套用。
+- 彩色标题不要每张卡片都用——官方明确警告「以免重复高亮失去重点强调的作用」。
+- 卡片描边是 N300 #DEE0E3 的 1px **内描边**，不是可交互控件的 N350 #D0D3D6。
+
+#### 组件尺寸：按钮 / 输入框 / 表格（官方明文）
+
+本块全部来自官方基础按钮页、图标按钮页、输入框页与表格页，是可核实的官方数值。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 基础按钮高度梯度 | `24 / 28 / 32 / 40 / 48px` | 官方基础按钮页明文：ExtraSmall 24 / Small 28 / Medium 32（最常见）/ Large 40 / ExtraLarge 48 |
+| 图标按钮高度梯度 | `20 / 24 / 28 / 32 / 36px` | 官方图标按钮页明文：Medium 28px 最常见——**与基础按钮是两套并存梯度，不要混用** |
+| 按钮组间距 | `Medium 12px / Small 8px` | 官方两页均明文 |
+| 输入框高度 | `28 / 32 / 40px` | 官方输入框页明文三档 |
+| 输入框宽度 | `最小 240px / 最大 600px` | 官方输入框页明文「原则上不对宽度做限制，但建议最小 240px、最大 600px」 |
+| 数字增减器宽度 | `32px` | 官方输入框页明文固定值 |
+| 文本域推荐高度 | `92px` | 官方输入框页明文 |
+| 带图标输入框 | `icon 距边 12px / icon 间 8px` | 官方输入框页明文 |
+| 表格行高（padding） | `基础 12px（优先）/ 紧凑 8px / 宽松 16px` | 官方表格页明文三型 |
+| 表格文本列 | `14px / 22px 行高` | 官方表格页明文 |
+| 表格固定列宽 | `勾选列 40px / 展开列 28px` | 官方表格页明文 |
+| 表格列内边距 | `列内容距单元格左右 12px` | 官方表格页明文 |
+| 人员头像 / 标签元素 | `24px` | 官方表格页明文 |
+| 表格分割线 | `1px / N900 × 15%` | 官方表格页明文，与小程序样式页分割线规则一致 |
+| 通用列表项行高 | `需人工复核` | 官方只公开了表格三档行高与列宽，未公开通用列表项行高；spec 中 48px 为推荐值 |
+
+```css
+/* 按钮 / 输入框 / 表格：官方尺寸梯度 */
+.lark-btn{ height: 32px; padding: 0 12px; border-radius: 6px; }  /* Medium */
+.lark-btn_xs{ height: 24px; }
+.lark-btn_sm{ height: 28px; }
+.lark-btn_lg{ height: 40px; }
+.lark-btn_xl{ height: 48px; }
+.lark-btn-group{ display: flex; gap: 12px; }       /* Medium 间距 12px */
+.lark-btn-group_small{ gap: 8px; }                /* Small 间距 8px */
+
+.lark-input{ height: 32px; min-width: 240px; max-width: 600px;
+  padding: 0 12px; border-radius: 6px; }
+.lark-input_sm{ height: 28px; }
+.lark-input_lg{ height: 40px; }
+.lark-textarea{ height: 92px; }
+
+.lark-table td{ padding: 12px; }                  /* 基础档 12px */
+.lark-table.is-compact td{ padding: 8px; }        /* 紧凑档 8px */
+.lark-table.is-loose td{ padding: 16px; }          /* 宽松档 16px */
+.lark-table__cell-text{ font-size: 14px; line-height: 22px; }
+.lark-table__col-check{ width: 40px; }
+.lark-table__col-expand{ width: 28px; }
+.lark-table tr + tr{ border-top: 1px solid rgba(31,35,41,0.15); }
+```
+
+- 基础按钮 Medium 32px、图标按钮 Medium 28px——两套官方梯度并存，按变体区分而不是按「按钮」统一定高。
+- 输入框宽度官方给了 240px ~ 600px 的建议区间，不要让输入框无限撑满整行。
+- 表格行高是 **padding 三档**（12 / 8 / 16px）而不是固定 height；勾选列 40px、展开列 28px 是固定列宽。
+- 通用列表项行高官方未公开，spec 的 48px 为推荐值——落地时按实际客户端走查，需人工复核。
 
 ## 5. Layout Principles
 
@@ -458,6 +1025,63 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 | Level 5 Shadow-S4 / S5 | `S4: 0 4px 8px -8px rgba(31,35,39,0.06)；S5: 0 6px 12px -10px rgba(31,35,39,0.06)（S1~S5 全部参数为官方样式页明文，S5 transparency 6%）` | 更高高程的全屏模态页与浮动面板 | [来源](https://open.feishu.cn/document/design-specification/design-language/style) |
 | 方向变体 | `向下 y 为正 / 向上 y 为负 / 向右 x 为正 / 向左 x 为负` | 向下用于顶导与常规卡片；向上用于底部导航工具栏；向右用于左侧导航与侧拉窗；向左用于右侧导航与侧拉窗 | [来源](https://open.larkenterprise.com/document/design-specification/design-language/style) |
 
+### 深色模式实现
+
+飞书的深色**整体是推导值，但有一批官方一手数据可锚定**。官方卡片颜色枚举页明确给出了深色主题的全套对应值（spec 已核实）：N00 #0A0A0A / N50 #1A1A1A / N100 #292929 / N200 #373737 / N300 #434343 / N350 #505050 / N400 #5F5F5F / N500 #757575 / N600 #A6A6A6 / N650 #CFCFCF / N700 #E0E0E0 / N800 #E8E8E8 / N900 #EBEBEB / N950 #F8F8F8 / N1000 #FFFFFF，以及 blue-600 深 #75A4FF、blue-500 深 #4C88FF、blue-400 深 #3370EB。**下面 CSS 里所有 N 色阶与 blue 家族值都是官方值**；**推导值只有三处**：① 分割线与 hover/press 的深色透明度（官方只给了「中性色透明度只能用 #1F2329 与 #FFFFFF 两个色号」+ 统一梯度 5~89%，深色下把 15% / 8% / 12% 映射到白墨是推导，需人工复核）；② 投影深色参数（官方样式页只给浅色 S1~S5 与色值 #1F2327，深色未给，需人工复核）；③ 列表选中态深色（官方只给浅色 rgba(20,86,240,0.08)，深色为推导，需人工复核）。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；深色值取自官方卡片颜色枚举的深色主题对应表，透明度档位按官方统一梯度映射到白墨
+
+```css
+/* 1. 浅色默认（官方 N 色阶与 blue 家族，色彩页 / 小程序样式页明文） */
+
+:root{ --lark-n00: #FFFFFF; --lark-n50: #F5F6F7; --lark-n100: #F2F3F5; --lark-n200: #EFF0F1; --lark-n300: #DEE0E3; --lark-n350: #D0D3D6; --lark-n400: #BBBFC4; --lark-n500: #8F959E; --lark-n600: #646A73; --lark-n800: #2B2F36; --lark-n900: #1F2329; --lark-n1000: #000000; --lark-blue-400: #3370FF; --lark-blue-500: #336DF4; --lark-blue-600: #1456F0; --lark-blue-700: #1C4CBA; --lark-divider: rgba(31,35,41,0.15); /* 官方 N900 × 15% */ --lark-hover-fill: rgba(31,35,41,0.08); /* 官方 N900 × 8% */ --lark-press-fill: rgba(31,35,41,0.12); /* 官方 N900 × 12% */ --lark-selected-fill: rgba(20,86,240,0.08); --lark-shadow-s1: 0 1px 2px -2px rgba(31,35,39,0.02); --lark-shadow-s3: 0 3px 6px -6px rgba(31,35,39,0.05); }
+
+/* 2. 跟随系统深色（N 色阶与 blue 家族为官方卡片枚举深色值） */
+
+@media (prefers-color-scheme: dark){
+:root:not([data-theme='light']){ --lark-n00: #0A0A0A; --lark-n50: #1A1A1A; --lark-n100: #292929; --lark-n200: #373737; --lark-n300: #434343; --lark-n350: #505050; --lark-n400: #5F5F5F; --lark-n500: #757575; --lark-n600: #A6A6A6; --lark-n800: #E8E8E8; --lark-n900: #EBEBEB; --lark-n1000: #FFFFFF; --lark-blue-400: #3370EB; --lark-blue-500: #4C88FF; --lark-blue-600: #75A4FF; --lark-blue-700: #75A4FF; /* 以下三项为推导值，官方未给深色透明度档位，需人工复核 */ --lark-divider: rgba(255,255,255,0.12); --lark-hover-fill: rgba(255,255,255,0.08); --lark-press-fill: rgba(255,255,255,0.12); --lark-selected-fill: rgba(117,164,255,0.16); --lark-shadow-s1: 0 1px 2px -2px rgba(0,0,0,0.32); --lark-shadow-s3: 0 3px 6px -6px rgba(0,0,0,0.40); }
+
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+
+:root[data-theme='light']{ --lark-n00: #FFFFFF; --lark-n900: #1F2329; --lark-blue-600: #1456F0; --lark-divider: rgba(31,35,41,0.15); }
+
+:root[data-theme='dark']{ --lark-n00: #0A0A0A; --lark-n900: #EBEBEB; --lark-blue-600: #75A4FF; --lark-divider: rgba(255,255,255,0.12); }
+
+/* 4. 组件只引用变量 */
+
+body{ background: var(--lark-n00); color: var(--lark-n900); }
+
+.lark-card{ background: var(--lark-n00); border: 1px solid var(--lark-n300); box-shadow: var(--lark-shadow-s1); }
+
+.lark-msg-card__title{ color: var(--lark-n900); }
+
+.lark-msg-card__note{ color: var(--lark-n600); }
+
+.lark-btn{ background: var(--lark-n00); color: var(--lark-n900); border-color: var(--lark-n350); }
+
+.lark-btn_primary{ background: var(--lark-blue-600); color: var(--lark-n00); }
+
+.lark-input{ background: var(--lark-n00); color: var(--lark-n900); border-color: var(--lark-n350); }
+
+.lark-input[disabled]{ color: var(--lark-n400); background: var(--lark-n200); }
+
+.lark-cell::after{ background: var(--lark-divider); }
+
+.lark-cell:hover{ background: var(--lark-hover-fill); }
+
+```
+
+- **官方一手深色值**（卡片颜色枚举页，spec 已核实）：N00 #0A0A0A、N50 #1A1A1A、N100 #292929、N200 #373737、N300 #434343、N350 #505050、N400 #5F5F5F、N500 #757575、N600 #A6A6A6、N650 #CFCFCF、N700 #E0E0E0、N800 #E8E8E8、N900 #EBEBEB、N950 #F8F8F8、N1000 #FFFFFF；blue-600 深 #75A4FF、blue-500 深 #4C88FF、blue-400 深 #3370EB。
+- **推导值（需人工复核）**：分割线 rgba(255,255,255,0.12)、hover rgba(255,255,255,0.08)、press rgba(255,255,255,0.12) —— 官方只声明「中性色透明度只能用 #1F2329 与 #FFFFFF 两个色号」并给出 5/10/15/20/30/40/50/60/69/80/89% 统一梯度，深色下映射到白墨的具体档位是推导。
+- **推导值（需人工复核）**：深色投影 `0 1px 2px -2px rgba(0,0,0,0.32)` / `0 3px 6px -6px rgba(0,0,0,0.40)` —— 官方样式页只给了浅色 S1~S5 参数与色值 #1F2327，未给深色投影。
+- **推导值（需人工复核）**：列表选中态深色 rgba(117,164,255,0.16) —— 官方只给了浅色选中态 rgba(20,86,240,0.08)，深色为按 blue-600 深色值推导。
+- 深色不是纯黑：官方深色 N00 是 #0A0A0A、卡片面 N50 是 #1A1A1A、次级表面 N100 是 #292929——三级都在近黑区间内，与官方浅色的 #FFFFFF / #F5F6F7 / #F2F3F5 一一对应。
+- 品牌色在深色下**提亮换档**：#1456F0 → #75A4FF（blue-600 深）、#336DF4 → #4C88FF（blue-500 深）、#3370FF → #3370EB（blue-400 深），语义不变。
+- 文字层级靠 N 色阶换档而不是透明度：浅色一级 #1F2329 / 二级 #646A73 / 三级 #8F959E / 禁用 #BBBFC4，深色对应 #EBEBEB / #A6A6A6 / #757575 / #5F5F5F。
+- 组件 CSS 一律引用 `var(--lark-*)`，不出现字面 hex——这样换主题不需要第二份样式表。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -489,6 +1113,162 @@ font-family: "Lark Circular", "DIN Alternate", "Helvetica Neue", Arial, sans-ser
 - ❌ 不要混用 #3370FF 与 #1456F0 两个蓝而不做说明：#1456F0 是官方色彩页与字体页的品牌色（也是卡片枚举 blue-600），#3370FF 是官方小程序功能色 Info_B500 与官方列表页选中项背景色；两者在官方文档中并存且各有定位。
 - ❌ 不要让卡片背景与页面背景过于接近而没有投影，官方明文列为「避免」情形。
 - ❌ 不要把 Link 用在非富文本/IM 场景，官方明文「除以下场景外，其他场景不推荐使用」。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。所有 hex 与透明度均取自官方色彩页、小程序样式页与卡片颜色枚举。
+
+#### 品牌色 #1456F0 是文字级语义标记，不要当大面积底色
+
+官方限定 #1456F0 只用于「链接文字、button 文字、部分菜单的选中态文字」三类场景。
+
+**✅ 正确：**
+
+```css
+/* 品牌色只落在文字上 */
+.lark-btn-text{
+  background: transparent; border: 0; padding: 4px 8px;
+  color: #1456F0;                    /* 品牌色：button 文字 */
+  font-size: 14px; font-weight: 500;
+  border-radius: 6px;                /* Radius-S */
+}
+.lark-btn-text:hover{ background: rgba(31,35,41,0.08); }
+.lark-menu-item.is-selected{ color: #1456F0; }   /* 菜单选中态文字 */
+.lark-msg-card__text a{ color: #1C4CBA; }        /* 正文链接用 blue-700 */
+```
+
+**❌ 错误：**
+
+```css
+/* 品牌色铺成大色块 + 渐变装饰 */
+.lark-banner{
+  background: linear-gradient(135deg, #1456F0 0%, #336DF4 100%);
+  color: #FFFFFF; padding: 32px;
+}
+.lark-card{ background: #1456F0; }
+.lark-msg-card__text a{ color: #1456F0; }
+```
+
+**为什么：** 飞书的品牌色 #1456F0 承担的是**文字级语义**（可操作 / 选中 / 高亮），官方只允许它出现在文字上。铺成大色块会让「蓝 = 可点击」这条语义失效——用户会把装饰色块误判为可点击区域；而且飞书的功能色体系里蓝色只有 Info 档与 blue 家族，没有给渐变留档位。另外正文内超链接官方指定为 #1C4CBA（blue-700）而不是 #1456F0，这是最常见的一处误用。
+
+#### 同一界面不超过 2 种圆角
+
+官方样式页明文：「同一界面不要超过 2 种圆角类型」。
+
+**✅ 正确：**
+
+```css
+/* 一个界面只用 Radius-S 6px（控件）+ Radius-M 8px（卡片）两档 */
+.lark-btn{ border-radius: 6px; }        /* Radius-S：按钮、输入框 */
+.lark-input{ border-radius: 6px; }
+.lark-card{ border-radius: 8px; }      /* Radius-M：卡片 Card */
+.lark-msg-card{ border-radius: 8px; }
+.lark-tag{ border-radius: 4px; }       /* 原子组件 Radius-XS 4px，视为控件档的附属 */
+```
+
+**❌ 错误：**
+
+```css
+.lark-btn{ border-radius: 6px; }
+.lark-input{ border-radius: 10px; }
+.lark-card{ border-radius: 16px; }
+.lark-msg-card{ border-radius: 22px; }
+.lark-tag{ border-radius: 8px; }       /* 原子组件误用 Radius-M */
+.lark-dialog{ border-radius: 34px; }
+```
+
+**为什么：** 飞书的圆角是按**面积**分档的：4px 原子组件 / 6px 按钮输入框 / 8px 小卡片 / 10px 大卡片与全屏模态 / 全圆角聚焦按钮。同一界面超过 2 种圆角会让面积语言失效——用户无法从圆角判断「这是控件还是容器」。官方还把标签、复选框这类原子组件固定在 Radius-XS 4px，给它们 8px 等于凭空升了一档。
+
+#### 分割线用 N900 的 15% 透明度，不用实色灰
+
+官方小程序样式页图文明文：Divider 为 N900（#1F2329）的 15% 透明度；hover 8%、press 12%、focus 12%。
+
+**✅ 正确：**
+
+```css
+.lark-cell{ position: relative; }
+.lark-cell::after{
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: rgba(31,35,41,0.15);       /* N900 × 15% */
+}
+.lark-cell:hover{ background: rgba(31,35,41,0.08); }   /* hover 8% */
+.lark-cell:active{ background: rgba(31,35,41,0.12); }  /* press 12% */
+```
+
+**❌ 错误：**
+
+```css
+.lark-cell{ border-bottom: 1px solid #E5E5E5; }
+.lark-cell:hover{ background: #F0F0F0; }
+.lark-cell:active{ background: #E6E6E6; }
+```
+
+**为什么：** 飞书的中性色透明度只能用 #1F2329 与 #FFFFFF 两个色号（官方明文），并限定了 5/10/15/20/30/40/50/60/69/80/89% 的统一梯度。分割线 15%、hover 8%、press 12% 这三档必须保持递增关系；换成实色灰 #E5E5E5 后，hover/press 的 8%/12% 就失去了参照系，而且深色模式下无法整体换档（深色侧 N900 换成 #EBEBEB、白墨 15%）。
+
+#### 状态色不做渐变——功能色是色板值，不是氛围色
+
+飞书的功能色是色板图上的确定 hex（文字态 #32A645 / #ED6D0C / #F54A45 / #1456F0），官方没有给任何渐变档位。
+
+**✅ 正确：**
+
+```css
+/* 状态色直接取色板值，不加渐变 */
+.lark-status_success{ color: #32A645; }   /* 文字态 Success */
+.lark-status_warning{ color: #ED6D0C; }   /* 文字态 Warning */
+.lark-status_error{ color: #F54A45; }     /* Error（文字态与内容态同值） */
+.lark-status_info{ color: #1456F0; }      /* 文字态 Info */
+.lark-status_success.is-content{ color: #35BD4B; }  /* 内容态 Success */
+.lark-status_warning.is-content{ color: #FF811A; } /* 内容态 Warning */
+```
+
+**❌ 错误：**
+
+```css
+.lark-status_error{
+  background: linear-gradient(90deg, #F54A45 0%, #FF811A 100%);
+  color: #FFFFFF;
+}
+.lark-status_success{
+  background: linear-gradient(135deg, #35BD4B, #32A645);
+  color: #FFFFFF;
+}
+```
+
+**为什么：** 飞书把状态色拆成**文字态**与**内容态**两套确定值（文字态 #32A645 / #ED6D0C / #F54A45 / #1456F0，内容态 #35BD4B / #FF811A / #F54A45 / #1456F0），官方色板里没有渐变档位。做渐变等于凭空引入第三套色值：既不在文字态也不在内容态列表里，无法在深色模式下映射（官方卡片枚举只给 blue 家族 11 档的深浅对应值），也破坏了「状态色是语义标记而不是氛围装饰」的规则。
+
+#### 卡片描边用 N300 #DEE0E3，控件描边用 N350 #D0D3D6
+
+官方色彩页描边与填表明文：Border 1（可交互控件描边）#D0D3D6、Border 2（卡片描边）#DEE0E3。
+
+**✅ 正确：**
+
+```css
+.lark-card{
+  background: #FFFFFF;
+  border-radius: 8px;                 /* Radius-M */
+  border: 1px solid #DEE0E3;          /* N300：Border 2 卡片描边 */
+  box-shadow: 0 1px 2px -2px rgba(31,35,39,0.02);   /* S1 */
+}
+.lark-btn{
+  border: 1px solid #D0D3D6;          /* N350：Border 1 可交互控件描边 */
+  border-radius: 6px;
+}
+.lark-input{ border: 1px solid #D0D3D6; }
+.lark-input[disabled]{
+  color: #BBBFC4; border-color: #BBBFC4; background: #EFF0F1;
+}
+```
+
+**❌ 错误：**
+
+```css
+.lark-card{ border: 1px solid #D0D3D6; }
+.lark-btn{ border: 1px solid #DEE0E3; }
+.lark-btn[disabled]{ border-color: #E5E5E5; background: #F7F7F7; }
+```
+
+**为什么：** 飞书把描边分成两档语义：**Border 1 #D0D3D6 是可交互控件的描边**，**Border 2 #DEE0E3 是卡片等容器的描边**。两档互换后，控件与容器的边界语言就乱了；disabled 态官方是 N400 #BBBFC4 描边 + N200 #EFF0F1 填充（Disable Fill），写成 #E5E5E5 / #F7F7F7 会脱离 N 色阶体系，深色模式下也没法映射到官方深色档位（N400 深 #5F5F5F、N200 深 #373737）。
 
 ## 8. Responsive Behavior
 

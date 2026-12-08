@@ -817,6 +817,19 @@
         "按钮高度 32px、圆角 16px 为推荐值，官方未公开任何按钮 token，需人工复核。",
         "视频页的已关注态必须用描边而不是灰色实底——视频画面背景不可控，灰底会在某些画面上消失。",
         "品牌橙红面积必须小：一个视频页最多出现一次 #FF4906 实心按钮。"
+      ],
+      "html": "<div class=\"kwai-follow\" role=\"group\" aria-label=\"关注作者\">\n  <button type=\"button\" class=\"kwai-follow-btn\" aria-pressed=\"false\"\n          aria-label=\"关注 手工木作日常\">\n    <span class=\"kwai-follow-btn__plus\" aria-hidden=\"true\">+</span>\n    <span class=\"kwai-follow-btn__label\">关注</span>\n  </button>\n  <button type=\"button\" class=\"kwai-follow-btn kwai-follow-btn--following\"\n          aria-pressed=\"true\" aria-label=\"已关注，点击取消\">\n    <span class=\"kwai-follow-btn__label\">已关注</span>\n  </button>\n  <button type=\"button\" class=\"kwai-follow-btn\" disabled aria-disabled=\"true\">\n    <span class=\"kwai-follow-btn__label\">关注</span>\n  </button>\n  <button type=\"button\" class=\"kwai-follow-btn kwai-follow-btn--loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"kwai-spinner\" aria-hidden=\"true\"></span>\n    <span class=\"kwai-follow-btn__label\">正在关注</span>\n  </button>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const followCss = `\n.kwai-follow-btn{\n  display:inline-flex; align-items:center; justify-content:center; gap:4px;\n  height:32px; padding:0 16px; border:0; border-radius:16px;\n  background:var(--kwai-brand); color:var(--kwai-on-brand);\n  font-size:14px; font-weight:600; line-height:1; cursor:pointer;\n}\n.kwai-follow-btn--following{\n  background:transparent; color:var(--kwai-text-on-video);\n  border:1px solid var(--kwai-follow-border);\n}\n.kwai-follow-btn:disabled{ opacity:.5; pointer-events:none; cursor:default; }\n.kwai-follow-btn--loading{ pointer-events:none; }\n.kwai-follow-btn:focus-visible{\n  outline:none;\n  box-shadow:0 0 0 2px var(--kwai-tip-bg);\n}\n`;\n\nexport function KwaiFollowButton({\n  following = false, loading = false, disabled = false,\n  author = '手工木作日常', onClick, ...rest\n}) {\n  const cls = [\n    'kwai-follow-btn',\n    following && 'kwai-follow-btn--following',\n    loading && 'kwai-follow-btn--loading',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{followCss}</style>\n      <button\n        type=\"button\"\n        className={cls}\n        disabled={disabled || loading}\n        aria-pressed={following}\n        aria-busy={loading || undefined}\n        aria-disabled={disabled || undefined}\n        aria-label={following ? `已关注 ${author}，点击取消` : `关注 ${author}`}\n        onClick={disabled || loading ? undefined : onClick}\n        {...rest}\n      >\n        {loading && <span className=\"kwai-spinner\" aria-hidden=\"true\" />}\n        {!following && !loading && (\n          <span className=\"kwai-follow-btn__plus\" aria-hidden=\"true\">+</span>\n        )}\n        <span className=\"kwai-follow-btn__label\">\n          {loading ? '正在关注' : following ? '已关注' : '关注'}\n        </span>\n      </button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  following: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false },\n  author: { type: String, default: '手工木作日常' }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button\n    type=\"button\"\n    class=\"kwai-follow-btn\"\n    :class=\"[\n      following && 'kwai-follow-btn--following',\n      loading && 'kwai-follow-btn--loading'\n    ]\"\n    :disabled=\"disabled || loading\"\n    :aria-pressed=\"following\"\n    :aria-busy=\"loading || undefined\"\n    :aria-disabled=\"disabled || undefined\"\n    :aria-label=\"following ? `已关注 ${author}，点击取消` : `关注 ${author}`\"\n    @click=\"onClick\"\n  >\n    <span v-if=\"loading\" class=\"kwai-spinner\" aria-hidden=\"true\"></span>\n    <span v-else-if=\"!following\" class=\"kwai-follow-btn__plus\" aria-hidden=\"true\">+</span>\n    <span class=\"kwai-follow-btn__label\">\n      {{ loading ? '正在关注' : following ? '已关注' : '关注' }}\n    </span>\n  </button>\n</template>\n\n<style scoped>\n.kwai-follow-btn{\n  display:inline-flex; align-items:center; justify-content:center; gap:4px;\n  height:32px; padding:0 16px; border:0; border-radius:16px;\n  background:var(--kwai-brand); color:var(--kwai-on-brand);\n  font-size:14px; font-weight:600; line-height:1; cursor:pointer;\n}\n.kwai-follow-btn--following{\n  background:transparent; color:var(--kwai-text-on-video);\n  border:1px solid var(--kwai-follow-border);\n}\n.kwai-follow-btn:disabled{ opacity:.5; pointer-events:none; cursor:default; }\n.kwai-follow-btn--loading{ pointer-events:none; }\n.kwai-follow-btn:focus-visible{ outline:none; box-shadow:0 0 0 2px var(--kwai-tip-bg); }\n</style>"
+        }
       ]
     },
     {
@@ -850,6 +863,19 @@
         "激活态用品牌橙红填充图标，不用蓝色或绿色——橙红是快手唯一的强调色。",
         "计数走 digits 字体栈，1.2万 / 3.6万 这类缩写要固定宽度避免抖动。",
         "头像下方 20px 圆形「+」角标是关注入口，点击后角标消失。"
+      ],
+      "html": "<aside class=\"kwai-action-col\" aria-label=\"视频互动\">\n  <div class=\"kwai-action-col__avatar\">\n    <img src=\"/avatar.jpg\" alt=\"手工木作日常的头像\" class=\"kwai-avatar\">\n    <button type=\"button\" class=\"kwai-avatar-follow\" aria-label=\"关注作者\">+</button>\n  </div>\n  <button type=\"button\" class=\"kwai-circle-btn\" aria-pressed=\"true\"\n          aria-label=\"点赞，3.6 万\">\n    <img src=\"/icon-like.svg\" alt=\"\" aria-hidden=\"true\">\n    <span class=\"kwai-circle-btn__cnt\">3.6万</span>\n  </button>\n  <button type=\"button\" class=\"kwai-circle-btn\" aria-pressed=\"false\"\n          aria-label=\"评论，128\">\n    <img src=\"/icon-comment.svg\" alt=\"\" aria-hidden=\"true\">\n    <span class=\"kwai-circle-btn__cnt\">128</span>\n  </button>\n  <button type=\"button\" class=\"kwai-circle-btn\" aria-pressed=\"false\"\n          aria-label=\"收藏，2.1 万\">\n    <img src=\"/icon-star.svg\" alt=\"\" aria-hidden=\"true\">\n    <span class=\"kwai-circle-btn__cnt\">2.1万</span>\n  </button>\n  <button type=\"button\" class=\"kwai-circle-btn\" aria-label=\"分享\">\n    <img src=\"/icon-share.svg\" alt=\"\" aria-hidden=\"true\">\n    <span class=\"kwai-circle-btn__cnt\">分享</span>\n  </button>\n  <button type=\"button\" class=\"kwai-circle-btn\" aria-haspopup=\"menu\"\n          aria-label=\"更多操作\">\n    <img src=\"/icon-more.svg\" alt=\"\" aria-hidden=\"true\">\n  </button>\n</aside>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const colCss = `\n.kwai-action-col{\n  position:absolute; right:12px; bottom:120px;\n  display:flex; flex-direction:column; align-items:center; gap:16px;\n}\n.kwai-circle-btn{\n  width:42px; height:42px; border:0; border-radius:99px; padding:0;\n  background-color:var(--kwai-circle-bg); cursor:pointer;\n  display:flex; flex-direction:column; align-items:center; justify-content:center;\n}\n.kwai-circle-btn:hover{ background-color:var(--kwai-circle-bg-hover); }\n.kwai-circle-btn img{ opacity:.5; }\n.kwai-circle-btn.is-on img{ opacity:1; }\n.kwai-circle-btn__cnt{\n  font-family:var(--kwai-digits); font-size:12px; font-weight:500;\n  line-height:16px; color:var(--kwai-text-on-video); margin-top:2px;\n}\n.kwai-circle-btn:disabled{ opacity:.5; pointer-events:none; }\n.kwai-circle-btn--loading{ pointer-events:none; }\n`;\n\nexport function KwaiActionColumn({\n  items = [], loading = false, disabled = false, onToggle\n}) {\n  return (\n    <>\n      <style>{colCss}</style>\n      <aside className=\"kwai-action-col\" aria-label=\"视频互动\">\n        {items.map((it) => (\n          <button\n            key={it.key}\n            type=\"button\"\n            className={`kwai-circle-btn${it.active ? ' is-on' : ''}${\n              loading ? ' kwai-circle-btn--loading' : ''}`}\n            disabled={disabled || loading}\n            aria-pressed={it.active}\n            aria-busy={loading || undefined}\n            aria-label={`${it.label}，${it.count}`}\n            onClick={disabled || loading ? undefined : () => onToggle?.(it.key)}\n          >\n            <img src={it.icon} alt=\"\" aria-hidden=\"true\" />\n            <span className=\"kwai-circle-btn__cnt\">{it.count}</span>\n          </button>\n        ))}\n      </aside>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  items: { type: Array, default: () => [] },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['toggle'])\nfunction onToggle (key) {\n  if (props.disabled || props.loading) return\n  emit('toggle', key)\n}\n</script>\n\n<template>\n  <aside class=\"kwai-action-col\" aria-label=\"视频互动\">\n    <button\n      v-for=\"it in items\"\n      :key=\"it.key\"\n      type=\"button\"\n      class=\"kwai-circle-btn\"\n      :class=\"[\n        it.active && 'is-on',\n        loading && 'kwai-circle-btn--loading'\n      ]\"\n      :disabled=\"disabled || loading\"\n      :aria-pressed=\"it.active\"\n      :aria-busy=\"loading || undefined\"\n      :aria-label=\"`${it.label}，${it.count}`\"\n      @click=\"onToggle(it.key)\"\n    >\n      <img :src=\"it.icon\" alt=\"\" aria-hidden=\"true\">\n      <span class=\"kwai-circle-btn__cnt\">{{ it.count }}</span>\n    </button>\n  </aside>\n</template>\n\n<style scoped>\n.kwai-action-col{\n  position:absolute; right:12px; bottom:120px;\n  display:flex; flex-direction:column; align-items:center; gap:16px;\n}\n.kwai-circle-btn{\n  width:42px; height:42px; border:0; border-radius:99px; padding:0;\n  background-color:var(--kwai-circle-bg); cursor:pointer;\n  display:flex; flex-direction:column; align-items:center; justify-content:center;\n}\n.kwai-circle-btn:hover{ background-color:var(--kwai-circle-bg-hover); }\n.kwai-circle-btn img{ opacity:.5; }\n.kwai-circle-btn.is-on img{ opacity:1; }\n.kwai-circle-btn__cnt{\n  font-family:var(--kwai-digits); font-size:12px; font-weight:500;\n  line-height:16px; color:var(--kwai-text-on-video); margin-top:2px;\n}\n.kwai-circle-btn:disabled{ opacity:.5; pointer-events:none; }\n.kwai-circle-btn--loading{ pointer-events:none; }\n</style>"
+        }
       ]
     },
     {
@@ -878,7 +904,8 @@
         "文案区右侧留 80px 给互动列，避免文字与图标重叠。",
         "遮罩必须 pointer-events:none，否则会拦截视频的手势。",
         "描述用 -webkit-line-clamp:2 限制两行，展开态取消限制。"
-      ]
+      ],
+      "html": "<section class=\"kwai-caption\" aria-label=\"视频文案\">\n  <a href=\"/user/123\" class=\"kwai-caption__nick\">手工木作日常</a>\n  <p class=\"kwai-caption__desc\">\n    今天把一块老榆木刨成了一只茶盘，木纹比想象里更野。\n  </p>\n  <p class=\"kwai-caption__topic\">\n    <a href=\"/topic/wood\">#木工</a>\n    <a href=\"/topic/craft\">#手作</a>\n  </p>\n  <div class=\"kwai-caption__music\" aria-label=\"背景音乐\">\n    <span class=\"kwai-caption__note\" aria-hidden=\"true\">♪</span>\n    <span class=\"kwai-caption__music-name\">山间清晨 - 原声</span>\n  </div>\n  <button type=\"button\" class=\"kwai-caption__expand\"\n          aria-expanded=\"false\" aria-controls=\"kwai-desc-full\">展开全文</button>\n</section>"
     },
     {
       "title": "顶部 Tab 切换 Top Tabs",
@@ -906,6 +933,19 @@
         "选中态用字重（500 → 600）+ 白色下划线，不用品牌橙红——避免顶部与底部强调色打架。",
         "tab 间距 24px，三个 tab 居中排列。",
         "顶部遮罩同样需要 pointer-events:none。"
+      ],
+      "html": "<nav class=\"kwai-top-tabs\" aria-label=\"视频频道\">\n  <ul class=\"kwai-top-tabs__list\" role=\"tablist\">\n    <li role=\"presentation\">\n      <button type=\"button\" role=\"tab\" id=\"kwai-tab-follow\"\n              aria-selected=\"false\" aria-controls=\"kwai-panel-follow\"\n              class=\"kwai-top-tabs__tab\">关注</button>\n    </li>\n    <li role=\"presentation\">\n      <button type=\"button\" role=\"tab\" id=\"kwai-tab-discover\"\n              aria-selected=\"true\" aria-controls=\"kwai-panel-discover\"\n              class=\"kwai-top-tabs__tab kwai-top-tabs__tab--on\">发现</button>\n    </li>\n    <li role=\"presentation\">\n      <button type=\"button\" role=\"tab\" id=\"kwai-tab-city\"\n              aria-selected=\"false\" aria-controls=\"kwai-panel-city\"\n              class=\"kwai-top-tabs__tab\">同城</button>\n    </li>\n  </ul>\n  <button type=\"button\" class=\"kwai-top-tabs__search\" aria-label=\"搜索\">\n    <img src=\"/icon-search.svg\" alt=\"\" aria-hidden=\"true\">\n  </button>\n</nav>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const tabsCss = `\n.kwai-top-tabs{\n  position:absolute; top:0; left:0; right:0; height:44px;\n  display:flex; justify-content:center; align-items:center; gap:24px;\n}\n.kwai-top-tabs__tab{\n  position:relative; border:0; background:none; padding:0; cursor:pointer;\n  font-size:16px; font-weight:500; line-height:44px;\n  color:var(--kwai-text-on-video-dim);\n}\n.kwai-top-tabs__tab--on{ font-weight:600; color:var(--kwai-text-on-video); }\n.kwai-top-tabs__tab--on::after{\n  content:''; position:absolute; left:50%; bottom:-6px;\n  width:24px; height:2px; margin-left:-12px;\n  background:var(--kwai-text-on-video); border-radius:1px;\n}\n.kwai-top-tabs__tab:disabled{ opacity:.5; pointer-events:none; }\n.kwai-top-tabs__tab--loading{ pointer-events:none; }\n`;\n\nexport function KwaiTopTabs({\n  tabs = [], active = '', loading = false, disabled = false, onChange\n}) {\n  return (\n    <>\n      <style>{tabsCss}</style>\n      <nav className=\"kwai-top-tabs\" aria-label=\"视频频道\">\n        <ul className=\"kwai-top-tabs__list\" role=\"tablist\">\n          {tabs.map((t) => (\n            <li key={t.key} role=\"presentation\">\n              <button\n                type=\"button\"\n                role=\"tab\"\n                className={`kwai-top-tabs__tab${\n                  t.key === active ? ' kwai-top-tabs__tab--on' : ''}`}\n                disabled={disabled || loading}\n                aria-selected={t.key === active}\n                aria-busy={loading || undefined}\n                onClick={disabled || loading ? undefined : () => onChange?.(t.key)}\n              >\n                {t.label}\n              </button>\n            </li>\n          ))}\n        </ul>\n      </nav>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  tabs: { type: Array, default: () => [] },\n  active: { type: String, default: '' },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['change'])\nfunction onChange (key) {\n  if (props.disabled || props.loading) return\n  emit('change', key)\n}\n</script>\n\n<template>\n  <nav class=\"kwai-top-tabs\" aria-label=\"视频频道\">\n    <ul class=\"kwai-top-tabs__list\" role=\"tablist\">\n      <li v-for=\"t in tabs\" :key=\"t.key\" role=\"presentation\">\n        <button\n          type=\"button\"\n          role=\"tab\"\n          class=\"kwai-top-tabs__tab\"\n          :class=\"[\n            t.key === active && 'kwai-top-tabs__tab--on',\n            loading && 'kwai-top-tabs__tab--loading'\n          ]\"\n          :disabled=\"disabled || loading\"\n          :aria-selected=\"t.key === active\"\n          :aria-busy=\"loading || undefined\"\n          @click=\"onChange(t.key)\"\n        >\n          {{ t.label }}\n        </button>\n      </li>\n    </ul>\n  </nav>\n</template>\n\n<style scoped>\n.kwai-top-tabs{\n  position:absolute; top:0; left:0; right:0; height:44px;\n  display:flex; justify-content:center; align-items:center; gap:24px;\n}\n.kwai-top-tabs__tab{\n  position:relative; border:0; background:none; padding:0; cursor:pointer;\n  font-size:16px; font-weight:500; line-height:44px;\n  color:var(--kwai-text-on-video-dim);\n}\n.kwai-top-tabs__tab--on{ font-weight:600; color:var(--kwai-text-on-video); }\n.kwai-top-tabs__tab--on::after{\n  content:''; position:absolute; left:50%; bottom:-6px;\n  width:24px; height:2px; margin-left:-12px;\n  background:var(--kwai-text-on-video); border-radius:1px;\n}\n.kwai-top-tabs__tab:disabled{ opacity:.5; pointer-events:none; }\n.kwai-top-tabs__tab--loading{ pointer-events:none; }\n</style>"
+        }
       ]
     },
     {
@@ -934,7 +974,8 @@
         "2 列、间距 8px、圆角 8px 为推荐值，官方未公开。",
         "封面统一 aspect-ratio:9/16，避免瀑布流高度抖动。",
         "播放量数字走 digits 字体栈。"
-      ]
+      ],
+      "html": "<section class=\"kwai-grid\" aria-label=\"发现页推荐\">\n  <article class=\"kwai-grid__cell\">\n    <a href=\"/video/1\" class=\"kwai-grid__link\">\n      <img class=\"kwai-grid__cover\" src=\"/cover-1.jpg\"\n           alt=\"街头美食探店视频封面\">\n      <span class=\"kwai-grid__badge\" aria-label=\"直播中\">直播中</span>\n      <h3 class=\"kwai-grid__title\">街头美食探店：凌晨四点的豆浆摊</h3>\n    </a>\n    <footer class=\"kwai-grid__meta\">\n      <img class=\"kwai-grid__avatar\" src=\"/avatar-1.jpg\" alt=\"\" aria-hidden=\"true\">\n      <span class=\"kwai-grid__author\">阿May吃遍全城</span>\n      <span class=\"kwai-grid__play\">12.4万 播放</span>\n    </footer>\n  </article>\n  <article class=\"kwai-grid__cell\">\n    <a href=\"/video/2\" class=\"kwai-grid__link\">\n      <img class=\"kwai-grid__cover\" src=\"/cover-2.jpg\"\n           alt=\"乡村集市纪录视频封面\">\n      <h3 class=\"kwai-grid__title\">乡村集市纪录：赶集日的清晨</h3>\n    </a>\n    <footer class=\"kwai-grid__meta\">\n      <img class=\"kwai-grid__avatar\" src=\"/avatar-2.jpg\" alt=\"\" aria-hidden=\"true\">\n      <span class=\"kwai-grid__author\">山野影像</span>\n      <span class=\"kwai-grid__play\">3.6万 播放</span>\n    </footer>\n  </article>\n</section>"
     },
     {
       "title": "评论抽屉 Comment Sheet",
@@ -962,7 +1003,8 @@
         "评论抽屉是浅色场景，与沉浸式视频页形成明暗对比。",
         "评论项：头像 32px 圆形 + 昵称 12px #666666 + 正文 14px #1A1A1A + 时间 12px #999999。",
         "只有上边两角带 12px 圆角，下边贴屏幕底边。"
-      ]
+      ],
+      "html": "<section class=\"kwai-comment-sheet\" role=\"dialog\" aria-modal=\"false\"\n         aria-labelledby=\"kwai-sheet-title\">\n  <div class=\"kwai-comment-sheet__handle\" role=\"separator\"\n       aria-label=\"拖拽调整高度\"></div>\n  <h2 id=\"kwai-sheet-title\" class=\"kwai-comment-sheet__title\">128 条评论</h2>\n  <ul class=\"kwai-comment-sheet__list\">\n    <li class=\"kwai-comment-item\">\n      <img class=\"kwai-comment-item__avatar\" src=\"/avatar-3.jpg\" alt=\"\"\n           aria-hidden=\"true\">\n      <div class=\"kwai-comment-item__body\">\n        <span class=\"kwai-comment-item__user\">木工老周</span>\n        <p class=\"kwai-comment-item__content\">这木纹确实野，刨的时候有香味。</p>\n        <span class=\"kwai-comment-item__time\">2 小时前</span>\n      </div>\n    </li>\n  </ul>\n  <form class=\"kwai-comment-sheet__form\" role=\"search\">\n    <label class=\"kwai-visually-hidden\" for=\"kwai-comment-input\">写评论</label>\n    <input id=\"kwai-comment-input\" class=\"kwai-comment-sheet__inp\"\n           type=\"text\" placeholder=\"说点什么…\" autocomplete=\"off\">\n    <button type=\"submit\" class=\"kwai-comment-sheet__send\">发送</button>\n  </form>\n</section>"
     }
   ],
   "layout": {
@@ -1501,5 +1543,260 @@
     "secondary_label": "已关注",
     "ghost_label": "展开全文",
     "placeholder": "搜索视频、用户或话题"
+  },
+  "host_env": {
+    "intro": "快手的宿主分两条线：官网 Web（ks-web / pc-vision）跑的是一套 `--adapt-*` 语义变量体系；小程序与 App 侧的 token 官方未公开。下面把「官方 CSS 可核实」与「需人工复核」分开列，并特别标注 Web 强调色 #FE3666 与品牌橙 #FF4906 的分工。",
+    "blocks": [
+      {
+        "title": "快手 Web（官方 --adapt-* 变量体系）",
+        "note": "以下全部取自快手官网生产 CSS（p23-plat / p2-plat.wskwai.com，HTTP 200）中的 `--adapt-*` 自定义属性与组件规则。",
+        "rows": [
+          {
+            "key": "--adapt-button-primary-background-color",
+            "value": "#FE3666",
+            "desc": "Web 端主按钮底色。**与品牌橙 #FF4906 是两个不同颜色**：Logo/品牌物料用 #FF4906，Web 界面交互态用 #FE3666"
+          },
+          {
+            "key": "--adapt-button-plain-font-color",
+            "value": "#FE3666",
+            "desc": "Web 端描边按钮文字色"
+          },
+          {
+            "key": "--adapt-tab-item-border-background",
+            "value": "#FE3666",
+            "desc": "Web 端 tab 选中下划线底色"
+          },
+          {
+            "key": "--adapt-toast-content-background",
+            "value": "rgba(0, 0, 0, .7)",
+            "desc": "Toast 底色，圆角 8px，字号 16px"
+          },
+          {
+            "key": "--adapt-infinityLoading-fllscreen-background-color",
+            "value": "rgba(0, 0, 0, .8)",
+            "desc": "全屏 loading 底色"
+          },
+          {
+            "key": "--adapt-button-active-opacity",
+            "value": ".5",
+            "desc": "按下态是**透明度**变化，不是换色"
+          },
+          {
+            "key": "--adapt-button-active-transform-scale",
+            "value": ".95",
+            "desc": "按下态缩放"
+          },
+          {
+            "key": "--adapt-button-active-transition-time",
+            "value": ".15s",
+            "desc": "按下态过渡时长"
+          },
+          {
+            "key": "--adapt-tab-item-normal-active-font-size",
+            "value": "16px",
+            "desc": "Web 端 tab 激活字号"
+          },
+          {
+            "key": "--adapt-tab-item-small-font-size",
+            "value": "13px",
+            "desc": "Web 端小号 tab 字号"
+          },
+          {
+            "key": "--adapt-tab-item-normal-line-height",
+            "value": "20px",
+            "desc": "Web 端 tab 行高"
+          },
+          {
+            "key": "已关注按钮底色",
+            "value": "#4E515A",
+            "desc": "官方 `.follow-btn.following{--adapt-button-primary-background-color:#4e515a}`——已关注态是覆盖变量，不是新类名"
+          },
+          {
+            "key": "disabled 按钮底色",
+            "value": "rgba(254,54,102,.5)",
+            "desc": "官方 `.verify-login-button:disabled{background:rgba(254,54,102,.5)}`——强调色降透明度"
+          }
+        ],
+        "css": "/* 官方 --adapt-* 体系：语义变量先行，组件只覆盖变量 */\n:root{\n  --adapt-button-primary-background-color:#fe3666;\n  --adapt-button-plain-font-color:#fe3666;\n  --adapt-tab-item-border-background:#fe3666;\n  --adapt-toast-content-background:rgba(0,0,0,.7);\n  --adapt-infinityLoading-fllscreen-background-color:rgba(0,0,0,.8);\n  --adapt-button-active-opacity:.5;\n  --adapt-button-active-transform-scale:.95;\n  --adapt-button-active-transition-time:.15s;\n  --adapt-tab-item-normal-active-font-size:16px;\n  --adapt-tab-item-small-font-size:13px;\n  --adapt-tab-item-normal-line-height:20px;\n}\n\n/* 组件侧：只覆盖变量，不写第二套颜色 */\n.follow-btn{\n  background:var(--adapt-button-primary-background-color);\n  transition:transform var(--adapt-button-active-transition-time);\n}\n.follow-btn.following{\n  --adapt-button-primary-background-color:#4e515a;\n}\n.follow-btn:active{\n  opacity:var(--adapt-button-active-opacity);\n  transform:scale(var(--adapt-button-active-transform-scale));\n}\n.verify-login-button:disabled{\n  background:rgba(254,54,102,.5);\n}",
+        "bullets": [
+          "**Web 强调色 #FE3666 与品牌橙 #FF4906 不可混用**：前者是官网 Web 端交互色（按钮/链接/tab 下划线/置顶角标），后者是品牌 Logo 与品牌物料色。",
+          "已关注态的官方做法是**覆盖 `--adapt-button-primary-background-color`**（#4e515a），不是加一个 `.is-following` 的新颜色规则。",
+          "按下态官方是「透明度 .5 + 缩放 .95 + 过渡 .15s」，不是换色——换色会让按下反馈在视频画面上被淹没。",
+          "disabled 是强调色降透明度 `rgba(254,54,102,.5)`，与知乎的 `opacity:.5` 是两条不同路径。"
+        ]
+      },
+      {
+        "title": "沉浸式浮层（官方 CSS 实测）",
+        "note": "本块数值全部来自 `SwiperFeed-B0VCJPYu.css` / `search-Dg-fgNtc.css` / `index-D3h8pZQH.css` 的官方声明。注意：**官方 CSS 中不存在上下渐变遮罩声明**，任何渐变遮罩都属推导值。",
+        "rows": [
+          {
+            "key": "评论气泡底",
+            "value": "rgba(0,0,0,.533)",
+            "desc": "官方 `.comment-item .float-btns{background-color:rgba(0,0,0,.533);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16)}`——**不是 0.36**"
+          },
+          {
+            "key": "hover 提示浮层底",
+            "value": "rgba(21,24,31,.8)",
+            "desc": "官方 `.hover-tip .hover-content{background:rgba(21,24,31,.8);border-radius:12px;box-shadow:0 4px 13px rgba(0,0,0,.16);color:#e1e1e1;padding:16px}`"
+          },
+          {
+            "key": "视频上三级文字",
+            "value": "rgba(255,255,255,.533)",
+            "desc": "官方评论昵称 / 时间 / placeholder 均用该值"
+          },
+          {
+            "key": "视频上次要文字",
+            "value": "rgba(255,255,255,.72)",
+            "desc": "官方搜索页 `.extra-content .intro{color:rgba(255,255,255,.72)}`"
+          },
+          {
+            "key": "昵称 hover",
+            "value": "rgba(255,255,255,.8)",
+            "desc": "官方 `.username>.user:hover{color:rgba(255,255,255,.8)}`"
+          },
+          {
+            "key": "圆钮底色",
+            "value": "rgba(0,0,0,.1)",
+            "desc": "官方 `.video-sidebar-layout .circle-btn{background-color:rgba(0,0,0,.1)}`，hover 为 `rgba(0,0,0,.2)`"
+          },
+          {
+            "key": "未激活图标",
+            "value": "opacity:.5",
+            "desc": "官方 `.video-sidebar-layout .circle-btn img{opacity:.5}`——**是 opacity 不是 rgba(255,255,255,.90)**"
+          },
+          {
+            "key": "圆钮直径",
+            "value": "42px",
+            "desc": "官方 `.circle-btn{width:42px;height:42px;border-radius:99px}`——**不是 48px**"
+          },
+          {
+            "key": "Toast 底色",
+            "value": "rgba(0,0,0,.7)",
+            "desc": "官方 token `--adapt-toast-content-background`"
+          },
+          {
+            "key": "全屏 loading 底色",
+            "value": "rgba(0,0,0,.8)",
+            "desc": "官方 token `--adapt-infinityLoading-fllscreen-background-color`"
+          },
+          {
+            "key": "上下渐变遮罩",
+            "value": "官方 CSS 中不存在",
+            "desc": "官方最接近的是 swiper 3D 阴影 `linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))`；任何 88px / 160px 遮罩均为推导值，**需人工复核**"
+          }
+        ],
+        "css": "/* 沉浸式浮层：全部为官方实测值 */\n.video-sidebar-layout .circle-btn{\n  width:42px; height:42px; border-radius:99px;\n  background-color:rgba(0,0,0,.1);\n}\n.video-sidebar-layout .circle-btn:hover{ background-color:rgba(0,0,0,.2); }\n.video-sidebar-layout .circle-btn img{ opacity:.5; }\n\n.comment-item .float-btns{\n  background-color:rgba(0,0,0,.533);\n  border-radius:12px;\n  box-shadow:0 4px 13px rgba(0,0,0,.16);\n}\n.hover-tip .hover-content{\n  background:rgba(21,24,31,.8);\n  border-radius:12px;\n  box-shadow:0 4px 13px rgba(0,0,0,.16);\n  color:#e1e1e1; padding:16px;\n}\n.comment-item .username{ color:rgba(255,255,255,.533); }\n.comment-item .time{ color:rgba(255,255,255,.533); }\n.comment-item .content{ color:#e1e1e1; font-size:16px; }\n.comment-item .username>.user:hover{ color:rgba(255,255,255,.8); }",
+        "bullets": [
+          "**不要编造上下渐变遮罩**：官方 CSS 中不存在渐变遮罩声明，需要时可读性时用官方浮层色（`rgba(0,0,0,.533)` / `rgba(21,24,31,.8)`）而不是自造 linear-gradient。",
+          "气泡底是 `.533` 不是 `.36`；未激活图标是 `opacity:.5` 不是 `rgba(255,255,255,.90)`；圆钮直径是 42px 不是 48px。",
+          "官方浮层**确实带阴影** `0 4px 13px rgba(0,0,0,.16)`——「沉浸式浮层不加阴影」是本 spec 的归纳，不是官方规则。"
+        ]
+      },
+      {
+        "title": "快手小程序 / App 宿主（官方未公开）",
+        "note": "官方素材库只提供 Logo 与产品图素材，KwaiDesign 的 token 层与主题配置平台均未公开（GitHub 仓库 404、npm 无对应包）。本块全部**需人工复核**。",
+        "rows": [
+          {
+            "key": "设计稿基准宽度",
+            "value": "需人工复核",
+            "desc": "官方未公开；本 spec 不采用通用 750rpx 惯例填充"
+          },
+          {
+            "key": "rpx 换算关系",
+            "value": "需人工复核",
+            "desc": "官方未公开；落地时应由宿主 API 实测"
+          },
+          {
+            "key": "自定义导航栏高度",
+            "value": "需人工复核",
+            "desc": "官方未公开；应通过宿主 API 读取状态栏高度后注入 CSS 变量"
+          },
+          {
+            "key": "胶囊按钮安全区",
+            "value": "需人工复核",
+            "desc": "官方未公开；应实测胶囊 rect 后避让，不要硬编码"
+          },
+          {
+            "key": "tabBar 高度",
+            "value": "需人工复核",
+            "desc": "官方未公开；Web 端 tab 行高官方为 20px（`--adapt-tab-item-normal-line-height`），与原生 tabBar 不是同一体系"
+          },
+          {
+            "key": "底部安全区",
+            "value": "env(safe-area-inset-bottom)",
+            "desc": "CSS 层面的通用安全区写法；快手官方是否叠加未公开，**需人工复核**"
+          },
+          {
+            "key": "App 端字体栈",
+            "value": "需人工复核",
+            "desc": "官方 Web 端为 PingFang SC + Alibaba PuHuiTi 3.0（数字），App 端未公开"
+          },
+          {
+            "key": "响应式断点",
+            "value": "480 / 745 / 860 / 1024 / 1344px",
+            "desc": "官方搜索页 CSS 的 `@media (max-width: ...)` 实测值；工作台用 860px。App 端断点未公开，**需人工复核**"
+          }
+        ],
+        "css": "/* 宿主层：官方未公开，以下为占位结构，数值需人工复核 */\n.kwai-page{\n  --kwai-status-bar-height:0px; /* 由宿主 API 注入，需人工复核 */\n  padding-top:var(--kwai-status-bar-height);\n  background:var(--kwai-immersive-bg);\n}\n.kwai-tabbar{\n  height:calc(var(--kwai-tabbar-height,0px) + env(safe-area-inset-bottom,0px));\n  padding-bottom:env(safe-area-inset-bottom,0px);\n}\n.kwai-safe-bottom{ padding-bottom:env(safe-area-inset-bottom,0px); }",
+        "bullets": [
+          "本块所有数值**需人工复核**：KwaiDesign 的 token 层与主题配置平台在 GitHub / npm 均查不到。",
+          "Web 端的 `--adapt-*` 变量不能直接搬到小程序宿主——两套体系的命名与单位都不同。",
+          "App 沉浸式页面的深色 token 官方仍未公开，只能用官网 Web 工作台的深色值近似。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 与官方 CSS 实测值之间最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "品牌橙 #FF4906 与 Web 强调色 #FE3666 不混用",
+        "note": "官方 CSS 里 Web 端交互色是 #FE3666，品牌 Logo 与品牌物料是 #FF4906，两者是不同颜色。",
+        "good": "/* 品牌物料 / Logo：品牌橙 */\n.kwai-logo{ color:#FF4906; }\n\n/* Web 端交互：官方 --adapt-* 强调色 */\n.kwai-btn-primary{\n  background:var(--adapt-button-primary-background-color);\n  color:#FFFFFF;\n}\n.kwai-link:hover{ color:var(--adapt-button-plain-font-color); }\n.kwai-tab__on{ border-bottom-color:var(--adapt-tab-item-border-background); }",
+        "bad": "/* 一套颜色走天下 */\n.kwai-logo{ color:#FE3666; }\n.kwai-btn-primary{ background:#FF4906; color:#FFFFFF; }\n.kwai-link:hover{ color:#FF4906; }\n.kwai-tab__on{ border-bottom-color:#FF4906; }",
+        "why": "两支色的色相不同（#FF4906 偏橙红、#FE3666 偏玫红），亮度与饱和度也不同。混用会让品牌物料与产品界面出现两套互相冲突的「主色」，用户在不同触点看到的快手是两种红；官方把品牌色与 Web 强调色分开声明，正是为了让品牌资产与界面交互各自稳定。"
+      },
+      {
+        "title": "评论气泡底是 rgba(0,0,0,.533)，不是 0.36",
+        "note": "官方 `.comment-item .float-btns{background-color:rgba(0,0,0,.533)}`。",
+        "good": ".comment-item .float-btns{\n  background-color:rgba(0,0,0,.533);\n  border-radius:12px;\n  box-shadow:0 4px 13px rgba(0,0,0,.16);\n}\n.hover-tip .hover-content{\n  background:rgba(21,24,31,.8);\n  border-radius:12px;\n  box-shadow:0 4px 13px rgba(0,0,0,.16);\n  color:#e1e1e1; padding:16px;\n}",
+        "bad": ".comment-item .float-btns{\n  background-color:rgba(0,0,0,.36);\n  border-radius:12px;\n}\n.hover-tip .hover-content{\n  background:rgba(0,0,0,.36);\n  border-radius:12px;\n}",
+        "why": "气泡浮在任意视频画面上，底色透明度直接决定可读性下限：.36 在亮画面上会让白色文字对比度不足，.533 是官方在「不遮死视频」与「文字可读」之间选定的平衡点。提示浮层用 `rgba(21,24,31,.8)` 而不是纯黑，是为了带一点冷蓝调，与视频画面的暖色形成区分。"
+      },
+      {
+        "title": "未激活图标是 opacity:.5，不是 rgba(255,255,255,.90)",
+        "note": "官方 `.video-sidebar-layout .circle-btn img{opacity:.5}`。",
+        "good": ".video-sidebar-layout .circle-btn{\n  width:42px; height:42px; border-radius:99px;\n  background-color:rgba(0,0,0,.1);\n}\n.video-sidebar-layout .circle-btn img{ opacity:.5; }\n.video-sidebar-layout .circle-btn:hover{ background-color:rgba(0,0,0,.2); }\n.video-sidebar-layout .circle-btn.is-on img{ opacity:1; }",
+        "bad": ".video-sidebar-layout .circle-btn{\n  width:48px; height:48px; border-radius:24px;\n  background-color:rgba(0,0,0,.1);\n}\n.video-sidebar-layout .circle-btn img{ color:rgba(255,255,255,.90); }\n.video-sidebar-layout .circle-btn:hover{ background-color:rgba(0,0,0,.36); }",
+        "why": "未激活图标官方用的是 `opacity`，作用在图标**图片本身**上，圆钮底色 `rgba(0,0,0,.1)` 不受影响——这样「图标弱、底板在」的两层关系保持稳定。写成 `rgba(255,255,255,.90)` 几乎等于满亮度，激活与未激活之间就失去了可辨识的差值，点赞按钮的「已点亮」反馈会失效。"
+      },
+      {
+        "title": "浅色正文是 #222222、分割线是 #EAEAEA",
+        "note": "官方 pc-vision CSS 中 `#222` 用于正文、`#EAEAEA` 出现 8 次；`#1A1A1A` 与 `#EDEDED` 在官方 CSS 中不存在。",
+        "good": ".kwai-page{ background:#FFFFFF; }\n.kwai-page__sub{ background:#F5F5F5; }\n.kwai-text{ color:#222222; }\n.kwai-text--sub{ color:#666666; }\n.kwai-text--tertiary{ color:#999999; }\n.kwai-divider{ background:#EAEAEA; height:1px; border:0; margin:0; }\n.kwai-input::placeholder{ color:#C6C6C6; }",
+        "bad": ".kwai-page{ background:#FFFFFF; }\n.kwai-text{ color:#1A1A1A; }\n.kwai-text--sub{ color:#666666; }\n.kwai-divider{ background:#EDEDED; height:1px; border:0; margin:0; }\n.kwai-input::placeholder{ color:#B8B8B8; }",
+        "why": "官方的正文黑是 #222222 而不是更深的 #1A1A1A——它给「强调层级」留出了 #303030 / #333 这两档更深的值。分割线 #EAEAEA 也比 #EDEDED 略深一级，与 #F0F0F0 / #F8F8F8 构成四档灰阶。把正文压到 #1A1A1A 会吃掉强调层级的空间，分割线换档则会让灰阶体系出现一个官方不存在的中间值。"
+      },
+      {
+        "title": "互动钮直径 42px，且不编造上下渐变遮罩",
+        "note": "官方 `.circle-btn{width:42px;height:42px;border-radius:99px}`；官方 CSS 中**不存在**渐变遮罩声明。",
+        "good": "/* 圆钮：官方 42px / 99px */\n.video-sidebar-layout .circle-btn{\n  width:42px; height:42px; border-radius:99px;\n  background-color:rgba(0,0,0,.1);\n}\n/* 文字可读性交给官方浮层色，不自造渐变 */\n.caption-float{\n  background-color:rgba(0,0,0,.533);\n  border-radius:12px;\n  box-shadow:0 4px 13px rgba(0,0,0,.16);\n}",
+        "bad": "/* 圆钮直径放大到 48px */\n.video-sidebar-layout .circle-btn{\n  width:48px; height:48px; border-radius:24px;\n}\n/* 自造上下渐变遮罩 */\n.scrim-top{\n  height:88px;\n  background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,0));\n}\n.scrim-bottom{\n  height:160px;\n  background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0));\n}",
+        "why": "42px 是官方在「拇指可点」与「不遮挡视频」之间定的值，放大到 48px 会让竖排互动列整体变宽、遮住更多画面，并挤压底部文案区的 80px 右留白。上下渐变遮罩在官方 CSS 中根本不存在——官网靠 swiper 自带的 `rgba(0,0,0,.5)` 阴影与浮层色解决可读性，自造渐变等于引入一套官方没有的第二套分层机制。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "快手的深色不是「模式」而是官方工作台的默认界面：`--wb-background:#171820` 是全局背景，容器 #1B2029、面板 #252836、输入框 #303944、搜索 hover #313341、弹窗 #24262C、已关注按钮 #4E515A、深色正文 #E1E1E1。**但官方 CSS 中没有一套完整的「浅色 → 深色」成对 token**，因此下面的浅色侧只能取官方 pc-vision 的浅色值，深色侧全部用官方工作台值。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；沉浸式视频页本身恒为暗底，不参与切换",
+    "css": "/* 1. 浅色默认（官方 pc-vision 浅色值） */\n:root{\n  --kwai-brand:#FF4906;\n  --kwai-web-accent:#FE3666;\n  --kwai-canvas:#FFFFFF;\n  --kwai-page:#F5F5F5;\n  --kwai-panel:#F8F8F8;\n  --kwai-text-1:#222222;\n  --kwai-text-2:#666666;\n  --kwai-text-3:#999999;\n  --kwai-line:#EAEAEA;\n  --kwai-input:#FFFFFF;\n  --kwai-placeholder:#C6C6C6;\n  --kwai-immersive-bg:#000000;\n  --kwai-bubble:rgba(0,0,0,.533);\n  --kwai-tip:rgba(21,24,31,.8);\n}\n\n/* 2. 跟随系统深色（官方工作台深色 token） */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --kwai-brand:#FF4906;\n    --kwai-web-accent:#FE3666;\n    --kwai-canvas:#1B2029;\n    --kwai-page:#171820;\n    --kwai-panel:#252836;\n    --kwai-text-1:#E1E1E1;\n    --kwai-text-2:rgba(255,255,255,.72);\n    --kwai-text-3:rgba(255,255,255,.533);\n    --kwai-line:rgba(255,255,255,.15);\n    --kwai-input:#303944;\n    --kwai-placeholder:rgba(255,255,255,.533);\n    --kwai-immersive-bg:#000000;\n    --kwai-bubble:rgba(0,0,0,.533);\n    --kwai-tip:rgba(21,24,31,.8);\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='light']{\n  --kwai-canvas:#FFFFFF; --kwai-page:#F5F5F5; --kwai-panel:#F8F8F8;\n  --kwai-text-1:#222222; --kwai-text-2:#666666; --kwai-text-3:#999999;\n  --kwai-line:#EAEAEA; --kwai-input:#FFFFFF; --kwai-placeholder:#C6C6C6;\n}\n:root[data-theme='dark']{\n  --kwai-canvas:#1B2029; --kwai-page:#171820; --kwai-panel:#252836;\n  --kwai-text-1:#E1E1E1; --kwai-text-2:rgba(255,255,255,.72);\n  --kwai-text-3:rgba(255,255,255,.533); --kwai-line:rgba(255,255,255,.15);\n  --kwai-input:#303944; --kwai-placeholder:rgba(255,255,255,.533);\n}\n\n/* 4. 组件只引用变量 */\nbody{ background:var(--kwai-page); color:var(--kwai-text-1); }\n.kwai-card{ background:var(--kwai-canvas); }\n.kwai-panel{ background:var(--kwai-panel); }\n.kwai-comment-input{ background-color:var(--kwai-input); border-radius:12px; }\n.kwai-divider{ background:var(--kwai-line); height:1px; }\n.kwai-search{ border:1px solid rgba(255,255,255,.2); border-radius:100px; }\n.kwai-search:hover{ background-color:#313341; border:1px solid #FFFFFF; }\n.kwai-global-protect-popup{ background:#24262C; border-radius:8px; border:1px solid rgb(60,60,60); }\n.kwai-follow-btn.following{ --adapt-button-primary-background-color:#4E515A; }",
+    "bullets": [
+      "官方深色 token 是**工作台侧**的一手值：全局 #171820、容器 #1B2029、面板 #252836、输入框 #303944、搜索 hover #313341、弹窗 #24262C、已关注按钮 #4E515A、正文 #E1E1E1。",
+      "品牌橙 #FF4906 与 Web 强调色 #FE3666 在深浅两版**都不换档**——它们是品牌资产，不随主题亮度调整。",
+      "沉浸式视频页本身恒为暗底（画布 #000000），不参与深浅切换；切换只影响个人主页、搜索、设置这类非沉浸页面。",
+      "**关于 `.van-theme-dark`**：本 spec 的官方来源（ks-web / pc-vision 生产 CSS）中**没有记录** `.van-theme-dark` 这套深色覆盖规则，因此「它只覆盖文字/边框/激活态/三级背景、红蓝绿橙与灰阶不换档」这一限制**在本 spec 中未记录，需人工复核**；若要落地 Vant 深色主题，应先实测官方 `.van-theme-dark` 的覆盖范围。",
+      "官方**没有**发布完整的「浅色 → 深色」成对 token 表：浅色侧取自 pc-vision（#FFFFFF / #F5F5F5 / #222222 / #EAEAEA），深色侧取自工作台，两侧不是同一套变量名，**需人工复核**是否可作为完整主题。",
+      "App 沉浸式页面的深色 token 官方仍未公开，本节只覆盖 Web 端。"
+    ]
   }
 }

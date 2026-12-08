@@ -511,6 +511,19 @@
         "语义变体只换 --color：primary #1677FF、success #00B578、warning #FF8F1F、danger #FF3141。",
         "默认（default）按钮背景为 --adm-color-background（#FFFFFF），边框 --adm-color-border（#EEEEEE），文字 --adm-color-text（#333333）。",
         "组件位置需 relative，否则 ::before 按压遮罩无法定位。"
+      ],
+      "html": "<div class=\"adm-button-area\" role=\"group\" aria-label=\"支付操作\">\n  <button type=\"button\" class=\"adm-button adm-button-primary\">确认支付</button>\n  <button type=\"button\" class=\"adm-button adm-button-default\">稍后再付</button>\n  <button type=\"button\" class=\"adm-button adm-button-danger\">删除账单</button>\n  <button type=\"button\" class=\"adm-button adm-button-primary adm-button-shape-rounded\">\n    开通花呗\n  </button>\n  <button type=\"button\" class=\"adm-button adm-button-primary adm-button-disabled\"\n          disabled aria-disabled=\"true\">\n    余额不足\n  </button>\n  <button type=\"button\" class=\"adm-button adm-button-primary adm-button-loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"adm-button-loading-wrapper\" aria-hidden=\"true\">\n      <span class=\"adm-loading\"></span>\n    </span>\n    <span class=\"adm-button-label\">正在支付</span>\n  </button>\n  <a href=\"/bill/detail\" class=\"adm-button adm-button-fill-none\" role=\"button\">\n    查看账单明细\n  </a>\n</div>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const btnCss = `\n.adm-button{\n  position:relative; box-sizing:border-box; display:inline-block;\n  padding:7px 12px; margin:0;\n  font-size:var(--adm-font-size-9);\n  line-height:1.4; text-align:center;\n  border:var(--adm-button-border-width, 1px) solid var(--adm-color-border);\n  border-radius:var(--adm-button-border-radius, 4px);\n  color:var(--adm-color-text);\n  background:var(--adm-color-background);\n  cursor:pointer; user-select:none;\n  transition:opacity ease .15s;\n}\n.adm-button-primary{\n  background:var(--adm-color-primary);\n  border-color:var(--adm-color-primary);\n  color:var(--adm-color-text-light-solid);\n}\n.adm-button-danger{\n  background:var(--adm-color-danger);\n  border-color:var(--adm-color-danger);\n  color:var(--adm-color-text-light-solid);\n}\n.adm-button-shape-rounded{ border-radius:1000px; }\n.adm-button-block{ display:block; width:100%; }\n.adm-button::before{\n  content:' '; position:absolute; top:0; left:0; width:100%; height:100%;\n  box-sizing:content-box;\n  background:var(--adm-color-text-dark-solid);\n  border:var(--adm-button-border-width, 1px) solid var(--adm-color-text-dark-solid);\n  border-radius:inherit; opacity:0;\n}\n.adm-button:active::before{ opacity:.08; }\n.adm-button-disabled{ opacity:.4; cursor:not-allowed; }\n.adm-button-disabled:active::before{ display:none; }\n.adm-button-loading{ pointer-events:none; }\n.adm-loading{ display:inline-block; width:1.4em; height:1.4em;\n  vertical-align:bottom; opacity:.6; }\n`;\n\nexport function AdmButton({\n  color = 'primary', shape = 'default', block = false,\n  loading = false, disabled = false, children, onClick, ...rest\n}) {\n  const cls = [\n    'adm-button', `adm-button-${color}`,\n    shape !== 'default' && `adm-button-shape-${shape}`,\n    block && 'adm-button-block',\n    loading && 'adm-button-loading',\n    disabled && 'adm-button-disabled',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{btnCss}</style>\n      <button\n        type=\"button\"\n        className={cls}\n        disabled={disabled || loading}\n        aria-busy={loading || undefined}\n        aria-disabled={disabled || undefined}\n        onClick={disabled || loading ? undefined : onClick}\n        {...rest}\n      >\n        {loading && <span className=\"adm-loading\" aria-hidden=\"true\" />}\n        <span className=\"adm-button-label\">{children}</span>\n      </button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  color: { type: String, default: 'primary' },\n  shape: { type: String, default: 'default' },\n  block: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['click'])\nfunction onClick (e) {\n  if (props.disabled || props.loading) return\n  emit('click', e)\n}\n</script>\n\n<template>\n  <button\n    type=\"button\"\n    class=\"adm-button\"\n    :class=\"[\n      `adm-button-${color}`,\n      shape !== 'default' && `adm-button-shape-${shape}`,\n      block && 'adm-button-block',\n      loading && 'adm-button-loading',\n      disabled && 'adm-button-disabled'\n    ]\"\n    :disabled=\"disabled || loading\"\n    :aria-busy=\"loading || undefined\"\n    :aria-disabled=\"disabled || undefined\"\n    @click=\"onClick\"\n  >\n    <span v-if=\"loading\" class=\"adm-loading\" aria-hidden=\"true\"></span>\n    <span class=\"adm-button-label\"><slot>确认支付</slot></span>\n  </button>\n</template>\n\n<style scoped>\n.adm-button{\n  position:relative; box-sizing:border-box; display:inline-block;\n  padding:7px 12px; margin:0;\n  font-size:var(--adm-font-size-9); line-height:1.4; text-align:center;\n  border:var(--adm-button-border-width, 1px) solid var(--adm-color-border);\n  border-radius:var(--adm-button-border-radius, 4px);\n  color:var(--adm-color-text);\n  background:var(--adm-color-background);\n  cursor:pointer; user-select:none;\n  transition:opacity ease .15s;\n}\n.adm-button-primary{\n  background:var(--adm-color-primary);\n  border-color:var(--adm-color-primary);\n  color:var(--adm-color-text-light-solid);\n}\n.adm-button-danger{\n  background:var(--adm-color-danger);\n  border-color:var(--adm-color-danger);\n  color:var(--adm-color-text-light-solid);\n}\n.adm-button-shape-rounded{ border-radius:1000px; }\n.adm-button-block{ display:block; width:100%; }\n.adm-button::before{\n  content:' '; position:absolute; top:0; left:0; width:100%; height:100%;\n  box-sizing:content-box;\n  background:var(--adm-color-text-dark-solid);\n  border:var(--adm-button-border-width, 1px) solid var(--adm-color-text-dark-solid);\n  border-radius:inherit; opacity:0;\n}\n.adm-button:active::before{ opacity:.08; }\n.adm-button-disabled{ opacity:.4; cursor:not-allowed; }\n.adm-button-disabled:active::before{ display:none; }\n.adm-button-loading{ pointer-events:none; }\n.adm-loading{ display:inline-block; width:1.4em; height:1.4em;\n  vertical-align:bottom; opacity:.6; }\n</style>"
+        }
       ]
     },
     {
@@ -541,6 +554,19 @@
         "箭头图标 19px、色 #CCCCCC，与主文字间距 4px。",
         "分组标题（header）用 #999999 + 15px + 上下 8px 内边距，是全站唯一的「弱标题」样式。",
         "相邻列表项之间不重复画线：body-inner 用 margin-top -1px 合并首条上边框。"
+      ],
+      "html": "<section class=\"adm-list\" aria-label=\"本月资金明细\">\n  <div class=\"adm-list-header\">本月账单</div>\n  <div class=\"adm-list-body\" role=\"list\">\n    <a class=\"adm-list-item\" href=\"/bill/20261120\" role=\"listitem\">\n      <div class=\"adm-list-item-content\">\n        <div class=\"adm-list-item-content-prefix\" aria-hidden=\"true\">\n          <span class=\"adm-icon adm-icon-yebao\"></span>\n        </div>\n        <div class=\"adm-list-item-content-main\">\n          <div class=\"adm-list-item-title\">余额宝收益</div>\n          <div class=\"adm-list-item-description\">昨日收益 1.28 元，七日年化 1.8420%</div>\n        </div>\n        <div class=\"adm-list-item-content-extra\">+1.28 元</div>\n        <div class=\"adm-list-item-content-arrow\" aria-hidden=\"true\">›</div>\n      </div>\n    </a>\n    <a class=\"adm-list-item\" href=\"/bill/20261118\" role=\"listitem\">\n      <div class=\"adm-list-item-content\">\n        <div class=\"adm-list-item-content-main\">\n          <div class=\"adm-list-item-title\">转账到银行卡</div>\n          <div class=\"adm-list-item-description\">预计 2 小时内到账，免手续费</div>\n        </div>\n        <div class=\"adm-list-item-content-extra\">-326.00 元</div>\n        <div class=\"adm-list-item-content-arrow\" aria-hidden=\"true\">›</div>\n      </div>\n    </a>\n    <div class=\"adm-list-item adm-list-item-disabled\" role=\"listitem\" aria-disabled=\"true\">\n      <div class=\"adm-list-item-content\">\n        <div class=\"adm-list-item-content-main\">\n          <div class=\"adm-list-item-title\">花呗还款</div>\n          <div class=\"adm-list-item-description\">本期已结清</div>\n        </div>\n        <div class=\"adm-list-item-content-extra\">0.00 元</div>\n      </div>\n    </div>\n  </div>\n</section>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const listCss = `\n.adm-list-header{\n  color:var(--adm-color-weak); font-size:var(--adm-font-size-7);\n  padding:8px 12px;\n}\n.adm-list-body{\n  background:var(--adm-color-background); overflow:hidden;\n  font-size:var(--adm-font-size-9);\n  border-top:solid 1px var(--adm-color-border);\n  border-bottom:solid 1px var(--adm-color-border);\n}\n.adm-list-item{\n  display:block; padding-left:12px; line-height:1.5;\n  color:var(--adm-color-text);\n  background:var(--adm-color-background);\n}\n.adm-list-item:active{ background:var(--adm-color-border); }\n.adm-list-item-content{\n  display:flex; align-items:center;\n  padding-right:12px;\n  border-top:solid 1px var(--adm-color-border);\n}\n.adm-list-item-content-main{ flex:auto; padding:12px 0; }\n.adm-list-item-title, .adm-list-item-description{\n  color:var(--adm-color-weak); font-size:var(--adm-font-size-5);\n}\n.adm-list-item-content-extra{\n  flex:none; padding-left:12px; max-width:70%;\n  font-size:var(--adm-font-size-7); color:var(--adm-color-weak);\n}\n.adm-list-item-content-arrow{\n  flex:none; margin-left:4px; color:var(--adm-color-light);\n}\n.adm-list-item-disabled{ cursor:not-allowed; pointer-events:none; }\n.adm-list-item-disabled .adm-list-item-content{ opacity:.4; }\n.adm-list-item-loading .adm-list-item-content{ opacity:.4; }\n`;\n\nexport function AdmList({\n  header, items = [], loading = false, disabled = false\n}) {\n  return (\n    <>\n      <style>{listCss}</style>\n      <section className=\"adm-list\" aria-busy={loading || undefined}>\n        {header && <div className=\"adm-list-header\">{header}</div>}\n        <div className=\"adm-list-body\" role=\"list\">\n          {items.map((it) => (\n            <a\n              key={it.id}\n              className={[\n                'adm-list-item',\n                (disabled || it.disabled) && 'adm-list-item-disabled',\n                loading && 'adm-list-item-loading',\n              ].filter(Boolean).join(' ')}\n              href={it.href}\n              role=\"listitem\"\n              aria-disabled={(disabled || it.disabled) || undefined}\n            >\n              <div className=\"adm-list-item-content\">\n                <div className=\"adm-list-item-content-main\">\n                  <div className=\"adm-list-item-title\">{it.title}</div>\n                  <div className=\"adm-list-item-description\">{it.desc}</div>\n                </div>\n                <div className=\"adm-list-item-content-extra\">{it.extra}</div>\n                <div className=\"adm-list-item-content-arrow\" aria-hidden=\"true\">›</div>\n              </div>\n            </a>\n          ))}\n        </div>\n      </section>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nconst props = withDefaults(defineProps({\n  header: { type: String, default: '' },\n  items: { type: Array, default: () => [] },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['select'])\nfunction onSelect (item) {\n  if (props.disabled || props.loading || item.disabled) return\n  emit('select', item)\n}\n</script>\n\n<template>\n  <section class=\"adm-list\" :aria-busy=\"loading || undefined\">\n    <div v-if=\"header\" class=\"adm-list-header\">{{ header }}</div>\n    <div class=\"adm-list-body\" role=\"list\">\n      <a\n        v-for=\"it in items\"\n        :key=\"it.id\"\n        class=\"adm-list-item\"\n        :class=\"{\n          'adm-list-item-disabled': disabled || it.disabled,\n          'adm-list-item-loading': loading\n        }\"\n        :href=\"it.href\"\n        role=\"listitem\"\n        :aria-disabled=\"(disabled || it.disabled) || undefined\"\n        @click=\"onSelect(it)\"\n      >\n        <div class=\"adm-list-item-content\">\n          <div class=\"adm-list-item-content-main\">\n            <div class=\"adm-list-item-title\">{{ it.title }}</div>\n            <div class=\"adm-list-item-description\">{{ it.desc }}</div>\n          </div>\n          <div class=\"adm-list-item-content-extra\">{{ it.extra }}</div>\n          <div class=\"adm-list-item-content-arrow\" aria-hidden=\"true\">›</div>\n        </div>\n      </a>\n    </div>\n  </section>\n</template>\n\n<style scoped>\n.adm-list-header{\n  color:var(--adm-color-weak); font-size:var(--adm-font-size-7);\n  padding:8px 12px;\n}\n.adm-list-body{\n  background:var(--adm-color-background); overflow:hidden;\n  font-size:var(--adm-font-size-9);\n  border-top:solid 1px var(--adm-color-border);\n  border-bottom:solid 1px var(--adm-color-border);\n}\n.adm-list-item{\n  display:block; padding-left:12px; line-height:1.5;\n  color:var(--adm-color-text);\n  background:var(--adm-color-background);\n}\n.adm-list-item:active{ background:var(--adm-color-border); }\n.adm-list-item-content{\n  display:flex; align-items:center; padding-right:12px;\n  border-top:solid 1px var(--adm-color-border);\n}\n.adm-list-item-content-main{ flex:auto; padding:12px 0; }\n.adm-list-item-title, .adm-list-item-description{\n  color:var(--adm-color-weak); font-size:var(--adm-font-size-5);\n}\n.adm-list-item-content-extra{\n  flex:none; padding-left:12px; max-width:70%;\n  font-size:var(--adm-font-size-7); color:var(--adm-color-weak);\n}\n.adm-list-item-content-arrow{\n  flex:none; margin-left:4px; color:var(--adm-color-light);\n}\n.adm-list-item-disabled{ cursor:not-allowed; pointer-events:none; }\n.adm-list-item-disabled .adm-list-item-content{ opacity:.4; }\n.adm-list-item-loading .adm-list-item-content{ opacity:.4; }\n</style>"
+        }
       ]
     },
     {
@@ -578,6 +604,19 @@
         "17px 字号刚好避免 iOS Safari 输入时自动缩放页面，不要降到 16px 以下。",
         "原生控件外观全部关闭：-webkit-search-cancel-button、::-ms-clear、::-ms-reveal 均 display none。",
         "type=date / time / datetime-local 与 search 额外设 min-height 1.5em 与 -webkit-appearance none。"
+      ],
+      "html": "<form class=\"adm-form\" aria-label=\"转账信息\" onsubmit=\"return false\">\n  <div class=\"adm-form-item\">\n    <label class=\"adm-form-label\" for=\"payee\">收款人</label>\n    <div class=\"adm-input adm-input-box\">\n      <input id=\"payee\" class=\"adm-input-element\" type=\"text\"\n             placeholder=\"请输入姓名或手机号\"\n             aria-describedby=\"payee-help\" autocomplete=\"off\">\n      <span class=\"adm-input-clear\" role=\"button\" aria-label=\"清空收款人\">×</span>\n    </div>\n    <p id=\"payee-help\" class=\"adm-form-help\">支持支付宝好友、银行卡收款人</p>\n  </div>\n  <div class=\"adm-form-item\">\n    <label class=\"adm-form-label\" for=\"amount\">转账金额</label>\n    <div class=\"adm-input adm-input-box adm-input-disabled\">\n      <input id=\"amount\" class=\"adm-input-element\" type=\"text\" inputmode=\"decimal\"\n             value=\"326.00\" disabled aria-disabled=\"true\">\n    </div>\n  </div>\n  <div class=\"adm-form-item\">\n    <label class=\"adm-form-label\" for=\"memo\">转账说明</label>\n    <div class=\"adm-input adm-input-box\">\n      <input id=\"memo\" class=\"adm-input-element\" type=\"text\" readonly\n             value=\"房租 11 月\" aria-readonly=\"true\">\n    </div>\n  </div>\n</form>",
+      "frameworks": [
+        {
+          "name": "React",
+          "lang": "jsx",
+          "code": "const inputCss = `\n.adm-input{\n  display:flex; align-items:center; width:100%;\n  min-height:24px; background:transparent;\n}\n.adm-input-element{\n  flex:auto; box-sizing:border-box; width:100%;\n  padding:0; margin:0; border:0; outline:none; appearance:none;\n  background:transparent;\n  color:var(--adm-color-text);\n  font-size:var(--adm-font-size-9);\n  line-height:1.5; min-height:1.5em;\n}\n.adm-input-element::placeholder{ color:var(--adm-color-light); }\n.adm-input-clear{\n  flex:none; margin-left:8px; padding:4px;\n  color:var(--adm-color-light); cursor:pointer;\n}\n.adm-input-clear:active{ color:var(--adm-color-weak); }\n.adm-input-disabled{ opacity:.4; cursor:not-allowed; }\n.adm-input-readonly .adm-input-element{ cursor:default; pointer-events:none; }\n.adm-input-loading .adm-input-element{ color:var(--adm-color-light); }\n`;\n\nexport function AdmInput({\n  value = '', placeholder = '请输入', readonly = false,\n  loading = false, disabled = false, onChange, ...rest\n}) {\n  const cls = [\n    'adm-input',\n    disabled && 'adm-input-disabled',\n    readonly && 'adm-input-readonly',\n    loading && 'adm-input-loading',\n  ].filter(Boolean).join(' ');\n\n  return (\n    <>\n      <style>{inputCss}</style>\n      <div className={cls}>\n        <input\n          className=\"adm-input-element\"\n          value={value}\n          placeholder={placeholder}\n          disabled={disabled}\n          readOnly={readonly || loading}\n          aria-busy={loading || undefined}\n          aria-disabled={disabled || undefined}\n          aria-readonly={readonly || undefined}\n          onChange={disabled || readonly ? undefined : onChange}\n          {...rest}\n        />\n        {value && !disabled && !readonly && (\n          <span\n            className=\"adm-input-clear\"\n            role=\"button\"\n            aria-label=\"清空输入\"\n            onClick={() => onChange && onChange({ target: { value: '' } })}\n          >\n            ×\n          </span>\n        )}\n      </div>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3",
+          "lang": "vue",
+          "code": "<script setup>\nimport { ref } from 'vue'\nconst props = withDefaults(defineProps({\n  modelValue: { type: String, default: '' },\n  placeholder: { type: String, default: '请输入' },\n  readonly: { type: Boolean, default: false },\n  loading: { type: Boolean, default: false },\n  disabled: { type: Boolean, default: false }\n}), {})\nconst emit = defineEmits(['update:modelValue'])\nconst inner = ref(props.modelValue)\nfunction onInput (e) {\n  if (props.disabled || props.readonly || props.loading) return\n  inner.value = e.target.value\n  emit('update:modelValue', inner.value)\n}\nfunction clear () {\n  if (props.disabled || props.readonly) return\n  inner.value = ''\n  emit('update:modelValue', '')\n}\n</script>\n\n<template>\n  <div\n    class=\"adm-input\"\n    :class=\"{\n      'adm-input-disabled': disabled,\n      'adm-input-readonly': readonly,\n      'adm-input-loading': loading\n    }\"\n  >\n    <input\n      class=\"adm-input-element\"\n      :value=\"inner\"\n      :placeholder=\"placeholder\"\n      :disabled=\"disabled\"\n      :readonly=\"readonly || loading\"\n      :aria-busy=\"loading || undefined\"\n      :aria-disabled=\"disabled || undefined\"\n      :aria-readonly=\"readonly || undefined\"\n      @input=\"onInput\"\n    >\n    <span\n      v-if=\"inner && !disabled && !readonly\"\n      class=\"adm-input-clear\"\n      role=\"button\"\n      aria-label=\"清空输入\"\n      @click=\"clear\"\n    >×</span>\n  </div>\n</template>\n\n<style scoped>\n.adm-input{\n  display:flex; align-items:center; width:100%;\n  min-height:24px; background:transparent;\n}\n.adm-input-element{\n  flex:auto; box-sizing:border-box; width:100%;\n  padding:0; margin:0; border:0; outline:none; appearance:none;\n  background:transparent;\n  color:var(--adm-color-text);\n  font-size:var(--adm-font-size-9);\n  line-height:1.5; min-height:1.5em;\n}\n.adm-input-element::placeholder{ color:var(--adm-color-light); }\n.adm-input-clear{\n  flex:none; margin-left:8px; padding:4px;\n  color:var(--adm-color-light); cursor:pointer;\n}\n.adm-input-clear:active{ color:var(--adm-color-weak); }\n.adm-input-disabled{ opacity:.4; cursor:not-allowed; }\n.adm-input-readonly .adm-input-element{ cursor:default; pointer-events:none; }\n.adm-input-loading .adm-input-element{ color:var(--adm-color-light); }\n</style>"
+        }
       ]
     },
     {
@@ -603,7 +642,8 @@
         "推荐组合：主色浅底 #E7F1FF + 文字 #1677FF；成功 #00B578；警告 #FF8F1F；危险 #FF3141。",
         "11px 是全站最小可读字号，不要再往下压。",
         "box-sizing: border-box，1px 边框已计入 2px 4px 的内边距盒。"
-      ]
+      ],
+      "html": "<ul class=\"adm-tag-group\" aria-label=\"账单筛选\">\n  <li>\n    <span class=\"adm-tag\" style=\"--background-color:#E7F1FF;--text-color:#1677FF;--border-color:#1677FF\">\n      全部\n    </span>\n  </li>\n  <li>\n    <span class=\"adm-tag adm-tag-round\"\n          style=\"--background-color:#00B578;--text-color:#FFFFFF;--border-color:#00B578\">\n      收入\n    </span>\n  </li>\n  <li>\n    <span class=\"adm-tag\"\n          style=\"--background-color:#FF8F1F;--text-color:#FFFFFF;--border-color:#FF8F1F\">\n      待确认\n    </span>\n  </li>\n  <li>\n    <span class=\"adm-tag\"\n          style=\"--background-color:#FF3141;--text-color:#FFFFFF;--border-color:#FF3141\"\n          role=\"status\">\n      逾期\n    </span>\n  </li>\n  <li>\n    <span class=\"adm-tag\"\n          style=\"--background-color:#F5F5F5;--text-color:#999999;--border-color:#EEEEEE\">\n      已归档\n    </span>\n  </li>\n</ul>"
     },
     {
       "title": "导航栏 NavBar",
@@ -632,7 +672,8 @@
         "默认不画底边线；需要与下方内容分隔时传 --border-bottom: solid 1px #EEEEEE。",
         "返回箭头 24px 是全局最大的图标尺寸，与 18px 标题形成明确层级。",
         "导航栏不带阴影，与「无阴影系统」一致。"
-      ]
+      ],
+      "html": "<header class=\"adm-nav-bar\" role=\"banner\">\n  <div class=\"adm-nav-bar-left\">\n    <a class=\"adm-nav-bar-back\" href=\"/bill\" aria-label=\"返回账单首页\">\n      <span class=\"adm-nav-bar-back-arrow\" aria-hidden=\"true\">‹</span>\n      <span class=\"adm-nav-bar-back-text\">账单</span>\n    </a>\n  </div>\n  <h1 class=\"adm-nav-bar-title\">资金明细</h1>\n  <div class=\"adm-nav-bar-right\">\n    <button type=\"button\" class=\"adm-nav-bar-action\" aria-label=\"筛选\">\n      筛选\n    </button>\n    <button type=\"button\" class=\"adm-nav-bar-action\" aria-label=\"更多操作\">\n      更多\n    </button>\n  </div>\n</header>"
     },
     {
       "title": "卡片容器 Card（List card 形态）",
@@ -657,7 +698,8 @@
         "页面底色为 #FFFFFF 时卡片无对比，此时应把页面底色改为 #F5F5F5（--adm-color-box）以拉开层级。",
         "圆角固定 8px（radius-m），不要用 12px，12px 只留给弹层与浮层。",
         "卡片内首条列表项的上边框由 body-inner 的 margin-top -1px 抵消。"
-      ]
+      ],
+      "html": "<section class=\"adm-list adm-list-card\" aria-label=\"理财卡片\">\n  <div class=\"adm-list-header\">我的理财</div>\n  <div class=\"adm-list-body\">\n    <a class=\"adm-list-item\" href=\"/fund/detail\" role=\"listitem\">\n      <div class=\"adm-list-item-content\">\n        <div class=\"adm-list-item-content-main\">\n          <div class=\"adm-list-item-title\">余额宝</div>\n          <div class=\"adm-list-item-description\">七日年化 1.8420%，随时可取</div>\n        </div>\n        <div class=\"adm-list-item-content-extra\">12,580.36 元</div>\n        <div class=\"adm-list-item-content-arrow\" aria-hidden=\"true\">›</div>\n      </div>\n    </a>\n    <a class=\"adm-list-item\" href=\"/fund/detail\" role=\"listitem\">\n      <div class=\"adm-list-item-content\">\n        <div class=\"adm-list-item-content-main\">\n          <div class=\"adm-list-item-title\">稳健理财</div>\n          <div class=\"adm-list-item-description\">持有 30 天，年化 3.20%</div>\n        </div>\n        <div class=\"adm-list-item-content-extra\">50,000.00 元</div>\n        <div class=\"adm-list-item-content-arrow\" aria-hidden=\"true\">›</div>\n      </div>\n    </a>\n  </div>\n</section>"
     }
   ],
   "layout": {
@@ -1137,5 +1179,200 @@
     "secondary_label": "稍后再付",
     "ghost_label": "查看明细",
     "placeholder": "搜索账单、理财、生活服务"
+  },
+  "host_env": {
+    "intro": "Ant Design Mobile 的设计值以 CSS px 声明（`--adm-font-size-9: 17px`、导航栏 45px 等）。落到支付宝小程序宿主时，尺寸体系会被 750rpx 设计稿与安全区重写一遍——下面区分「Ant Design Mobile 官方可核实」与「小程序宿主约定、需人工复核」两类数值。",
+    "blocks": [
+      {
+        "title": "支付宝小程序（宿主环境约定）",
+        "note": "本块数值属于小程序宿主层约定，Ant Design Mobile 官方仓库未声明，**需人工复核**；官方可核实的值在下一块。",
+        "rows": [
+          {
+            "key": "设计稿宽度",
+            "value": "750rpx",
+            "desc": "小程序通用约定以 750rpx 为设计稿基准；Ant Design Mobile 官方仓库未声明此值，**需人工复核**"
+          },
+          {
+            "key": "rpx 换算",
+            "value": "1rpx = 屏宽 / 750",
+            "desc": "在 375px 宽设备上 2rpx = 1px，因此 17px 正文对应 34rpx、45px 导航栏对应 90rpx。宿主约定，**需人工复核**"
+          },
+          {
+            "key": "自定义导航栏高度",
+            "value": "45px + 状态栏高度",
+            "desc": "45px 为官方 `--adm-nav-bar` 高度（nav-bar.less 可核实）；状态栏高度须由宿主 API 实测后写入 CSS 变量，具体 API 名与数值**需人工复核**"
+          },
+          {
+            "key": "小程序胶囊按钮区域",
+            "value": "需人工复核",
+            "desc": "支付宝小程序右上角胶囊的宽高与左右边距未在本 spec 的来源中记录，**需人工复核**；实现上应实测后避让，不要硬编码"
+          },
+          {
+            "key": "tabBar 高度",
+            "value": "需人工复核",
+            "desc": "官方未在已查阅文件中定义底部标签栏高度；本 spec 的 preview.metrics 用 50px 仅为预览页渲染值，**需人工复核**"
+          },
+          {
+            "key": "底部安全区",
+            "value": "env(safe-area-inset-bottom)",
+            "desc": "全面屏机型底部安全区叠加；官方组件源码未声明此叠加，属宿主约定，**需人工复核**"
+          },
+          {
+            "key": "顶部安全区",
+            "value": "env(safe-area-inset-top)",
+            "desc": "与状态栏高度同源，宿主约定，**需人工复核**"
+          }
+        ],
+        "css": "/* 宿主层：状态栏 + 自定义导航栏 + 底部安全区 */\n.page{\n  --status-bar-height: 0px;   /* 由宿主 API 实测注入 */\n  padding-top: var(--status-bar-height);\n  background: var(--adm-color-background);\n}\n.adm-nav-bar-host{\n  height: calc(45px + var(--status-bar-height));\n  padding-top: var(--status-bar-height);\n  background: var(--adm-color-background);\n  border-bottom: solid 1px var(--adm-color-border);\n}\n/* 右侧为胶囊留位：宽度须实测，不要写死 */\n.adm-nav-bar-host .adm-nav-bar-right{\n  padding-right: var(--capsule-width, 0px);\n}\n.adm-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }\n.adm-tabbar-host{\n  height: calc(var(--tabbar-height, 50px) + env(safe-area-inset-bottom, 0px));\n  padding-bottom: env(safe-area-inset-bottom, 0px);\n  background: var(--adm-color-background);\n  border-top: solid 1px var(--adm-color-border);\n}",
+        "bullets": [
+          "小程序端不要直接照抄官方 px 值：先按 750rpx 设计稿换算，17px 正文 → 34rpx，45px 导航栏 → 90rpx，12px 列表内边距 → 24rpx。",
+          "自定义导航栏必须同时容纳状态栏与右上角胶囊；胶囊尺寸须实测，不要写死右边距。",
+          "底部固定元素（tabBar、底部按钮区、Toast）一律叠加 `env(safe-area-inset-bottom)`。",
+          "官方 Input 是无边框无背景的裸输入，在小程序里同样需要外层容器（`--adm-color-box` #F5F5F5 或 1px `--adm-color-border`）提供视觉边界。"
+        ]
+      },
+      {
+        "title": "Ant Design Mobile 官方可核实数值（Web / H5）",
+        "note": "以下数值全部来自 Ant Design Mobile 官方仓库的 less 源码与主题变量，可直接引用。",
+        "rows": [
+          {
+            "key": "导航栏高度",
+            "value": "45px",
+            "desc": "`--height: 45px`（nav-bar.less），左右内边距 0 12px，标题 18px，左右操作区 15px"
+          },
+          {
+            "key": "列表项内边距",
+            "value": "12px",
+            "desc": "左右 12px（`--padding-left` / `--padding-right`），内容区上下 12px，行高 1.5，约 50px 标准行高"
+          },
+          {
+            "key": "按钮内边距 / 行高",
+            "value": "7px 12px / 1.4",
+            "desc": "button.less；字号 17px（`--adm-font-size-9`），实测高度约 40px"
+          },
+          {
+            "key": "按钮按压遮罩",
+            "value": "opacity 0.08",
+            "desc": "`::before` 底色 `--adm-color-text-dark-solid` #000000，覆盖含 1px 边框的整块"
+          },
+          {
+            "key": "禁用不透明度",
+            "value": "opacity 0.4",
+            "desc": "按钮、输入框、列表项禁用态统一 0.4，且 `:active::before` 被 `display:none` 关闭"
+          },
+          {
+            "key": "圆角三档",
+            "value": "4px / 8px / 12px",
+            "desc": "radius-s 按钮、radius-m 卡片与列表卡片、radius-l 弹层；胶囊形态 1000px"
+          },
+          {
+            "key": "标签",
+            "value": "11px / line-height 1",
+            "desc": "tag.less：padding 2px 4px、border 1px、border-radius 2px、font-weight normal"
+          },
+          {
+            "key": "字阶",
+            "value": "9px ~ 18px（10 级）",
+            "desc": "逐 1px 递增，正文主力 17px，全局上限 18px"
+          },
+          {
+            "key": "桌面适配",
+            "value": "未定义",
+            "desc": "官方仓库未暴露任何断点 token；桌面端由外层容器 `max-width: 480px` 限宽模拟手机视口"
+          }
+        ],
+        "css": ".app{ max-width: 480px; margin: 0 auto; background: var(--adm-color-background); }\n@media (min-width: 768px){\n  .app{ max-width: 480px; box-shadow: none; background: var(--adm-color-background); }\n  .app-outer{ background: var(--adm-color-box); }\n}",
+        "bullets": [
+          "Web 版与小程序版共用同一套字号语义：17px 正文在所有断点不缩放。",
+          "桌面端只用外层限宽模拟手机视口，不引入栅格系统——官方未定义桌面栅格与断点。"
+        ]
+      },
+      {
+        "title": "--adm-* 变量体系落地",
+        "note": "官方主题以 `--adm-*` CSS 变量暴露（theme-default.less / theme-dark.less）。业务侧只引用变量，不写死 hex，这样深色模式不需要第二份样式表。",
+        "rows": [
+          {
+            "key": "变量来源",
+            "value": "theme-default.less / theme-dark.less",
+            "desc": "浅色与深色各自独立声明一套值，组件 CSS 只读变量"
+          },
+          {
+            "key": "组件级局部变量",
+            "value": "--adm-button-* / --adm-tag-*",
+            "desc": "按钮的 `--adm-button-border-radius`、`--adm-button-border-width`、标签的 `--background-color` / `--text-color` / `--border-color` 由调用方注入"
+          },
+          {
+            "key": "官方未暴露",
+            "value": "box-shadow token",
+            "desc": "主题与已查阅组件 less 源码中均无任何 box-shadow token，层级只能靠边框与填充块"
+          },
+          {
+            "key": "官方未暴露",
+            "value": "font-weight token",
+            "desc": "theme-default.less 未定义任何 font-weight token，仅 tag.less 明确 `font-weight: normal`，**需人工复核**"
+          }
+        ],
+        "css": ":root{\n  /* 业务侧只需保证这组变量存在，值由官方主题提供 */\n  --adm-color-primary:#1677FF;\n  --adm-color-text:#333333;\n  --adm-color-text-secondary:#666666;\n  --adm-color-weak:#999999;\n  --adm-color-light:#CCCCCC;\n  --adm-color-border:#EEEEEE;\n  --adm-color-box:#F5F5F5;\n  --adm-color-background:#FFFFFF;\n}\n.adm-list-body{ background:var(--adm-color-background); }\n.adm-list-item-content{ border-top:solid 1px var(--adm-color-border); }\n.adm-list-item:active{ background:var(--adm-color-border); }\n.adm-tag{\n  background:var(--background-color);\n  color:var(--text-color);\n  border:1px solid var(--border-color);\n}",
+        "bullets": [
+          "组件 CSS 一律写 `var(--adm-*)`，禁止出现字面 hex——深色模式靠切换变量实现。",
+          "标签的三个颜色变量（`--background-color` / `--text-color` / `--border-color`）官方不内置色板，必须由调用方注入。",
+          "官方无阴影 token：任何 `box-shadow` 都是自造层级，会破坏「线 + 填充 + 透明度」的分层语言。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "正文锁定 17px，不要引入 12px 或 28px+",
+        "note": "官方字阶 9px~18px 逐 1px 递增，正文主力是 `--adm-font-size-9`（17px），全局上限 `--adm-font-size-10`（18px）。",
+        "good": ".adm-list-item-content-main{\n  font-size: var(--adm-font-size-9);      /* 17px 正文主力 */\n  line-height: 1.5;\n  color: var(--adm-color-text);           /* #333333 */\n}\n.adm-list-item-description{\n  font-size: var(--adm-font-size-5);      /* 13px 描述档 */\n  color: var(--adm-color-weak);           /* #999999 */\n}",
+        "bad": ".adm-list-item-content-main{\n  font-size: 28px;\n  line-height: 1.2;\n  color: #333333;\n}\n.adm-list-item-description{\n  font-size: 12px;\n  color: #999999;\n}",
+        "why": "28px 突破了官方 18px 的字号上限，会让金融界面显得不专业；12px 属于官方 font-size-4 的辅助说明档，用作正文会让「一屏不超过 3 种字号」的层级契约失效。层级诉求应该用加粗、换色（#1677FF / #FF3141）或留白解决。"
+      },
+      {
+        "title": "层级用色阶与细线，不加 box-shadow",
+        "note": "官方 theme-default.less 与组件 less 源码中不存在任何 box-shadow token。",
+        "good": ".page{ background: var(--adm-color-background); }        /* #FFFFFF */\n.adm-list-card .adm-list-body{\n  background: var(--adm-color-background);\n  border-radius: 8px;                                          /* radius-m */\n  border-top: solid 1px var(--adm-color-border);               /* #EEEEEE */\n  border-bottom: solid 1px var(--adm-color-border);\n  box-shadow: none;\n}\n.adm-fill-block{ background: var(--adm-color-box); }           /* #F5F5F5 */",
+        "bad": ".page{ background: #FFFFFF; }\n.adm-list-card .adm-list-body{\n  background: #FFFFFF;\n  border-radius: 8px;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);\n}",
+        "why": "投影带来「浮起」暗示，而资金类界面需要「平铺、可核对」的观感。给卡片加阴影等于凭空引入第二套分层机制，与「1px 细线 + #F5F5F5 填充块」的色阶体系冲突；深色模式下阴影也无法映射到官方 token。"
+      },
+      {
+        "title": "按压反馈是遮罩或背景换色，不用位移与缩放",
+        "note": "按钮按压叠加 8% 的 #000000 遮罩，列表项按压把背景换成 #EEEEEE。",
+        "good": ".adm-button{ position: relative; }\n.adm-button::before{\n  content: ' '; position: absolute; top: 0; left: 0;\n  width: 100%; height: 100%; box-sizing: content-box;\n  background: var(--adm-color-text-dark-solid);   /* #000000 */\n  border: 1px solid var(--adm-color-text-dark-solid);\n  border-radius: inherit; opacity: 0;\n}\n.adm-button:active::before{ opacity: .08; }\n.adm-list-item:active{ background: var(--adm-color-border); }  /* #EEEEEE */",
+        "bad": ".adm-button:active{ transform: translateY(1px) scale(.97); }\n.adm-list-item:active{ transform: scale(.98); }",
+        "why": "按压态在支付宝里是「颜色语义」而不是物理动效：遮罩与背景换色都不改变布局高度，密集列表滚动时不会抖动。位移/缩放会让 50px 行高的列表在连续点击时产生抖动，也不是官方的交互语言。"
+      },
+      {
+        "title": "字重只用 400 / 500，不引入 700",
+        "note": "官方 theme-default.less 未定义任何 font-weight token，仅 tag.less 明确 `font-weight: normal`（见「需人工复核项」）。",
+        "good": ".adm-list-item-content-main{\n  font-weight: 400;\n  font-size: var(--adm-font-size-9);\n}\n.adm-nav-bar-title{\n  font-weight: 500;\n  font-size: var(--adm-font-size-10);   /* 18px */\n}\n.adm-tag{ font-weight: normal; }",
+        "bad": ".adm-list-item-content-main{ font-weight: 700; }\n.adm-nav-bar-title{ font-weight: 900; letter-spacing: -.5px; }",
+        "why": "官方字阶只到 18px，层级完全靠字号与灰阶（#333333 / #666666 / #999999）表达；引入 700/900 会打破「只有 400 与 500」的层级契约，也让中文回退到不确定的字重合成。标题要更醒目时优先用颜色或留白。"
+      },
+      {
+        "title": "深色用官方 #1A1A1A 系，不要纯黑",
+        "note": "官方 theme-dark.less：容器背景 #1A1A1A、填充块 #0A0A0A、文字 #E6E6E6 / #B3B3B3 / #808080、主色提亮为 #3086FF。",
+        "good": ":root[data-theme='dark']{\n  --adm-color-background: #1A1A1A;\n  --adm-color-box: #0A0A0A;\n  --adm-color-border: #2B2B2B;\n  --adm-color-text: #E6E6E6;\n  --adm-color-text-secondary: #B3B3B3;\n  --adm-color-weak: #808080;\n  --adm-color-primary: #3086FF;\n}",
+        "bad": ":root[data-theme='dark']{\n  --adm-color-background: #000000;\n  --adm-color-box: #000000;\n  --adm-color-border: #333333;\n  --adm-color-text: #FFFFFF;\n  --adm-color-text-secondary: #FFFFFF;\n  --adm-color-primary: #1677FF;\n}",
+        "why": "官方深色是「重映射」不是反色：背景压到 #1A1A1A、填充压到 #0A0A0A，让容器与填充块之间仍有区分；纯黑 + 纯白文字在 OLED 上会形成刺眼的硬对比。深色主色还必须从 #1677FF 提亮到 #3086FF，否则蓝在黑底上会塌陷。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "支付宝的深色主题是**官方独立声明的一套变量**（src/global/theme-dark.less），不是把浅色值反相：主色从 #1677FF 提亮到 #3086FF，wathet 从 #E7F1FF 反转成深蓝 #0D2543，容器背景换成 #1A1A1A、填充块压到 #0A0A0A，文字翻成 #E6E6E6 / #B3B3B3 / #808080。以下 14 组配对全部为官方原值，未做任何推导。",
+    "strategy": "prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）",
+    "css": "/* 1. 浅色默认（theme-default.less 官方值） */\n:root{\n  --adm-color-primary:#1677FF; --adm-color-success:#00B578;\n  --adm-color-warning:#FF8F1F; --adm-color-danger:#FF3141;\n  --adm-color-yellow:#FF9F18;  --adm-color-orange:#FF6430;\n  --adm-color-wathet:#E7F1FF;\n  --adm-color-text:#333333;    --adm-color-text-secondary:#666666;\n  --adm-color-weak:#999999;    --adm-color-light:#CCCCCC;\n  --adm-color-border:#EEEEEE;  --adm-color-box:#F5F5F5;\n  --adm-color-background:#FFFFFF;\n  --adm-color-text-light-solid:#FFFFFF;\n}\n\n/* 2. 跟随系统深色（theme-dark.less 官方值） */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --adm-color-primary:#3086FF; --adm-color-success:#34B368;\n    --adm-color-warning:#FFA930; --adm-color-danger:#FF4A58;\n    --adm-color-yellow:#FFA930;  --adm-color-orange:#E65A2B;\n    --adm-color-wathet:#0D2543;\n    --adm-color-text:#E6E6E6;    --adm-color-text-secondary:#B3B3B3;\n    --adm-color-weak:#808080;    --adm-color-light:#4D4D4D;\n    --adm-color-border:#2B2B2B;  --adm-color-box:#0A0A0A;\n    --adm-color-background:#1A1A1A;\n    --adm-color-text-light-solid:#FFFFFF;\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\n:root[data-theme='dark']{\n  --adm-color-primary:#3086FF; --adm-color-success:#34B368;\n  --adm-color-warning:#FFA930; --adm-color-danger:#FF4A58;\n  --adm-color-yellow:#FFA930;  --adm-color-orange:#E65A2B;\n  --adm-color-wathet:#0D2543;\n  --adm-color-text:#E6E6E6;    --adm-color-text-secondary:#B3B3B3;\n  --adm-color-weak:#808080;    --adm-color-light:#4D4D4D;\n  --adm-color-border:#2B2B2B;  --adm-color-box:#0A0A0A;\n  --adm-color-background:#1A1A1A;\n}\n\n/* 4. 组件只引用变量 */\nbody{ background:var(--adm-color-background); color:var(--adm-color-text); }\n.adm-list-body{ background:var(--adm-color-background); }\n.adm-list-item-content{ border-top:solid 1px var(--adm-color-border); }\n.adm-list-item:active{ background:var(--adm-color-border); }\n.adm-button-primary{ background:var(--adm-color-primary);\n  color:var(--adm-color-text-light-solid); }",
+    "bullets": [
+      "深色不是纯黑：容器背景 #1A1A1A、填充块 #0A0A0A，两级都在近黑区间内但仍可区分。",
+      "主色在深色下**提亮**为 #3086FF，wathet 从浅底 #E7F1FF 反转成深蓝 #0D2543（做选中背景用）。",
+      "文字三级灰阶整体换档：#333333 → #E6E6E6、#666666 → #B3B3B3、#999999 → #808080；占位与禁用 #CCCCCC → #4D4D4D。",
+      "状态色在深色下各自提亮：success #00B578 → #34B368、warning #FF8F1F → #FFA930、danger #FF3141 → #FF4A58；yellow 与 orange 换档为 #FFA930 / #E65A2B。",
+      "边框 #EEEEEE → #2B2B2B：分割线在深色下仍然存在但退到最弱一档。",
+      "`--adm-color-text-light-solid`（实底上的白字）在本文档的深浅配对表中未单独配对，此处沿用 #FFFFFF，**需人工复核**。",
+      "组件 CSS 一律引用 `var(--adm-*)`，不出现字面 hex——切换主题不需要第二份样式表；结构、间距、字号在两版完全一致。"
+    ]
   }
 }

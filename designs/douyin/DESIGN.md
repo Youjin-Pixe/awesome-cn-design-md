@@ -171,6 +171,149 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="dy-btn-area" role="group" aria-label="登录与关注操作">
+  <button type="button" class="dy-btn dy-btn_primary" aria-label="登录抖音">
+    登录
+  </button>
+  <button type="button" class="dy-btn dy-btn_primary dy-btn_loading"
+          aria-busy="true" aria-live="polite">
+    <span class="dy-spinner" aria-hidden="true"></span>
+    <span class="dy-btn__label">正在登录</span>
+  </button>
+  <button type="button" class="dy-btn dy-btn_primary dy-btn_disabled"
+          disabled aria-disabled="true">
+    手机号格式有误
+  </button>
+  <button type="button" class="dy-btn dy-btn_ghost" aria-label="稍后再看">
+    稍后再看
+  </button>
+  <button type="button" class="dy-btn dy-btn_ghost" aria-label="分享视频">
+    分享
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const dyBtnCss = `
+.dy-btn{
+  height:38px; padding:0 20px; border:0;
+  border-radius:var(--radius-large_1-ucenter);
+  font-size:15px; font-weight:500; line-height:1;
+  color:var(--color-on-primary);
+  background:var(--color-primary);
+}
+.dy-btn_ghost{
+  background:transparent;
+  color:var(--color-text-t2);
+  border:1px solid var(--color-const-text-white60);
+}
+.dy-btn:hover{ background:var(--color-primary-hover); }
+.dy-btn_disabled{
+  background:var(--small-bg-color);
+  color:var(--color-text-t4);
+  cursor:not-allowed;
+}
+.dy-btn_loading{ pointer-events:none; opacity:.72; }
+.dy-spinner{
+  display:inline-block; width:14px; height:14px; margin-right:6px;
+  border:2px solid var(--color-const-text-white60);
+  border-top-color:var(--color-on-primary);
+  border-radius:50%;
+}
+`;
+
+export function DyButton({
+  variant = 'primary', loading = false, disabled = false,
+  children, onClick, ...rest
+}) {
+  const cls = [
+    'dy-btn',
+    variant !== 'primary' && `dy-btn_${variant}`,
+    loading && 'dy-btn_loading',
+    disabled && 'dy-btn_disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{dyBtnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="dy-spinner" aria-hidden="true" />}
+        <span className="dy-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="dy-btn"
+    :class="[
+      variant !== 'primary' && `dy-btn_${variant}`,
+      loading && 'dy-btn_loading',
+      disabled && 'dy-btn_disabled'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="dy-spinner" aria-hidden="true"></span>
+    <span class="dy-btn__label"><slot>登录</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.dy-btn{
+  height:38px; padding:0 20px; border:0;
+  border-radius:var(--radius-large_1-ucenter);
+  font-size:15px; font-weight:500; line-height:1;
+  color:var(--color-on-primary);
+  background:var(--color-primary);
+}
+.dy-btn_ghost{
+  background:transparent; color:var(--color-text-t2);
+  border:1px solid var(--color-const-text-white60);
+}
+.dy-btn:hover{ background:var(--color-primary-hover); }
+.dy-btn_disabled{
+  background:var(--small-bg-color); color:var(--color-text-t4);
+  cursor:not-allowed;
+}
+.dy-btn_loading{ pointer-events:none; opacity:.72; }
+</style>
+```
+
 - **登录按钮实测：`#fe2c55` 填充 / 12px 圆角 / 38px 高 / 15px / 500，且 hover、press、focus 均无变化。**
 - token 层声明了 `--color-primary-hover: #d21b46` 与 `--color-secondary-hover: rgba(242,242,244,.12)`，交互契约在 token 集里存在，但本次采集未找到渲染它们的控件，因此不声明组件状态。
 - 抖音开放平台的直播小玩法视觉规范另有按钮尺寸体系：一级按钮 44pt（推荐操作，同页仅一次）；一级/二级按钮各有 44 / 36 / 28 / 24pt 四档，用于列表推荐操作与页面强化操作。这套属于**开放平台规范**，不是主产品 token。
@@ -197,6 +340,28 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 }
 ```
 
+**HTML 结构：**
+
+```html
+<section class="dy-radius-demo" aria-label="圆角档位示例">
+  <div class="dy-radius dy-radius_sm" role="img" aria-label="4 像素圆角，用于小控件">
+    <span class="dy-radius__label">4px · 小控件</span>
+  </div>
+  <div class="dy-radius dy-radius_md" role="img" aria-label="12 像素圆角，默认档">
+    <span class="dy-radius__label">12px · 默认</span>
+  </div>
+  <div class="dy-radius dy-radius_lg" role="img" aria-label="16 像素圆角，用于大面板">
+    <span class="dy-radius__label">16px · 大面板</span>
+  </div>
+  <div class="dy-radius dy-radius_pill" role="img" aria-label="72 像素圆角，胶囊">
+    <span class="dy-radius__label">72px · 胶囊</span>
+  </div>
+  <div class="dy-radius dy-radius_split" role="img" aria-label="12 像素单侧圆角，分割控件左半">
+    <span class="dy-radius__label">12px 0 0 12px</span>
+  </div>
+</section>
+```
+
 - **12px 是默认圆角。** 生成界面时卡片、按钮、输入框都从 12px 起步。
 - 72px 胶囊只用于少数胶囊控件，不要滥用。
 
@@ -219,6 +384,160 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
   box-shadow: none;      /* 抖音无 elevation token */
 }
 .dy-card:hover{ background:#2E2F3B; }
+```
+
+**HTML 结构：**
+
+```html
+<article class="dy-card" aria-labelledby="dy-card-title">
+  <header class="dy-card__head">
+    <h3 id="dy-card-title" class="dy-card__title">推荐视频</h3>
+    <button type="button" class="dy-card__more" aria-label="更多操作" aria-haspopup="menu">
+      更多
+    </button>
+  </header>
+  <div class="dy-card__body" role="img" aria-label="视频封面占位，16 比 9">
+    <span class="dy-card__duration">00:42</span>
+  </div>
+  <footer class="dy-card__foot">
+    <span class="dy-card__meta">12.4 万次观看</span>
+    <button type="button" class="dy-card__action" aria-pressed="false" aria-label="点赞">
+      点赞
+    </button>
+  </footer>
+</article>
+<aside class="dy-comment" aria-label="评论区">
+  <p class="dy-comment__item">这条的转场是怎么做的？</p>
+</aside>
+```
+
+**React：**
+
+```jsx
+const dyCardCss = `
+.dy-card{
+  background:var(--color-bg-base-b1);
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none;               /* 抖音无 shadow token */
+  padding:16px;
+}
+.dy-card:hover{ background:var(--audience-color-hover-bg-0); }
+.dy-card__title{
+  margin:0; font-size:16px; font-weight:500;
+  color:var(--name-list-text-0);
+}
+.dy-card__body{
+  margin-top:12px; aspect-ratio:16/9;
+  background:var(--small-bg-color);
+  border-radius:var(--radius-large_1-ucenter);
+}
+.dy-card__foot{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:12px; font-size:12px; color:var(--color-text-t4);
+}
+.dy-card__action{
+  background:none; border:0; padding:0;
+  color:var(--color-text-t2); font-size:12px;
+}
+.dy-card__action[aria-pressed='true']{ color:var(--color-primary); }
+`;
+
+export function DyCard({
+  title = '推荐视频', views = '12.4 万次观看',
+  liked = false, loading = false, disabled = false, onLike, ...rest
+}) {
+  return (
+    <>
+      <style>{dyCardCss}</style>
+      <article
+        className={`dy-card${loading ? ' dy-card_loading' : ''}`}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        {...rest}
+      >
+        <h3 className="dy-card__title">{title}</h3>
+        <div className="dy-card__body" role="img" aria-label="视频封面占位" />
+        <footer className="dy-card__foot">
+          <span>{views}</span>
+          <button
+            type="button"
+            className="dy-card__action"
+            aria-pressed={liked}
+            disabled={disabled || loading}
+            onClick={disabled || loading ? undefined : onLike}
+          >
+            {liked ? '已点赞' : '点赞'}
+          </button>
+        </footer>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '推荐视频' },
+  views: { type: String, default: '12.4 万次观看' },
+  liked: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['like'])
+function onLike (e) {
+  if (props.disabled || props.loading) return
+  emit('like', e)
+}
+</script>
+
+<template>
+  <article
+    class="dy-card"
+    :class="{ 'dy-card_loading': loading }"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+  >
+    <h3 class="dy-card__title">{{ title }}</h3>
+    <div class="dy-card__body" role="img" aria-label="视频封面占位"></div>
+    <footer class="dy-card__foot">
+      <span>{{ views }}</span>
+      <button
+        type="button"
+        class="dy-card__action"
+        :aria-pressed="liked"
+        :disabled="disabled || loading"
+        @click="onLike"
+      >
+        {{ liked ? '已点赞' : '点赞' }}
+      </button>
+    </footer>
+  </article>
+</template>
+
+<style scoped>
+.dy-card{
+  background:var(--color-bg-base-b1);
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none;
+  padding:16px;
+}
+.dy-card:hover{ background:var(--audience-color-hover-bg-0); }
+.dy-card__title{
+  margin:0; font-size:16px; font-weight:500; color:var(--name-list-text-0);
+}
+.dy-card__body{
+  margin-top:12px; aspect-ratio:16/9; background:var(--small-bg-color);
+  border-radius:var(--radius-large_1-ucenter);
+}
+.dy-card__foot{
+  display:flex; justify-content:space-between; margin-top:12px;
+  font-size:12px; color:var(--color-text-t4);
+}
+.dy-card__action[aria-pressed='true']{ color:var(--color-primary); }
+</style>
 ```
 
 - 层级只靠背景色阶：`#161823` → `#252632` → `#33343F`，每级只差一档。
@@ -244,6 +563,32 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 }
 ```
 
+**HTML 结构：**
+
+```html
+<figure class="dy-overlay" aria-label="视频信息叠加层">
+  <video class="dy-overlay__video" playsinline muted loop
+         aria-label="视频画面：傍晚的海边"></video>
+  <figcaption class="dy-overlay__meta">
+    <a href="/user/kelly" class="dy-overlay__name">@Kelly在做饭</a>
+    <p class="dy-overlay__desc">
+      十分钟做一顿晚饭：番茄牛腩焖饭，汤汁拌饭能吃两碗
+    </p>
+    <p class="dy-overlay__sub">2 小时前 · 上海</p>
+    <ul class="dy-overlay__tags" aria-label="话题标签">
+      <li>#一人食</li>
+      <li>#下班快手菜</li>
+    </ul>
+  </figcaption>
+  <ul class="dy-overlay__rail" role="toolbar" aria-label="视频操作">
+    <li><button type="button" aria-label="点赞 3.2 万">3.2 万</button></li>
+    <li><button type="button" aria-label="评论 1846">1846</button></li>
+    <li><button type="button" aria-label="收藏 9621">9621</button></li>
+    <li><button type="button" aria-label="分享">分享</button></li>
+  </ul>
+</figure>
+```
+
 - 抖音的文字 token 全是白色 + 固定 alpha，这本身就是为了压在任何视频上。
 - 实测页面**没有**声明 text-shadow token；上例的 text-shadow 是为生成界面提供的防御性默认值，不属于抖音官方 token，需人工复核。
 - 右侧竖排操作列（点赞/评论/收藏/分享）的图标与计数同样使用白色 alpha。
@@ -267,6 +612,194 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 .dy-pk-panel__meta{ color:rgba(255,255,255,.34); }
 ```
 
+**HTML 结构：**
+
+```html
+<section class="dy-gift-panel" role="dialog" aria-label="赠送礼物" aria-modal="false">
+  <h3 class="dy-gift-panel__title">选择礼物</h3>
+  <ul class="dy-gift-panel__grid" role="listbox" aria-label="礼物列表">
+    <li class="dy-gift-panel__row" role="option" aria-selected="true" tabindex="0">
+      <span class="dy-gift-panel__name">小心心</span>
+      <span class="dy-gift-panel__price">1 抖币</span>
+    </li>
+    <li class="dy-gift-panel__row" role="option" aria-selected="false" tabindex="-1">
+      <span class="dy-gift-panel__name">棒棒糖</span>
+      <span class="dy-gift-panel__price">9 抖币</span>
+    </li>
+    <li class="dy-gift-panel__row" role="option" aria-selected="false" tabindex="-1">
+      <span class="dy-gift-panel__name">玫瑰</span>
+      <span class="dy-gift-panel__price">19 抖币</span>
+    </li>
+  </ul>
+  <button type="button" class="dy-btn dy-btn_primary">赠送</button>
+</section>
+<section class="dy-pk-panel" aria-label="PK 对战进度">
+  <div class="dy-pk-panel__side" aria-label="我方进度 62%"></div>
+  <div class="dy-pk-panel__side dy-pk-panel__side--rival" aria-label="对方进度 38%"></div>
+  <p class="dy-pk-panel__score">12,480 : 7,612</p>
+  <p class="dy-pk-panel__meta">距本轮结束 01:12</p>
+</section>
+```
+
+**React：**
+
+```jsx
+const dyGiftCss = `
+.dy-gift-panel{
+  background:var(--gift-color-bg-4);      /* #252632 */
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none;
+  padding:16px;
+}
+.dy-gift-panel__title{
+  margin:0 0 12px; font-size:16px; font-weight:500;
+  color:var(--name-list-text-0);
+}
+.dy-gift-panel__row{
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--gift-color-bg-3);      /* #292B35 */
+  border-radius:var(--radius-large_1-ucenter);
+  padding:12px; margin-bottom:8px;
+  color:var(--color-text-t2); font-size:14px;
+}
+.dy-gift-panel__row[aria-selected='true']{
+  outline:1px solid var(--color-primary);
+}
+.dy-gift-panel__price{ color:var(--color-text-t4); font-size:12px; }
+.dy-gift-panel__send{
+  width:100%; height:38px; border:0; margin-top:8px;
+  border-radius:var(--radius-large_1-ucenter);
+  background:var(--color-primary); color:var(--color-on-primary);
+  font-size:15px; font-weight:500;
+}
+.dy-gift-panel__send:disabled{
+  background:var(--small-bg-color); color:var(--color-text-t4);
+}
+`;
+
+const GIFTS = [
+  { id: 'heart', name: '小心心', price: '1 抖币' },
+  { id: 'lolly', name: '棒棒糖', price: '9 抖币' },
+  { id: 'rose', name: '玫瑰', price: '19 抖币' }
+];
+
+export function DyGiftPanel({
+  gifts = GIFTS, selectedId = 'heart', loading = false, disabled = false, onSend
+}) {
+  const selected = gifts.find(g => g.id === selectedId);
+  return (
+    <>
+      <style>{dyGiftCss}</style>
+      <section className="dy-gift-panel" role="dialog" aria-label="赠送礼物">
+        <h3 className="dy-gift-panel__title">选择礼物</h3>
+        <ul role="listbox" aria-label="礼物列表">
+          {gifts.map(g => (
+            <li
+              key={g.id}
+              role="option"
+              tabIndex={g.id === selectedId ? 0 : -1}
+              aria-selected={g.id === selectedId}
+              className="dy-gift-panel__row"
+            >
+              <span>{g.name}</span>
+              <span className="dy-gift-panel__price">{g.price}</span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className="dy-gift-panel__send"
+          disabled={disabled || loading || !selected}
+          aria-busy={loading || undefined}
+          onClick={disabled || loading ? undefined : onSend}
+        >
+          {loading ? '赠送中' : `赠送 ${selected ? selected.name : ''}`}
+        </button>
+      </section>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  selectedId: { type: String, default: 'heart' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['send'])
+const gifts = [
+  { id: 'heart', name: '小心心', price: '1 抖币' },
+  { id: 'lolly', name: '棒棒糖', price: '9 抖币' },
+  { id: 'rose', name: '玫瑰', price: '19 抖币' }
+]
+function onSend () {
+  if (props.disabled || props.loading) return
+  emit('send', props.selectedId)
+}
+</script>
+
+<template>
+  <section class="dy-gift-panel" role="dialog" aria-label="赠送礼物">
+    <h3 class="dy-gift-panel__title">选择礼物</h3>
+    <ul role="listbox" aria-label="礼物列表">
+      <li
+        v-for="g in gifts"
+        :key="g.id"
+        role="option"
+        class="dy-gift-panel__row"
+        :tabindex="g.id === selectedId ? 0 : -1"
+        :aria-selected="g.id === selectedId"
+      >
+        <span>{{ g.name }}</span>
+        <span class="dy-gift-panel__price">{{ g.price }}</span>
+      </li>
+    </ul>
+    <button
+      type="button"
+      class="dy-gift-panel__send"
+      :disabled="disabled || loading"
+      :aria-busy="loading || undefined"
+      @click="onSend"
+    >
+      {{ loading ? '赠送中' : '赠送' }}
+    </button>
+  </section>
+</template>
+
+<style scoped>
+.dy-gift-panel{
+  background:var(--gift-color-bg-4);
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none; padding:16px;
+}
+.dy-gift-panel__title{
+  margin:0 0 12px; font-size:16px; font-weight:500; color:var(--name-list-text-0);
+}
+.dy-gift-panel__row{
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--gift-color-bg-3);
+  border-radius:var(--radius-large_1-ucenter);
+  padding:12px; margin-bottom:8px;
+  color:var(--color-text-t2); font-size:14px;
+}
+.dy-gift-panel__row[aria-selected='true']{ outline:1px solid var(--color-primary); }
+.dy-gift-panel__price{ color:var(--color-text-t4); font-size:12px; }
+.dy-gift-panel__send{
+  width:100%; height:38px; border:0; margin-top:8px;
+  border-radius:var(--radius-large_1-ucenter);
+  background:var(--color-primary); color:var(--color-on-primary);
+  font-size:15px; font-weight:500;
+}
+.dy-gift-panel__send:disabled{
+  background:var(--small-bg-color); color:var(--color-text-t4);
+}
+</style>
+```
+
 - 礼物与 PK 面板**没有任何独立的新颜色**——它们复用主背景族。这说明抖音的设计语言极度收敛：变现机制拿到的不是新色，而是新命名。
 - 生成礼物/PK 界面时，用 `#252632` 面板 + `#292B35` 行 + `#fe2c55` 强调，不要发明金色、紫色等新色。
 
@@ -287,9 +820,144 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 .icon-sm{ width:16px; height:16px; }
 ```
 
+**HTML 结构：**
+
+```html
+<nav class="dy-tabbar" aria-label="主导航">
+  <a href="/home" class="dy-tabbar__item" aria-current="page">
+    <span class="dy-icon dy-icon_lg" aria-hidden="true"></span>
+    <span class="dy-tabbar__label">首页</span>
+  </a>
+  <a href="/friends" class="dy-tabbar__item">
+    <span class="dy-icon dy-icon_lg" aria-hidden="true"></span>
+    <span class="dy-tabbar__label">朋友</span>
+  </a>
+</nav>
+<div class="dy-toolbar" role="toolbar" aria-label="视频操作">
+  <button type="button" class="dy-icon-btn" aria-label="点赞">
+    <span class="dy-icon dy-icon_md" aria-hidden="true"></span>
+    <span class="dy-icon-btn__count">3.2 万</span>
+  </button>
+  <button type="button" class="dy-icon-btn" aria-label="关闭">
+    <span class="dy-icon dy-icon_sm" aria-hidden="true"></span>
+  </button>
+</div>
+```
+
 - icon 在 96px 尺寸上建立组件，输出三倍图为 96×96 与 72×72 两种 PNG。
 - 头像尺寸依业务权重分三档：重点突出 / 次重点 / 只展示露出，仅可从规范给出的尺寸中选择。
 - 按钮尺寸固定，不可出现异化按钮，以保持全局认知统一。
+
+### 宿主环境规范
+
+抖音有两套互不相同的视觉来源：`douyin.com` 主产品的 424 个自定义属性（暗色优先、无 spacing 族、无 shadow 族），以及抖音开放平台为**小玩法 / 小程序**发布的视觉规范（375pt 画布、图标与按钮固定档位、头像三档）。两者不可混用：开放平台的尺寸档是宿主层的硬约束，主产品的色值才是品牌 token。下面分块标注每一项的来源与可核实程度。
+
+#### 抖音小玩法 / 小程序（开放平台视觉规范，官方可核实）
+
+本块全部来自抖音开放平台「视觉规范」文档，属于**宿主层硬约束**，与主产品 token 不是同一套体系。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 设计画布 | `375pt` | 开放平台视觉规范以 375pt 宽画布为设计基准；所有尺寸档位都在此画布上声明 |
+| 图标显示尺寸 | `32 / 24 / 16px` | 三档：32px 用于底 tab 与大面积场景，24px 常规，16px 小图标 |
+| 图标切图输出 | `96×96 / 72×72 PNG` | 图标在 96px 尺寸上建立组件，输出三倍图；32px 档对应 96×96，24px 档对应 72×72 |
+| 按钮尺寸档 | `44 / 36 / 28 / 24pt` | 一级与二级按钮各有四档；44pt 为推荐操作，**同页只能出现一次** |
+| 按钮形态 | `固定，不可异化` | 规范要求按钮尺寸固定，不得出现异化按钮，以保持全局认知统一 |
+| 头像尺寸档 | `重点突出 / 次重点 / 只展示露出` | 头像依业务权重分三档，**仅可从规范给出的尺寸中选择**，不可自定义 |
+| 头像具体像素值 | `需人工复核` | 本 spec 的来源记录了三档的分类语义，但未记录三档各自的具体数值，**需人工复核** |
+| 文本字体 | `PingFang_Medium / PingFang_Regular` | 开放平台要求文本字体与系统字体保持一致，只允许使用苹方中黑体与苹方常规体 |
+| 安全区 | `env(safe-area-inset-*)` | 全面屏机型四边安全区用 `env(safe-area-inset-top/right/bottom/left)` 叠加；官方文档未给出具体 inset 数值，数值由宿主运行时决定 |
+| 缓动函数 | `default / linear / easeInCubic / easeOutCubic / easeInOutCubic` | 开放平台 swiper 组件文档明文给出的合法值枚举，自基础库 2.45.0 起支持；属于**组件规范**，不等同于主产品动效 token |
+
+```css
+/* 375pt 画布 + 四边安全区合成 */
+.dy-page{
+  width:375pt; margin:0 auto;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-right:env(safe-area-inset-right, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+  padding-left:env(safe-area-inset-left, 0px);
+  background:var(--color-bg-b0);
+  color:var(--color-text-t2);
+}
+/* 图标三档 */
+.dy-icon_lg{ width:32px; height:32px; }
+.dy-icon_md{ width:24px; height:24px; }
+.dy-icon_sm{ width:16px; height:16px; }
+/* 按钮四档（44pt 为推荐操作，同页仅一次） */
+.dy-btn_44{ height:44pt; }
+.dy-btn_36{ height:36pt; }
+.dy-btn_28{ height:28pt; }
+.dy-btn_24{ height:24pt; }
+/* 底部固定条必须叠加底部安全区 */
+.dy-bottom-bar{
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+  background:var(--color-bg-base-b1);
+}
+```
+
+- 375pt 画布是**开放平台规范**，主产品 douyin.com 是 1440×900 桌面视口实测，两者不可互相换算。
+- 图标只允许 32 / 24 / 16 三档；需要中间尺寸时改版式，不要发明 20px、28px。
+- 按钮只允许 44 / 36 / 28 / 24pt 四档，且 44pt 推荐操作同页只出现一次。
+- 头像三档的分类语义来自规范，具体数值**需人工复核**——实现时应从规范原表取值，不要凭行业惯例填充。
+- 任何贴边的固定元素（底部操作条、礼物面板、评论区抽屉）都要叠加 `env(safe-area-inset-bottom)`。
+- 不要在小玩法里写 `font-family: Inter`：规范只允许苹方中黑体与常规体，与系统字体保持一致。
+
+#### 抖音主产品 Web（douyin.com，官方可核实）
+
+本块的色值与字阶来自 `douyin.com` 生产环境 424 个自定义属性的实测；间距与动效**未在 token 中声明**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 画布 / 面板 / 浮起 | `#161823 / #252632 / #33343F` | `--color-bg-b0` / `--color-bg-base-b1` / `--color-bg-toast-ucenter`；三层色阶就是全部的层级系统 |
+| 文字 alpha 四档 | `.9 / .75 / .6 / .34` | `--name-list-text-0` / `--color-text-t2` / `--color-const-text-white60` / `--color-text-t4`；全部是白色 + 固定 alpha |
+| 圆角档位 | `4 / 12 / 16 / 72px` | `--radius-small_1-ucenter` / `--radius-large_1-ucenter` / `--radius-large_2-ucenter` / 胶囊；12px 实测 81 处，为默认档 |
+| 字阶 | `24 / 16 / 14 / 13 / 12 / 10px` | 16px 承载 63% 的页面文字；字重只有 400 与 500；最大字号 24px |
+| 字体族 token | `不存在` | 424 个属性中没有 font-family token，计算结果为 `-apple-system`；抖音不把系统字体提升为品牌字体 |
+| 间距 token | `不存在` | 424 个属性中**无 spacing 族**；本 spec 的 4/8/12/16/20/24/32px 是基于 16px 基准的推荐值，**需人工复核** |
+| 阴影 / 动效 token | `不存在` | 424 个属性中无 shadow、无 transition、无 duration token；生成界面时不要发明缓动曲线并称之为抖音规范 |
+| 断点 | `需人工复核` | 抖音未公开声明任何断点或栅格系统；本次仅在 1440×900 桌面视口完成采集 |
+| 字号缩放策略 | `不缩放` | 16px 在所有视口保持不变；PC Web 版与移动 App 使用同一套字阶 |
+
+```css
+/* 主产品 Web：暗色优先，无阴影，无响应式字号 */
+.dy-app{
+  background:var(--color-bg-b0);
+  color:var(--color-text-t2);
+  font-family:-apple-system, "PingFang SC", "Helvetica Neue",
+              "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  font-size:16px; line-height:1.5; font-weight:400;
+}
+.dy-app__panel{
+  background:var(--color-bg-base-b1);
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none;
+}
+.dy-app__raised{
+  background:var(--color-bg-toast-ucenter);
+  border-radius:var(--radius-large_1-ucenter);
+}
+```
+
+- 主产品是**暗色优先**：不要先写浅色再写 `@media (prefers-color-scheme: dark)`，主产品的默认态就是暗色。
+- 424 个属性里没有 spacing、shadow、transition 族——任何「抖音规范的阴影 / 缓动」说法都**需人工复核**。
+- PC Web 是次要视图；主要形态是移动 App 全屏视频流，PC 端的折叠策略未公开声明。
+- 需要浅色表面时切到 `-ucenter` 后缀的独立 token（画布 `#F9F9FA`、文字 `rgba(22,24,35,.75)`），不要把暗色值反相。
+
+#### 两套体系的边界（防混用清单）
+
+开放平台开发者门户 `open.douyin.com` 是**第三套**配色，既不是主产品 token，也不是小玩法规范。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| open.douyin.com 配色 | `#1c5cfb / #1ff17f / #692cea` | 开发者门户的颜色，**不是产品 token**，任何情况下不要用进界面 |
+| 主产品 token | `douyin.com 的 424 个自定义属性` | 品牌色的唯一权威来源：`--color-primary` `#FE2C55`、`--color-primary-hover` `#D21B46` |
+| 小玩法尺寸规范 | `375pt 画布 + 固定档位` | 只约束尺寸与字体，不定义品牌色；配色仍应取主产品 token |
+| Semi Design | `抖音官方设计系统` | 由抖音前端团队与 MED 产品设计团队维护，含抖音品牌场景的官方示例主题；本仓库未采集其 token 值，**需人工复核** |
+
+- 三个来源（主产品 token / 小玩法规范 / 开发者门户）互不通用，混用是最常见的生成失误。
+- 小玩法里做品牌色只能取 `--color-primary` `#FE2C55`，尺寸只能取规范档位。
+- 若需要补全抖音完整 token（含 spacing / shadow / 动效），应从 Semi Design 的抖音主题入手，而不是自行推断。
 
 ## 5. Layout Principles
 
@@ -342,6 +1010,67 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 | Hover | `#2E2F3B` | 观众侧 hover 背景（`--audience-color-hover-bg-0`） | [来源](https://www.douyin.com/) |
 | Shadow | `不存在` | 抖音无 shadow token，生成界面时一律不写 box-shadow | [来源](https://www.douyin.com/) |
 
+### 深色模式实现
+
+抖音的特殊之处在于：**主产品的暗色就是默认**，`douyin.com` 的 424 个自定义属性里没有「浅色版抖音」这套东西。所以这里的写法与常规设计系统相反——变量先声明暗色值，`prefers-color-scheme: dark` 什么都不用改，真正需要切换的是**用户中心浅色层 `-ucenter`**（画布 `#F9F9FA`、面板 `#FFFFFF`、浮起 `#F2F2F4`、文字 `rgba(22,24,35,.75)`）。`-ucenter` 是一套带独立后缀的 token，不是把暗色值反相。
+
+**切换策略：** 暗色即默认 + `@media (prefers-color-scheme: dark)` 保持不变 + `:root[data-theme='light']` 手动切到 `-ucenter` 浅色层
+
+```css
+/* 1. 暗色即默认（主产品本体） */
+:root{
+  --color-primary: #FE2C55;
+  --color-primary-hover: #D21B46;
+  --color-on-primary: #FFFFFF;
+  --color-bg-b0: #161823;                 /* 画布 */
+  --color-bg-base-b1: #252632;            /* 面板 */
+  --comment-bg: #292B35;                  /* 评论区 / 次级 */
+  --small-bg-color: #20212C;              /* 小控件 */
+  --color-bg-toast-ucenter: #33343F;      /* 浮起层 */
+  --audience-color-hover-bg-0: #2E2F3B;   /* hover */
+  --name-list-text-0: rgba(255,255,255,.9);
+  --color-text-t2: rgba(255,255,255,.75);
+  --color-const-text-white60: rgba(255,255,255,.6);
+  --color-text-t4: rgba(255,255,255,.34);
+  --radius-large_1-ucenter: 12px;
+}
+/* 2. 系统深色：主产品本来就是暗色，这里不做任何改动 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){ color-scheme: dark; }
+}
+/* 3. 手动切到用户中心浅色层（-ucenter，独立 token，不是反相） */
+:root[data-theme='light']{
+  --color-bg-b0: #F9F9FA;
+  --color-bg-base-b1: #FFFFFF;
+  --comment-bg: #F2F2F4;
+  --small-bg-color: #F2F2F4;
+  --color-bg-toast-ucenter: #F2F2F4;
+  --audience-color-hover-bg-0: #F2F2F4;
+  --name-list-text-0: rgba(22,24,35,.75);
+  --color-text-t2: rgba(22,24,35,.75);
+  --color-const-text-white60: rgba(22,24,35,.75);
+  --color-text-t4: rgba(22,24,35,.34);
+  color-scheme: light;
+}
+/* 4. 手动回到暗色（优先级高于系统） */
+:root[data-theme='dark']{ color-scheme: dark; }
+/* 5. 组件只引用变量 */
+body{ background:var(--color-bg-b0); color:var(--color-text-t2); }
+.dy-panel{ background:var(--color-bg-base-b1); border-radius:var(--radius-large_1-ucenter); box-shadow:none; }
+.dy-comment{ background:var(--comment-bg); }
+.dy-toast{ background:var(--color-bg-toast-ucenter); }
+.dy-btn_primary{ background:var(--color-primary); color:var(--color-on-primary); }
+.dy-btn_primary:hover{ background:var(--color-primary-hover); }
+```
+
+- **主产品的暗色就是默认**——不要照抄其他设计系统的「浅色默认 + dark 媒体查询」结构，那会让抖音的主界面多出一层本不存在的浅色壳。
+- 暗色不是纯黑：`#161823` 画布带蓝紫倾向，是近黑；写 `#000000` 会立刻偏离品牌气质。
+- 三级表面 `#161823` → `#252632` → `#33343F` 只差一档色阶，层级全部由此表达；两版都不写 box-shadow。
+- 文字在暗色侧是白色 alpha `.9/.75/.6/.34`，在 `-ucenter` 浅色侧是 `rgba(22,24,35,.75)`（`--color-text-t2-ucenter`）与 `rgba(22,24,35,.34)`——同样是「同一墨色 + 固定 alpha」，所以结构与字号可以完全不变。
+- 品牌红 `#FE2C55` 与 hover `#D21B46` 在两版**完全一致**，不换档。
+- `-ucenter` 层有自己独立的 token 后缀（`--color-bg-b1-ucenter` `#F9F9FA`、`--color-text-t2-ucenter` `rgba(22,24,35,.75)`、`--color-secondary-default-ucenter` `#F2F2F4`）；切浅色时取这些值，不要把暗色 hex 反相。
+- 圆角、间距、字号在两版完全一致；主题切换只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -371,6 +1100,169 @@ font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB",
 - ❌ 不要把圆角做成 8px 或 24px。抖音的默认是 12px，档位只有 4 / 12 / 16 / 72。
 - ❌ 不要在视频区域叠加带底色的色块。抖音的界面元素无底板，靠白色 alpha 直接压在视频上。
 - ❌ 不要给礼物面板发明金色描边——抖音的礼物面板就是 `#252632` + 12px 圆角。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。所有色值都来自本 spec 已记录的抖音 token。
+
+#### 文字用白色 alpha，不转成不透明灰
+
+抖音的文字 token 全是白色 + 固定 alpha（`.9` / `.75` / `.6` / `.34`），没有离散灰阶。
+
+**✅ 正确：**
+
+```css
+.dy-overlay__name{
+  color:var(--name-list-text-0);        /* rgba(255,255,255,.9) */
+  font-size:16px; font-weight:500;
+}
+.dy-overlay__desc{
+  color:var(--color-text-t2);            /* rgba(255,255,255,.75) */
+  font-size:16px; line-height:1.5;
+}
+.dy-overlay__sub{
+  color:var(--color-text-t4);            /* rgba(255,255,255,.34) */
+  font-size:12px;
+}
+```
+
+**❌ 错误：**
+
+```css
+.dy-overlay__name{
+  color:#E6E6E6;
+  font-size:16px; font-weight:500;
+}
+.dy-overlay__desc{
+  color:#B8B8B8;
+  font-size:16px; line-height:1.5;
+}
+.dy-overlay__sub{
+  color:#7A7A7A;
+  font-size:12px;
+}
+```
+
+**为什么：** alpha 体系的价值在于「同一白墨、不同浓度」：它压在任意亮度的视频帧上，浓度差就是层级差。转成不透明灰之后，层级变成了一组彼此独立的色阶——在亮帧上灰会发闷、在暗帧上灰会发白，而且浅色 `-ucenter` 层需要维护第二套灰阶，无法整体换档。
+
+#### `#FE2C55` 只给主操作，不引入第二个饱和色
+
+抖音官网只有一个颜色承担强调：`--color-primary` `#FE2C55`，hover 档 `#D21B46`。品牌青 `#00F3E9` 实测只渲染 1 次，不是正式角色。
+
+**✅ 正确：**
+
+```css
+.dy-btn_primary{
+  background:var(--color-primary);        /* #FE2C55 */
+  color:var(--color-on-primary);
+  border-radius:var(--radius-large_1-ucenter);
+  border:0;
+}
+.dy-btn_primary:hover{ background:var(--color-primary-hover); }
+.dy-tab__bar{ background:var(--color-primary); }
+```
+
+**❌ 错误：**
+
+```css
+.dy-btn_primary{ background:var(--color-primary); }
+.dy-btn_primary:hover{ background:var(--color-accent-cyan); }  /* #00F3E9 */
+.dy-tab__bar{ background:linear-gradient(90deg,#FE2C55,#00F3E9); }
+.dy-gift-panel__name{ color:#FFD700; }
+```
+
+**为什么：** 抖音的整个暗色画布上只有一个饱和色，它因此永远是视线终点。引入第二个饱和色（青、金、渐变）会立刻把「唯一主操作」的语义稀释掉——用户不再知道哪里才是真正要点的。礼物与 PK 面板同样只复用主背景族，不发明新色。
+
+#### 层级靠背景色阶，不加 box-shadow
+
+抖音 424 个自定义属性里**没有任何 shadow / elevation token**。三级色阶就是全部的层级系统。
+
+**✅ 正确：**
+
+```css
+.dy-page{ background:var(--color-bg-b0); }          /* #161823 画布 */
+.dy-panel{
+  background:var(--color-bg-base-b1);                    /* #252632 面板 */
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none;
+}
+.dy-toast{
+  background:var(--color-bg-toast-ucenter);              /* #33343F 浮起 */
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:none;
+}
+```
+
+**❌ 错误：**
+
+```css
+.dy-page{ background:var(--color-bg-b0); }
+.dy-panel{
+  background:var(--color-bg-base-b1);
+  border-radius:var(--radius-large_1-ucenter);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+.dy-toast{
+  background:var(--color-bg-toast-ucenter);
+  box-shadow:0 12px 40px rgba(0,0,0,.6);
+}
+```
+
+**为什么：** 在 `#161823` 这种近黑画布上，黑色阴影几乎不可见——它既不提供分隔，又会在暗色面板边缘产生脏边。抖音的分层完全靠「只差一档的背景色阶」，这套机制在任何亮度下都稳定，且不需要为深浅两版分别调参。
+
+#### 圆角默认 12px，档位只有 4 / 12 / 16 / 72
+
+`--radius-large_1-ucenter` 12px 实测 81 处，占绝对主导；`--radius-small_1-ucenter` 4px、`--radius-large_2-ucenter` 16px、72px 胶囊。
+
+**✅ 正确：**
+
+```css
+.dy-card{ border-radius:var(--radius-large_1-ucenter); }   /* 12px 默认 */
+.dy-chip{ border-radius:var(--radius-small_1-ucenter); }   /* 4px 小控件 */
+.dy-sheet{ border-radius:var(--radius-large_2-ucenter); }  /* 16px 大面板 */
+.dy-pill{ border-radius:72px; }                            /* 胶囊，克制使用 */
+```
+
+**❌ 错误：**
+
+```css
+.dy-card{ border-radius:8px; }
+.dy-chip{ border-radius:6px; }
+.dy-sheet{ border-radius:24px; }
+.dy-pill{ border-radius:20px; }
+```
+
+**为什么：** 8px 与 24px 都不在抖音的档位表里。圆角是抖音外壳「克制」气质的一部分：12px 已经足够柔和，再大就会让界面开始与视频争夺注意力。偏离档位还会让同一屏里出现两种圆角语言，破坏全局认知统一。
+
+#### 礼物与 PK 复用主背景族，不发明新色
+
+`gift-*`（19 属性）与 `pk-*`（18 属性）拥有独立命名，但**没有任何独立的新颜色**——它们复用 `#161823` / `#252632` / `#292B35`。
+
+**✅ 正确：**
+
+```css
+.dy-gift-panel{
+  background:var(--gift-color-bg-4);     /* #252632 */
+  border-radius:var(--radius-large_1-ucenter);
+}
+.dy-gift-panel__row{ background:var(--gift-color-bg-3); }  /* #292B35 */
+.dy-pk-panel{ background:var(--pk-color-bg-0); }            /* #252632 */
+.dy-pk-panel__meta{ color:var(--pk-color-text-1); }        /* rgba(255,255,255,.34) */
+.dy-gift-panel__cta{ background:var(--color-primary); }     /* #FE2C55 */
+```
+
+**❌ 错误：**
+
+```css
+.dy-gift-panel{
+  background:linear-gradient(180deg,#3A2A00,#1A1200);
+  border:1px solid #FFD700;
+}
+.dy-gift-panel__row{ background:rgba(255,215,0,.12); }
+.dy-pk-panel{ background:linear-gradient(90deg,#5B2BD9,#2B7BD9); }
+```
+
+**为什么：** 抖音给变现机制的是**新命名，不是新颜色**——这正是它设计语言极度收敛的证据。金色描边、紫色渐变会把礼物面板从「功能面板」变成「促销海报」，同时引入第二、第三个饱和色，直接违反单主色原则。
 
 ## 8. Responsive Behavior
 

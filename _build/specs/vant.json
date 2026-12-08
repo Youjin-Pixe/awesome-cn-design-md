@@ -10,8 +10,21 @@
       "信息密度按「一屏一决策」设计。列表单元格上下 padding 只有 10px、行高 24px，商品卡缩略图 88px、价格区字号分层（整数位 16px、小数位 12px），一个 750px 宽的屏幕上能同时放下 4–5 个商品卡或 8–10 个单元格。这种密度是为「逛」和「比价」服务的，不是为阅读服务的。",
       "Vant 的深色模式是独立声明的 `.van-theme-dark` 变量组，不是反色：背景 `#000`、一级容器 `#1C1C1E`、三级容器 `#37363B`，文字 `#F5F5F5`。但灰阶与品牌色在深色下不换档——这意味着深色模式主要解决「夜间不刺眼」，而不是一套完整的品牌重塑。"
     ],
-    "keywords": ["移动电商", "促销密度", "红蓝分工", "4px 圆角", "组件库视角", "88px 缩略图", "价格字号分层"],
-    "mood": ["热闹", "直接", "可促成交易", "紧凑"],
+    "keywords": [
+      "移动电商",
+      "促销密度",
+      "红蓝分工",
+      "4px 圆角",
+      "组件库视角",
+      "88px 缩略图",
+      "价格字号分层"
+    ],
+    "mood": [
+      "热闹",
+      "直接",
+      "可促成交易",
+      "紧凑"
+    ],
     "density": "高。单元格 10px 上下 padding + 24px 行高，商品卡缩略图 88px，一屏（750px 宽）可容纳 8–10 个单元格或 4–5 张商品卡。",
     "philosophy": [
       "红是营销、蓝是操作：`--van-red` 用于价格/促销/危险，`--van-blue` 才是默认 primary。",
@@ -40,94 +53,379 @@
         "title": "品牌与功能色",
         "note": "关键点：`--van-primary-color` 指向的是蓝色，不是红色。红色在 Vant 里是 `--van-danger-color`，承担危险与促销双重角色。",
         "colors": [
-          {"name": "van-red 品牌红", "hex": "#EE0A24", "role": "`--van-red` / `--van-danger-color`，危险按钮、必填星号、价格与促销主色", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "van-blue 主色", "hex": "#1989FA", "role": "`--van-blue` / `--van-primary-color`，主按钮、链接、导航栏图标与文字", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "van-green 成功", "hex": "#07C160", "role": "`--van-green` / `--van-success-color`，成功按钮与标签", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "van-orange 警示", "hex": "#FF976A", "role": "`--van-orange` / `--van-warning-color`，警告按钮与标签", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "van-orange-dark", "hex": "#ED6A0C", "role": "`--van-orange-dark`，橙色按下/加深档", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "van-orange-light", "hex": "#FFFBE8", "role": "`--van-orange-light`，橙色浅底（提示条背景）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gradient-red", "hex": "linear-gradient(to right, #FF6034, #EE0A24)", "role": "`--van-gradient-red`，促销按钮/横幅渐变", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gradient-orange", "hex": "linear-gradient(to right, #FFD01E, #FF8917)", "role": "`--van-gradient-orange`，活动横幅渐变", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"}
+          {
+            "name": "van-red 品牌红",
+            "hex": "#EE0A24",
+            "role": "`--van-red` / `--van-danger-color`，危险按钮、必填星号、价格与促销主色",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "van-blue 主色",
+            "hex": "#1989FA",
+            "role": "`--van-blue` / `--van-primary-color`，主按钮、链接、导航栏图标与文字",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "van-green 成功",
+            "hex": "#07C160",
+            "role": "`--van-green` / `--van-success-color`，成功按钮与标签",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "van-orange 警示",
+            "hex": "#FF976A",
+            "role": "`--van-orange` / `--van-warning-color`，警告按钮与标签",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "van-orange-dark",
+            "hex": "#ED6A0C",
+            "role": "`--van-orange-dark`，橙色按下/加深档",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "van-orange-light",
+            "hex": "#FFFBE8",
+            "role": "`--van-orange-light`，橙色浅底（提示条背景）",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gradient-red",
+            "hex": "linear-gradient(to right, #FF6034, #EE0A24)",
+            "role": "`--van-gradient-red`，促销按钮/横幅渐变",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gradient-orange",
+            "hex": "linear-gradient(to right, #FFD01E, #FF8917)",
+            "role": "`--van-gradient-orange`，活动横幅渐变",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          }
         ]
       },
       {
         "title": "灰阶与文字",
         "note": "八级灰阶直接充当文字色、边框色、背景色三套语义，没有额外别名层（`--van-text-color` = `--van-gray-8` 等）。",
         "colors": [
-          {"name": "gray-1 页面背景", "hex": "#F7F8FA", "role": "`--van-gray-1` / `--van-background`，页面整体背景、商品卡背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-2 按压态", "hex": "#F2F3F5", "role": "`--van-gray-2` / `--van-active-color`，单元格点击态背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-3 边框", "hex": "#EBEDF0", "role": "`--van-gray-3` / `--van-border-color`，hairline 分割线、默认边框", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-4 按钮边框", "hex": "#DCDEE0", "role": "`--van-gray-4` / `--van-button-default-border-color`，默认按钮描边", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-5 次要文字", "hex": "#C8C9CC", "role": "`--van-gray-5` / `--van-text-color-3`，禁用文字、弹层关闭图标", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-6 辅助文字", "hex": "#969799", "role": "`--van-gray-6` / `--van-text-color-2`，label、value、描述文字、右箭头", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-7 对话框正文", "hex": "#646566", "role": "`--van-gray-7`，带标题对话框的正文色、字数统计", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "gray-8 主文字", "hex": "#323233", "role": "`--van-gray-8` / `--van-text-color`，标题、单元格文字、按钮文字", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"}
+          {
+            "name": "gray-1 页面背景",
+            "hex": "#F7F8FA",
+            "role": "`--van-gray-1` / `--van-background`，页面整体背景、商品卡背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-2 按压态",
+            "hex": "#F2F3F5",
+            "role": "`--van-gray-2` / `--van-active-color`，单元格点击态背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-3 边框",
+            "hex": "#EBEDF0",
+            "role": "`--van-gray-3` / `--van-border-color`，hairline 分割线、默认边框",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-4 按钮边框",
+            "hex": "#DCDEE0",
+            "role": "`--van-gray-4` / `--van-button-default-border-color`，默认按钮描边",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-5 次要文字",
+            "hex": "#C8C9CC",
+            "role": "`--van-gray-5` / `--van-text-color-3`，禁用文字、弹层关闭图标",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-6 辅助文字",
+            "hex": "#969799",
+            "role": "`--van-gray-6` / `--van-text-color-2`，label、value、描述文字、右箭头",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-7 对话框正文",
+            "hex": "#646566",
+            "role": "`--van-gray-7`，带标题对话框的正文色、字数统计",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "gray-8 主文字",
+            "hex": "#323233",
+            "role": "`--van-gray-8` / `--van-text-color`，标题、单元格文字、按钮文字",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          }
         ]
       },
       {
         "title": "背景、表面与交互态",
         "note": "Vant 的表面层只有两级：页面 `#F7F8FA` 与容器 `#FFFFFF`；交互态不新增颜色，全部用透明度。",
         "colors": [
-          {"name": "background 页面", "hex": "#F7F8FA", "role": "`--van-background`，页面底色、商品卡背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "background-2 容器", "hex": "#FFFFFF", "role": "`--van-background-2` / `-3`，单元格、按钮、导航栏、弹层、对话框表面", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "active-color 按压", "hex": "#F2F3F5", "role": "`--van-active-color`，单元格点击态背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "active-opacity", "hex": "0.6", "role": "`--van-active-opacity`，haptics-feedback 类按压时的整体透明度", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/base.less"},
-          {"name": "disabled-opacity", "hex": "0.5", "role": "`--van-disabled-opacity` / `--van-button-disabled-opacity`，禁用按钮整体透明度", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "button press mask", "hex": "rgba(0,0,0,0.1)", "role": "按钮 `:active` 时 `::before` 遮罩（黑色 10% 不透明度）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"},
-          {"name": "van-black", "hex": "#000000", "role": "`--van-black`，按钮按压遮罩基色、深色模式背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-          {"name": "van-white", "hex": "#FFFFFF", "role": "`--van-white`，主色按钮文字、标签文字、深色模式下的浅色参照", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"}
+          {
+            "name": "background 页面",
+            "hex": "#F7F8FA",
+            "role": "`--van-background`，页面底色、商品卡背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "background-2 容器",
+            "hex": "#FFFFFF",
+            "role": "`--van-background-2` / `-3`，单元格、按钮、导航栏、弹层、对话框表面",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "active-color 按压",
+            "hex": "#F2F3F5",
+            "role": "`--van-active-color`，单元格点击态背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "active-opacity",
+            "hex": "0.6",
+            "role": "`--van-active-opacity`，haptics-feedback 类按压时的整体透明度",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/base.less"
+          },
+          {
+            "name": "disabled-opacity",
+            "hex": "0.5",
+            "role": "`--van-disabled-opacity` / `--van-button-disabled-opacity`，禁用按钮整体透明度",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "button press mask",
+            "hex": "rgba(0,0,0,0.1)",
+            "role": "按钮 `:active` 时 `::before` 遮罩（黑色 10% 不透明度）",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"
+          },
+          {
+            "name": "van-black",
+            "hex": "#000000",
+            "role": "`--van-black`，按钮按压遮罩基色、深色模式背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          },
+          {
+            "name": "van-white",
+            "hex": "#FFFFFF",
+            "role": "`--van-white`，主色按钮文字、标签文字、深色模式下的浅色参照",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+          }
         ]
       },
       {
         "title": "组件级派生色（卡片 / 标签 / 表单）",
         "note": "以下色值来自各组件 `index.less` 的 `--van-*` 组件变量，是语义层而非色板层。",
         "colors": [
-          {"name": "card 标题色", "hex": "#323233", "role": "`--van-card-text-color` = `--van-text-color`，商品卡标题与价格", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"},
-          {"name": "card 描述色", "hex": "#969799", "role": "`--van-card-desc-color` = `--van-text-color-2`，商品描述、划线原价、数量", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"},
-          {"name": "tag 默认色", "hex": "#969799", "role": "`--van-tag-default-color` = `--van-gray-6`，default 标签背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"},
-          {"name": "tag 危险色", "hex": "#EE0A24", "role": "`--van-tag-danger-color` = `--van-danger-color`，danger 标签背景", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"},
-          {"name": "tag 文字色", "hex": "#FFFFFF", "role": "`--van-tag-text-color` = `--van-white`，实心标签文字", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"},
-          {"name": "field 必填星号", "hex": "#EE0A24", "role": "`--van-field-required-mark-color` = `--van-red`", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/field/index.less"},
-          {"name": "cell 必填色", "hex": "#EE0A24", "role": "`--van-cell-required-color` = `--van-danger-color`", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"},
-          {"name": "field 字数统计", "hex": "#646566", "role": "`--van-field-word-limit-color` = `--van-gray-7`", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/field/index.less"}
+          {
+            "name": "card 标题色",
+            "hex": "#323233",
+            "role": "`--van-card-text-color` = `--van-text-color`，商品卡标题与价格",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"
+          },
+          {
+            "name": "card 描述色",
+            "hex": "#969799",
+            "role": "`--van-card-desc-color` = `--van-text-color-2`，商品描述、划线原价、数量",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"
+          },
+          {
+            "name": "tag 默认色",
+            "hex": "#969799",
+            "role": "`--van-tag-default-color` = `--van-gray-6`，default 标签背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"
+          },
+          {
+            "name": "tag 危险色",
+            "hex": "#EE0A24",
+            "role": "`--van-tag-danger-color` = `--van-danger-color`，danger 标签背景",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"
+          },
+          {
+            "name": "tag 文字色",
+            "hex": "#FFFFFF",
+            "role": "`--van-tag-text-color` = `--van-white`，实心标签文字",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"
+          },
+          {
+            "name": "field 必填星号",
+            "hex": "#EE0A24",
+            "role": "`--van-field-required-mark-color` = `--van-red`",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/field/index.less"
+          },
+          {
+            "name": "cell 必填色",
+            "hex": "#EE0A24",
+            "role": "`--van-cell-required-color` = `--van-danger-color`",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"
+          },
+          {
+            "name": "field 字数统计",
+            "hex": "#646566",
+            "role": "`--van-field-word-limit-color` = `--van-gray-7`",
+            "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/field/index.less"
+          }
         ]
       }
     ],
     "dark": {
       "note": "Vant 的深色模式是 `.van-theme-dark` 变量块，只覆盖文字、边框、激活态与三级背景；灰阶（`--van-gray-*`）与品牌色（红/蓝/绿/橙）不换档。官方仅声明了下面这几项，其余深色值由这些变量间接推导。",
       "pairs": [
-        {"name": "主文字 text-color", "light": "#323233", "dark": "#F5F5F5", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "辅助文字 text-color-2", "light": "#969799", "dark": "#707070", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "次要文字 text-color-3", "light": "#C8C9CC", "dark": "#4D4D4D", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "边框 border-color", "light": "#EBEDF0", "dark": "#3A3A3C", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "激活态 active-color", "light": "#F2F3F5", "dark": "#3A3A3C", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "页面背景 background", "light": "#F7F8FA", "dark": "#000000", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "一级容器 background-2", "light": "#FFFFFF", "dark": "#1C1C1E", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "三级容器 background-3", "light": "#FFFFFF", "dark": "#37363B", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-        {"name": "plain 按钮底", "light": "#FFFFFF", "dark": "transparent", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"}
+        {
+          "name": "主文字 text-color",
+          "light": "#323233",
+          "dark": "#F5F5F5",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "辅助文字 text-color-2",
+          "light": "#969799",
+          "dark": "#707070",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "次要文字 text-color-3",
+          "light": "#C8C9CC",
+          "dark": "#4D4D4D",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "边框 border-color",
+          "light": "#EBEDF0",
+          "dark": "#3A3A3C",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "激活态 active-color",
+          "light": "#F2F3F5",
+          "dark": "#3A3A3C",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "页面背景 background",
+          "light": "#F7F8FA",
+          "dark": "#000000",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "一级容器 background-2",
+          "light": "#FFFFFF",
+          "dark": "#1C1C1E",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "三级容器 background-3",
+          "light": "#FFFFFF",
+          "dark": "#37363B",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+        },
+        {
+          "name": "plain 按钮底",
+          "light": "#FFFFFF",
+          "dark": "transparent",
+          "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"
+        }
       ]
     },
     "flat": [
-      {"name": "Red", "hex": "#EE0A24", "role": "品牌红 / 危险 / 促销 / 必填星号"},
-      {"name": "Blue", "hex": "#1989FA", "role": "默认主色 / 主按钮 / 导航图标"},
-      {"name": "Green", "hex": "#07C160", "role": "成功态"},
-      {"name": "Orange", "hex": "#FF976A", "role": "警示态"},
-      {"name": "Orange Dark", "hex": "#ED6A0C", "role": "橙色加深档"},
-      {"name": "Orange Light", "hex": "#FFFBE8", "role": "橙色浅底"},
-      {"name": "Gray-1", "hex": "#F7F8FA", "role": "页面背景 / 商品卡背景"},
-      {"name": "Gray-2", "hex": "#F2F3F5", "role": "按压态背景"},
-      {"name": "Gray-3", "hex": "#EBEDF0", "role": "hairline 分割线"},
-      {"name": "Gray-4", "hex": "#DCDEE0", "role": "默认按钮描边"},
-      {"name": "Gray-5", "hex": "#C8C9CC", "role": "禁用文字 / 关闭图标"},
-      {"name": "Gray-6", "hex": "#969799", "role": "辅助文字 / default 标签"},
-      {"name": "Gray-7", "hex": "#646566", "role": "对话框正文 / 字数统计"},
-      {"name": "Gray-8", "hex": "#323233", "role": "主文字 / 标题"},
-      {"name": "White", "hex": "#FFFFFF", "role": "容器表面 / 主按钮文字"},
-      {"name": "Black", "hex": "#000000", "role": "按压遮罩基色 / 深色背景"},
-      {"name": "Grad Red", "hex": "linear-gradient(to right,#FF6034,#EE0A24)", "role": "促销渐变"},
-      {"name": "Grad Orange", "hex": "linear-gradient(to right,#FFD01E,#FF8917)", "role": "活动渐变"},
-      {"name": "Dark BG", "hex": "#1C1C1E", "role": "深色模式一级容器"},
-      {"name": "Dark BG-3", "hex": "#37363B", "role": "深色模式三级容器"}
+      {
+        "name": "Red",
+        "hex": "#EE0A24",
+        "role": "品牌红 / 危险 / 促销 / 必填星号"
+      },
+      {
+        "name": "Blue",
+        "hex": "#1989FA",
+        "role": "默认主色 / 主按钮 / 导航图标"
+      },
+      {
+        "name": "Green",
+        "hex": "#07C160",
+        "role": "成功态"
+      },
+      {
+        "name": "Orange",
+        "hex": "#FF976A",
+        "role": "警示态"
+      },
+      {
+        "name": "Orange Dark",
+        "hex": "#ED6A0C",
+        "role": "橙色加深档"
+      },
+      {
+        "name": "Orange Light",
+        "hex": "#FFFBE8",
+        "role": "橙色浅底"
+      },
+      {
+        "name": "Gray-1",
+        "hex": "#F7F8FA",
+        "role": "页面背景 / 商品卡背景"
+      },
+      {
+        "name": "Gray-2",
+        "hex": "#F2F3F5",
+        "role": "按压态背景"
+      },
+      {
+        "name": "Gray-3",
+        "hex": "#EBEDF0",
+        "role": "hairline 分割线"
+      },
+      {
+        "name": "Gray-4",
+        "hex": "#DCDEE0",
+        "role": "默认按钮描边"
+      },
+      {
+        "name": "Gray-5",
+        "hex": "#C8C9CC",
+        "role": "禁用文字 / 关闭图标"
+      },
+      {
+        "name": "Gray-6",
+        "hex": "#969799",
+        "role": "辅助文字 / default 标签"
+      },
+      {
+        "name": "Gray-7",
+        "hex": "#646566",
+        "role": "对话框正文 / 字数统计"
+      },
+      {
+        "name": "Gray-8",
+        "hex": "#323233",
+        "role": "主文字 / 标题"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "容器表面 / 主按钮文字"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "role": "按压遮罩基色 / 深色背景"
+      },
+      {
+        "name": "Grad Red",
+        "hex": "linear-gradient(to right,#FF6034,#EE0A24)",
+        "role": "促销渐变"
+      },
+      {
+        "name": "Grad Orange",
+        "hex": "linear-gradient(to right,#FFD01E,#FF8917)",
+        "role": "活动渐变"
+      },
+      {
+        "name": "Dark BG",
+        "hex": "#1C1C1E",
+        "role": "深色模式一级容器"
+      },
+      {
+        "name": "Dark BG-3",
+        "hex": "#37363B",
+        "role": "深色模式三级容器"
+      }
     ]
   },
   "typography": {
@@ -135,20 +433,118 @@
     "digits": "avenir-heavy, \"PingFang SC\", helvetica neue, arial, sans-serif",
     "family_note": "官方 `--van-base-font` 以 `-apple-system` 起头，iOS 上取苹方 SF 体系，Android 上落到 Roboto / MIUI 字体，Windows 回落到微软雅黑——纯系统字体栈，不加载任何品牌字体文件。价格是唯一的例外：`--van-price-font: avenir-heavy, 'PingFang SC', helvetica neue, arial, sans-serif`，优先用 Avenir Heavy 做价格数字，取不到时回落苹方。生成界面时正文不要写 `font-family: PingFang SC` 开头，官方栈是系统优先。",
     "scale": [
-      {"token": "van-font-size-lg", "size": "16px", "weight": "需人工复核", "lh": "22px", "usage": "大号文字：default 按钮、导航栏标题、对话框标题、Cell large 标题、商品卡价格整数位", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-font-size-md", "size": "14px", "weight": "需人工复核", "lh": "20px", "usage": "全局正文基准：单元格文字、normal 按钮、输入框、导航左右文字、对话框正文", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-font-size-sm", "size": "12px", "weight": "需人工复核", "lh": "18px", "usage": "辅助文字：Cell label、small 按钮、标签、商品卡标题、划线原价以外的小字", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-font-size-xs", "size": "10px", "weight": "需人工复核", "lh": "14px", "usage": "极小文字：mini 按钮、划线原价", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-cell 标题", "size": "14px", "weight": "需人工复核", "lh": "24px", "usage": "Cell 标题（`--van-cell-line-height: 24px` 独立于全局行高档）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"},
-      {"token": "van-cell label", "size": "12px", "weight": "需人工复核", "lh": "18px", "usage": "Cell 说明文字（`--van-cell-label-line-height`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"},
-      {"token": "van-cell large 标题", "size": "16px", "weight": "需人工复核", "lh": "24px", "usage": "Cell large 变体标题（`--van-cell-large-title-font-size`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"},
-      {"token": "van-nav-bar 标题", "size": "16px", "weight": "600", "lh": "22px", "usage": "导航栏标题（`--van-font-bold: 600`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/nav-bar/index.less"},
-      {"token": "van-card 标题", "size": "12px", "weight": "600", "lh": "16px", "usage": "商品卡标题（`--van-card-title-line-height: 16px`，最多两行 32px）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"},
-      {"token": "van-card 价格整数位", "size": "16px", "weight": "600", "lh": "20px", "usage": "商品卡价格整数部分（`--van-card-price-integer-font-size`，字体 `--van-price-font`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"},
-      {"token": "van-card 划线原价", "size": "10px", "weight": "需人工复核", "lh": "20px", "usage": "划线原价（`--van-card-origin-price-font-size: var(--van-font-size-xs)`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"},
-      {"token": "van-dialog 标题", "size": "16px", "weight": "600", "lh": "24px", "usage": "对话框标题（`--van-dialog-header-line-height: 24px`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/dialog/index.less"},
-      {"token": "van-dialog 正文", "size": "14px", "weight": "需人工复核", "lh": "20px", "usage": "对话框正文（`--van-dialog-message-font-size` / `--van-line-height-md`）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/dialog/index.less"},
-      {"token": "van-tag 文字", "size": "12px", "weight": "需人工复核", "lh": "16px", "usage": "标签文字（large 档为 14px）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"}
+      {
+        "token": "van-font-size-lg",
+        "size": "16px",
+        "weight": "需人工复核",
+        "lh": "22px",
+        "usage": "大号文字：default 按钮、导航栏标题、对话框标题、Cell large 标题、商品卡价格整数位",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-font-size-md",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "20px",
+        "usage": "全局正文基准：单元格文字、normal 按钮、输入框、导航左右文字、对话框正文",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-font-size-sm",
+        "size": "12px",
+        "weight": "需人工复核",
+        "lh": "18px",
+        "usage": "辅助文字：Cell label、small 按钮、标签、商品卡标题、划线原价以外的小字",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-font-size-xs",
+        "size": "10px",
+        "weight": "需人工复核",
+        "lh": "14px",
+        "usage": "极小文字：mini 按钮、划线原价",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-cell 标题",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "24px",
+        "usage": "Cell 标题（`--van-cell-line-height: 24px` 独立于全局行高档）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"
+      },
+      {
+        "token": "van-cell label",
+        "size": "12px",
+        "weight": "需人工复核",
+        "lh": "18px",
+        "usage": "Cell 说明文字（`--van-cell-label-line-height`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"
+      },
+      {
+        "token": "van-cell large 标题",
+        "size": "16px",
+        "weight": "需人工复核",
+        "lh": "24px",
+        "usage": "Cell large 变体标题（`--van-cell-large-title-font-size`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"
+      },
+      {
+        "token": "van-nav-bar 标题",
+        "size": "16px",
+        "weight": "600",
+        "lh": "22px",
+        "usage": "导航栏标题（`--van-font-bold: 600`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/nav-bar/index.less"
+      },
+      {
+        "token": "van-card 标题",
+        "size": "12px",
+        "weight": "600",
+        "lh": "16px",
+        "usage": "商品卡标题（`--van-card-title-line-height: 16px`，最多两行 32px）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"
+      },
+      {
+        "token": "van-card 价格整数位",
+        "size": "16px",
+        "weight": "600",
+        "lh": "20px",
+        "usage": "商品卡价格整数部分（`--van-card-price-integer-font-size`，字体 `--van-price-font`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"
+      },
+      {
+        "token": "van-card 划线原价",
+        "size": "10px",
+        "weight": "需人工复核",
+        "lh": "20px",
+        "usage": "划线原价（`--van-card-origin-price-font-size: var(--van-font-size-xs)`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/card/index.less"
+      },
+      {
+        "token": "van-dialog 标题",
+        "size": "16px",
+        "weight": "600",
+        "lh": "24px",
+        "usage": "对话框标题（`--van-dialog-header-line-height: 24px`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/dialog/index.less"
+      },
+      {
+        "token": "van-dialog 正文",
+        "size": "14px",
+        "weight": "需人工复核",
+        "lh": "20px",
+        "usage": "对话框正文（`--van-dialog-message-font-size` / `--van-line-height-md`）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/dialog/index.less"
+      },
+      {
+        "token": "van-tag 文字",
+        "size": "12px",
+        "weight": "需人工复核",
+        "lh": "16px",
+        "usage": "标签文字（large 档为 14px）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/tag/index.less"
+      }
     ],
     "principles": [
       "**14px 是 Vant 的正文基准**（`--van-font-size-md`）。按钮 normal 档、单元格、输入框、对话框正文全部对齐 14px。",
@@ -164,15 +560,42 @@
       "title": "按钮 Button",
       "intro": "四档高度（24/32/44/50px）+ 五种类型（default / primary / success / danger / warning）+ plain / round / square 变体。",
       "states": [
-        {"state": "default（默认）", "desc": "高 44px，背景 `--van-background-2` `#FFFFFF`，边框 1px `--van-gray-4` `#DCDEE0`，文字 `--van-text-color` `#323233`，字号 16px"},
-        {"state": "primary", "desc": "背景 `--van-primary-color` `#1989FA`，边框同色，文字 `#FFFFFF`"},
-        {"state": "danger", "desc": "背景 `--van-danger-color` `#EE0A24`，边框同色，文字 `#FFFFFF`"},
-        {"state": "success / warning", "desc": "success 背景 `#07C160`、warning 背景 `#FF976A`，文字均为 `#FFFFFF`"},
-        {"state": "plain 变体", "desc": "背景 `--van-white`（深色模式下为 transparent），文字改为对应类型的主色"},
-        {"state": "active（按压）", "desc": "`::before` 遮罩（黑色、继承圆角）opacity 由 0 变 0.1；`:active` 时生效"},
-        {"state": "disabled", "desc": "整体 `opacity: 0.5`，cursor: not-allowed，`:active` 遮罩被 `display: none` 禁用"},
-        {"state": "loading", "desc": "cursor: default，遮罩同样被禁用；loading 图标 20px，颜色 inherit"},
-        {"state": "round / square", "desc": "round 圆角 `--van-radius-max` 999px；square 圆角 0"}
+        {
+          "state": "default（默认）",
+          "desc": "高 44px，背景 `--van-background-2` `#FFFFFF`，边框 1px `--van-gray-4` `#DCDEE0`，文字 `--van-text-color` `#323233`，字号 16px"
+        },
+        {
+          "state": "primary",
+          "desc": "背景 `--van-primary-color` `#1989FA`，边框同色，文字 `#FFFFFF`"
+        },
+        {
+          "state": "danger",
+          "desc": "背景 `--van-danger-color` `#EE0A24`，边框同色，文字 `#FFFFFF`"
+        },
+        {
+          "state": "success / warning",
+          "desc": "success 背景 `#07C160`、warning 背景 `#FF976A`，文字均为 `#FFFFFF`"
+        },
+        {
+          "state": "plain 变体",
+          "desc": "背景 `--van-white`（深色模式下为 transparent），文字改为对应类型的主色"
+        },
+        {
+          "state": "active（按压）",
+          "desc": "`::before` 遮罩（黑色、继承圆角）opacity 由 0 变 0.1；`:active` 时生效"
+        },
+        {
+          "state": "disabled",
+          "desc": "整体 `opacity: 0.5`，cursor: not-allowed，`:active` 遮罩被 `display: none` 禁用"
+        },
+        {
+          "state": "loading",
+          "desc": "cursor: default，遮罩同样被禁用；loading 图标 20px，颜色 inherit"
+        },
+        {
+          "state": "round / square",
+          "desc": "round 圆角 `--van-radius-max` 999px；square 圆角 0"
+        }
       ],
       "css": ".van-button{\n  height:var(--van-button-default-height); /* 44px */\n  font-size:var(--van-button-default-font-size); /* 16px */\n  line-height:1.2;\n  border-radius:var(--van-button-radius); /* 4px */\n  transition:opacity var(--van-duration-fast);\n}\n.van-button::before{ background:var(--van-black); opacity:0; border-radius:inherit; }\n.van-button:active::before{ opacity:.1; }\n.van-button--primary{ color:#fff; background:#1989FA; border:1px solid #1989FA; }\n.van-button--danger{ color:#fff; background:#EE0A24; border:1px solid #EE0A24; }\n.van-button--disabled{ opacity:.5; cursor:not-allowed; }\n.van-button--large{ width:100%; height:50px; }\n.van-button--small{ height:32px; padding:0 8px; font-size:12px; }\n.van-button--mini{ height:24px; padding:0 4px; font-size:10px; }",
       "bullets": [
@@ -182,20 +605,57 @@
         "圆角 `--van-radius-md` 4px；round 变体 999px；square 变体 0。",
         "图标与文字间距 `--van-padding-base` 4px；图标尺寸 `1.2em`。",
         "hairline 变体把边框宽度置 0，用 `::after` 画 0.5px 边框，圆角为 `calc(4px * 2)`。"
+      ],
+      "html": "<div role=\"group\" aria-label=\"购买操作\">\n  <button type=\"button\" class=\"van-button van-button--primary van-button--normal\">\n    <div class=\"van-button__content\"><span class=\"van-button__text\">立即购买</span></div>\n  </button>\n  <button type=\"button\" class=\"van-button van-button--danger van-button--normal\">\n    <div class=\"van-button__content\"><span class=\"van-button__text\">加入购物车</span></div>\n  </button>\n  <button type=\"button\" class=\"van-button van-button--default van-button--normal\">\n    <div class=\"van-button__content\"><span class=\"van-button__text\">查看详情</span></div>\n  </button>\n  <button type=\"button\" class=\"van-button van-button--primary van-button--plain van-button--round\">\n    <div class=\"van-button__content\"><span class=\"van-button__text\">领券购买</span></div>\n  </button>\n</div>\n<button type=\"button\" class=\"van-button van-button--danger van-button--large van-button--block\">\n  <div class=\"van-button__content\"><span class=\"van-button__text\">去结算（3 件）</span></div>\n</button>\n<button type=\"button\" class=\"van-button van-button--primary van-button--loading van-button--normal\"\n        aria-busy=\"true\" aria-live=\"polite\">\n  <div class=\"van-button__content\">\n    <span class=\"van-button__loading\">\n      <span class=\"van-loading van-loading--circular\" aria-hidden=\"true\">\n        <span class=\"van-loading__spinner van-loading__spinner--circular\"></span>\n      </span>\n    </span>\n    <span class=\"van-button__text\">正在提交</span>\n  </div>\n</button>\n<button type=\"button\" class=\"van-button van-button--primary van-button--disabled van-button--normal\"\n        disabled aria-disabled=\"true\">\n  <div class=\"van-button__content\"><span class=\"van-button__text\">库存不足</span></div>\n</button>\n<button type=\"button\" class=\"van-button van-button--primary van-button--small\">32px 档</button>\n<button type=\"button\" class=\"van-button van-button--primary van-button--mini\">24px 档</button>",
+      "frameworks": [
+        {
+          "name": "React（社区包 vant-react，非官方）",
+          "lang": "jsx",
+          "code": "// 注意：Vant 官方只发布 Vue 包（npm `vant` 的 keywords 为 ui/vue/vue3/mobile）。\n// React 侧只有社区包 `vant-react`（npm 0.3.1，仓库 mxdi9i7/vant-react），\n// 它的类名前缀是 `vant-button` 而不是 `van-button`，样式入口是 `vant-react/dist/index.css`。\nimport { Button } from 'vant-react';\nimport 'vant-react/dist/index.css';\n\n// 主题定制：直接覆盖 Vant 的 CSS 变量（值取自本 spec 色板）\nconst themeCss = `\n:root{\n  --van-blue: #1989FA;           /* --van-primary-color 的实际取值 */\n  --van-red: #EE0A24;            /* 危险 / 促销 */\n  --van-radius-md: 4px;\n}\n`;\n\nexport default function BuyActions({ submitting, onBuy, onCart }) {\n  return (\n    <>\n      <style>{themeCss}</style>\n      <Button type=\"primary\" size=\"normal\" loading={submitting} onClick={onBuy}>\n        立即购买\n      </Button>\n      <Button type=\"danger\" size=\"normal\" onClick={onCart}>\n        加入购物车\n      </Button>\n      <Button type=\"default\" size=\"normal\">查看详情</Button>\n      <Button type=\"danger\" size=\"large\" block>\n        去结算（3 件）\n      </Button>\n      <Button type=\"primary\" size=\"small\" round plain>\n        领券购买\n      </Button>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { ref } from 'vue';\nimport { Button } from 'vant';\nimport 'vant/lib/index.css';\n\nconst submitting = ref(false);\n\nfunction submitOrder() {\n  submitting.value = true;\n  setTimeout(() => { submitting.value = false; }, 1500);\n}\n</script>\n\n<template>\n  <!-- 主题定制：覆盖 Vant 的 CSS 变量（值取自本 spec 色板），不改组件源码 -->\n  <van-button type=\"primary\" size=\"normal\" :loading=\"submitting\" @click=\"submitOrder\">\n    立即购买\n  </van-button>\n  <van-button type=\"danger\" size=\"normal\">加入购物车</van-button>\n  <van-button type=\"default\" size=\"normal\">查看详情</van-button>\n  <van-button type=\"primary\" plain round size=\"normal\">领券购买</van-button>\n  <van-button type=\"danger\" size=\"large\" block>去结算（3 件）</van-button>\n  <van-button type=\"primary\" size=\"small\">32px 档</van-button>\n  <van-button type=\"primary\" size=\"mini\">24px 档</van-button>\n  <van-button type=\"primary\" size=\"normal\" disabled>库存不足</van-button>\n</template>\n\n<style>\n:root{\n  --van-blue: #1989FA;   /* --van-primary-color 的实际取值，不是红色 */\n  --van-red: #EE0A24;    /* --van-danger-color，危险与促销 */\n  --van-green: #07C160;\n  --van-orange: #FF976A;\n  --van-radius-md: 4px;\n  --van-button-default-height: 44px;\n}\n</style>"
+        }
       ]
     },
     {
       "title": "单元格 Cell（列表项）",
       "intro": "Vant 最核心的列表组件。上下 padding 10px、行高 24px，左右 padding 16px。",
       "states": [
-        {"state": "default", "desc": "背景 `--van-background-2` `#FFFFFF`，文字 `--van-text-color` `#323233`，14px / 行高 24px，底部 hairline 0.5px `#EBEDF0`（左右各缩进 16px）"},
-        {"state": "clickable active", "desc": "背景 `--van-cell-active-color` `#F2F3F5`"},
-        {"state": "required", "desc": "左侧 `--van-padding-xs` 8px 处出现红色 `#EE0A24` 星号，字号同 cell 字号"},
-        {"state": "large 变体", "desc": "上下 padding 12px，标题 16px，label 14px"},
-        {"state": "borderless", "desc": "`::after` 分割线 `display: none`"},
-        {"state": "value", "desc": "右对齐文字 `--van-text-color-2` `#969799`，字号 inherit"},
-        {"state": "label", "desc": "上间距 4px，颜色 `#969799`，12px / 行高 18px"},
-        {"state": "right icon", "desc": "左间距 4px，颜色 `--van-gray-6` `#969799`，尺寸 16px"}
+        {
+          "state": "default",
+          "desc": "背景 `--van-background-2` `#FFFFFF`，文字 `--van-text-color` `#323233`，14px / 行高 24px，底部 hairline 0.5px `#EBEDF0`（左右各缩进 16px）"
+        },
+        {
+          "state": "clickable active",
+          "desc": "背景 `--van-cell-active-color` `#F2F3F5`"
+        },
+        {
+          "state": "required",
+          "desc": "左侧 `--van-padding-xs` 8px 处出现红色 `#EE0A24` 星号，字号同 cell 字号"
+        },
+        {
+          "state": "large 变体",
+          "desc": "上下 padding 12px，标题 16px，label 14px"
+        },
+        {
+          "state": "borderless",
+          "desc": "`::after` 分割线 `display: none`"
+        },
+        {
+          "state": "value",
+          "desc": "右对齐文字 `--van-text-color-2` `#969799`，字号 inherit"
+        },
+        {
+          "state": "label",
+          "desc": "上间距 4px，颜色 `#969799`，12px / 行高 18px"
+        },
+        {
+          "state": "right icon",
+          "desc": "左间距 4px，颜色 `--van-gray-6` `#969799`，尺寸 16px"
+        }
       ],
       "css": ".van-cell{\n  display:flex; width:100%;\n  padding:10px 16px;\n  color:var(--van-cell-text-color);       /* #323233 */\n  font-size:14px; line-height:24px;\n  background:var(--van-cell-background); /* #FFFFFF */\n}\n.van-cell::after{ /* hairline 0.5px */\n  border-bottom:1px solid var(--van-cell-border-color); /* #EBEDF0 */\n  transform:scaleY(.5);\n}\n.van-cell--clickable:active{ background-color:var(--van-cell-active-color); /* #F2F3F5 */ }\n.van-cell__label{ margin-top:4px; color:#969799; font-size:12px; line-height:18px; }",
       "bullets": [
@@ -203,20 +663,57 @@
         "hairline 分割线左右各缩进 16px，与 cell padding 对齐；最后一个 cell 不画线。",
         "large 变体把上下 padding 从 10px 提到 12px，标题字号升到 16px。",
         "`--van-cell-large-value-font-size: inherit`，large 变体的 value 不放大。"
+      ],
+      "html": "<div class=\"van-cell-group van-hairline--top\" role=\"group\" aria-label=\"订单信息\">\n  <div class=\"van-cell van-cell--clickable\" role=\"button\" tabindex=\"0\">\n    <div class=\"van-cell__title\">收货人</div>\n    <div class=\"van-cell__value\"><span>张三丰</span></div>\n    <i class=\"van-icon van-icon-arrow van-cell__right-icon\" aria-hidden=\"true\"></i>\n  </div>\n  <div class=\"van-cell van-cell--clickable\" role=\"button\" tabindex=\"0\">\n    <div class=\"van-cell__title\">收货地址</div>\n    <div class=\"van-cell__value\"><span>杭州市余杭区文一西路 969 号</span></div>\n    <i class=\"van-icon van-icon-arrow van-cell__right-icon\" aria-hidden=\"true\"></i>\n  </div>\n  <div class=\"van-cell van-cell--required\">\n    <div class=\"van-cell__title\">手机号码</div>\n    <div class=\"van-cell__value\"><span>138 0000 0000</span></div>\n  </div>\n  <div class=\"van-cell van-cell--clickable van-cell--center\" role=\"button\" tabindex=\"0\">\n    <i class=\"van-icon van-icon-cart-o van-cell__left-icon\" aria-hidden=\"true\"></i>\n    <div class=\"van-cell__title\">\n      <span>配送方式</span>\n      <div class=\"van-cell__label\">预计明天 14:00 前送达</div>\n    </div>\n    <div class=\"van-cell__value\"><span>顺丰速运</span></div>\n    <i class=\"van-icon van-icon-arrow van-cell__right-icon\" aria-hidden=\"true\"></i>\n  </div>\n  <div class=\"van-cell van-cell--borderless van-cell--large\">\n    <div class=\"van-cell__title\">订单备注</div>\n    <div class=\"van-cell__value\"><span>无需发票</span></div>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React（社区包 vant-react，非官方）",
+          "lang": "jsx",
+          "code": "// Vant 官方仅提供 Vue 包；React 侧社区包 `vant-react` 的 Cell\n// props 为 url / title / content / description / round（与官方 van-cell 差异较大）。\nimport { Cell } from 'vant-react';\nimport 'vant-react/dist/index.css';\n\nexport default function OrderInfo({ address, phone }) {\n  return (\n    <>\n      <Cell title=\"收货人\" content=\"张三丰\" url=\"/order/address\" />\n      <Cell title=\"收货地址\" content={address} description=\"可修改配送地址\" />\n      <Cell title=\"手机号码\" content={phone} />\n      <Cell title=\"配送方式\" content=\"顺丰速运\" round />\n    </>\n  );\n}\n\n// 主题定制：官方 Cell 的变量在 Vue 包里，React 社区包用自己的 .vant-cell__* 类名。\n// :root{ --van-cell-text-color: #323233; --van-cell-border-color: #EBEDF0; }\n// :root{ --van-cell-active-color: #F2F3F5; }\n// 深色（仅官方 Vue 包支持）：.van-theme-dark{ --van-text-color: #F5F5F5; }"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { CellGroup, Cell } from 'vant';\nimport 'vant/lib/index.css';\n\ndefineProps({\n  address: { type: String, default: '杭州市余杭区文一西路 969 号' },\n  phone: { type: String, default: '138 0000 0000' },\n});\n</script>\n\n<template>\n  <van-cell-group>\n    <van-cell title=\"收货人\" value=\"张三丰\" is-link to=\"/order/address\" />\n    <van-cell title=\"收货地址\" :value=\"address\" is-link />\n    <van-cell title=\"手机号码\" :value=\"phone\" required />\n    <van-cell title=\"配送方式\" value=\"顺丰速运\" label=\"预计明天 14:00 前送达\" is-link center />\n    <van-cell title=\"订单备注\" value=\"无需发票\" :border=\"false\" size=\"large\" />\n  </van-cell-group>\n</template>\n\n<style>\n/* 主题定制：覆盖官方 --van-* 变量，不改 .van-cell 源码 */\n:root{\n  --van-cell-text-color: #323233;\n  --van-cell-value-color: #969799;\n  --van-cell-label-color: #969799;\n  --van-cell-border-color: #EBEDF0;\n  --van-cell-active-color: #F2F3F5;\n  --van-cell-vertical-padding: 10px;\n  --van-cell-horizontal-padding: 16px;\n  --van-cell-line-height: 24px;\n}\n</style>"
+        }
       ]
     },
     {
       "title": "商品卡 Card",
       "intro": "电商场景的专用容器。88px 缩略图 + 标题/描述/价格三段式，背景与页面同色。",
       "states": [
-        {"state": "default", "desc": "背景 `--van-card-background` `--van-background` `#F7F8FA`，padding `8px 16px`，字号 12px"},
-        {"state": "非首张卡", "desc": "`margin-top: 8px`"},
-        {"state": "thumb 缩略图", "desc": "88px × 88px，右间距 8px，图片圆角 `--van-radius-lg` 8px"},
-        {"state": "title 标题", "desc": "字重 600、12px、行高 16px、最多两行（`max-height: 32px`）"},
-        {"state": "desc 描述", "desc": "颜色 `#969799`、行高 20px、单行（`max-height: 20px`）"},
-        {"state": "price 价格", "desc": "颜色 `--van-text-color` `#323233`、字重 600；整数位 16px + 字体 `--van-price-font`，小数位 12px"},
-        {"state": "origin-price 划线原价", "desc": "颜色 `#969799`、10px、`text-decoration: line-through`、左间距 5px"},
-        {"state": "tag 角标", "desc": "绝对定位在缩略图左上角（top 2px、left 0）"}
+        {
+          "state": "default",
+          "desc": "背景 `--van-card-background` `--van-background` `#F7F8FA`，padding `8px 16px`，字号 12px"
+        },
+        {
+          "state": "非首张卡",
+          "desc": "`margin-top: 8px`"
+        },
+        {
+          "state": "thumb 缩略图",
+          "desc": "88px × 88px，右间距 8px，图片圆角 `--van-radius-lg` 8px"
+        },
+        {
+          "state": "title 标题",
+          "desc": "字重 600、12px、行高 16px、最多两行（`max-height: 32px`）"
+        },
+        {
+          "state": "desc 描述",
+          "desc": "颜色 `#969799`、行高 20px、单行（`max-height: 20px`）"
+        },
+        {
+          "state": "price 价格",
+          "desc": "颜色 `--van-text-color` `#323233`、字重 600；整数位 16px + 字体 `--van-price-font`，小数位 12px"
+        },
+        {
+          "state": "origin-price 划线原价",
+          "desc": "颜色 `#969799`、10px、`text-decoration: line-through`、左间距 5px"
+        },
+        {
+          "state": "tag 角标",
+          "desc": "绝对定位在缩略图左上角（top 2px、left 0）"
+        }
       ],
       "css": ".van-card{ padding:8px 16px; font-size:12px; color:#323233; background:#F7F8FA; }\n.van-card:not(:first-child){ margin-top:8px; }\n.van-card__thumb{ width:88px; height:88px; margin-right:8px; }\n.van-card__thumb img{ border-radius:8px; }\n.van-card__title{ max-height:32px; font-weight:600; line-height:16px; }\n.van-card__desc{ max-height:20px; color:#969799; line-height:20px; }\n.van-card__price{ font-weight:600; font-size:12px; }\n.van-card__price-integer{ font-size:16px; font-family:var(--van-price-font); }\n.van-card__origin-price{ margin-left:5px; color:#969799; font-size:10px; text-decoration:line-through; }",
       "bullets": [
@@ -225,21 +722,61 @@
         "价格整数位与小数位用不同字号（16px / 12px），且都走 `--van-price-font`。",
         "footer 区右对齐，按钮之间左间距 5px。",
         "卡片背景是页面色 `#F7F8FA` 而不是白色——它靠与列表的色差而非边框区分。"
+      ],
+      "html": "<div class=\"van-card\">\n  <div class=\"van-card__header\">\n    <a class=\"van-card__thumb\" href=\"/product/10086\">\n      <img class=\"van-image__img\" src=\"/static/goods-10086.jpg\" alt=\"有机牛奶 250ml 整箱装\">\n      <div class=\"van-card__tag\">\n        <span class=\"van-tag van-tag--danger van-tag--mark\">热销</span>\n      </div>\n    </a>\n    <div class=\"van-card__content\">\n      <div>\n        <div class=\"van-card__title van-multi-ellipsis--l2\">有机纯牛奶 250ml×12 盒 整箱装 冷链直达</div>\n        <div class=\"van-card__desc van-ellipsis\">牧场直供 · 顺丰冷链 · 破损包赔</div>\n      </div>\n      <div class=\"van-card__bottom\">\n        <div class=\"van-card__price\">\n          <span class=\"van-card__price-currency\">¥</span>\n          <span class=\"van-card__price-integer\">59</span>.<span class=\"van-card__price-decimal\">90</span>\n        </div>\n        <div class=\"van-card__origin-price\">¥ 79.00</div>\n        <div class=\"van-card__num\">x2</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"van-card__footer\">\n    <button type=\"button\" class=\"van-button van-button--default van-button--small\">加入购物车</button>\n    <button type=\"button\" class=\"van-button van-button--danger van-button--small\">立即购买</button>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React（社区包 vant-react，非官方）",
+          "lang": "jsx",
+          "code": "// Vant 官方没有 React 版 Card；社区包 `vant-react` 也不含 Card 组件，\n// 这里用官方类名（van-card / van-card__*）手写等价 DOM，样式仍走官方变量。\n// 官方 Vue 包请用下一段 <van-card>。\nimport 'vant/lib/index.css';\n\nexport default function GoodsCard({ goods }) {\n  return (\n    <div className=\"van-card\">\n      <div className=\"van-card__header\">\n        <a className=\"van-card__thumb\" href={`/product/${goods.id}`}>\n          <img className=\"van-image__img\" src={goods.thumb} alt={goods.title} />\n        </a>\n        <div className=\"van-card__content\">\n          <div>\n            <div className=\"van-card__title van-multi-ellipsis--l2\">{goods.title}</div>\n            <div className=\"van-card__desc van-ellipsis\">{goods.desc}</div>\n          </div>\n          <div className=\"van-card__bottom\">\n            <div className=\"van-card__price\">\n              <span className=\"van-card__price-currency\">¥</span>\n              <span className=\"van-card__price-integer\">{goods.priceInt}</span>\n              <span className=\"van-card__price-decimal\">.{goods.priceDec}</span>\n            </div>\n            <div className=\"van-card__origin-price\">¥ {goods.originPrice}</div>\n            <div className=\"van-card__num\">x{goods.num}</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n\n// 主题定制：:root{ --van-card-background: #F7F8FA; --van-card-text-color: #323233; }\n//          :root{ --van-card-desc-color: #969799; --van-card-thumb-size: 88px; }"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { Card, Button, Tag } from 'vant';\nimport 'vant/lib/index.css';\n\nconst goods = {\n  id: 10086,\n  title: '有机纯牛奶 250ml×12 盒 整箱装 冷链直达',\n  desc: '牧场直供 · 顺丰冷链 · 破损包赔',\n  thumb: '/static/goods-10086.jpg',\n  price: '59.90',\n  originPrice: '79.00',\n  num: 2,\n};\n</script>\n\n<template>\n  <van-card\n    tag=\"热销\"\n    :num=\"goods.num\"\n    :price=\"goods.price\"\n    :desc=\"goods.desc\"\n    :title=\"goods.title\"\n    :thumb=\"goods.thumb\"\n    :origin-price=\"goods.originPrice\"\n    currency=\"¥\"\n  >\n    <template #tags>\n      <van-tag type=\"danger\" plain>限时</van-tag>\n    </template>\n    <template #footer>\n      <van-button size=\"small\">加入购物车</van-button>\n      <van-button size=\"small\" type=\"danger\">立即购买</van-button>\n    </template>\n  </van-card>\n</template>\n\n<style>\n/* 主题定制：覆盖官方 --van-card-* 变量，不改 .van-card 源码 */\n:root{\n  --van-card-background: #F7F8FA;      /* 卡片与页面同色，靠色差分组 */\n  --van-card-text-color: #323233;\n  --van-card-desc-color: #969799;\n  --van-card-thumb-size: 88px;\n  --van-card-title-line-height: 16px;\n  --van-card-price-integer-font-size: 16px;\n}\n</style>"
+        }
       ]
     },
     {
       "title": "标签 Tag",
       "intro": "促销标记。默认 2px 圆角、行高 16px；large 档升到 4px 圆角与 14px 字号。",
       "states": [
-        {"state": "default", "desc": "背景 `--van-tag-default-color` `#969799`，文字 `#FFFFFF`，12px / 行高 16px，padding `0 4px`，圆角 2px"},
-        {"state": "danger", "desc": "背景 `#EE0A24`，文字 `#FFFFFF`"},
-        {"state": "primary", "desc": "背景 `#1989FA`，文字 `#FFFFFF`"},
-        {"state": "success / warning", "desc": "背景分别为 `#07C160` / `#FF976A`，文字 `#FFFFFF`"},
-        {"state": "plain 变体", "desc": "背景 `--van-background-2`（深色模式 transparent），文字取对应类型色，用 1px `currentColor` 伪元素描边"},
-        {"state": "medium", "desc": "padding 改为 `2px 6px`，其余不变"},
-        {"state": "large", "desc": "padding `4px 8px`、字号 14px、圆角 `--van-radius-md` 4px"},
-        {"state": "round", "desc": "圆角 `--van-radius-max` 999px"},
-        {"state": "mark", "desc": "圆角 `0 999px 999px 0`，并在右侧补 2px 宽的空内容"}
+        {
+          "state": "default",
+          "desc": "背景 `--van-tag-default-color` `#969799`，文字 `#FFFFFF`，12px / 行高 16px，padding `0 4px`，圆角 2px"
+        },
+        {
+          "state": "danger",
+          "desc": "背景 `#EE0A24`，文字 `#FFFFFF`"
+        },
+        {
+          "state": "primary",
+          "desc": "背景 `#1989FA`，文字 `#FFFFFF`"
+        },
+        {
+          "state": "success / warning",
+          "desc": "背景分别为 `#07C160` / `#FF976A`，文字 `#FFFFFF`"
+        },
+        {
+          "state": "plain 变体",
+          "desc": "背景 `--van-background-2`（深色模式 transparent），文字取对应类型色，用 1px `currentColor` 伪元素描边"
+        },
+        {
+          "state": "medium",
+          "desc": "padding 改为 `2px 6px`，其余不变"
+        },
+        {
+          "state": "large",
+          "desc": "padding `4px 8px`、字号 14px、圆角 `--van-radius-md` 4px"
+        },
+        {
+          "state": "round",
+          "desc": "圆角 `--van-radius-max` 999px"
+        },
+        {
+          "state": "mark",
+          "desc": "圆角 `0 999px 999px 0`，并在右侧补 2px 宽的空内容"
+        }
       ],
       "css": ".van-tag{\n  display:inline-flex; align-items:center;\n  padding:0 4px;\n  font-size:12px; line-height:16px;\n  color:#fff; border-radius:2px;\n}\n.van-tag--danger{ background:#EE0A24; }\n.van-tag--default{ background:#969799; }\n.van-tag--plain{ background:var(--van-background-2); border-color:currentColor; }\n.van-tag--large{ padding:4px 8px; font-size:14px; border-radius:4px; }\n.van-tag--round{ border-radius:999px; }",
       "bullets": [
@@ -247,21 +784,49 @@
         "plain 变体用 `::before` 伪元素画 1px `currentColor` 边框，圆角继承。",
         "关闭图标左间距 2px。",
         "mark 变体用于商品角标，右下角贴圆、左上角贴直。"
-      ]
+      ],
+      "html": "<div role=\"group\" aria-label=\"促销标签\">\n  <span class=\"van-tag van-tag--danger\">限时</span>\n  <span class=\"van-tag van-tag--primary\">新品</span>\n  <span class=\"van-tag van-tag--success\">包邮</span>\n  <span class=\"van-tag van-tag--warning\">满减</span>\n  <span class=\"van-tag van-tag--default\">已售罄</span>\n</div>\n<span class=\"van-tag van-tag--danger van-tag--plain\">会员价</span>\n<span class=\"van-tag van-tag--primary van-tag--medium\">满 199 减 20</span>\n<span class=\"van-tag van-tag--danger van-tag--large\">跨店满减</span>\n<span class=\"van-tag van-tag--danger van-tag--round\">直播间专享</span>\n<span class=\"van-tag van-tag--danger van-tag--mark\">热销</span>\n<span class=\"van-tag van-tag--primary van-tag--medium\">\n  <span>已选规格</span>\n  <i class=\"van-icon van-icon-cross van-tag__close\" role=\"button\" tabindex=\"0\" aria-label=\"移除已选规格\"></i>\n</span>"
     },
     {
       "title": "对话框 Dialog",
       "intro": "居中模态。宽 320px、圆角 16px、按钮高 48px；窄屏（≤321px）退化为 90% 宽。",
       "states": [
-        {"state": "default", "desc": "宽 320px、圆角 16px、背景 `--van-background-2` `#FFFFFF`、字号 16px，`top: 45%`"},
-        {"state": "header 标题", "desc": "字重 600、行高 24px、上 padding 26px、居中、文字 `#323233`"},
-        {"state": "message 正文", "desc": "padding `26px 24px`、14px / 行高 20px、最大高 60vh、居中、`white-space: pre-wrap`"},
-        {"state": "有标题时的正文", "desc": "上 padding 改为 8px，文字色改为 `--van-gray-7` `#646566`"},
-        {"state": "confirm 按钮", "desc": "高 48px、`flex: 1`、文字色 `--van-primary-color` `#1989FA`"},
-        {"state": "cancel 按钮", "desc": "高 48px、`flex: 1`、无边框无圆角、文字色继承"},
-        {"state": "round-button 变体", "desc": "footer padding `8px 24px 16px`，按钮高降到 36px，confirm 文字 `#FFFFFF`、按钮组两端圆角 999px"},
-        {"state": "small screen（≤321px）", "desc": "宽度由 320px 改为 90%"},
-        {"state": "enter / leave", "desc": "enter-from `translate3d(0,-50%,0) scale(0.7)` + opacity 0；leave-active `scale(0.9)` + opacity 0；transition 0.3s"}
+        {
+          "state": "default",
+          "desc": "宽 320px、圆角 16px、背景 `--van-background-2` `#FFFFFF`、字号 16px，`top: 45%`"
+        },
+        {
+          "state": "header 标题",
+          "desc": "字重 600、行高 24px、上 padding 26px、居中、文字 `#323233`"
+        },
+        {
+          "state": "message 正文",
+          "desc": "padding `26px 24px`、14px / 行高 20px、最大高 60vh、居中、`white-space: pre-wrap`"
+        },
+        {
+          "state": "有标题时的正文",
+          "desc": "上 padding 改为 8px，文字色改为 `--van-gray-7` `#646566`"
+        },
+        {
+          "state": "confirm 按钮",
+          "desc": "高 48px、`flex: 1`、文字色 `--van-primary-color` `#1989FA`"
+        },
+        {
+          "state": "cancel 按钮",
+          "desc": "高 48px、`flex: 1`、无边框无圆角、文字色继承"
+        },
+        {
+          "state": "round-button 变体",
+          "desc": "footer padding `8px 24px 16px`，按钮高降到 36px，confirm 文字 `#FFFFFF`、按钮组两端圆角 999px"
+        },
+        {
+          "state": "small screen（≤321px）",
+          "desc": "宽度由 320px 改为 90%"
+        },
+        {
+          "state": "enter / leave",
+          "desc": "enter-from `translate3d(0,-50%,0) scale(0.7)` + opacity 0；leave-active `scale(0.9)` + opacity 0；transition 0.3s"
+        }
       ],
       "css": ".van-dialog{ top:45%; width:320px; font-size:16px; background:#fff; border-radius:16px; transition:.3s; }\n.van-dialog__header{ padding-top:26px; font-weight:600; line-height:24px; text-align:center; }\n.van-dialog__message{ max-height:60vh; padding:26px 24px; font-size:14px; line-height:20px; text-align:center; }\n.van-dialog__message--has-title{ padding-top:8px; color:#646566; }\n.van-dialog__confirm,.van-dialog__cancel{ flex:1; height:48px; border:0; border-radius:0; }\n.van-dialog__confirm{ color:#1989FA; }\n@media (max-width:321px){ .van-dialog{ width:90%; } }",
       "bullets": [
@@ -269,18 +834,37 @@
         "isolated header（无正文）padding 为 `24px 0`。",
         "round-button 变体把按钮变成胶囊组，footer 高度自适应。",
         "动效属性是 `transform, opacity`，避免文字模糊时加 `backface-visibility: hidden`。"
-      ]
+      ],
+      "html": "<div class=\"van-overlay\" aria-hidden=\"true\"></div>\n<div class=\"van-popup van-popup--center van-dialog\" role=\"dialog\" aria-modal=\"true\"\n     aria-labelledby=\"van-dialog-title\" tabindex=\"0\">\n  <div class=\"van-dialog__header\" id=\"van-dialog-title\">确认提交订单</div>\n  <div class=\"van-dialog__content\">\n    <div class=\"van-dialog__message van-dialog__message--has-title\">\n      共 3 件商品，合计 ¥ 128.80。提交后订单将进入「待发货」状态，是否继续？\n    </div>\n  </div>\n  <div class=\"van-dialog__footer van-hairline--top\">\n    <button type=\"button\" class=\"van-button van-dialog__cancel\">\n      <div class=\"van-button__content\"><span class=\"van-button__text\">再看看</span></div>\n    </button>\n    <button type=\"button\" class=\"van-button van-dialog__confirm\">\n      <div class=\"van-button__content\"><span class=\"van-button__text\">确认提交</span></div>\n    </button>\n  </div>\n</div>"
     },
     {
       "title": "导航栏 NavBar / 标签栏 TabBar",
       "intro": "导航栏 46px、标题 16px/600；标签栏 50px。两者都挂在 `--van-background-2` 上。",
       "states": [
-        {"state": "nav-bar default", "desc": "高 46px、背景 `--van-background-2` `#FFFFFF`、行高 22px、标题居中"},
-        {"state": "nav-bar 标题", "desc": "16px / 字重 600、文字 `--van-text-color` `#323233`、最大宽 60%"},
-        {"state": "nav-bar 左右文字/图标", "desc": "左右 padding 16px、14px、颜色 `--van-primary-color` `#1989FA`；箭头图标 16px、右间距 4px"},
-        {"state": "nav-bar disabled", "desc": "左右区域 `opacity: 0.5`、cursor: not-allowed"},
-        {"state": "tabbar default", "desc": "高 50px、`box-sizing: content-box`、宽 100%、背景 `--van-background-2` `#FFFFFF`、`z-index: 1`"},
-        {"state": "nav-bar fixed / safe-area", "desc": "`position: fixed; top: 0`，可叠加 `env(safe-area-inset-top)`"}
+        {
+          "state": "nav-bar default",
+          "desc": "高 46px、背景 `--van-background-2` `#FFFFFF`、行高 22px、标题居中"
+        },
+        {
+          "state": "nav-bar 标题",
+          "desc": "16px / 字重 600、文字 `--van-text-color` `#323233`、最大宽 60%"
+        },
+        {
+          "state": "nav-bar 左右文字/图标",
+          "desc": "左右 padding 16px、14px、颜色 `--van-primary-color` `#1989FA`；箭头图标 16px、右间距 4px"
+        },
+        {
+          "state": "nav-bar disabled",
+          "desc": "左右区域 `opacity: 0.5`、cursor: not-allowed"
+        },
+        {
+          "state": "tabbar default",
+          "desc": "高 50px、`box-sizing: content-box`、宽 100%、背景 `--van-background-2` `#FFFFFF`、`z-index: 1`"
+        },
+        {
+          "state": "nav-bar fixed / safe-area",
+          "desc": "`position: fixed; top: 0`，可叠加 `env(safe-area-inset-top)`"
+        }
       ],
       "css": ".van-nav-bar{ line-height:22px; text-align:center; background:#fff; user-select:none; }\n.van-nav-bar__content{ display:flex; align-items:center; height:46px; }\n.van-nav-bar__title{ max-width:60%; margin:0 auto; font-weight:600; font-size:16px; color:#323233; }\n.van-nav-bar__left,.van-nav-bar__right{ position:absolute; top:0; bottom:0; display:flex; align-items:center; padding:0 16px; font-size:14px; }\n.van-nav-bar__text{ color:#1989FA; }\n.van-tabbar{ display:flex; width:100%; height:50px; background:#fff; }",
       "bullets": [
@@ -288,21 +872,49 @@
         "导航栏左右区是绝对定位（top/bottom 0），垂直居中。",
         "标签栏用 `box-sizing: content-box`，方便外层叠加安全区 padding。",
         "导航栏 z-index 1；fixed 变体贴顶。"
-      ]
+      ],
+      "html": "<div class=\"van-nav-bar\" role=\"navigation\" aria-label=\"商品详情\">\n  <div class=\"van-nav-bar__content\">\n    <div class=\"van-nav-bar__left\">\n      <i class=\"van-icon van-icon-arrow-left van-nav-bar__arrow\" role=\"button\" tabindex=\"0\" aria-label=\"返回\"></i>\n      <span class=\"van-nav-bar__text\">返回</span>\n    </div>\n    <div class=\"van-nav-bar__title van-ellipsis\">商品详情</div>\n    <div class=\"van-nav-bar__right\">\n      <span class=\"van-nav-bar__text\">分享</span>\n    </div>\n  </div>\n</div>\n<div class=\"van-tabbar van-tabbar--fixed\" role=\"tablist\" aria-label=\"主导航\">\n  <div class=\"van-tabbar-item van-tabbar-item--active\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\">\n    <div class=\"van-tabbar-item__icon\"><i class=\"van-icon van-icon-home-o\" aria-hidden=\"true\"></i></div>\n    <div class=\"van-tabbar-item__text\">首页</div>\n  </div>\n  <div class=\"van-tabbar-item\" role=\"tab\" aria-selected=\"false\" tabindex=\"0\">\n    <div class=\"van-tabbar-item__icon\"><i class=\"van-icon van-icon-apps-o\" aria-hidden=\"true\"></i></div>\n    <div class=\"van-tabbar-item__text\">分类</div>\n  </div>\n  <div class=\"van-tabbar-item\" role=\"tab\" aria-selected=\"false\" tabindex=\"0\">\n    <div class=\"van-tabbar-item__icon\"><i class=\"van-icon van-icon-cart-o\" aria-hidden=\"true\"></i></div>\n    <div class=\"van-tabbar-item__text\">购物车</div>\n  </div>\n  <div class=\"van-tabbar-item\" role=\"tab\" aria-selected=\"false\" tabindex=\"0\">\n    <div class=\"van-tabbar-item__icon\"><i class=\"van-icon van-icon-user-o\" aria-hidden=\"true\"></i></div>\n    <div class=\"van-tabbar-item__text\">我的</div>\n  </div>\n</div>"
     },
     {
       "title": "表单 Field / 输入框",
       "intro": "Field 复用 Cell 的行高与 padding，输入控件本身无边框、透明背景。",
       "states": [
-        {"state": "input default", "desc": "背景 transparent、border 0、文字 `--van-text-color` `#323233`、行高 inherit、宽度 100%"},
-        {"state": "placeholder", "desc": "文字色 `--van-text-color-3` `#C8C9CC`"},
-        {"state": "disabled", "desc": "文字色 `#C8C9CC`、cursor: not-allowed、`opacity: 1`（并加 `-webkit-text-fill-color` 兼容 iOS Safari）"},
-        {"state": "error", "desc": "文字与 placeholder 均为 `--van-danger-color` `#EE0A24`；错误信息 12px、同色"},
-        {"state": "readonly", "desc": "cursor: default"},
-        {"state": "label", "desc": "固定宽 `6.2em`、右间距 12px、文字 `#323233`；`--top` 变体改为 100% 宽 + 下间距 4px"},
-        {"state": "required 星号", "desc": "label 前 2px 间距的红色 `#EE0A24` 星号"},
-        {"state": "clear / right icon", "desc": "18px、`padding: 0 8px`、右外边距 -8px；clear 色 `#C8C9CC`、right icon 色 `#969799`"},
-        {"state": "word-limit", "desc": "上间距 4px、右对齐、12px / 行高 16px、颜色 `#646566`"}
+        {
+          "state": "input default",
+          "desc": "背景 transparent、border 0、文字 `--van-text-color` `#323233`、行高 inherit、宽度 100%"
+        },
+        {
+          "state": "placeholder",
+          "desc": "文字色 `--van-text-color-3` `#C8C9CC`"
+        },
+        {
+          "state": "disabled",
+          "desc": "文字色 `#C8C9CC`、cursor: not-allowed、`opacity: 1`（并加 `-webkit-text-fill-color` 兼容 iOS Safari）"
+        },
+        {
+          "state": "error",
+          "desc": "文字与 placeholder 均为 `--van-danger-color` `#EE0A24`；错误信息 12px、同色"
+        },
+        {
+          "state": "readonly",
+          "desc": "cursor: default"
+        },
+        {
+          "state": "label",
+          "desc": "固定宽 `6.2em`、右间距 12px、文字 `#323233`；`--top` 变体改为 100% 宽 + 下间距 4px"
+        },
+        {
+          "state": "required 星号",
+          "desc": "label 前 2px 间距的红色 `#EE0A24` 星号"
+        },
+        {
+          "state": "clear / right icon",
+          "desc": "18px、`padding: 0 8px`、右外边距 -8px；clear 色 `#C8C9CC`、right icon 色 `#969799`"
+        },
+        {
+          "state": "word-limit",
+          "desc": "上间距 4px、右对齐、12px / 行高 16px、颜色 `#646566`"
+        }
       ],
       "css": ".van-field{ flex-wrap:wrap; }\n.van-field__label{ width:6.2em; margin-right:12px; color:#323233; }\n.van-field__control{ width:100%; padding:0; color:#323233; background:transparent; border:0; line-height:inherit; }\n.van-field__control::placeholder{ color:#C8C9CC; }\n.van-field__control:disabled{ color:#C8C9CC; cursor:not-allowed; -webkit-text-fill-color:#C8C9CC; }\n.van-field__control--error{ color:#EE0A24; }\n.van-field__error-message{ color:#EE0A24; font-size:12px; }\n.van-field__clear,.van-field__right-icon{ font-size:18px; padding:0 8px; margin-right:-8px; }",
       "bullets": [
@@ -310,7 +922,8 @@
         "textarea 最小高度 60px（`--van-field-text-area-min-height`）。",
         "清除与右侧图标 18px，用负 margin 抵消 padding，让点击热区外扩 8px。",
         "字数统计与错误信息都是 12px，但颜色不同（`#646566` vs `#EE0A24`）。"
-      ]
+      ],
+      "html": "<div class=\"van-cell-group\">\n  <div class=\"van-cell van-field van-field--disabled\">\n    <div class=\"van-cell__title van-field__label van-field__label--required\">\n      <label for=\"van-field-name\">收货人</label>\n    </div>\n    <div class=\"van-cell__value van-field__value\">\n      <div class=\"van-field__body\">\n        <input id=\"van-field-name\" type=\"text\" class=\"van-field__control\"\n               placeholder=\"请填写收货人姓名\" maxlength=\"20\">\n        <i class=\"van-icon van-icon-clear van-field__clear\" aria-hidden=\"true\"></i>\n      </div>\n    </div>\n  </div>\n  <div class=\"van-cell van-field\">\n    <div class=\"van-cell__title van-field__label\">\n      <label for=\"van-field-phone\">手机号码</label>\n    </div>\n    <div class=\"van-cell__value van-field__value\">\n      <div class=\"van-field__body\">\n        <input id=\"van-field-phone\" type=\"tel\" class=\"van-field__control van-field__control--error\"\n               value=\"1380000\" aria-invalid=\"true\" aria-describedby=\"van-field-phone-msg\">\n      </div>\n    </div>\n    <div class=\"van-field__error-message\" id=\"van-field-phone-msg\" role=\"alert\">\n      手机号码应为 11 位数字\n    </div>\n  </div>\n  <div class=\"van-cell van-field\">\n    <div class=\"van-cell__title van-field__label\">\n      <label for=\"van-field-note\">订单备注</label>\n    </div>\n    <div class=\"van-cell__value van-field__value\">\n      <div class=\"van-field__body\">\n        <input id=\"van-field-note\" type=\"text\" class=\"van-field__control\"\n               placeholder=\"选填，可填写配送要求\" maxlength=\"50\">\n      </div>\n      <div class=\"van-field__word-limit\">0/50</div>\n    </div>\n  </div>\n</div>"
     }
   ],
   "layout": {
@@ -319,14 +932,54 @@
       "组件高度按「触控下限」设计：默认按钮 44px、大按钮 50px、对话框按钮 48px、导航栏 46px、标签栏 50px。商品卡缩略图固定 88px，content 区 `min-height: 88px` 保证价格行底部对齐。价格区是独立排版单元：整数位 16px、小数位 12px、划线原价 10px。"
     ],
     "spacing": [
-      {"token": "van-padding-base", "value": "4px", "usage": "图标与文字间距、Cell label 上间距、mini 按钮 padding、Tag 默认 padding", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-padding-xs", "value": "8px", "usage": "Cell 必填星号左距、small 按钮 padding、商品卡缩略图右间距、卡间距、Tag large padding", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-padding-sm", "value": "12px", "usage": "Cell large 上下 padding、Field label 右间距、clear 图标 padding", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-padding-md", "value": "16px", "usage": "Cell 左右 padding、导航栏左右 padding、商品卡左右 padding、hairline 缩进", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-padding-lg", "value": "24px", "usage": "对话框 message 左右 padding、isolated header padding", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "van-padding-xl", "value": "32px", "usage": "大区块留白（官方声明的最后一档）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"token": "cell 纵向", "value": "10px", "usage": "Cell 上下 padding（large 变体为 12px）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"},
-      {"token": "dialog message 纵向", "value": "26px", "usage": "对话框正文上下 padding（有标题时上 padding 降为 8px）", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/dialog/index.less"}
+      {
+        "token": "van-padding-base",
+        "value": "4px",
+        "usage": "图标与文字间距、Cell label 上间距、mini 按钮 padding、Tag 默认 padding",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-padding-xs",
+        "value": "8px",
+        "usage": "Cell 必填星号左距、small 按钮 padding、商品卡缩略图右间距、卡间距、Tag large padding",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-padding-sm",
+        "value": "12px",
+        "usage": "Cell large 上下 padding、Field label 右间距、clear 图标 padding",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-padding-md",
+        "value": "16px",
+        "usage": "Cell 左右 padding、导航栏左右 padding、商品卡左右 padding、hairline 缩进",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-padding-lg",
+        "value": "24px",
+        "usage": "对话框 message 左右 padding、isolated header padding",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "van-padding-xl",
+        "value": "32px",
+        "usage": "大区块留白（官方声明的最后一档）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "token": "cell 纵向",
+        "value": "10px",
+        "usage": "Cell 上下 padding（large 变体为 12px）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/cell/index.less"
+      },
+      {
+        "token": "dialog message 纵向",
+        "value": "26px",
+        "usage": "对话框正文上下 padding（有标题时上 padding 降为 8px）",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/dialog/index.less"
+      }
     ],
     "grid": [
       "单列满宽布局，页面左右安全边距统一 16px（与 Cell padding 对齐）。",
@@ -350,13 +1003,48 @@
       "唯一的「深度」手法是 hairline：`transform: scaleY(0.5)` 把 1px 边框缩成真 0.5px，用于 Cell 底边、按钮 hairline 变体、Tag plain 描边。这是移动端高分屏的常规做法，生成界面时应保留而不是换成实色 1px。"
     ],
     "levels": [
-      {"level": "Flat（0）", "treatment": "none", "use": "按钮、Cell、商品卡、标签、导航栏、标签栏、对话框——全库无 box-shadow", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"level": "Hairline（0.5px）", "treatment": "1px border + transform: scaleY(0.5)，色 var(--van-border-color) #EBEDF0", "use": "Cell 底边（左右缩进 16px）、按钮 hairline 变体、Tag plain 描边", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/mixins/hairline.less"},
-      {"level": "Fill（色阶）", "treatment": "页面 #F7F8FA → 容器 #FFFFFF → 按压 #F2F3F5", "use": "页面 / 卡片 / Cell 的三级分离与点击反馈", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"},
-      {"level": "Border（1px）", "treatment": "1px solid var(--van-gray-4) #DCDEE0", "use": "默认按钮描边", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"},
-      {"level": "Press mask（按压遮罩）", "treatment": "::before 黑色遮罩 opacity 0 → 0.1，圆角 inherit", "use": "按钮按压态；`--van-active-opacity: 0.6` 用于 haptics-feedback 类", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"},
-      {"level": "Popup（弹层）", "treatment": "背景 var(--van-background-2) + transition: transform 0.3s + 圆角 16px", "use": "底部/居中/侧边弹层，靠位移与圆角建立层级，无阴影", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/popup/index.less"},
-      {"level": "Opacity（禁用）", "treatment": "opacity: var(--van-disabled-opacity) 0.5", "use": "禁用按钮、禁用导航栏左右区", "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"}
+      {
+        "level": "Flat（0）",
+        "treatment": "none",
+        "use": "按钮、Cell、商品卡、标签、导航栏、标签栏、对话框——全库无 box-shadow",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "level": "Hairline（0.5px）",
+        "treatment": "1px border + transform: scaleY(0.5)，色 var(--van-border-color) #EBEDF0",
+        "use": "Cell 底边（左右缩进 16px）、按钮 hairline 变体、Tag plain 描边",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/mixins/hairline.less"
+      },
+      {
+        "level": "Fill（色阶）",
+        "treatment": "页面 #F7F8FA → 容器 #FFFFFF → 按压 #F2F3F5",
+        "use": "页面 / 卡片 / Cell 的三级分离与点击反馈",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      },
+      {
+        "level": "Border（1px）",
+        "treatment": "1px solid var(--van-gray-4) #DCDEE0",
+        "use": "默认按钮描边",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"
+      },
+      {
+        "level": "Press mask（按压遮罩）",
+        "treatment": "::before 黑色遮罩 opacity 0 → 0.1，圆角 inherit",
+        "use": "按钮按压态；`--van-active-opacity: 0.6` 用于 haptics-feedback 类",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/button/index.less"
+      },
+      {
+        "level": "Popup（弹层）",
+        "treatment": "背景 var(--van-background-2) + transition: transform 0.3s + 圆角 16px",
+        "use": "底部/居中/侧边弹层，靠位移与圆角建立层级，无阴影",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/popup/index.less"
+      },
+      {
+        "level": "Opacity（禁用）",
+        "treatment": "opacity: var(--van-disabled-opacity) 0.5",
+        "use": "禁用按钮、禁用导航栏左右区",
+        "source": "https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less"
+      }
     ]
   },
   "dos": [
@@ -387,9 +1075,24 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "Small Screen", "width": "≤ 321px", "layout": "对话框宽度由 320px 退化为 90%", "notes": "官方唯一声明的媒体查询：`@media (max-width: 321px) { width: var(--van-dialog-small-screen-width) }`（= 90%）"},
-      {"name": "标准手机", "width": "> 321px", "layout": "对话框固定 320px；列表满宽；页面左右安全边距 16px", "notes": "Vant 的主要形态；`packages/vant/src/style/css-variables.less` 中无其它断点变量"},
-      {"name": "平板 / 桌面 Web", "width": "需人工复核", "layout": "需人工复核", "notes": "官方未声明。Vant 是移动优先库，桌面适配由业务侧用外层 max-width 限宽（常见 375px–480px）实现；来源 `https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less` 无相关变量"}
+      {
+        "name": "Small Screen",
+        "width": "≤ 321px",
+        "layout": "对话框宽度由 320px 退化为 90%",
+        "notes": "官方唯一声明的媒体查询：`@media (max-width: 321px) { width: var(--van-dialog-small-screen-width) }`（= 90%）"
+      },
+      {
+        "name": "标准手机",
+        "width": "> 321px",
+        "layout": "对话框固定 320px；列表满宽；页面左右安全边距 16px",
+        "notes": "Vant 的主要形态；`packages/vant/src/style/css-variables.less` 中无其它断点变量"
+      },
+      {
+        "name": "平板 / 桌面 Web",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "官方未声明。Vant 是移动优先库，桌面适配由业务侧用外层 max-width 限宽（常见 375px–480px）实现；来源 `https://raw.githubusercontent.com/youzan/vant/main/packages/vant/src/style/css-variables.less` 无相关变量"
+      }
     ],
     "touch": [
       "默认按钮高 44px，large 通栏按钮 50px，均满足 44px 触控下限。",
@@ -408,22 +1111,86 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--van-red", "value": "#EE0A24", "role": "品牌红 / 危险 / 促销 / 必填星号"},
-      {"var": "--van-blue", "value": "#1989FA", "role": "默认主色 / 主按钮 / 导航图标"},
-      {"var": "--van-green", "value": "#07C160", "role": "成功态"},
-      {"var": "--van-orange", "value": "#FF976A", "role": "警示态"},
-      {"var": "--van-text-color", "value": "#323233", "role": "主文字（gray-8）"},
-      {"var": "--van-text-color-2", "value": "#969799", "role": "辅助文字（gray-6）"},
-      {"var": "--van-text-color-3", "value": "#C8C9CC", "role": "禁用文字 / 占位符（gray-5）"},
-      {"var": "--van-background", "value": "#F7F8FA", "role": "页面背景 / 商品卡背景（gray-1）"},
-      {"var": "--van-background-2", "value": "#FFFFFF", "role": "Cell / 按钮 / 弹层 / 对话框表面"},
-      {"var": "--van-border-color", "value": "#EBEDF0", "role": "hairline 分割线（gray-3）"},
-      {"var": "--van-button-default-border-color", "value": "#DCDEE0", "role": "默认按钮描边（gray-4）"},
-      {"var": "--van-active-color", "value": "#F2F3F5", "role": "Cell 点击态背景（gray-2）"},
-      {"var": "--van-gradient-red", "value": "linear-gradient(to right, #FF6034, #EE0A24)", "role": "促销渐变"},
-      {"var": "--van-disabled-opacity", "value": "0.5", "role": "禁用态整体透明度"},
-      {"var": "--van-radius-md", "value": "4px", "role": "按钮圆角"},
-      {"var": "--van-radius-lg", "value": "8px", "role": "商品图圆角"}
+      {
+        "var": "--van-red",
+        "value": "#EE0A24",
+        "role": "品牌红 / 危险 / 促销 / 必填星号"
+      },
+      {
+        "var": "--van-blue",
+        "value": "#1989FA",
+        "role": "默认主色 / 主按钮 / 导航图标"
+      },
+      {
+        "var": "--van-green",
+        "value": "#07C160",
+        "role": "成功态"
+      },
+      {
+        "var": "--van-orange",
+        "value": "#FF976A",
+        "role": "警示态"
+      },
+      {
+        "var": "--van-text-color",
+        "value": "#323233",
+        "role": "主文字（gray-8）"
+      },
+      {
+        "var": "--van-text-color-2",
+        "value": "#969799",
+        "role": "辅助文字（gray-6）"
+      },
+      {
+        "var": "--van-text-color-3",
+        "value": "#C8C9CC",
+        "role": "禁用文字 / 占位符（gray-5）"
+      },
+      {
+        "var": "--van-background",
+        "value": "#F7F8FA",
+        "role": "页面背景 / 商品卡背景（gray-1）"
+      },
+      {
+        "var": "--van-background-2",
+        "value": "#FFFFFF",
+        "role": "Cell / 按钮 / 弹层 / 对话框表面"
+      },
+      {
+        "var": "--van-border-color",
+        "value": "#EBEDF0",
+        "role": "hairline 分割线（gray-3）"
+      },
+      {
+        "var": "--van-button-default-border-color",
+        "value": "#DCDEE0",
+        "role": "默认按钮描边（gray-4）"
+      },
+      {
+        "var": "--van-active-color",
+        "value": "#F2F3F5",
+        "role": "Cell 点击态背景（gray-2）"
+      },
+      {
+        "var": "--van-gradient-red",
+        "value": "linear-gradient(to right, #FF6034, #EE0A24)",
+        "role": "促销渐变"
+      },
+      {
+        "var": "--van-disabled-opacity",
+        "value": "0.5",
+        "role": "禁用态整体透明度"
+      },
+      {
+        "var": "--van-radius-md",
+        "value": "4px",
+        "role": "按钮圆角"
+      },
+      {
+        "var": "--van-radius-lg",
+        "value": "8px",
+        "role": "商品图圆角"
+      }
     ],
     "quick_type": [
       "字体：`-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Segoe UI, Arial, Roboto, \"PingFang SC\", \"miui\", \"Hiragino Sans GB\", \"Microsoft Yahei\", sans-serif`",
@@ -436,20 +1203,62 @@
       "价格字体：`avenir-heavy, \"PingFang SC\", helvetica neue, arial, sans-serif`"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "height:44px; padding:0 15px; font-size:16px; line-height:1.2; color:#fff; background:#1989FA; border:1px solid #1989FA; border-radius:4px;"},
-      {"name": "危险/促销按钮", "css": "height:44px; padding:0 15px; font-size:16px; color:#fff; background:#EE0A24; border:1px solid #EE0A24; border-radius:4px;"},
-      {"name": "默认按钮", "css": "height:44px; font-size:16px; color:#323233; background:#fff; border:1px solid #DCDEE0; border-radius:4px;"},
-      {"name": "大按钮（通栏）", "css": "width:100%; height:50px; font-size:16px; color:#fff; background:#EE0A24; border-radius:4px;"},
-      {"name": "禁用按钮", "css": "opacity:.5; cursor:not-allowed;"},
-      {"name": "列表单元格", "css": "display:flex; width:100%; padding:10px 16px; font-size:14px; line-height:24px; color:#323233; background:#fff; border-bottom:1px solid #EBEDF0;"},
-      {"name": "hairline 分割线", "css": "border-bottom:1px solid #EBEDF0; transform:scaleY(.5);"},
-      {"name": "商品卡", "css": "display:flex; padding:8px 16px; font-size:12px; color:#323233; background:#F7F8FA;"},
-      {"name": "商品缩略图", "css": "width:88px; height:88px; margin-right:8px; border-radius:8px;"},
-      {"name": "价格整数位", "css": "font-size:16px; font-weight:600; font-family:avenir-heavy,'PingFang SC',helvetica neue,arial,sans-serif;"},
-      {"name": "标签", "css": "display:inline-flex; align-items:center; padding:0 4px; font-size:12px; line-height:16px; color:#fff; background:#EE0A24; border-radius:2px;"},
-      {"name": "对话框", "css": "width:320px; font-size:16px; color:#323233; background:#fff; border-radius:16px;"},
-      {"name": "导航栏", "css": "display:flex; align-items:center; height:46px; background:#fff;"},
-      {"name": "标签栏", "css": "display:flex; width:100%; height:50px; background:#fff;"}
+      {
+        "name": "主按钮",
+        "css": "height:44px; padding:0 15px; font-size:16px; line-height:1.2; color:#fff; background:#1989FA; border:1px solid #1989FA; border-radius:4px;"
+      },
+      {
+        "name": "危险/促销按钮",
+        "css": "height:44px; padding:0 15px; font-size:16px; color:#fff; background:#EE0A24; border:1px solid #EE0A24; border-radius:4px;"
+      },
+      {
+        "name": "默认按钮",
+        "css": "height:44px; font-size:16px; color:#323233; background:#fff; border:1px solid #DCDEE0; border-radius:4px;"
+      },
+      {
+        "name": "大按钮（通栏）",
+        "css": "width:100%; height:50px; font-size:16px; color:#fff; background:#EE0A24; border-radius:4px;"
+      },
+      {
+        "name": "禁用按钮",
+        "css": "opacity:.5; cursor:not-allowed;"
+      },
+      {
+        "name": "列表单元格",
+        "css": "display:flex; width:100%; padding:10px 16px; font-size:14px; line-height:24px; color:#323233; background:#fff; border-bottom:1px solid #EBEDF0;"
+      },
+      {
+        "name": "hairline 分割线",
+        "css": "border-bottom:1px solid #EBEDF0; transform:scaleY(.5);"
+      },
+      {
+        "name": "商品卡",
+        "css": "display:flex; padding:8px 16px; font-size:12px; color:#323233; background:#F7F8FA;"
+      },
+      {
+        "name": "商品缩略图",
+        "css": "width:88px; height:88px; margin-right:8px; border-radius:8px;"
+      },
+      {
+        "name": "价格整数位",
+        "css": "font-size:16px; font-weight:600; font-family:avenir-heavy,'PingFang SC',helvetica neue,arial,sans-serif;"
+      },
+      {
+        "name": "标签",
+        "css": "display:inline-flex; align-items:center; padding:0 4px; font-size:12px; line-height:16px; color:#fff; background:#EE0A24; border-radius:2px;"
+      },
+      {
+        "name": "对话框",
+        "css": "width:320px; font-size:16px; color:#323233; background:#fff; border-radius:16px;"
+      },
+      {
+        "name": "导航栏",
+        "css": "display:flex; align-items:center; height:46px; background:#fff;"
+      },
+      {
+        "name": "标签栏",
+        "css": "display:flex; width:100%; height:50px; background:#fff;"
+      }
     ],
     "prompts": [
       "做一个 Vant 风格的商品列表页：页面背景 `#F7F8FA`，顶部导航栏高 46px、背景 `#FFFFFF`、标题 16px/600 `#323233` 居中、左侧返回箭头 16px 颜色 `#1989FA`；下方每个商品卡 padding `8px 16px`、背景同为 `#F7F8FA`、卡间距 8px；左侧 88px 缩略图圆角 8px、右间距 8px；右侧标题 12px/600 行高 16px 最多两行、描述 `#969799` 行高 20px 单行、底部价格整数位 16px/600 字体 avenir-heavy、小数位 12px、划线原价 10px `#969799`。",
@@ -551,16 +1360,198 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "商品卡片", "text": "缩略图 88px / 圆角 8px，标题 12px 最多两行。", "foot": "商品卡"},
-      {"title": "订单信息", "text": "Cell 行高 24px + 上下 10px padding，hairline 分隔。", "foot": "单元格"},
-      {"title": "促销标签", "text": "12px / 行高 16px / 圆角 2px，红底白字。", "foot": "标签"}
+      {
+        "title": "商品卡片",
+        "text": "缩略图 88px / 圆角 8px，标题 12px 最多两行。",
+        "foot": "商品卡"
+      },
+      {
+        "title": "订单信息",
+        "text": "Cell 行高 24px + 上下 10px padding，hairline 分隔。",
+        "foot": "单元格"
+      },
+      {
+        "title": "促销标签",
+        "text": "12px / 行高 16px / 圆角 2px，红底白字。",
+        "foot": "标签"
+      }
     ],
-    "tabs": ["首页", "分类", "购物车", "我的"],
-    "tags": ["热销", "新品", "限时", "包邮"],
+    "tabs": [
+      "首页",
+      "分类",
+      "购物车",
+      "我的"
+    ],
+    "tags": [
+      "热销",
+      "新品",
+      "限时",
+      "包邮"
+    ],
     "nav_title": "Vant",
     "primary_label": "加入购物车",
     "secondary_label": "立即购买",
     "ghost_label": "查看详情",
     "placeholder": "搜索商品"
+  },
+  "host_env": {
+    "intro": "Vant 是官方开源的 Vue 3 移动端组件库（npm `vant` latest `4.10.2`，keywords 为 ui / vue / vue3 / mobile），宿主环境这一章讲的是**主题定制机制**：全部 token 以 `--van-*` CSS 变量声明在 `:root` 上，运行时通过 `ConfigProvider` 的 `themeVars` 覆盖，键名做 camelCase → kebab-case 转换后加上 `--van-` 前缀。**最关键的一条：`--van-primary-color` 的实际取值是 `--van-blue: #1989FA`，红色 `#EE0A24` 承担的是危险 / 促销语义**。深色由 `.van-theme-dark` 类切换，但官方只覆盖文字、边框、激活态与三级背景，红蓝绿橙与灰阶不换档。断点只有一条 `@media (max-width: 321px)`（对话框宽 320px → 90%），全库零 `:hover`，只有 `:active` 遮罩与 Cell 的 `#F2F3F5`。",
+    "blocks": [
+      {
+        "title": "主题定制：ConfigProvider 与 --van-* 变量体系",
+        "note": "以下变量名与取值全部来自官方 `packages/vant/src/style/css-variables.less` 与各组件 `index.less`，以及官方产物 `vant@4.10.2/lib/index.css`，可直接引用。",
+        "rows": [
+          {
+            "key": "ConfigProvider",
+            "value": "themeVars / themeVarsDark / themeVarsLight / themeVarsScope",
+            "desc": "`mapThemeVarsToCSSVars()` 把 `primaryColor` 之类的 camelCase 键转成 `--van-primary-color`（`insertDash` + `kebabCase`）；`themeVarsScope: 'local'` 写在包裹元素上，`'global'` 同步到 `document.documentElement`"
+          },
+          {
+            "key": "深色开关",
+            "value": "documentElement.classList.add('van-theme-' + theme)",
+            "desc": "`ConfigProvider` 的 `theme` prop（'light' | 'dark'）在 `documentElement` 上加 `van-theme-light` / `van-theme-dark` 类"
+          },
+          {
+            "key": "默认主色",
+            "value": "--van-primary-color: var(--van-blue)",
+            "desc": "官方源码里 primary 指向蓝色 `#1989FA`，**不是红色**；红色是 `--van-red: #EE0A24` = `--van-danger-color`"
+          },
+          {
+            "key": "促销 / 危险红",
+            "value": "--van-red: #EE0A24",
+            "desc": "`--van-danger-color`、`--van-tag-danger-color`、`--van-field-required-mark-color`、`--van-cell-required-color` 都指向它"
+          },
+          {
+            "key": "促销渐变",
+            "value": "--van-gradient-red: linear-gradient(to right, #FF6034, #EE0A24)",
+            "desc": "按钮传 `color` 时用 `background` 而非 `background-color`，因此渐变可用；含 gradient 时边框被置 0"
+          },
+          {
+            "key": "灰阶八级",
+            "value": "gray-1 #F7F8FA … gray-8 #323233",
+            "desc": "扁平命名无色阶生成机制；`--van-text-color` = gray-8、`--van-text-color-2` = gray-6、`--van-text-color-3` = gray-5、`--van-border-color` = gray-3、`--van-active-color` = gray-2"
+          },
+          {
+            "key": "唯一断点",
+            "value": "@media (max-width: 321px)",
+            "desc": "官方只声明这一条（`dialog/index.less`），把 `--van-dialog-small-screen-width`（90%）应用到对话框；另有 Calendar 的 `max-width: 350px` 字号微调"
+          },
+          {
+            "key": "hover",
+            "value": "全库无 :hover",
+            "desc": "官方 `lib/index.css` 中 `:hover` 出现 0 次；按压反馈只有按钮 `::before` 黑色 10% 遮罩与 Cell 的 `--van-active-color` #F2F3F5"
+          },
+          {
+            "key": "样式入口",
+            "value": "vant/lib/index.css",
+            "desc": "已验证可下载（199,570 字节），含 `:root,:host` 与 `.van-theme-dark` 两类变量块"
+          }
+        ],
+        "css": "/* 运行时主题定制：ConfigProvider 的 themeVars 会被写成 --van-* 变量 */\n:root{\n  --van-blue: #1989FA;        /* --van-primary-color 的实际取值 */\n  --van-red: #EE0A24;         /* 危险 / 促销 / 必填星号 */\n  --van-green: #07C160;\n  --van-orange: #FF976A;\n  --van-radius-md: 4px;       /* 按钮圆角 */\n  --van-radius-lg: 8px;       /* 商品图圆角 */\n  --van-button-default-height: 44px;\n  --van-disabled-opacity: 0.5;\n}\n\n/* 深色：官方 .van-theme-dark 只覆盖这 8 项 */\n.van-theme-dark{\n  --van-text-color: #F5F5F5;\n  --van-text-color-2: #707070;\n  --van-text-color-3: #4D4D4D;\n  --van-border-color: #3A3A3C;\n  --van-active-color: #3A3A3C;\n  --van-background: #000000;\n  --van-background-2: #1C1C1E;\n  --van-background-3: #37363B;\n}",
+        "bullets": [
+          "`--van-primary-color` 官方就是 `--van-blue`（`#1989FA`）。把红色当主色覆盖到 primary 上，会让导航栏文字、链接、主按钮、对话框确认按钮同时变成危险色。",
+          "`ConfigProvider` 的 `themeVars` 键名是 camelCase：`primaryColor` → `--van-primary-color`，`buttonDefaultHeight` → `--van-button-default-height`（`insertDash` 负责在字母与数字之间补连字符，如 `gray1` → `gray-1`）。",
+          "深色模式官方 `.van-theme-dark` 只覆盖 8 个变量（文字三档 + 边框 + 激活态 + 背景三档），红蓝绿橙与 `--van-gray-1..8` 不换档——这是官方原值，不要自己补。",
+          "Vant 没有 hover：所有按压态要么是按钮 `::before` 黑色遮罩 opacity 0→0.1，要么是 Cell 背景切到 `--van-active-color`（`#F2F3F5`）。",
+          "全库零 `box-shadow`，层级只靠「页面 `#F7F8FA` + 容器 `#FFFFFF`」色差、1px `#DCDEE0` 边框与 0.5px hairline（`transform: scaleY(0.5)`）。"
+        ]
+      },
+      {
+        "title": "官方包接入与类名前缀",
+        "note": "Vant 官方只发布 Vue 包；React 侧只有社区包 `vant-react`（npm `0.3.1`，仓库 `mxdi9i7/vant-react`），它的类名前缀是 `vant-*` 而非 `van-*`，且不含 Card / Dialog 等组件，属**需人工复核**的第三方实现。",
+        "rows": [
+          {
+            "key": "Vue 3 包",
+            "value": "vant",
+            "desc": "npm latest `4.10.2`（`main` lib/vant.cjs.js、`module` es/index.mjs）；`keywords` 为 ui / vue / vue3 / mobile / frontend / component"
+          },
+          {
+            "key": "Vue 样式",
+            "value": "vant/lib/index.css",
+            "desc": "已验证可下载；`:root,:host` 声明全部 `--van-*` 变量"
+          },
+          {
+            "key": "组件标签",
+            "value": "<van-button> / <van-cell> / <van-card>",
+            "desc": "`createNamespace('button')` 生成 `van-button` 与 `van-button--primary` / `van-button__content` 这套 BEM 类名"
+          },
+          {
+            "key": "图标",
+            "value": "van-icon van-icon-*",
+            "desc": "官方内置字体图标：`van-icon-arrow`、`van-icon-arrow-left`、`van-icon-clear`、`van-icon-cross`、`van-icon-cart-o`、`van-icon-home-o` 等"
+          },
+          {
+            "key": "React 侧",
+            "value": "vant-react（社区，非官方）",
+            "desc": "npm `0.3.1`，`main` dist/index.js、`module` dist/index.modern.js、`peerDependencies` 为 `react ^16.0.0`；导出 Button / Cell / Field / Tag / Navbar / Popup / Search 等，**不含 Card / Dialog / Tabbar**，类名为 `vant-button` 等"
+          },
+          {
+            "key": "类名不可改",
+            "value": "van-* 前缀",
+            "desc": "`bem()` 由 `createNamespace` 统一生成，组件的按压遮罩、hairline、plain 描边都挂在这些类名上"
+          }
+        ],
+        "css": "/* 接入：样式先引入，业务侧只覆盖变量 */\n@import 'vant/lib/index.css';\n\n/* 业务主题（等价于 ConfigProvider themeVars={{ primaryColor: '#1989FA' }}） */\n:root{\n  --van-primary-color: #1989FA;\n  --van-danger-color: #EE0A24;\n  --van-radius-md: 4px;\n}\n\n/* 按需引入时每个组件有独立样式入口 */\n/* import 'vant/es/button/style'; */",
+        "bullets": [
+          "Vant 官方仓库（`vant-ui/vant`）下没有任何 React 包，`packages/` 只有 vant / vant-cli / vant-icons / vant-use 等 Vue 相关目录。",
+          "如果必须用 React，官方类名仍可复用：手写 `van-card` / `van-card__thumb` 这套 DOM + 引入 `vant/lib/index.css` 即可拿到官方样式，组件逻辑（价格拆分、角标）自己实现。",
+          "定制主题永远走 `--van-*` 变量覆盖，不要改 `.van-button--primary { background: ... }` 这类组件样式。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。重点：主题定制走 `--van-*` 变量覆盖、类名与 DOM 层级不能改、深色只能按官方 `.van-theme-dark` 的范围切换、不要把组件库 token 与 App 品牌 token 混用、`--van-primary-color` 是蓝色不是红色。",
+    "items": [
+      {
+        "title": "主题定制覆盖 --van-* 变量，不改组件源码",
+        "note": "Vant 官方把全部 token 声明在 `:root` 上，`ConfigProvider` 的 `themeVars` 本质也是写这些变量。",
+        "good": "/* 覆盖变量：所有类型与状态自动跟随 */\n:root{\n  --van-blue: #1989FA;          /* --van-primary-color 的实际取值 */\n  --van-red: #EE0A24;           /* 危险 / 促销 */\n  --van-green: #07C160;\n  --van-orange: #FF976A;\n  --van-radius-md: 4px;\n  --van-button-default-height: 44px;\n}\n.van-button--primary{ background: var(--van-primary-color); }",
+        "bad": "/* 直接改组件样式：plain / disabled / loading 三个变体全错 */\n.van-button--primary{ background: #1989FA; border-color: #1989FA; }\n.van-button--danger{ background: #EE0A24; border-color: #EE0A24; }\n.van-button--plain{ background: #FFFFFF; color: #1989FA; }\n.van-button--disabled{ opacity: 0.4; }",
+        "why": "Vant 的 plain 变体靠 `background: var(--van-button-plain-background)` + `currentColor` 描边，disabled 靠 `opacity: var(--van-disabled-opacity)`（0.5），按压靠 `::before` 黑色遮罩。硬编码组件样式会让 plain 在深色下仍是白底（官方深色是 `transparent`），也会把禁用态从 0.5 改成别的透明度，破坏全库一致性。"
+      },
+      {
+        "title": "类名与 DOM 层级不能改",
+        "note": "Vant 的 hairline、按压遮罩、plain 描边全部挂在固定类名与固定层级上。",
+        "good": "/* 保持官方层级：button > __content > __text */\n<button class=\"van-button van-button--danger van-button--normal\">\n  <div class=\"van-button__content\">\n    <span class=\"van-button__text\">立即购买</span>\n  </div>\n</button>\n/* 样式只在外层加 */\n.van-button--danger{ width: 100%; }",
+        "bad": "/* 拆掉 __content 层级：按压遮罩与图标间距失效 */\n<button class=\"van-button van-button--danger\">立即购买</button>\n.van-button{ padding: 12px 24px; background: #EE0A24; color: #FFFFFF; }\n.van-button::before{ display: none; }",
+        "why": "`van-button__content` 负责 flex 居中与 `--van-padding-base`（4px）的图标文字间距，按压遮罩 `::before` 的圆角是 `inherit` 并铺满整个按钮。去掉 `__content` 后图标与文字会贴在一起，自己写的 padding 又会盖掉官方按档位（normal `0 15px` / small `0 8px` / mini `0 4px`）的间距；把 `::before` 干掉等于删掉 Vant 唯一的按压反馈。"
+      },
+      {
+        "title": "深色只按官方 .van-theme-dark 的范围切换",
+        "note": "官方 `.van-theme-dark` 只覆盖 8 个变量：文字三档、边框、激活态、背景三档。红蓝绿橙与 `--van-gray-1..8` 不换档。",
+        "good": "/* 只覆盖官方声明的那 8 项，其余保持浅色值 */\n.van-theme-dark{\n  --van-text-color: #F5F5F5;\n  --van-text-color-2: #707070;\n  --van-text-color-3: #4D4D4D;\n  --van-border-color: #3A3A3C;\n  --van-active-color: #3A3A3C;\n  --van-background: #000000;\n  --van-background-2: #1C1C1E;\n  --van-background-3: #37363B;\n}\n/* 品牌色与灰阶沿用 :root 值，不动 */",
+        "bad": "/* 自行反色：把浅色灰阶与状态色搬进深色块，官方没有这组值 */\n.van-theme-dark{\n  --van-gray-1: #323233;\n  --van-gray-8: #F7F8FA;\n  --van-red: #FF6034;          /* 促销渐变起点当品牌红 */\n  --van-blue: #FF976A;         /* 警示橙当主色 */\n  --van-background: #1C1C1E;\n  --van-background-2: #37363B;\n  --van-border-color: #646566;\n}",
+        "why": "Vant 的深色模式定位是「夜间不刺眼」，不是一套完整的品牌重塑：官方刻意让红 `#EE0A24`、蓝 `#1989FA`、绿 `#07C160`、橙 `#FF976A` 与八级灰阶保持原值，只把文字、边框、激活态与三级背景换掉。自行反色会得到官方没有的色值，且灰阶翻转后 `--van-text-color-3`（`#4D4D4D`）等官方特意调暗的档位会被覆盖，深色下可读性无法保证。"
+      },
+      {
+        "title": "--van-primary-color 是蓝色，不要当红色用",
+        "note": "官方源码 `--van-primary-color: var(--van-blue)`；红色是 `--van-danger-color`。",
+        "good": "/* 主色走蓝，红色只给促销 / 价格 / 危险 / 必填星号 */\n:root{\n  --van-primary-color: #1989FA;   /* = --van-blue */\n  --van-danger-color: #EE0A24;    /* = --van-red */\n}\n.van-nav-bar__text{ color: var(--van-primary-color); }\n.van-dialog__confirm{ color: var(--van-primary-color); }\n.van-button--danger{ background: var(--van-danger-color); }\n.van-field__label--required::before{ color: var(--van-red); }",
+        "bad": "/* 把红色当主色：导航、链接、对话框确认按钮全变危险色 */\n:root{ --van-primary-color: #EE0A24; }\n.van-nav-bar__text{ color: var(--van-primary-color); }\n.van-dialog__confirm{ color: var(--van-primary-color); }\n.van-button--primary{ background: var(--van-primary-color); }\n.van-field__label--required::before{ color: var(--van-primary-color); }",
+        "why": "Vant 的红蓝分工是刻意的：`--van-primary-color` 承担「可操作」（导航栏左右文字、链接、主按钮、对话框确认按钮），`--van-red` 承担「促销与危险」（价格、限时标签、删除按钮、必填星号）。把 primary 改成红色后，「取消 / 确认」这类中性操作会与「删除 / 立即购买」在颜色上无法区分，用户失去判断依据。"
+      },
+      {
+        "title": "组件库 token 与 App 品牌 token 分层，不要混用",
+        "note": "`--van-*` 是组件库的内部契约（被 Button / Cell / NavBar / Dialog / Tag 共用），App 自己的品牌 token 应单独命名并单向映射。",
+        "good": "/* App 品牌 token 单独一层，单向映射到 Vant token */\n:root{\n  --app-brand: #EE0A24;\n  --app-action: #1989FA;\n  --app-surface: #FFFFFF;\n  --app-page: #F7F8FA;\n  /* 单向映射：组件吃组件库 token */\n  --van-danger-color: var(--app-brand);\n  --van-primary-color: var(--app-action);\n  --van-background-2: var(--app-surface);\n  --van-background: var(--app-page);\n}",
+        "bad": "/* 直接改写组件库 token，并塞进组件样式 */\n:root{\n  --van-red: #FF6034;        /* 促销渐变起点取代品牌红 */\n  --van-blue: #FF976A;       /* 警示橙取代主色蓝 */\n  --van-radius-md: 16px;     /* 弹层圆角当按钮圆角 */\n  --van-font-size-md: 16px;  /* 破坏 14/20 的字号行高绑定 */\n}\n.van-button{ border-radius: 16px; font-size: 16px; }\n.van-cell{ font-size: 16px; }",
+        "why": "`--van-red` 在官方内部同时是 `--van-danger-color`、`--van-tag-danger-color`、`--van-field-required-mark-color`、`--van-cell-required-color`；`--van-blue` 同时是 primary、链接色、导航文字色。直接改写等于让促销、危险、必填星号、导航同时变色。而 `--van-font-size-md`（14px）与行高档是一一绑定的（md 14/20、sm 12/18、xs 10/14、lg 16/22），单独改字号会让 Cell 的 24px 行高与 10px 纵向 padding 关系失配。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "Vant 的深色模式是**官方独立声明的 `.van-theme-dark` 变量块**，由 `ConfigProvider` 的 `theme` prop 在 `documentElement` 上加 `van-theme-dark` 类触发。**必须注意它的覆盖范围有限**：官方只覆盖文字三档（`#F5F5F5` / `#707070` / `#4D4D4D`）、边框与激活态（`#3A3A3C`）、三级背景（`#000000` / `#1C1C1E` / `#37363B`）共 8 个变量；**红 `#EE0A24`、蓝 `#1989FA`、绿 `#07C160`、橙 `#FF976A` 四个品牌色与 `--van-gray-1..8` 八级灰阶在深色下不换档**。所以深色模式在 Vant 里的定位是「夜间不刺眼」，不是一套完整的品牌重塑；下面 CSS 里深色块只写官方声明的 8 项，其余变量沿用 `:root` 的浅色值。",
+    "strategy": "prefers-color-scheme 跟随系统 + 手动覆盖（html[data-theme='light'|'dark'] 加 van-theme-dark 类，优先级高于系统）",
+    "css": "/* 1. 浅色默认（官方 :root,:host 值） */\n:root{\n  --van-text-color: #323233; --van-text-color-2: #969799; --van-text-color-3: #C8C9CC;\n  --van-border-color: #EBEDF0; --van-active-color: #F2F3F5;\n  --van-background: #F7F8FA; --van-background-2: #FFFFFF; --van-background-3: #FFFFFF;\n  /* 品牌色与灰阶：深浅两版一致，官方深色不换档 */\n  --van-blue: #1989FA; --van-red: #EE0A24;\n  --van-green: #07C160; --van-orange: #FF976A;\n  --van-radius-md: 4px;\n}\n\n/* 2. 跟随系统深色：只覆盖官方 .van-theme-dark 声明的 8 项 */\n@media (prefers-color-scheme: dark){\n  html:not([data-theme='light']){\n    --van-text-color: #F5F5F5; --van-text-color-2: #707070; --van-text-color-3: #4D4D4D;\n    --van-border-color: #3A3A3C; --van-active-color: #3A3A3C;\n    --van-background: #000000; --van-background-2: #1C1C1E; --van-background-3: #37363B;\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\nhtml[data-theme='light']{\n  --van-text-color: #323233; --van-text-color-2: #969799; --van-text-color-3: #C8C9CC;\n  --van-border-color: #EBEDF0; --van-active-color: #F2F3F5;\n  --van-background: #F7F8FA; --van-background-2: #FFFFFF; --van-background-3: #FFFFFF;\n}\nhtml[data-theme='dark']{\n  --van-text-color: #F5F5F5; --van-text-color-2: #707070; --van-text-color-3: #4D4D4D;\n  --van-border-color: #3A3A3C; --van-active-color: #3A3A3C;\n  --van-background: #000000; --van-background-2: #1C1C1E; --van-background-3: #37363B;\n}\n\n/* 4. 组件只引用变量 */\nbody{ background: var(--van-background); color: var(--van-text-color); }\n.van-cell{ background: var(--van-background-2); }\n.van-cell::after{ border-bottom-color: var(--van-border-color); }\n.van-nav-bar, .van-tabbar{ background: var(--van-background-2); }\n.van-dialog{ background: var(--van-background-2); }",
+    "bullets": [
+      "**覆盖范围有限是官方原值，不是遗漏**：`.van-theme-dark` 官方只声明 8 个变量——文字 `#F5F5F5` / `#707070` / `#4D4D4D`、边框与激活态 `#3A3A3C`、背景 `#000000` / `#1C1C1E` / `#37363B`。",
+      "**红蓝绿橙与灰阶不换档**：`--van-red` `#EE0A24`、`--van-blue` `#1989FA`、`--van-green` `#07C160`、`--van-orange` `#FF976A` 与 `--van-gray-1..8` 在深浅两版完全一致，官方刻意不重算。",
+      "深色不是纯黑反色：页面是 `#000000`，一级容器 `#1C1C1E`，三级容器 `#37363B`，靠色差而非阴影分层（全库零 `box-shadow`）。",
+      "辅助文字在深色下比浅色更暗（`#969799 → #707070`、`#C8C9CC → #4D4D4D`），这是官方原值而非常规提亮，实际可读性**需人工复核**。",
+      "另有两个组件级深色覆盖：`--van-button-plain-background: transparent`（plain 按钮去掉白底）与 `--van-number-keyboard-background` 系列（键盘用 gray-8 / gray-7 / gray-6）。",
+      "`ConfigProvider` 的 `themeVarsDark` / `themeVarsLight` 可在不改 CSS 的前提下分别给两版追加变量；`themeVarsScope: 'global'` 会同步到 `documentElement`。",
+      "结构、间距、字号、圆角在两版完全一致，深色只改色值；组件 CSS 一律引用 `var(--van-*)`，不出现字面 hex。"
+    ]
   }
 }

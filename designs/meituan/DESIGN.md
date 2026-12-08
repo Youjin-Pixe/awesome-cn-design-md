@@ -239,6 +239,173 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 .mt-btn-ink{ background:#111925; color:#FFFFFF; border:0; border-radius:6px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="mt-btn-area" role="group" aria-label="下单操作">
+  <button type="button" class="mt-btn mt-btn--primary" aria-label="去结算">
+    去结算
+  </button>
+  <button type="button" class="mt-btn mt-btn--secondary" aria-label="加入购物车">
+    加入购物车
+  </button>
+  <button type="button" class="mt-btn mt-btn--ink" aria-label="分享给朋友">
+    分享
+  </button>
+  <button type="button" class="mt-btn mt-btn--primary mt-btn--disabled"
+          disabled aria-disabled="true">
+    未达到起送价
+  </button>
+  <button type="button" class="mt-btn mt-btn--primary mt-btn--loading"
+          aria-busy="true" aria-live="polite">
+    <span class="mt-btn__spinner" aria-hidden="true"></span>
+    <span class="mt-btn__label">正在提交订单</span>
+  </button>
+</div>
+<form class="mt-btn-form" aria-label="快捷下单">
+  <button type="submit" class="mt-btn mt-btn--primary mt-btn--block">
+    立即下单 · ¥32.5
+  </button>
+  <button type="reset" class="mt-btn mt-btn--secondary mt-btn--block">
+    清空已选商品
+  </button>
+</form>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.mt-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:44px; padding:0 20px; border:0; border-radius:var(--adm-radius-s);
+  font-size:var(--adm-font-size-7); font-weight:500; line-height:24px;
+  color:var(--mt-ink); background:var(--adm-color-primary);
+  transition:background-color .2s;
+}
+.mt-btn--secondary{
+  background:var(--mt-surface); color:var(--mt-ink);
+  border:1px solid var(--mt-line);
+}
+.mt-btn--ink{ background:var(--mt-ink); color:var(--mt-on-ink); }
+.mt-btn:hover{ background:var(--mt-primary-hover); }
+.mt-btn:active{ background:var(--mt-primary-active); }
+.mt-btn:focus-visible{
+  outline:none; box-shadow:0 0 0 2px var(--mt-focus-ring);
+}
+.mt-btn--disabled,.mt-btn:disabled{
+  background:var(--mt-fill); color:var(--mt-ink-weak); cursor:not-allowed;
+}
+.mt-btn--loading{ pointer-events:none; }
+.mt-btn--block{ display:flex; width:100%; }
+.mt-btn__spinner{
+  width:14px; height:14px; border-radius:50%;
+  border:2px solid var(--mt-ink-weak); border-top-color:var(--mt-ink);
+  animation:mt-spin .8s linear infinite;
+}
+@keyframes mt-spin{ to{ transform:rotate(360deg); } }
+`;
+
+export function MtButton({
+  type = 'primary', block = false,
+  loading = false, disabled = false, children, onClick, ...rest
+}) {
+  const cls = [
+    'mt-btn', `mt-btn--${type}`,
+    block && 'mt-btn--block',
+    loading && 'mt-btn--loading',
+    disabled && 'mt-btn--disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="mt-btn__spinner" aria-hidden="true" />}
+        <span className="mt-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  type: { type: String, default: 'primary' },
+  block: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="mt-btn"
+    :class="[
+      `mt-btn--${type}`,
+      block && 'mt-btn--block',
+      loading && 'mt-btn--loading',
+      disabled && 'mt-btn--disabled'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="mt-btn__spinner" aria-hidden="true"></span>
+    <span class="mt-btn__label"><slot>去结算</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.mt-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:44px; padding:0 20px; border:0; border-radius:var(--adm-radius-s);
+  font-size:var(--adm-font-size-7); font-weight:500; line-height:24px;
+  color:var(--mt-ink); background:var(--adm-color-primary);
+  transition:background-color .2s;
+}
+.mt-btn--secondary{
+  background:var(--mt-surface); color:var(--mt-ink);
+  border:1px solid var(--mt-line);
+}
+.mt-btn--ink{ background:var(--mt-ink); color:var(--mt-on-ink); }
+.mt-btn:hover{ background:var(--mt-primary-hover); }
+.mt-btn:active{ background:var(--mt-primary-active); }
+.mt-btn:focus-visible{
+  outline:none; box-shadow:0 0 0 2px var(--mt-focus-ring);
+}
+.mt-btn--disabled,.mt-btn:disabled{
+  background:var(--mt-fill); color:var(--mt-ink-weak); cursor:not-allowed;
+}
+.mt-btn--loading{ pointer-events:none; }
+.mt-btn--block{ display:flex; width:100%; }
+.mt-btn__spinner{
+  width:14px; height:14px; border-radius:50%;
+  border:2px solid var(--mt-ink-weak); border-top-color:var(--mt-ink);
+  animation:mt-spin .8s linear infinite;
+}
+@keyframes mt-spin{ to{ transform:rotate(360deg); } }
+</style>
+```
+
 - **美团的 focus ring 是黄色的**（`rgba(255,209,0,.15)`），不是浏览器默认的蓝色 outline。这是美团独有的可访问性样式。
 - **黄底必须配 `#111925` 深墨字，不要配白字**——白字在 `#FFD100` 上对比度不足 2:1，不可读。
 - 按钮高度官方未在 token 层暴露，44px 为推荐值（触控下限），**需人工复核**。
@@ -266,6 +433,205 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 .mt-merchant__meta{ font-size:13px; color:#95989E; margin-top:4px; }
 .mt-merchant__tags{ display:flex; gap:4px; margin-top:8px; }
 .mt-merchant:hover{ box-shadow:0 4px 12px 0 rgba(0,0,0,.1); }  /* 推断 */
+```
+
+**HTML 结构：**
+
+```html
+<article class="mt-merchant" aria-labelledby="mt-shop-1-name">
+  <a class="mt-merchant__link" href="/shop/10086" aria-label="老王牛肉面，评分 4.8，30 分钟送达">
+    <img class="mt-merchant__img" src="/img/shop-10086.jpg"
+         alt="老王牛肉面门店招牌" width="80" height="80" loading="lazy">
+    <div class="mt-merchant__body">
+      <h3 class="mt-merchant__name" id="mt-shop-1-name">老王牛肉面（望京店）</h3>
+      <p class="mt-merchant__score">
+        <span class="mt-merchant__star" aria-hidden="true">★</span>
+        <span class="mt-merchant__rating">4.8 分</span>
+        <span class="mt-merchant__sales">月售 9999+</span>
+      </p>
+      <p class="mt-merchant__meta">
+        <span class="mt-merchant__fee">配送费 ¥3</span>
+        <span class="mt-merchant__sep" aria-hidden="true">|</span>
+        <span class="mt-merchant__distance">1.2km</span>
+      </p>
+      <ul class="mt-merchant__tags" aria-label="服务标签">
+        <li class="mt-tag mt-tag--delivery">30 分钟送达</li>
+        <li class="mt-tag mt-tag--ink">准时达</li>
+        <li class="mt-tag mt-tag--line">起送 ¥20</li>
+      </ul>
+    </div>
+  </a>
+</article>
+<article class="mt-merchant mt-merchant--closed" aria-label="阿强炸鸡，休息中">
+  <div class="mt-merchant__img-wrap">
+    <img class="mt-merchant__img" src="/img/shop-10087.jpg" alt="阿强炸鸡门店" width="80" height="80">
+    <span class="mt-merchant__mask" role="status">休息中</span>
+  </div>
+  <div class="mt-merchant__body">
+    <h3 class="mt-merchant__name">阿强炸鸡（酒仙桥店）</h3>
+    <p class="mt-merchant__meta">月售 3200 · 配送费 ¥4 · 2.4km</p>
+  </div>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `
+.mt-merchant{
+  display:flex; gap:12px; padding:12px;
+  background:var(--mt-surface); border-radius:var(--adm-radius-m);
+  box-shadow:none; position:relative;
+}
+.mt-merchant--bordered{ border:1px solid var(--mt-line); }
+.mt-merchant:hover{ box-shadow:var(--mt-card-hover-shadow); }
+.mt-merchant__img{
+  width:80px; height:80px; flex:none; object-fit:cover;
+  border-radius:var(--adm-radius-s); background:var(--mt-fill);
+}
+.mt-merchant__body{ flex:1; min-width:0; }
+.mt-merchant__name{
+  margin:0; font-size:var(--adm-font-size-7); font-weight:500; line-height:24px;
+  color:var(--mt-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.mt-merchant__meta{
+  margin:4px 0 0; font-size:var(--adm-font-size-main);
+  color:var(--mt-ink-weak);
+}
+.mt-merchant__tags{ display:flex; gap:4px; margin-top:8px; list-style:none; padding:0; }
+.mt-tag{
+  border-radius:var(--adm-radius-sm); padding:2px 6px;
+  font-size:var(--adm-font-size-3); font-weight:500; line-height:18px;
+}
+.mt-tag--delivery{ background:var(--adm-color-primary); color:var(--mt-ink); }
+.mt-tag--ink{ background:var(--mt-ink); color:var(--mt-on-ink); }
+.mt-tag--line{ border:1px solid var(--mt-line); color:var(--mt-ink-2); }
+.mt-merchant__mask{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:var(--mt-ink-65); color:var(--mt-on-ink); border-radius:var(--adm-radius-s);
+}
+.mt-merchant--loading{ pointer-events:none; opacity:.6; }
+`;
+
+export function MtMerchantCard({
+  name = '老王牛肉面（望京店）', rating = '4.8', sales = '月售 9999+',
+  fee = '配送费 ¥3', distance = '1.2km', eta = '30 分钟送达',
+  image, closed = false, loading = false, bordered = false, href = '/shop/10086',
+}) {
+  const cls = ['mt-merchant',
+    bordered && 'mt-merchant--bordered',
+    closed && 'mt-merchant--closed',
+    loading && 'mt-merchant--loading'].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className={cls} aria-label={closed ? `${name}，休息中` : name}
+               aria-busy={loading || undefined}>
+        <a className="mt-merchant__link" href={closed ? undefined : href}
+           aria-disabled={closed || undefined}>
+          <div className="mt-merchant__img-wrap">
+            <img className="mt-merchant__img" src={image} alt={name} width="80" height="80" />
+            {closed && <span className="mt-merchant__mask" role="status">休息中</span>}
+          </div>
+          <div className="mt-merchant__body">
+            <h3 className="mt-merchant__name">{name}</h3>
+            <p className="mt-merchant__meta">{rating} 分 · {sales}</p>
+            <p className="mt-merchant__meta">{fee} · {distance}</p>
+            <ul className="mt-merchant__tags">
+              <li className="mt-tag mt-tag--delivery">{eta}</li>
+              <li className="mt-tag mt-tag--ink">准时达</li>
+              <li className="mt-tag mt-tag--line">起送 ¥20</li>
+            </ul>
+          </div>
+        </a>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  name: { type: String, default: '老王牛肉面（望京店）' },
+  rating: { type: String, default: '4.8' },
+  sales: { type: String, default: '月售 9999+' },
+  fee: { type: String, default: '配送费 ¥3' },
+  distance: { type: String, default: '1.2km' },
+  eta: { type: String, default: '30 分钟送达' },
+  image: { type: String, default: '' },
+  href: { type: String, default: '/shop/10086' },
+  closed: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  bordered: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <article
+    class="mt-merchant"
+    :class="{
+      'mt-merchant--bordered': bordered,
+      'mt-merchant--closed': closed,
+      'mt-merchant--loading': loading
+    }"
+    :aria-label="closed ? `${name}，休息中` : name"
+    :aria-busy="loading || undefined"
+  >
+    <a class="mt-merchant__link" :href="closed ? undefined : href"
+       :aria-disabled="closed || undefined">
+      <div class="mt-merchant__img-wrap">
+        <img class="mt-merchant__img" :src="image" :alt="name" width="80" height="80">
+        <span v-if="closed" class="mt-merchant__mask" role="status">休息中</span>
+      </div>
+      <div class="mt-merchant__body">
+        <h3 class="mt-merchant__name">{{ name }}</h3>
+        <p class="mt-merchant__meta">{{ rating }} 分 · {{ sales }}</p>
+        <p class="mt-merchant__meta">{{ fee }} · {{ distance }}</p>
+        <ul class="mt-merchant__tags">
+          <li class="mt-tag mt-tag--delivery">{{ eta }}</li>
+          <li class="mt-tag mt-tag--ink">准时达</li>
+          <li class="mt-tag mt-tag--line">起送 ¥20</li>
+        </ul>
+      </div>
+    </a>
+  </article>
+</template>
+
+<style scoped>
+.mt-merchant{
+  display:flex; gap:12px; padding:12px; position:relative;
+  background:var(--mt-surface); border-radius:var(--adm-radius-m); box-shadow:none;
+}
+.mt-merchant--bordered{ border:1px solid var(--mt-line); }
+.mt-merchant:hover{ box-shadow:var(--mt-card-hover-shadow); }
+.mt-merchant__img{
+  width:80px; height:80px; flex:none; object-fit:cover;
+  border-radius:var(--adm-radius-s); background:var(--mt-fill);
+}
+.mt-merchant__body{ flex:1; min-width:0; }
+.mt-merchant__name{
+  margin:0; font-size:var(--adm-font-size-7); font-weight:500; line-height:24px;
+  color:var(--mt-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.mt-merchant__meta{ margin:4px 0 0; font-size:var(--adm-font-size-main); color:var(--mt-ink-weak); }
+.mt-merchant__tags{ display:flex; gap:4px; margin-top:8px; list-style:none; padding:0; }
+.mt-tag{
+  border-radius:var(--adm-radius-sm); padding:2px 6px;
+  font-size:var(--adm-font-size-3); font-weight:500; line-height:18px;
+}
+.mt-tag--delivery{ background:var(--adm-color-primary); color:var(--mt-ink); }
+.mt-tag--ink{ background:var(--mt-ink); color:var(--mt-on-ink); }
+.mt-tag--line{ border:1px solid var(--mt-line); color:var(--mt-ink-2); }
+.mt-merchant__mask{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:var(--mt-ink-65); color:var(--mt-on-ink); border-radius:var(--adm-radius-s);
+}
+.mt-merchant--loading{ pointer-events:none; opacity:.6; }
+</style>
 ```
 
 - 商家卡的信息层级固定六层：店名 → 评分 → 月售 → 配送费 → 送达时间 → 距离。
@@ -305,6 +671,181 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 }
 ```
 
+**HTML 结构：**
+
+```html
+<form class="mt-search" role="search" aria-label="搜索商家与商品">
+  <button type="button" class="mt-search__loc" aria-label="当前定位：望京 SOHO，点击切换地址">
+    <span class="mt-search__loc-icon" aria-hidden="true">⌖</span>
+    <span class="mt-search__loc-text">望京 SOHO</span>
+  </button>
+  <label class="mt-search__label" for="mt-search-input">搜索商家、商品</label>
+  <input class="mt-search__input" id="mt-search-input" type="search" name="q"
+         placeholder="搜索商家、商品" autocomplete="off"
+         aria-describedby="mt-search-hint" aria-autocomplete="list"
+         aria-controls="mt-search-list" aria-expanded="false">
+  <button type="submit" class="mt-search__btn">搜索</button>
+</form>
+<p class="mt-search__hint" id="mt-search-hint">支持按店名、商品名、菜系搜索</p>
+<ul class="mt-search__list" id="mt-search-list" role="listbox" aria-label="搜索建议">
+  <li class="mt-search__item" role="option" aria-selected="false">老王牛肉面</li>
+  <li class="mt-search__item" role="option" aria-selected="false">牛肉面 拼单</li>
+  <li class="mt-search__item" role="option" aria-selected="false">望京 轻食</li>
+</ul>
+<input class="mt-search__input mt-search__input--disabled" type="search"
+       value="定位中，请稍候" disabled aria-disabled="true" aria-label="搜索不可用">
+```
+
+**React：**
+
+```jsx
+const searchCss = `
+.mt-search{
+  display:flex; align-items:center; gap:8px;
+  height:40px; padding-left:12px; overflow:hidden;
+  background:var(--mt-surface); border:1px solid var(--mt-line);
+  border-radius:var(--adm-radius-s);
+}
+.mt-search:focus-within{
+  border-color:var(--adm-color-primary);
+  box-shadow:0 0 0 2px var(--mt-focus-ring);
+}
+.mt-search__input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  font-size:var(--adm-font-size-6); line-height:22px; color:var(--mt-ink);
+}
+.mt-search__input::placeholder{ color:var(--mt-ink-weak); }
+.mt-search__btn{
+  height:32px; padding:0 16px; border:0; border-radius:var(--adm-radius-s);
+  background:var(--adm-color-primary); color:var(--mt-ink);
+  font-size:var(--adm-font-size-6); font-weight:500; cursor:pointer;
+}
+.mt-search__btn:hover{ background:var(--mt-primary-hover); }
+.mt-search__btn:active{ background:var(--mt-primary-active); }
+.mt-search__btn:disabled{ background:var(--mt-fill); color:var(--mt-ink-weak); cursor:not-allowed; }
+.mt-search__input:disabled{ color:var(--mt-ink-weak); cursor:not-allowed; }
+.mt-search--loading .mt-search__btn{ pointer-events:none; opacity:.7; }
+`;
+
+export function MtSearch({
+  placeholder = '搜索商家、商品', defaultValue = '',
+  loading = false, disabled = false, onSubmit, onChange, ...rest
+}) {
+  return (
+    <>
+      <style>{searchCss}</style>
+      <form
+        className={['mt-search', loading && 'mt-search--loading'].filter(Boolean).join(' ')}
+        role="search"
+        aria-label="搜索商家与商品"
+        onSubmit={(e) => { e.preventDefault(); if (!disabled && !loading) onSubmit?.(e); }}
+      >
+        <label className="mt-search__label" htmlFor="mt-search-input" hidden>搜索商家、商品</label>
+        <input
+          id="mt-search-input"
+          className="mt-search__input"
+          type="search"
+          name="q"
+          placeholder={placeholder}
+          defaultValue={defaultValue}
+          disabled={disabled}
+          aria-disabled={disabled || undefined}
+          aria-busy={loading || undefined}
+          autoComplete="off"
+          onChange={onChange}
+          {...rest}
+        />
+        <button type="submit" className="mt-search__btn"
+                disabled={disabled || loading}>
+          {loading ? '搜索中' : '搜索'}
+        </button>
+      </form>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+import { ref } from 'vue'
+
+const props = withDefaults(defineProps({
+  placeholder: { type: String, default: '搜索商家、商品' },
+  modelValue: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['update:modelValue', 'submit'])
+const inner = ref(props.modelValue)
+function onInput (e) {
+  inner.value = e.target.value
+  emit('update:modelValue', inner.value)
+}
+function onSubmit () {
+  if (props.disabled || props.loading) return
+  emit('submit', inner.value)
+}
+</script>
+
+<template>
+  <form
+    class="mt-search"
+    :class="{ 'mt-search--loading': loading }"
+    role="search"
+    aria-label="搜索商家与商品"
+    @submit.prevent="onSubmit"
+  >
+    <label class="mt-search__label" for="mt-search-input" hidden>搜索商家、商品</label>
+    <input
+      id="mt-search-input"
+      class="mt-search__input"
+      type="search"
+      name="q"
+      :placeholder="placeholder"
+      :value="inner"
+      :disabled="disabled"
+      :aria-disabled="disabled || undefined"
+      :aria-busy="loading || undefined"
+      autocomplete="off"
+      @input="onInput"
+    >
+    <button type="submit" class="mt-search__btn" :disabled="disabled || loading">
+      {{ loading ? '搜索中' : '搜索' }}
+    </button>
+  </form>
+</template>
+
+<style scoped>
+.mt-search{
+  display:flex; align-items:center; gap:8px;
+  height:40px; padding-left:12px; overflow:hidden;
+  background:var(--mt-surface); border:1px solid var(--mt-line);
+  border-radius:var(--adm-radius-s);
+}
+.mt-search:focus-within{
+  border-color:var(--adm-color-primary);
+  box-shadow:0 0 0 2px var(--mt-focus-ring);
+}
+.mt-search__input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  font-size:var(--adm-font-size-6); line-height:22px; color:var(--mt-ink);
+}
+.mt-search__input::placeholder{ color:var(--mt-ink-weak); }
+.mt-search__btn{
+  height:32px; padding:0 16px; border:0; border-radius:var(--adm-radius-s);
+  background:var(--adm-color-primary); color:var(--mt-ink);
+  font-size:var(--adm-font-size-6); font-weight:500; cursor:pointer;
+}
+.mt-search__btn:hover{ background:var(--mt-primary-hover); }
+.mt-search__btn:active{ background:var(--mt-primary-active); }
+.mt-search__btn:disabled{ background:var(--mt-fill); color:var(--mt-ink-weak); cursor:not-allowed; }
+.mt-search__input:disabled{ color:var(--mt-ink-weak); cursor:not-allowed; }
+.mt-search--loading .mt-search__btn{ pointer-events:none; opacity:.7; }
+</style>
+```
+
 - 搜索框圆角 `6px`（官方圆角主档位），不要用胶囊。
 - 搜索框高度官方未公开 token，40px 为推荐值，**需人工复核**。
 
@@ -332,6 +873,48 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 }
 ```
 
+**HTML 结构：**
+
+```html
+<nav class="mt-cat-grid" aria-label="商品品类入口">
+  <ul class="mt-cat-grid__list" role="list">
+    <li class="mt-cat">
+      <a class="mt-cat__link" href="/cat/waimai" aria-current="page">
+        <span class="mt-cat__icon" aria-hidden="true">
+          <img src="/icon/waimai.svg" alt="" width="48" height="48">
+        </span>
+        <span class="mt-cat__label">外卖</span>
+      </a>
+    </li>
+    <li class="mt-cat">
+      <a class="mt-cat__link" href="/cat/daodian">
+        <span class="mt-cat__icon" aria-hidden="true">
+          <img src="/icon/daodian.svg" alt="" width="48" height="48">
+        </span>
+        <span class="mt-cat__label">到店</span>
+      </a>
+    </li>
+    <li class="mt-cat">
+      <a class="mt-cat__link" href="/cat/jiudian">
+        <span class="mt-cat__icon" aria-hidden="true">
+          <img src="/icon/jiudian.svg" alt="" width="48" height="48">
+        </span>
+        <span class="mt-cat__label">酒店</span>
+      </a>
+    </li>
+    <li class="mt-cat">
+      <a class="mt-cat__link" href="/cat/maicai">
+        <span class="mt-cat__icon" aria-hidden="true">
+          <img src="/icon/maicai.svg" alt="" width="48" height="48">
+          <span class="mt-cat__badge" aria-label="有 3 个新活动">3</span>
+        </span>
+        <span class="mt-cat__label">买菜</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+```
+
 - 金刚区一行 5 个是美团的通行做法（首屏 8~10 个品类折成两行）。
 - 图标底色用 `#F7F8F9`（官方页面底色），不要用纯白——纯白图标在白底上会失去边界。
 
@@ -357,6 +940,28 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 .mt-badge{ min-width:16px; height:16px; padding:0 4px; border-radius:50%; background:#FF3141; color:#FFFFFF; font-size:10px; font-weight:500; display:inline-flex; align-items:center; justify-content:center; }
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="mt-tag-list" aria-label="商家服务标签">
+  <li class="mt-tag mt-tag--promo">满 30 减 5</li>
+  <li class="mt-tag mt-tag--tint">新客立减</li>
+  <li class="mt-tag mt-tag--ink">准时达</li>
+  <li class="mt-tag mt-tag--ink">品质商家</li>
+  <li class="mt-tag mt-tag--line">配送费 ¥3</li>
+  <li class="mt-tag mt-tag--line">起送 ¥20</li>
+  <li class="mt-tag mt-tag--delivery">30 分钟送达</li>
+</ul>
+<button type="button" class="mt-icon-btn" aria-label="购物车，3 件商品">
+  <span class="mt-icon-btn__icon" aria-hidden="true">🛒</span>
+  <span class="mt-badge" role="status" aria-live="polite">3</span>
+</button>
+<p class="mt-tag-note">
+  <span class="mt-tag mt-tag--promo">限时</span>
+  <span class="mt-tag-note__text">满减与配送费同时生效</span>
+</p>
+```
+
 - **黄色标签上的字必须是 `#111925`，绝不能是白字。** 白字在 `#FFD100` 上不可读。
 - 标签圆角用 `4px`（官方圆角档位之一），比卡片的 `8px` 小一档。
 
@@ -379,6 +984,47 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 .mt-checkout__total{ font-size:18px; font-weight:700; color:#111925; }
 .mt-checkout__fee{ font-size:12px; color:#95989E; }
 .mt-checkout__btn{ height:40px; padding:0 24px; background:#FFD100; color:#111925; border:0; border-radius:6px; font-size:16px; font-weight:500; }
+```
+
+**HTML 结构：**
+
+```html
+<nav class="mt-tabbar" aria-label="主导航">
+  <ul class="mt-tabbar__list" role="list">
+    <li class="mt-tab is-active" role="none">
+      <a class="mt-tab__link" href="/home" aria-current="page">
+        <span class="mt-tab__icon" aria-hidden="true">⌂</span>
+        <span class="mt-tab__label">首页</span>
+      </a>
+    </li>
+    <li class="mt-tab" role="none">
+      <a class="mt-tab__link" href="/nearby">
+        <span class="mt-tab__icon" aria-hidden="true">◎</span>
+        <span class="mt-tab__label">附近</span>
+      </a>
+    </li>
+    <li class="mt-tab" role="none">
+      <a class="mt-tab__link" href="/orders">
+        <span class="mt-tab__icon" aria-hidden="true">☰</span>
+        <span class="mt-tab__label">订单</span>
+        <span class="mt-badge" aria-label="2 个进行中订单">2</span>
+      </a>
+    </li>
+    <li class="mt-tab" role="none">
+      <a class="mt-tab__link" href="/me">
+        <span class="mt-tab__icon" aria-hidden="true">☺</span>
+        <span class="mt-tab__label">我的</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+<div class="mt-checkout" role="region" aria-label="结算栏">
+  <div class="mt-checkout__price">
+    <span class="mt-checkout__total" aria-label="合计 32 元 5 角">¥32.5</span>
+    <span class="mt-checkout__fee">另需配送费 ¥3</span>
+  </div>
+  <button type="button" class="mt-checkout__btn">去结算</button>
+</div>
 ```
 
 - **激活 tab 的图标用 `#FFD100`，文字用 `#111925`**——黄字在白底上不可读，所以文字保持深墨。
@@ -413,8 +1059,141 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 .mt-scrim{ background:rgba(17,25,37,.65); }  /* 推断，需人工复核 */
 ```
 
+**HTML 结构：**
+
+```html
+<div class="mt-scrim" aria-hidden="true"></div>
+<div class="mt-popover" role="dialog" aria-modal="true"
+     aria-labelledby="mt-pop-title" aria-describedby="mt-pop-desc">
+  <h3 class="mt-popover__title" id="mt-pop-title">选择配送方式</h3>
+  <p class="mt-popover__desc" id="mt-pop-desc">当前地址支持专送与快送</p>
+  <ul class="mt-popover__list" role="radiogroup" aria-label="配送方式">
+    <li class="mt-popover__item is-checked" role="radio" aria-checked="true" tabindex="0">
+      <span class="mt-popover__name">美团专送</span>
+      <span class="mt-popover__eta">30 分钟送达</span>
+    </li>
+    <li class="mt-popover__item" role="radio" aria-checked="false" tabindex="-1">
+      <span class="mt-popover__name">到店自取</span>
+      <span class="mt-popover__eta">约 15 分钟可取</span>
+    </li>
+  </ul>
+  <div class="mt-popover__actions">
+    <button type="button" class="mt-btn mt-btn--secondary">取消</button>
+    <button type="button" class="mt-btn mt-btn--primary">确认</button>
+  </div>
+</div>
+<div class="mt-bottombar" role="region" aria-label="筛选">
+  <button type="button" class="mt-bottombar__btn">综合排序</button>
+  <button type="button" class="mt-bottombar__btn">距离最近</button>
+  <button type="button" class="mt-bottombar__btn" aria-expanded="false">筛选</button>
+</div>
+```
+
 - **美团只有单层阴影，没有双层投影。** 这与淘宝的双层促销投影完全相反。
 - **底部浮层的阴影是负 Y 偏移**（`0 -2px 10px 0`）——投影向上打，因为光从上方来。复刻时照抄这个方向。
+
+### 宿主环境规范
+
+美团的产品形态是「美团小程序 + 移动端 Web + 官网营销站」三层。官网（`www.meituan.com`）是 Next.js + tailwind 项目，它的 `:root` 里**直接携带了 antd-mobile 的 `--adm-*` 变量体系**——这意味着移动端 Web 与小程序端共享同一套 token 命名，只是尺寸单位要按宿主重写一遍。下面区分「官方 CSS 可核实」与「宿主层约定、需人工复核」两类数值。**注意：美团从未公开过 App / 小程序的 design token 仓库**，本次 GitHub 检索 `org:meituan design` 全部返回 0 结果。
+
+#### 美团小程序（宿主环境约定）
+
+本块数值属于小程序宿主层约定或本文推荐值，**美团官方未公开小程序设计规范，需人工复核**；可核实的 `--adm-*` token 在下一块。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 设计稿宽度 | `750rpx` | 小程序通用约定以 750rpx 为设计稿基准；美团官方未声明此值，**需人工复核** |
+| rpx 换算 | `1rpx = 屏宽 / 750` | 在 375px 宽设备上 2rpx = 1px。官方 `--adm-font-size-main: 13px` 对应 26rpx，**需人工复核** |
+| 正文基准字号 | `13px（`--adm-font-size-main`）` | 官方 `:root` 中 `--adm-font-size-main: var(--adm-font-size-5)`，即 13px。这是 antd-mobile 携带值，**美团是否覆盖未确认，需人工复核** |
+| 自定义导航栏高度 | `需人工复核` | 美团小程序导航栏高度与胶囊避让规则未在本 spec 的来源中记录；实现上应通过 `wx.getMenuButtonBoundingClientRect()` 实测后避让，不要硬编码 |
+| tabBar 高度 | `需人工复核` | 小程序原生 tabBar 默认高度与本 spec 的 Web 侧 50px（推荐值）不一致；**需人工复核** |
+| 底部安全区 | `env(safe-area-inset-bottom)` | 全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；美团官网 CSS 未声明安全区规则，**需人工复核** |
+| 导航栏背景色 | `#FFD100（推荐）/ #FFFFFF（推荐）` | 官方未公开小程序 `navigationBarBackgroundColor`；推荐主入口页用 `#FFD100`、二级页用 `#FFFFFF`，**需人工复核** |
+
+```css
+/* 宿主层：状态栏 + 自定义导航栏 + 底部安全区合成 */
+.page{
+  --status-bar-height: 0px;  /* 由 wx.getWindowInfo().statusBarHeight 注入 */
+  padding-top: var(--status-bar-height);
+  background: var(--mt-bg);
+  color: var(--mt-ink);
+}
+.mt-navbar-custom{
+  height: calc(44px + var(--status-bar-height));   /* 44px 需人工复核 */
+  padding-top: var(--status-bar-height);
+  background: var(--mt-surface);
+  border-bottom: 1px solid var(--mt-line);
+}
+.mt-tabbar{
+  height: calc(50px + env(safe-area-inset-bottom, 0px));   /* 50px 需人工复核 */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--mt-surface);
+  border-top: 1px solid var(--mt-line);
+}
+.mt-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }
+.mt-scrim-full{ background: rgba(0,0,0,.85); backdrop-filter: blur(3px); }   /* 官方全屏遮罩 */
+```
+
+- 小程序端不要直接照抄美团官网的 px 值：先用 750rpx 设计稿换算，`--adm-font-size-main` 的 13px → 26rpx，按钮高 44px → 88rpx。
+- 自定义导航栏必须同时容纳状态栏与右上角胶囊；用 `wx.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。
+- 底部固定元素（tabBar、结算栏、Toast）一律叠加 `env(safe-area-inset-bottom)`。
+- **美团没有公开小程序设计规范**——本块所有尺寸都是宿主约定或推荐值，落地前需人工复核。
+
+#### 美团移动端 Web / 官网（官方 `--adm-*` 可核实）
+
+以下 token 全部来自美团官网线上生产 CSS 的 `:root` 声明，可直接引用。**关键：美团只覆盖了 `--adm-color-primary` 与 `--adm-radius-s` 两个值，其余均为 antd-mobile 上游默认值经官方 CSS 携带。**
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| --adm-color-primary | `#ffd100` | **美团覆盖**。antd-mobile 上游默认是 `#1677ff`，美团官网 CSS 中改为 `#ffd100`——这是美团接入 antd-mobile 主题的唯一主色改动 |
+| --adm-color-success / warning / danger | `#00b578 / #ff8f1f / #ff3141` | **与 antd-mobile 上游默认值逐字相同**（已抓取上游 `theme-default.less` 比对）。属于「第三方库默认值经官方 CSS 携带」，**不是美团品牌自定义状态色**；美团产品内是否真的用作状态色未确认，**需人工复核** |
+| --adm-radius-s | `6px` | **美团覆盖**。antd-mobile 上游默认 4px，美团改为 6px——对应本 spec 的「按钮 / 搜索框 / 商家图」主圆角档位 |
+| --adm-radius-m / -l | `8px / 12px` | 与 antd-mobile 上游默认一致，未被美团覆盖。对应卡片圆角与卡片内 padding |
+| 字阶 --adm-font-size-1 ~ -10 | `9px → 18px（共 10 档）` | 官方 `:root` 完整声明。`--adm-font-size-main: var(--adm-font-size-5)` 即 13px。**字重与行高的成对 token 表官方未提供，需人工复核** |
+| 官方断点（tailwind 默认） | `640 / 768 / 1024 / 1280 / 1536px` | 官方 `.container` 的断点声明。官网 CSS 中可见 `.md:bg-[#e7e8e9]` 等 `md:` 前缀类，证实使用 tailwind 响应式前缀 |
+| 官方自定义断点 | `1080 / 1180 / 1320px` | 官方 CSS 中另有 `@media (min-width:1080px / 1180px / 1320px)`，是官网营销站自己的档位，**不是 App 栅格** |
+| 全屏遮罩 | `rgba(0,0,0,.85) + blur(3px)` | 官方 `.S{backdrop-filter:blur(3px);background:rgba(0,0,0,.85)}`（fixed、z-index 10001）。**注意本 spec 原推导的 `rgba(17,25,37,.65)` 实际是引用块文字色，不是蒙层** |
+| 抽屉遮罩 | `rgba(0,0,0,.5)` | 官方 `.kP{background-color:rgba(0,0,0,.5)}` |
+| 安全区 | `env(safe-area-inset-*)` | 官方官网 CSS **未声明**安全区规则；移动端 Web 应按宿主约定叠加 `env(safe-area-inset-bottom)`，**需人工复核** |
+
+```css
+/* 直接复用美团官网携带的 antd-mobile token，不硬编码 hex */
+:root{
+  /* antd-mobile 原生 token（美团官网 CSS 原样携带） */
+  --adm-color-primary: #ffd100;   /* 美团覆盖，上游默认 #1677ff */
+  --adm-color-success: #00b578;   /* 上游默认，经官方 CSS 携带 */
+  --adm-color-warning: #ff8f1f;   /* 上游默认，经官方 CSS 携带 */
+  --adm-color-danger:  #ff3141;   /* 上游默认，经官方 CSS 携带 */
+  --adm-radius-s: 6px;            /* 美团覆盖，上游默认 4px */
+  --adm-radius-m: 8px;
+  --adm-radius-l: 12px;
+  --adm-font-size-main: var(--adm-font-size-5);   /* 13px */
+
+  /* 美团自有语义层（引用上方 token） */
+  --mt-surface: #FFFFFF;
+  --mt-bg: #F7F8F9;
+  --mt-fill: #F5F5F5;
+  --mt-ink: #111925;
+  --mt-ink-2: #343B45;
+  --mt-ink-weak: #95989E;
+  --mt-ink-65: rgba(17,25,37,.65);
+  --mt-on-ink: #FFFFFF;
+  --mt-line: #E7E8E9;
+  --mt-focus-ring: rgba(255,209,0,.15);
+  --mt-card-hover-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+/* 官方断点体系 */
+@media (min-width: 768px){  .mt-container{ max-width: 640px; } }
+@media (min-width: 1024px){ .mt-container{ max-width: 1024px; } }
+@media (min-width: 1280px){ .mt-container{ max-width: 1280px; } }
+@media (min-width: 1536px){ .mt-container{ max-width: 1536px; } }
+```
+
+- 写美团移动端 Web 时**优先引用 `--adm-*` 变量**，不要写死 `#FFD100`——这样换主题只需要改一处 `:root`。
+- **状态色不要自己发明**：官方 CSS 携带的 `--adm-color-success/warning/danger` 就是官方值，直接引用。
+- **圆角只认 `--adm-radius-s/m/l` 三档**（6/8/12px）；标签用的 4px 来自 antd 上游 `--adm-radius-xs`，需人工复核。
+- 官方断点 640/768/1024/1280/1536px 属于**官网营销站**；App 内不做这套响应式，App 是固定单列流。
 
 ## 5. Layout Principles
 
@@ -469,6 +1248,87 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 | Focus Ring | `0 0 0 2px rgba(255,209,0,.15)` | 所有可聚焦元素的黄色焦点环。官方 CSS 原文（带 `!important`），**美团独有** | [来源](https://s3plus.meituan.net/static-prod01/com.sankuai.fspfecap.officeweb-files/_next/static/css/668dfb85b065198e.css) |
 | Scrim | `rgba(17,25,37,.65)` | 弹窗蒙层。复用深墨 `#111925` 透明版，**推荐值，需人工复核** | — |
 
+### 深色模式实现
+
+**重要前提：美团官方没有深色模式。** 已逐个检索 5 个官方 CSS 文件（`668dfb85b065198e` / `55bc25df599c39da` / `a08b97a674bb24b3` / `80a228e99994b2b0` / `e3d5eba980b5d2b6`），`prefers-color-scheme` 与 `[data-theme=dark]` 的**命中数均为 0**。`tech.meituan.com` 的 `[data-theme=dark]{--vp-c-bg:#1b1b1f;--vp-c-text:rgb(235 235 245 / 86%)}` 属于 **VitePress 博客主题的 `--vp-*` 命名空间，不是美团产品 design token，不可采用**。因此**下面所有深色值全部为推导值，需人工复核**——落地前必须与美团设计团队确认。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）——**美团官方未采用任何切换策略，此为本文建议方案**
+
+```css
+/* 1. 浅色默认（全部为官方 CSS 一手值） */
+:root{
+  --adm-color-primary: #ffd100;          /* 美团覆盖 antd 默认 #1677ff */
+  --adm-color-success: #00b578;          /* antd-mobile 上游默认 */
+  --adm-color-warning: #ff8f1f;
+  --adm-color-danger:  #ff3141;
+  --adm-radius-s: 6px;                   /* 美团覆盖 antd 默认 4px */
+  --adm-radius-m: 8px;
+  --adm-radius-l: 12px;
+  --mt-bg: #F7F8F9;
+  --mt-surface: #FFFFFF;
+  --mt-fill: #F5F5F5;
+  --mt-ink: #111925;
+  --mt-ink-2: #343B45;
+  --mt-ink-weak: #95989E;
+  --mt-line: #E7E8E9;
+  --mt-on-primary: #111925;
+  --mt-focus-ring: rgba(255,209,0,.15);
+  --mt-card-hover-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+/* 2. 跟随系统深色 —— 全部推导值，需人工复核 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --mt-bg: #111925;
+    --mt-surface: #1A2028;
+    --mt-fill: #2A323C;
+    --mt-ink: #F7F8F9;
+    --mt-ink-2: #B8BEC6;
+    --mt-ink-weak: #6E7681;
+    --mt-line: #2A323C;
+    --mt-on-primary: #111925;            /* 黄底仍然配深墨，不换档 */
+    --mt-focus-ring: rgba(255,209,0,.28);
+    --mt-card-hover-shadow: none;
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） —— 推导值，需人工复核 */
+:root[data-theme='light']{
+  --mt-bg: #F7F8F9;  --mt-surface: #FFFFFF;  --mt-fill: #F5F5F5;
+  --mt-ink: #111925; --mt-ink-2: #343B45;    --mt-ink-weak: #95989E;
+  --mt-line: #E7E8E9;
+  --mt-focus-ring: rgba(255,209,0,.15);
+  --mt-card-hover-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+:root[data-theme='dark']{
+  --mt-bg: #111925; --mt-surface: #1A2028; --mt-fill: #2A323C;
+  --mt-ink: #F7F8F9; --mt-ink-2: #B8BEC6;  --mt-ink-weak: #6E7681;
+  --mt-line: #2A323C;
+  --mt-focus-ring: rgba(255,209,0,.28);
+  --mt-card-hover-shadow: none;
+}
+
+/* 4. 组件只引用变量，切换主题不需要第二份样式表 */
+body{ background:var(--mt-bg); color:var(--mt-ink); }
+.mt-merchant{ background:var(--mt-surface); border-radius:var(--adm-radius-m); }
+.mt-merchant:hover{ box-shadow:var(--mt-card-hover-shadow); }
+.mt-btn--primary{ background:var(--adm-color-primary); color:var(--mt-on-primary); }
+.mt-search{ background:var(--mt-surface); border:1px solid var(--mt-line); }
+.mt-search:focus-within{
+  border-color:var(--adm-color-primary);
+  box-shadow:0 0 0 2px var(--mt-focus-ring);
+}
+```
+
+- **本节所有深色值均为推导值，非官方，需人工复核。** 官方 5 个 CSS 文件中 `prefers-color-scheme` 与 `[data-theme=dark]` 命中数均为 0，美团官网不存在深色模式。
+- **不要采用 `tech.meituan.com` 的 `--vp-c-bg:#1b1b1f`。** 那是 VitePress 博客主题的 `--vp-*` 变量，与美团产品 token 体系无关。
+- **主色明黄 `#FFD100` 在深色下不换档**——它本身就是全站最亮的元素，压在近黑画布上依然醒目；黄底上的文字也必须始终保持 `#111925`，不要改成白字。
+- **状态色 `#00b578` / `#ff8f1f` / `#ff3141` 在深色下不换档。** 它们是 antd-mobile 上游默认值的官方携带值，官方没有深色版本，因此按「品牌色与语义色不换档」原则保持一致，**推导，需人工复核**。
+- 推导的深色画布直接复用官方深墨 `#111925` 作页面底、`#1A2028` 作卡片表面——两者都从官方 `#111925` 的冷蓝倾向出发，保证深色下仍然带一点蓝而不是纯灰。**推导，需人工复核**。
+- 深色下**关闭卡片 hover 阴影**（`--mt-card-hover-shadow: none`）：在近黑背景上 `rgba(0,0,0,.08)` 的阴影完全不可见，留着只会浪费渲染。**推导，需人工复核**。
+- 组件 CSS 一律引用 `var(--mt-*)` / `var(--adm-*)`，不出现字面 hex——这样切换主题不需要第二份样式表。
+- 结构、间距、字号、圆角在两版完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -498,6 +1358,162 @@ font-family: MTTiJ, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Source Han
 - ❌ 不要自己发明状态色。官方 CSS 直接包含 antd-mobile 的 `--adm-color-*` token，用它们。
 - ❌ 不要单独引用 `MTTiJ` / `MTTiF` 字体族——它们是美团自研字体，终端用户没装，必须带完整 fallback 链。
 - ❌ 不要把「品类金刚区」的图标底色设成纯白。纯白图标在白底上会失去边界，用 `#F7F8F9`。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 黄底必须配深墨 #111925，绝不能配白字
+
+明黄 `#FFD100` 上的白字对比度只有约 1.46:1，远低于可读下限。
+
+**✅ 正确：**
+
+```css
+.mt-btn--primary{
+  background: var(--adm-color-primary);   /* #ffd100 */
+  color: var(--mt-ink);                   /* #111925 */
+  border: 0;
+  border-radius: var(--adm-radius-s);     /* 6px */
+}
+.mt-tag--delivery{
+  background: var(--adm-color-primary);
+  color: var(--mt-ink);
+  border-radius: 4px;
+}
+```
+
+**❌ 错误：**
+
+```css
+.mt-btn--primary{
+  background: #FFD100;
+  color: #FFFFFF;      /* 对比度仅 1.46:1，完全不可读 */
+  border: 0;
+  border-radius: 6px;
+}
+.mt-tag--delivery{
+  background: #FFD100;
+  color: #FFFFFF;
+  border-radius: 4px;
+}
+```
+
+**为什么：** `#FFD100` 的相对亮度约 0.69，白色是 1.0，两者对比度只有 (1.05)/(0.74) ≈ 1.42~1.46:1，连 WCAG AA 的 4.5:1 门槛的四分之一都不到。而 `#111925`（亮度约 0.01）配 `#FFD100` 的对比度超过 13:1——这正是美团「黄底黑字」效率感的来源：全站对比度最高的组合只留给真正要用户点的地方。
+
+#### 输入框 focus 边框就是 #FFD100，官方已声明
+
+官方 CSS 中 `.ant-input:focus` / `.ant-select-focused` / `.ant-btn:hover` 共 6 处声明了 `border-color:#ffd100!important` + `box-shadow:0 0 0 2px rgba(255,209,0,.15)!important`。
+
+**✅ 正确：**
+
+```css
+.mt-search{
+  background: var(--mt-surface);
+  border: 1px solid var(--mt-line);
+  border-radius: var(--adm-radius-s);
+}
+.mt-search:focus-within{
+  border-color: var(--adm-color-primary);        /* #ffd100，官方声明 */
+  box-shadow: 0 0 0 2px var(--mt-focus-ring);  /* rgba(255,209,0,.15)，官方声明 */
+  outline: none;
+}
+```
+
+**❌ 错误：**
+
+```css
+.mt-search{
+  background: #FFFFFF;
+  border: 1px solid #E7E8E9;
+  border-radius: 6px;
+}
+.mt-search:focus-within{
+  border-color: #1677ff;                        /* antd 默认蓝，不是美团 */
+  box-shadow: 0 0 0 2px rgba(22,111,247,.5);
+  outline: none;
+}
+```
+
+**为什么：** 美团把**品牌色带进了可访问性样式**——焦点环不是通用蓝而是黄色 `rgba(255,209,0,.15)`，配合 `#ffd100` 的边框色，形成一个完整的品牌化 focus 态。照抄 antd-mobile 默认的蓝色 ring 会立刻暴露「这不是美团」。注意边框色与 ring 都带 `!important`，说明官方是为了覆盖 antd 自身样式而加强的。
+
+#### 卡片 hover 阴影官方是 0 4px 20px rgba(0,0,0,.08)，不是 0 4px 12px
+
+官方 CSS 中 `0 4px 20px rgba(0,0,0,.08)` 用于卡片 hover（`.lg:hover:shadow-...`）；`0 4px 12px 0 rgba(0,0,0,.1)` 是下拉菜单（`.k8` / `.ms` / `.mN .mO`）的阴影，**两者用途不同，不能互换**。
+
+**✅ 正确：**
+
+```css
+.mt-merchant{
+  background: var(--mt-surface);
+  border-radius: var(--adm-radius-m);   /* 8px */
+  box-shadow: none;                     /* 默认贴地，零阴影 */
+}
+.mt-merchant:hover{
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);   /* 官方卡片 hover 值 */
+}
+```
+
+**❌ 错误：**
+
+```css
+.mt-merchant{
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px 0 rgba(0,0,0,.1);   /* 这是下拉菜单的阴影档 */
+}
+.mt-merchant:hover{
+  box-shadow: 0 4px 12px 0 rgba(0,0,0,.1), 0 12px 32px rgba(0,0,0,.12);
+}
+```
+
+**为什么：** 美团的深度体系是「贴地而不是浮起」：卡片默认零阴影，只靠页面底色 `#F7F8F9` 与卡片 `#FFFFFF` 的亮度差分隔。hover 时用**扩散更大、透明度更低**的 `0 4px 20px rgba(0,0,0,.08)`（20px 模糊 + .08 透明度）而不是 `0 4px 12px rgba(0,0,0,.1)`——前者更散更淡，符合「极轻阴影」；后者是下拉菜单的档位，用在卡片上会显得生硬。双层投影更是美团完全没有的做法。
+
+#### 状态色用 antd-mobile token，不要自己发明
+
+官方 CSS 的 `:root` 中 `--adm-color-success:#00b578` / `--adm-color-warning:#ff8f1f` / `--adm-color-danger:#ff3141` 与 antd-mobile 上游 `theme-default.less` 的默认值**逐字相同**。
+
+**✅ 正确：**
+
+```css
+.mt-toast--success{ color: var(--adm-color-success); }   /* #00b578 */
+.mt-toast--warning{ color: var(--adm-color-warning); }   /* #ff8f1f */
+.mt-toast--danger{  color: var(--adm-color-danger);  }   /* #ff3141 */
+.mt-badge{ background: var(--adm-color-danger); color: var(--mt-on-ink); }
+```
+
+**❌ 错误：**
+
+```css
+.mt-toast--success{ color: #26C445; }   /* 官网 SVG 图标填充色，不是状态 token */
+.mt-toast--warning{ color: #F5AA15; }   /* 官网 SVG 图标填充色，角色未确认 */
+.mt-toast--danger{  color: #E71F19; }   /* 官网 SVG 图标填充色，角色未确认 */
+.mt-badge{ background: #FF4D4F; color: #FFFFFF; }   /* antd Web 默认，不是 antd-mobile */
+```
+
+**为什么：** `#26C445` / `#E71F19` / `#F5AA15` 只出现在官网 HTML 的内联 SVG `fill` 属性里（图标填充），语义未确认，不能当状态色用。官方真正携带的状态色是 antd-mobile 的三个 token——虽然它们是**第三方库默认值经官方 CSS 携带**，而非美团品牌自定义，但既然官方 CSS 里就写着这三个值，直接引用就是最忠实的复刻。
+
+#### 两个黄分工：#FFD100 做背景，#FFC300 做文字
+
+官方 CSS 中 `#FFD100` 出现 12 次（`.bg-[#FFD100]` / `.border-[#FFD100]` / `--adm-color-primary`），`#FFC300` 以 `.text-[#FFC300]` 形式声明（另有 `i.meituan.com` 的 `.header{border-bottom:3px solid #FFC300}`）。
+
+**✅ 正确：**
+
+```css
+.mt-cta{ background: var(--adm-color-primary); color: var(--mt-ink); }   /* #ffd100 底 */
+.mt-price-note{ color: #FFC300; }                                      /* #FFC300 字 */
+.mt-divider-active{ border-bottom: 3px solid #FFC300; }
+```
+
+**❌ 错误：**
+
+```css
+.mt-cta{ background: #FFC300; color: #FFFFFF; }   /* 文字黄当背景 + 白字，双重错误 */
+.mt-price-note{ color: #FFD100; }               /* 背景黄当文字，在白底上不可读 */
+.mt-divider-active{ border-bottom: 3px solid #FFD100; }
+```
+
+**为什么：** 这两个黄只差 8 个色阶，但官方用它们区分「黄底」与「黄字」两种场景。`#FFC300` 比 `#FFD100` 略深，在白底上做文字时可读性更好；`#FFD100` 更亮，做背景时更醒目。混用会同时破坏两件事：背景不够亮、文字不够深。**注意这个分工本身仍是本文推断，需人工复核。**
 
 ## 8. Responsive Behavior
 

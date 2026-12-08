@@ -250,6 +250,173 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 .nut-button--block { display: block; width: 100%; height: 48px; line-height: 46px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="nut-button-area" role="group" aria-label="商品购买操作">
+  <button type="button" class="nut-button nut-button--primary nut-button--large">
+    立即购买
+  </button>
+  <button type="button" class="nut-button nut-button--plain nut-button--large">
+    加入购物车
+  </button>
+  <button type="button" class="nut-button">查看全部</button>
+  <button type="button" class="nut-button nut-button--small">领券</button>
+  <button type="button" class="nut-button nut-button--mini">收藏</button>
+  <button type="button" class="nut-button nut-button--danger">删除订单</button>
+  <button type="button" class="nut-button nut-button--primary nut-button--disabled"
+          disabled aria-disabled="true">
+    已售罄
+  </button>
+  <button type="button" class="nut-button nut-button--primary nut-button--loading"
+          aria-busy="true" aria-live="polite">
+    <span class="nut-loading" aria-hidden="true"></span>
+    <span class="nut-button__label">正在提交订单</span>
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.nut-button{
+  box-sizing:border-box; display:inline-flex;
+  align-items:center; justify-content:center;
+  height:var(--nut-button-default-height, 38px);
+  padding:var(--nut-button-default-padding, 0 18px);
+  font-size:var(--nut-font-size-2);
+  line-height:var(--nut-button-default-line-height, 36px);
+  border:var(--nut-button-border-width, 1px) solid var(--nut-disable-color);
+  border-radius:var(--nut-button-border-radius, 25px);
+  background:var(--nut-white);
+  color:var(--nut-title-color2);
+  cursor:pointer;
+}
+.nut-button--primary{
+  background:linear-gradient(135deg, var(--nut-primary-color) 0%, var(--nut-primary-color-end) 100%);
+  border-color:var(--nut-primary-color);
+  color:var(--nut-white);
+}
+.nut-button--danger{
+  background:var(--nut-danger-color);
+  border-color:var(--nut-danger-color);
+  color:var(--nut-white);
+}
+.nut-button--mini{ height:var(--nut-button-mini-height, 24px); padding:0 12px; }
+.nut-button--small{ height:var(--nut-button-small-height, 28px); padding:0 12px; }
+.nut-button--large{ height:var(--nut-button-large-height, 48px); }
+.nut-button--block{ display:block; width:100%; }
+.nut-button--disabled{ opacity:var(--nut-button-disabled-opacity, .68); cursor:not-allowed; }
+.nut-button--loading{ pointer-events:none; }
+.nut-loading{ display:inline-block; width:1em; height:1em; margin-right:4px; }
+`;
+
+export function NutButton({
+  type = 'default', size = 'default', block = false,
+  loading = false, disabled = false, children, onClick, ...rest
+}) {
+  const cls = [
+    'nut-button', `nut-button--${type}`,
+    size !== 'default' && `nut-button--${size}`,
+    block && 'nut-button--block',
+    loading && 'nut-button--loading',
+    disabled && 'nut-button--disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="nut-loading" aria-hidden="true" />}
+        <span className="nut-button__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  type: { type: String, default: 'default' },
+  size: { type: String, default: 'default' },
+  block: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="nut-button"
+    :class="[
+      `nut-button--${type}`,
+      size !== 'default' && `nut-button--${size}`,
+      block && 'nut-button--block',
+      loading && 'nut-button--loading',
+      disabled && 'nut-button--disabled'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="nut-loading" aria-hidden="true"></span>
+    <span class="nut-button__label"><slot>立即购买</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.nut-button{
+  box-sizing:border-box; display:inline-flex;
+  align-items:center; justify-content:center;
+  height:var(--nut-button-default-height, 38px);
+  padding:var(--nut-button-default-padding, 0 18px);
+  font-size:var(--nut-font-size-2);
+  line-height:var(--nut-button-default-line-height, 36px);
+  border:var(--nut-button-border-width, 1px) solid var(--nut-disable-color);
+  border-radius:var(--nut-button-border-radius, 25px);
+  background:var(--nut-white);
+  color:var(--nut-title-color2);
+  cursor:pointer;
+}
+.nut-button--primary{
+  background:linear-gradient(135deg, var(--nut-primary-color) 0%, var(--nut-primary-color-end) 100%);
+  border-color:var(--nut-primary-color);
+  color:var(--nut-white);
+}
+.nut-button--danger{
+  background:var(--nut-danger-color);
+  border-color:var(--nut-danger-color);
+  color:var(--nut-white);
+}
+.nut-button--mini{ height:var(--nut-button-mini-height, 24px); padding:0 12px; }
+.nut-button--small{ height:var(--nut-button-small-height, 28px); padding:0 12px; }
+.nut-button--large{ height:var(--nut-button-large-height, 48px); }
+.nut-button--block{ display:block; width:100%; }
+.nut-button--disabled{ opacity:var(--nut-button-disabled-opacity, .68); cursor:not-allowed; }
+.nut-button--loading{ pointer-events:none; }
+.nut-loading{ display:inline-block; width:1em; height:1em; margin-right:4px; }
+</style>
+```
+
 - disabled 不透明度是 0.68 而不是常见的 0.4，这是京东与其他设计系统最容易被忽略的差异。
 - 主按钮渐变默认两端同为 #FA2C19；需要更有体积感时改用 linear-gradient(135deg, #FA2C19 0%, #FA6419 100%)（$primary-color-end）。
 - danger 是唯一用纯色而非渐变的语义按钮。
@@ -294,6 +461,177 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 .nut-cell__icon { margin: 0 4px 0 0; }
 ```
 
+**HTML 结构：**
+
+```html
+<section class="nut-cell-group" aria-label="收货信息">
+  <div class="nut-cell-group__title">收货信息</div>
+  <div class="nut-cell" role="listitem">
+    <div class="nut-cell__icon" aria-hidden="true"></div>
+    <div class="nut-cell__main">
+      <div class="nut-cell__title">张小明　138****0000</div>
+      <div class="nut-cell__desc">北京市朝阳区酒仙桥路 4 号，京东大厦 6 层</div>
+    </div>
+    <div class="nut-cell__extra" aria-hidden="true">›</div>
+  </div>
+  <div class="nut-cell nut-cell--large" role="listitem">
+    <div class="nut-cell__main">
+      <div class="nut-cell__title">配送方式</div>
+      <div class="nut-cell__desc">京东物流，预计明天 12:00 前送达</div>
+    </div>
+    <div class="nut-cell__extra">修改</div>
+  </div>
+  <div class="nut-cell nut-cell--disabled" role="listitem" aria-disabled="true">
+    <div class="nut-cell__main">
+      <div class="nut-cell__title">发票抬头</div>
+      <div class="nut-cell__desc">下单后不可修改</div>
+    </div>
+  </div>
+</section>
+```
+
+**React：**
+
+```jsx
+const cellCss = `
+.nut-cell{
+  position:relative; display:flex; align-items:center;
+  padding:var(--nut-cell-padding, 13px 16px);
+  background:var(--nut-white);
+  border-radius:var(--nut-cell-border-radius, 6px);
+  color:var(--nut-title-color2);
+  box-shadow:var(--nut-cell-box-shadow, none);
+}
+.nut-cell::after{
+  content:''; position:absolute; left:16px; right:16px; bottom:0;
+  border-bottom:var(--nut-cell-after-border-bottom, 1px solid var(--nut-cell-after-border-color));
+}
+.nut-cell__main{ flex:auto; min-width:0; }
+.nut-cell__title{
+  font-size:var(--nut-font-size-2);
+  line-height:var(--nut-cell-line-height, 20px);
+  color:var(--nut-title-color);
+}
+.nut-cell__desc{
+  font-size:var(--nut-font-size-1);
+  color:var(--nut-disable-color);
+}
+.nut-cell__extra{
+  flex:none; margin-left:16px; color:var(--nut-title-color2);
+}
+.nut-cell--large{ padding:var(--nut-cell-large-padding, 15px 16px); }
+.nut-cell--large .nut-cell__title{ font-size:var(--nut-font-size-3); }
+.nut-cell--disabled{ cursor:not-allowed; }
+.nut-cell--disabled .nut-cell__main{ opacity:var(--nut-button-disabled-opacity, .68); }
+.nut-cell--loading .nut-cell__main{ opacity:var(--nut-button-disabled-opacity, .68); }
+`;
+
+export function NutCell({
+  title, desc = '', extra = '', large = false,
+  loading = false, disabled = false, onClick
+}) {
+  const cls = [
+    'nut-cell',
+    large && 'nut-cell--large',
+    loading && 'nut-cell--loading',
+    disabled && 'nut-cell--disabled',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{cellCss}</style>
+      <div
+        className={cls}
+        role="listitem"
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+      >
+        <div className="nut-cell__main">
+          <div className="nut-cell__title">{title}</div>
+          {desc && <div className="nut-cell__desc">{desc}</div>}
+        </div>
+        {extra && <div className="nut-cell__extra">{extra}</div>}
+      </div>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '' },
+  desc: { type: String, default: '' },
+  extra: { type: String, default: '' },
+  large: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <div
+    class="nut-cell"
+    :class="{
+      'nut-cell--large': large,
+      'nut-cell--loading': loading,
+      'nut-cell--disabled': disabled
+    }"
+    role="listitem"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <div class="nut-cell__main">
+      <div class="nut-cell__title">{{ title }}</div>
+      <div v-if="desc" class="nut-cell__desc">{{ desc }}</div>
+    </div>
+    <div v-if="extra" class="nut-cell__extra">{{ extra }}</div>
+  </div>
+</template>
+
+<style scoped>
+.nut-cell{
+  position:relative; display:flex; align-items:center;
+  padding:var(--nut-cell-padding, 13px 16px);
+  background:var(--nut-white);
+  border-radius:var(--nut-cell-border-radius, 6px);
+  color:var(--nut-title-color2);
+  box-shadow:var(--nut-cell-box-shadow, none);
+}
+.nut-cell::after{
+  content:''; position:absolute; left:16px; right:16px; bottom:0;
+  border-bottom:var(--nut-cell-after-border-bottom, 1px solid var(--nut-cell-after-border-color));
+}
+.nut-cell__main{ flex:auto; min-width:0; }
+.nut-cell__title{
+  font-size:var(--nut-font-size-2);
+  line-height:var(--nut-cell-line-height, 20px);
+  color:var(--nut-title-color);
+}
+.nut-cell__desc{
+  font-size:var(--nut-font-size-1);
+  color:var(--nut-disable-color);
+}
+.nut-cell__extra{
+  flex:none; margin-left:16px; color:var(--nut-title-color2);
+}
+.nut-cell--large{ padding:var(--nut-cell-large-padding, 15px 16px); }
+.nut-cell--large .nut-cell__title{ font-size:var(--nut-font-size-3); }
+.nut-cell--disabled{ cursor:not-allowed; }
+.nut-cell--disabled .nut-cell__main{ opacity:var(--nut-button-disabled-opacity, .68); }
+.nut-cell--loading .nut-cell__main{ opacity:var(--nut-button-disabled-opacity, .68); }
+</style>
+```
+
 - 描述文字色用 #CCCCCC（$cell-desc-color = $disable-color），不是 #808080，这是京东列表的典型观感。
 - 单元格默认文字色是 #666666 而非 #1A1A1A，标题色需业务侧显式指定 $title-color。
 - 左侧图标右外边距 0 4px 0 0，图标默认 20×20px。
@@ -332,6 +670,19 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 .nut-searchbar__right-out { color: #000000; }
 ```
 
+**HTML 结构：**
+
+```html
+<form class="nut-searchbar" role="search" onsubmit="return false">
+  <label class="nut-searchbar__label" for="jd-search">搜索商品</label>
+  <input id="jd-search" class="nut-searchbar__input" type="search"
+         placeholder="搜索商品、品牌、店铺"
+         aria-describedby="jd-search-hint" autocomplete="off">
+  <span class="nut-searchbar__right-out" role="button" aria-label="拍照搜索"></span>
+  <span id="jd-search-hint" class="nut-searchbar__hint">支持商品名、品牌、店铺与条码</span>
+</form>
+```
+
 - 输入区圆角 16px 正好是高度 32px 的一半，构成完整胶囊。
 - 左侧内边距 13px 比常规 12px 多 1px，是为了与右侧图标视觉平衡。
 - 阴影 0 0 8px rgba(0,0,0,0.04) 是全站最淡的阴影，仅用于让 #F7F7F7 在白底上略微浮起。
@@ -368,6 +719,21 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
   white-space: nowrap;
 }
 .nut-navbar__title-icon { margin: 0 0 0 13px; }
+```
+
+**HTML 结构：**
+
+```html
+<header class="nut-navbar" role="banner">
+  <div class="nut-navbar__left">
+    <a class="nut-navbar__back" href="/category" aria-label="返回分类页">‹</a>
+  </div>
+  <h1 class="nut-navbar__title">商品详情</h1>
+  <div class="nut-navbar__right">
+    <button type="button" class="nut-navbar__action" aria-label="分享商品">分享</button>
+    <button type="button" class="nut-navbar__action" aria-label="更多操作">···</button>
+  </div>
+</header>
 ```
 
 - 标题宽度被硬性限制为 100px，超长必须截断，这是京东导航栏与其他系统最大的差异。
@@ -409,6 +775,29 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 .nut-tabbar-item--unactive { color: #808080; } /* 需业务侧覆盖，官方默认仍是主色 */
 ```
 
+**HTML 结构：**
+
+```html
+<nav class="nut-tabbar" aria-label="主导航">
+  <a class="nut-tabbar-item nut-tabbar-item--active" href="/home" aria-current="page">
+    <span class="nut-tabbar-item__icon" aria-hidden="true"></span>
+    <span class="nut-tabbar-item__word">首页</span>
+  </a>
+  <a class="nut-tabbar-item nut-tabbar-item--unactive" href="/category">
+    <span class="nut-tabbar-item__icon" aria-hidden="true"></span>
+    <span class="nut-tabbar-item__word">分类</span>
+  </a>
+  <a class="nut-tabbar-item nut-tabbar-item--unactive" href="/cart">
+    <span class="nut-tabbar-item__icon" aria-hidden="true"></span>
+    <span class="nut-tabbar-item__word">购物车</span>
+  </a>
+  <a class="nut-tabbar-item nut-tabbar-item--unactive" href="/mine">
+    <span class="nut-tabbar-item__icon" aria-hidden="true"></span>
+    <span class="nut-tabbar-item__word">我的</span>
+  </a>
+</nav>
+```
+
 - 官方 $tabbar-unactive-color 也等于 $primary-color，这是一个明显的默认值疏漏，实现时必须覆盖为 #808080。
 - 标签栏没有阴影，只有上下 1px #EEEEEE 边框，与导航栏的淡阴影形成区分。
 - 文字 10px 是全站最小字号，配 24px 图标时图标与文字比约 2.4:1。
@@ -437,6 +826,138 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 .nut-price--small .nut-price__symbol  { font-size: 10px; }
 .nut-price--small .nut-price__integer { font-size: 12px; }
 .nut-price--small .nut-price__decimal { font-size: 10px; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="nut-price-group" aria-label="商品价格">
+  <div class="nut-price nut-price--big" role="text"
+       aria-label="当前价 1299 元 00 分">
+    <span class="nut-price__symbol" aria-hidden="true">¥</span>
+    <span class="nut-price__integer" aria-hidden="true">1299</span>
+    <span class="nut-price__decimal" aria-hidden="true">.00</span>
+  </div>
+  <div class="nut-price nut-price--medium" role="text" aria-label="划线价 1599 元">
+    <span class="nut-price__symbol" aria-hidden="true">¥</span>
+    <span class="nut-price__integer" aria-hidden="true">1599</span>
+    <span class="nut-price__decimal" aria-hidden="true">.00</span>
+  </div>
+  <div class="nut-price nut-price--small nut-price--line-through" role="text"
+       aria-label="到手价 1199 元">
+    <span class="nut-price__symbol" aria-hidden="true">¥</span>
+    <span class="nut-price__integer" aria-hidden="true">1199</span>
+    <span class="nut-price__decimal" aria-hidden="true">.00</span>
+  </div>
+  <span class="nut-price-tag">满 199 减 30</span>
+</div>
+```
+
+**React：**
+
+```jsx
+const priceCss = `
+.nut-price{
+  color:var(--nut-primary-color);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.nut-price__symbol{ font-size:var(--nut-price-symbol-small-size, 10px); }
+.nut-price__integer{ font-size:var(--nut-price-small-size, 12px); }
+.nut-price__decimal{ font-size:var(--nut-price-decimal-small-size, 10px); }
+.nut-price--medium .nut-price__symbol{ font-size:var(--nut-price-symbol-medium-size, 14px); }
+.nut-price--medium .nut-price__integer{ font-size:var(--nut-price-medium-size, 16px); }
+.nut-price--medium .nut-price__decimal{ font-size:var(--nut-price-decimal-medium-size, 14px); }
+.nut-price--big .nut-price__symbol{ font-size:var(--nut-price-symbol-big-size, 18px); }
+.nut-price--big .nut-price__integer{ font-size:var(--nut-price-big-size, 24px); }
+.nut-price--big .nut-price__decimal{ font-size:var(--nut-price-decimal-big-size, 18px); }
+.nut-price--disabled{ color:var(--nut-disable-color); cursor:not-allowed; }
+.nut-price--loading{ color:var(--nut-disable-color); }
+`;
+
+export function NutPrice({
+  integer = '0', decimal = '00', symbol = '¥', size = 'medium',
+  loading = false, disabled = false
+}) {
+  const cls = [
+    'nut-price', `nut-price--${size}`,
+    loading && 'nut-price--loading',
+    disabled && 'nut-price--disabled',
+  ].filter(Boolean).join(' ');
+  const label = `${integer}.${decimal} 元`;
+
+  return (
+    <>
+      <style>{priceCss}</style>
+      <div
+        className={cls}
+        role="text"
+        aria-label={`价格 ${label}`}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+      >
+        <span className="nut-price__symbol" aria-hidden="true">{symbol}</span>
+        <span className="nut-price__integer" aria-hidden="true">{integer}</span>
+        {decimal && <span className="nut-price__decimal" aria-hidden="true">.{decimal}</span>}
+      </div>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+import { computed } from 'vue'
+const props = withDefaults(defineProps({
+  integer: { type: String, default: '0' },
+  decimal: { type: String, default: '00' },
+  symbol: { type: String, default: '¥' },
+  size: { type: String, default: 'medium' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const label = computed(() => `${props.integer}.${props.decimal} 元`)
+</script>
+
+<template>
+  <div
+    class="nut-price"
+    :class="[
+      `nut-price--${size}`,
+      loading && 'nut-price--loading',
+      disabled && 'nut-price--disabled'
+    ]"
+    role="text"
+    :aria-label="`价格 ${label}`"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+  >
+    <span class="nut-price__symbol" aria-hidden="true">{{ symbol }}</span>
+    <span class="nut-price__integer" aria-hidden="true">{{ integer }}</span>
+    <span v-if="decimal" class="nut-price__decimal" aria-hidden="true">.{{ decimal }}</span>
+  </div>
+</template>
+
+<style scoped>
+.nut-price{
+  color:var(--nut-primary-color);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.nut-price__symbol{ font-size:var(--nut-price-symbol-small-size, 10px); }
+.nut-price__integer{ font-size:var(--nut-price-small-size, 12px); }
+.nut-price__decimal{ font-size:var(--nut-price-decimal-small-size, 10px); }
+.nut-price--medium .nut-price__symbol{ font-size:var(--nut-price-symbol-medium-size, 14px); }
+.nut-price--medium .nut-price__integer{ font-size:var(--nut-price-medium-size, 16px); }
+.nut-price--medium .nut-price__decimal{ font-size:var(--nut-price-decimal-medium-size, 14px); }
+.nut-price--big .nut-price__symbol{ font-size:var(--nut-price-symbol-big-size, 18px); }
+.nut-price--big .nut-price__integer{ font-size:var(--nut-price-big-size, 24px); }
+.nut-price--big .nut-price__decimal{ font-size:var(--nut-price-decimal-big-size, 18px); }
+.nut-price--disabled{ color:var(--nut-disable-color); cursor:not-allowed; }
+.nut-price--loading{ color:var(--nut-disable-color); }
+</style>
 ```
 
 - 三档价格通过整数/小数/符号的字号差实现层级，不要用颜色差或加粗来区分主次。
@@ -479,10 +1000,157 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="nut-overlay" aria-hidden="true"></div>
+<div class="nut-popup" role="dialog" aria-modal="true" aria-labelledby="sku-title">
+  <button type="button" class="nut-popup__close" aria-label="关闭弹层">×</button>
+  <h2 id="sku-title" class="nut-popup__title">选择规格</h2>
+  <div class="nut-popup__body">
+    <div class="nut-price nut-price--medium" role="text" aria-label="当前价 1299 元">
+      <span class="nut-price__symbol" aria-hidden="true">¥</span>
+      <span class="nut-price__integer" aria-hidden="true">1299</span>
+    </div>
+    <ul class="nut-sku-list">
+      <li class="nut-sku-item nut-sku-item--active" aria-selected="true">256GB 深空黑</li>
+      <li class="nut-sku-item nut-sku-item--disabled" aria-disabled="true">512GB 银色</li>
+    </ul>
+  </div>
+  <button type="button" class="nut-button nut-button--primary nut-button--block">
+    确定
+  </button>
+</div>
+<div class="nut-toast" role="status" aria-live="polite">
+  <div class="nut-toast__inner">
+    <div class="nut-toast__title">加入购物车成功</div>
+    <div class="nut-toast__text">共 2 件商品，合计 2598.00 元</div>
+  </div>
+</div>
+<div class="nut-notify" role="alert">京东物流：您的包裹已到达北京朝阳分拣中心</div>
+```
+
 - Popup 圆角 20px 是全站最大圆角，用于把浮层与下层货架明确区分。
 - Toast 遮罩默认完全透明（rgba(0,0,0,0)），需要模态时由业务侧覆盖。
 - Notify 是唯一使用 $primary-color-end 的官方渐变条，与主按钮渐变呼应。
 - Popup 关闭图标外边距 16px，与导航栏内边距 16px 对齐。
+
+### 宿主环境规范
+
+NutUI 的设计值以 CSS px 声明（`$button-default-height: 38px`、`$navbar-height: 44px` 等）。落到京东小程序宿主时，尺寸体系会被 750rpx 设计稿与安全区重写一遍——下面区分「NutUI 官方可核实」与「小程序宿主约定、需人工复核」两类数值。
+
+#### 京东小程序（宿主环境约定）
+
+本块数值属于小程序宿主层约定，NutUI 官方 variables.scss 未声明，**需人工复核**；官方可核实的值在下一块。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 设计稿宽度 | `750rpx` | 小程序通用约定以 750rpx 为设计稿基准；NutUI 官方仓库未声明此值，**需人工复核** |
+| rpx 换算 | `1rpx = 屏宽 / 750` | 在 375px 宽设备上 2rpx = 1px，因此 14px 正文对应 28rpx、44px 导航栏对应 88rpx。宿主约定，**需人工复核** |
+| 自定义导航栏高度 | `44px + 状态栏高度` | 44px 为官方 `$navbar-height`（可核实）；状态栏高度须由宿主 API 实测后写入 CSS 变量，具体 API 名与数值**需人工复核** |
+| 小程序胶囊按钮区域 | `需人工复核` | 京东小程序右上角胶囊的宽高与左右边距未在本 spec 的来源中记录，**需人工复核**；实现上应实测后避让，不要硬编码 |
+| tabBar 高度 | `50px` | 官方 `$tabbar-height: 50px` 可核实；若改用宿主原生 tabBar，其高度是否同为 50px **需人工复核** |
+| 底部安全区 | `env(safe-area-inset-bottom)` | 全面屏机型底部安全区叠加；NutUI variables.scss 未声明该叠加，属宿主约定，**需人工复核** |
+| 顶部安全区 | `env(safe-area-inset-top)` | 与状态栏高度同源，宿主约定，**需人工复核** |
+
+```css
+/* 宿主层：状态栏 + 自定义导航栏 + 底部安全区 */
+.page{
+  --status-bar-height: 0px;   /* 由宿主 API 实测注入 */
+  padding-top: var(--status-bar-height);
+  background: var(--nut-white);
+}
+.nut-navbar-host{
+  height: calc(44px + var(--status-bar-height));
+  padding-top: var(--status-bar-height);
+  background: var(--nut-white);
+  box-shadow: var(--nut-navbar-box-shadow, none);
+}
+/* 右侧为胶囊留位：宽度须实测，不要写死 */
+.nut-navbar-host .nut-navbar__right{
+  padding-right: var(--capsule-width, 0px);
+}
+.nut-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }
+.nut-tabbar-host{
+  height: calc(50px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--nut-white);
+  border-top: 1px solid var(--nut-tabbar-border-color);
+}
+```
+
+- 小程序端不要直接照抄官方 px 值：先按 750rpx 设计稿换算，14px 正文 → 28rpx，44px 导航栏 → 88rpx，50px 标签栏 → 100rpx。
+- 自定义导航栏必须同时容纳状态栏与右上角胶囊；胶囊尺寸须实测，不要写死右边距。
+- 底部固定元素（标签栏、底部购买栏、Toast）一律叠加 `env(safe-area-inset-bottom)`。
+- 搜索栏整体高度 50px（9+32+9）与标签栏 50px 一致，是首页骨架的基准值。
+
+#### NutUI 官方组件尺寸（可核实）
+
+以下数值全部来自 NutUI 官方 src/packages/styles/variables.scss，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 按钮高度四档 | `24 / 28 / 38 / 48px` | `$button-mini-height` / `$button-small-height` / `$button-default-height` / `$button-large-height`；圆角 25px，border-width 1px |
+| 按钮内边距 / 字号 | `0 18px / 14px` | 默认档；mini 与 small 为 0 12px / 12px；large 仍为 14px，靠 48px 高度体现层级 |
+| 按钮禁用不透明度 | `opacity 0.68` | `$button-disabled-opacity`，不是常见的 0.4 |
+| 搜索框输入区 | `32px 高 / 16px 圆角` | 背景 #F7F7F7、左内边距 13px、阴影 0 0 8px 0 rgba(0,0,0,0.04)；外层 padding 9px 16px |
+| 导航栏 | `44px` | `$navbar-height`，内边距 0 16px，标题宽 100px、字号 14px、font-weight 官方值 0 |
+| 标签栏 | `50px / 文字 10px` | `$tabbar-height` 与 `$tabbar-item-text-font-size`；上下边框 1px #EEEEEE，box-shadow none |
+| 单元格 | `13px 16px 内边距 / 6px 圆角` | 标题 14px / 行高 20px，描述 12px 色 #CCCCCC，阴影 0px 1px 7px 0px rgba(237,238,241,1) |
+| 价格三档 | `24 / 16 / 12px` | 整数部分字号；大号符号与小数 18px、中号 14px、小号 10px |
+| 弹层与 Toast | `20px / 12px 圆角` | Popup 圆角 20px、遮罩 rgba(0,0,0,0.7)；Toast 内层 rgba(0,0,0,0.8)、内边距 24px 30px |
+| 桌面适配 | `未定义` | NutUI 未暴露任何断点 token；桌面端由外层容器限宽模拟手机视口 |
+
+```css
+.app{ max-width: 480px; margin: 0 auto; background: var(--nut-white); }
+@media (min-width: 768px){
+  .app{ max-width: 480px; }
+  .app-outer{ background: var(--nut-help-color); }
+}
+```
+
+- Web 与小程序共用同一套字号语义：基础正文 14px、行高 1.5，所有断点不缩放。
+- 官方未定义断点；桌面端只用外层限宽模拟手机视口，不引入栅格系统。
+
+#### --nut-* 变量体系落地
+
+NutUI 以 `$xxx: var(--nut-xxx, 默认值)` 的形式暴露全部主题变量，业务侧只需覆盖 `--nut-*` 即可换肤；深色 token 由 `$dark-*` 系列提供。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 变量来源 | `src/packages/styles/variables.scss` | 官方默认主题（京东 APP 10.0），含完整 `$dark-background` / `$dark-color` 系列 |
+| 深色主色 | `$dark-color2 #F2270C` | 浅色主色 #FA2C19 的深色对应值，比浅色更饱和更亮 |
+| 深色背景 | `7 级 $dark-background` | #131313 / #1B1B1B / #141414 / #323233 / #646566 / #380E08 / #707070 |
+| 官方疏漏 | `$tabbar-unactive-color` | 官方值等于 `$primary-color`，与激活色相同，实现时必须手动覆盖为 #808080 或 #666666 |
+| 官方疏漏 | `$font-weight-bold = 400` | 名为 bold 实为常规粗细；全局不存在 600/700 字重 token |
+
+```css
+:root{
+  /* 业务侧只需保证这组变量存在，值由官方主题提供 */
+  --nut-primary-color:#FA2C19;
+  --nut-primary-color-end:#FA6419;
+  --nut-title-color:#1A1A1A;
+  --nut-title-color2:#666666;
+  --nut-text-color:#808080;
+  --nut-disable-color:#CCCCCC;
+  --nut-help-color:#F5F5F5;
+  --nut-white:#FFFFFF;
+  --nut-searchbar-input-background:#F7F7F7;
+  --nut-cell-after-border-color:#F5F6F7;
+  --nut-tabbar-border-color:#EEEEEE;
+  --nut-button-disabled-opacity:.68;
+}
+.nut-cell{ background:var(--nut-white); color:var(--nut-title-color2); }
+.nut-cell__desc{ color:var(--nut-disable-color); }
+.nut-price{ color:var(--nut-primary-color); }
+.nut-button--primary{
+  background:linear-gradient(135deg, var(--nut-primary-color) 0%, var(--nut-primary-color-end) 100%);
+}
+```
+
+- 组件 CSS 一律写 `var(--nut-*)`，禁止出现字面 hex——换肤与深色模式都靠覆盖变量实现。
+- 官方允许 `var(--nut-xxx, 默认值)` 的回退写法，业务侧不覆盖时自动落到官方默认值。
+- 深色模式不要沿用浅色阴影 rgba(237,238,241,1)：该值在黑底上会形成亮边，改用 #323233 容器色分层。
 
 ## 5. Layout Principles
 
@@ -544,6 +1212,70 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 | L6 浮层遮罩 | `background:rgba(0,0,0,0.7)；Toast 内层 rgba(0,0,0,0.8) + border-radius 12px` | Popup 遮罩与 Toast 提示 | [来源](https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss) |
 | L7 深色容器 | `background:#323233（$dark-background-4）；高亮块 #646566（$dark-background-5）` | 深色模式下替代阴影承担层级 | [来源](https://raw.githubusercontent.com/jd-opensource/nutui/v4/src/packages/styles/variables.scss) |
 
+### 深色模式实现
+
+京东的深色 token 是 NutUI 官方在 variables.scss 中**一手声明**的 `$dark-*` 系列，不是推导值：7 级背景 #131313 / #1B1B1B / #141414 / #323233 / #646566 / #380E08 / #707070，深色主色换成更饱和的 `$dark-color2` #F2270C，次级文字为 rgba(232,230,227,0.8)。深色下浅色阴影 rgba(237,238,241,1) 会变成亮边，必须改用容器色分层。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）
+
+```css
+/* 1. 浅色默认（variables.scss 官方值） */
+:root{
+  --nut-primary-color:#FA2C19;  --nut-primary-color-end:#FA6419;
+  --nut-title-color:#1A1A1A;    --nut-title-color2:#666666;
+  --nut-text-color:#808080;     --nut-disable-color:#CCCCCC;
+  --nut-help-color:#F5F5F5;     --nut-white:#FFFFFF;
+  --nut-searchbar-input-background:#F7F7F7;
+  --nut-cell-after-border-color:#F5F6F7;
+  --nut-tabbar-border-color:#EEEEEE;
+  --nut-cell-box-shadow:0px 1px 7px 0px rgba(237,238,241,1);
+}
+
+/* 2. 跟随系统深色（$dark-* 官方值） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --nut-primary-color:#F2270C;  --nut-primary-color-end:#F2270C;
+    --nut-title-color:#FFFFFF;    --nut-title-color2:rgba(232,230,227,0.8);
+    --nut-text-color:#707070;    --nut-disable-color:#646566;
+    --nut-help-color:#1B1B1B;     --nut-white:#323233;
+    --nut-searchbar-input-background:#1B1B1B;
+    --nut-cell-after-border-color:#646566;
+    --nut-tabbar-border-color:#323233;
+    --nut-cell-box-shadow:none;
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='dark']{
+  --nut-primary-color:#F2270C;  --nut-primary-color-end:#F2270C;
+  --nut-title-color:#FFFFFF;    --nut-title-color2:rgba(232,230,227,0.8);
+  --nut-text-color:#707070;    --nut-disable-color:#646566;
+  --nut-help-color:#1B1B1B;     --nut-white:#323233;
+  --nut-searchbar-input-background:#1B1B1B;
+  --nut-cell-after-border-color:#646566;
+  --nut-tabbar-border-color:#323233;
+  --nut-cell-box-shadow:none;
+}
+
+/* 4. 组件只引用变量 */
+body{ background:#131313; color:var(--nut-title-color); }
+.nut-cell{ background:var(--nut-white); color:var(--nut-title-color2); }
+.nut-cell__title{ color:var(--nut-title-color); }
+.nut-cell__desc{ color:var(--nut-disable-color); }
+.nut-price{ color:var(--nut-primary-color); }
+.nut-button--primary{
+  background:linear-gradient(135deg, var(--nut-primary-color) 0%, var(--nut-primary-color-end) 100%);
+}
+```
+
+- 7 级深色背景全部是官方一手值：页面 #131313（$dark-background）、二级 #1B1B1B（-2）、三级 #141414（-3）、容器 #323233（-4）、高亮块 #646566（-5）、主色浅底 #380E08（-6）、弱化元素 #707070（-7）。
+- 深色主色是 `$dark-color2` #F2270C，比浅色 #FA2C19 更饱和更亮，保证在黑底上不塌陷；价格与主按钮都用它。
+- 标题文字翻成 #FFFFFF，次级文字是 `rgba(232,230,227,0.8)`（`$dark-color3`），弱化元素 #707070。
+- 深色下必须把 `0px 1px 7px 0px rgba(237,238,241,1)` 这条不透明浅蓝灰阴影关掉，否则会在黑底上形成亮边；层级改由 #323233 容器色与 #646566 高亮块承担。
+- 本文档把 `$dark-background-4` #323233 映射为容器背景、`$dark-background-5` #646566 映射为禁用/高亮，这是本文档的映射决定，官方未声明该语义对应关系，**需人工复核**。
+- 官方未提供深色阴影 token，`--nut-cell-box-shadow` 在深色下写为 none，属工程判断，**需人工复核**。
+- 组件 CSS 一律引用 `var(--nut-*)`，不出现字面 hex；结构、间距、字号在两版完全一致，深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -571,6 +1303,147 @@ font-family: PingFang SC, Microsoft YaHei, Helvetica, Hiragino Sans GB, SimSun, 
 - ❌ 不要在深色模式下沿用浅色阴影 rgba(237,238,241,1)：该值在深色底上会形成亮边，必须改用 #323233 容器色分层。
 - ❌ 不要把 info 用作主操作色：#496AF2 只用于信息态按钮与通知条渐变端色。
 - ❌ 不要在移动端给 Button / Cell 定义 hover 态：NutUI 官方未公开任何 hover 样式，实现时应只处理 active 与 disabled。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 价格用三档字号（24 / 16 / 12px），不用加粗或换色分主次
+
+官方 Price 变量块只定义字号：整数始终比符号与小数大 4~6px。
+
+**✅ 正确：**
+
+```css
+.nut-price{ color:var(--nut-primary-color); font-variant-numeric:tabular-nums; }
+.nut-price--big .nut-price__symbol{ font-size:var(--nut-price-symbol-big-size, 18px); }
+.nut-price--big .nut-price__integer{ font-size:var(--nut-price-big-size, 24px); }
+.nut-price--big .nut-price__decimal{ font-size:var(--nut-price-decimal-big-size, 18px); }
+.nut-price--medium .nut-price__integer{ font-size:var(--nut-price-medium-size, 16px); }
+.nut-price--small .nut-price__integer{ font-size:var(--nut-price-small-size, 12px); }
+```
+
+**❌ 错误：**
+
+```css
+.nut-price__integer{ font-size:24px; font-weight:700; color:#E1251B; }
+.nut-price__symbol{ font-size:24px; font-weight:700; }
+.nut-price__decimal{ font-size:24px; }
+```
+
+**为什么：** 价格层级在京东里完全由「整数大、符号与小数小」的字号差实现：符号与小数同大，整数比它们大 6px（大号档）。把符号也放大到 24px 会让 ¥ 与数字等重，价格读起来失去落点；额外引入 700 字重还会与官方 `$font-weight-bold = 400` 冲突。
+
+#### 按钮渐变用官方 linear-gradient，不要自造色值
+
+官方主按钮默认两端同为 #FA2C19；需要体积感时用 `$primary-color-end` #FA6419。
+
+**✅ 正确：**
+
+```css
+.nut-button--primary{
+  background:linear-gradient(135deg,
+    var(--nut-primary-color) 0%, var(--nut-primary-color-end) 100%);
+  border-color:var(--nut-primary-color);
+  color:var(--nut-white);
+}
+.nut-notify{
+  background:linear-gradient(135deg,
+    var(--nut-primary-color) 0%, var(--nut-primary-color-end) 100%);
+}
+```
+
+**❌ 错误：**
+
+```css
+.nut-button--primary{
+  background:linear-gradient(135deg, #FF4D4F 0%, #FF7A45 100%);
+  border-color:#FF4D4F;
+  color:#FFFFFF;
+}
+```
+
+**为什么：** 渐变是京东最显著的视觉签名，起点与终点必须是官方 token：#FA2C19 与 #FA6419。换成 Ant Design 系的 #FF4D4F / #FF7A45 会让品牌红与价格红（同一个 #FA2C19 承担四重语义）脱钩，用户对「红 = 京东 / 价格」的认知随之失效。
+
+#### 字重用官方 400，不要臆造 600 / 700
+
+`$font-weight-bold: var(--nut-font-weight-bold, 400)` —— 名为 bold 实为常规粗细，全局不存在 600/700 token。
+
+**✅ 正确：**
+
+```css
+.nut-cell__title{
+  font-size:var(--nut-font-size-2);      /* 14px */
+  line-height:var(--nut-cell-line-height, 20px);
+  font-weight:var(--nut-font-weight-bold, 400);
+  color:var(--nut-title-color);
+}
+.nut-cell--large .nut-cell__title{ font-size:var(--nut-font-size-3); }  /* 16px */
+```
+
+**❌ 错误：**
+
+```css
+.nut-cell__title{ font-size:14px; font-weight:700; }
+.nut-cell--large .nut-cell__title{ font-size:16px; font-weight:600; }
+```
+
+**为什么：** 官方刻意把层级交给字号（14 / 16 / 18px）与灰阶（#1A1A1A / #666666 / #808080）表达，全局只有一个字重 token 且值为 400。臆造 600/700 会让整屏出现官方体系里不存在的第三种强调手段，高密度货架会立刻显得杂乱。
+
+#### 导航栏标题 font-weight 如实写 0（浏览器回退 normal）
+
+`$navbar-title-font-weight: var(--nut-navbar-title-font-weight, 0)` —— 官方原值就是 0，属于 CSS 无效值。
+
+**✅ 正确：**
+
+```css
+.nut-navbar__title{
+  width:var(--nut-navbar-title-width, 100px);
+  font-size:var(--nut-font-size-2);
+  font-weight:var(--nut-navbar-title-font-weight, 0);   /* 官方原值 */
+  color:var(--nut-title-color2);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+```
+
+**❌ 错误：**
+
+```css
+.nut-navbar__title{
+  width:100px;
+  font-size:14px;
+  font-weight:600;
+  color:#1A1A1A;
+}
+```
+
+**为什么：** font-weight:0 是无效值，浏览器回退为 normal，标题因此与导航栏其它文字同粗细——这是官方 variables.scss 的实际写法，应如实记录而不是「修正」为 400 或 600。改成 600 会让标题突然加粗，与导航栏图标、文字（#666666）的克制基调不一致；标题层级请用宽度限制（100px 截断）而非字重表达。
+
+#### tabBar 未选中色必须手动覆盖，官方默认等于主色
+
+`$tabbar-active-color` 与 `$tabbar-unactive-color` 官方都等于 `$primary-color`（#FA2C19），这是官方疏漏。
+
+**✅ 正确：**
+
+```css
+.nut-tabbar{
+  height:var(--nut-tabbar-height, 50px);
+  background:var(--nut-white);
+  border-top:1px solid var(--nut-tabbar-border-color);
+  border-bottom:1px solid var(--nut-tabbar-border-color);
+  box-shadow:none;
+}
+.nut-tabbar-item{ font-size:var(--nut-font-size-0); color:var(--nut-text-color); }
+.nut-tabbar-item--active{ color:var(--nut-primary-color); }
+```
+
+**❌ 错误：**
+
+```css
+.nut-tabbar-item{ font-size:10px; color:#FA2C19; }
+.nut-tabbar-item--active{ color:#FA2C19; font-weight:700; }
+```
+
+**为什么：** 如果照抄官方默认值，四个 tab 会全部是 #FA2C19，用户无法分辨当前页。实现时必须把未选中色覆盖为 #808080（`$text-color`）或 #666666，激活态保留 #FA2C19；标签栏本身也不加阴影，只有上下 1px #EEEEEE 边框。
 
 ## 8. Responsive Behavior
 

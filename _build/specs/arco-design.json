@@ -10,8 +10,21 @@
       "色彩体系是「色板即语义」。主色 arcoblue、成功 green、警示 orange、危险 red 各自生成 1–10 十档，档位含义被写死：6 = 常规、5 = hover、7 = 点击、4 = 特殊场景、3 = 一般禁用、2 = 文字禁用、1 = 白底悬浮。生成界面时不要自己调色，直接引用档位。深色模式不是反色，而是另一套完整的灰阶（`#17171A` → `#F6F6F6`）与重新生成的色板。",
       "主题定制能力是 Arco 的核心卖点。全部色值、圆角、字号都以 CSS 变量挂在 `body` 上（`--primary-6`、`--gray-3`、`--border-radius-small`…），业务方可以在运行时替换整套 token 而不改组件代码。所以写 Arco 风格界面时，必须用变量而不是硬编码色值——这是它与 Ant Design（同样支持 token 但默认观感更重）在工程层面的最大差异。"
     ],
-    "keywords": ["B 端中后台", "理性", "秩序感", "蓝色主导", "2px 圆角", "token 变量驱动", "三级容器灰阶"],
-    "mood": ["克制", "专业", "清晰", "可预期"],
+    "keywords": [
+      "B 端中后台",
+      "理性",
+      "秩序感",
+      "蓝色主导",
+      "2px 圆角",
+      "token 变量驱动",
+      "三级容器灰阶"
+    ],
+    "mood": [
+      "克制",
+      "专业",
+      "清晰",
+      "可预期"
+    ],
     "density": "高。默认 32px 控件高度、14px 正文，表格单元格上下 padding 9px，一屏可容纳 12–15 行数据行或 8–10 个表单项。",
     "philosophy": [
       "层级靠灰阶不靠阴影：容器从 `#FFFFFF` 到 `#F7F8FA` 再到 `#F2F3F5`，靠色差完成分层。",
@@ -40,101 +53,421 @@
         "title": "品牌与功能色（主色 arcoblue）",
         "note": "档位语义由官方 token 文档 `pages/token/tokens.ts` 定义：6 常规、5 hover、7 click、4 特殊场景、3 一般禁用、2 文字禁用、1 白底悬浮。",
         "colors": [
-          {"name": "arcoblue-6 主色", "hex": "#165DFF", "role": "`--arcoblue-6` / `--primary-6`，主按钮、链接、选中态、选中边框", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "arcoblue-5 hover", "hex": "#4080FF", "role": "`--primary-5`，主按钮 hover 背景", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "arcoblue-7 active", "hex": "#0E42D2", "role": "`--primary-7`，主按钮点击态", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "arcoblue-4 特殊场景", "hex": "#6AA1FF", "role": "`--primary-4`，深色背景上的强调、深色模式次级", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "arcoblue-3 一般禁用", "hex": "#94BFFF", "role": "`--primary-3`，禁用按钮背景、focus 环", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "arcoblue-2 文字禁用", "hex": "#BEDAFF", "role": "`--primary-2`，禁用文字、浅底描边", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "arcoblue-1 白底悬浮", "hex": "#E8F3FF", "role": "`--primary-1`，选中行底色、浅蓝标签底", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "blue-6 信息蓝", "hex": "#3491FA", "role": "`--blue-6`，信息态、非品牌蓝的独立强调", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"}
+          {
+            "name": "arcoblue-6 主色",
+            "hex": "#165DFF",
+            "role": "`--arcoblue-6` / `--primary-6`，主按钮、链接、选中态、选中边框",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "arcoblue-5 hover",
+            "hex": "#4080FF",
+            "role": "`--primary-5`，主按钮 hover 背景",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "arcoblue-7 active",
+            "hex": "#0E42D2",
+            "role": "`--primary-7`，主按钮点击态",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "arcoblue-4 特殊场景",
+            "hex": "#6AA1FF",
+            "role": "`--primary-4`，深色背景上的强调、深色模式次级",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "arcoblue-3 一般禁用",
+            "hex": "#94BFFF",
+            "role": "`--primary-3`，禁用按钮背景、focus 环",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "arcoblue-2 文字禁用",
+            "hex": "#BEDAFF",
+            "role": "`--primary-2`，禁用文字、浅底描边",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "arcoblue-1 白底悬浮",
+            "hex": "#E8F3FF",
+            "role": "`--primary-1`，选中行底色、浅蓝标签底",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "blue-6 信息蓝",
+            "hex": "#3491FA",
+            "role": "`--blue-6`，信息态、非品牌蓝的独立强调",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          }
         ]
       },
       {
         "title": "状态色（success / warning / danger）",
         "note": "状态色的 6 档种子值直接写在 colors.less 中，其余档位同样由 generate() 生成。",
         "colors": [
-          {"name": "success-6 成功", "hex": "#00B42A", "role": "`--green-6` / `--success-6`，成功提示、通过态", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "warning-6 警示", "hex": "#FF7D00", "role": "`--orange-6` / `--warning-6`，警告提示", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "danger-6 危险", "hex": "#F53F3F", "role": "`--red-6` / `--danger-6`，错误提示、删除按钮", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "orangered-6", "hex": "#F77234", "role": "`--orangered-6`，强警示档（介于 red 与 orange）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gold-6", "hex": "#F7BA1E", "role": "`--gold-6`，等级/徽章类金色", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "success-1 浅底", "hex": "#E8FFEA", "role": "`--green-1`，成功态浅色背景（secondary 按钮底）", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "warning-1 浅底", "hex": "#FFF7E8", "role": "`--orange-1`，警示态浅色背景", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "danger-1 浅底", "hex": "#FFECE8", "role": "`--red-1`，错误态浅色背景、输入框错误底色", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"}
+          {
+            "name": "success-6 成功",
+            "hex": "#00B42A",
+            "role": "`--green-6` / `--success-6`，成功提示、通过态",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "warning-6 警示",
+            "hex": "#FF7D00",
+            "role": "`--orange-6` / `--warning-6`，警告提示",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "danger-6 危险",
+            "hex": "#F53F3F",
+            "role": "`--red-6` / `--danger-6`，错误提示、删除按钮",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "orangered-6",
+            "hex": "#F77234",
+            "role": "`--orangered-6`，强警示档（介于 red 与 orange）",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gold-6",
+            "hex": "#F7BA1E",
+            "role": "`--gold-6`，等级/徽章类金色",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "success-1 浅底",
+            "hex": "#E8FFEA",
+            "role": "`--green-1`，成功态浅色背景（secondary 按钮底）",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "warning-1 浅底",
+            "hex": "#FFF7E8",
+            "role": "`--orange-1`，警示态浅色背景",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "danger-1 浅底",
+            "hex": "#FFECE8",
+            "role": "`--red-1`，错误态浅色背景、输入框错误底色",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          }
         ]
       },
       {
         "title": "中性灰阶 gray-1 ~ gray-10",
         "note": "Arco 的层级机制全部由这十档承担：填充色、边框色、文字色都是它的别名（neutral-1..10）。",
         "colors": [
-          {"name": "gray-1", "hex": "#F7F8FA", "role": "`--color-neutral-1` / `--color-fill-1`，最浅填充、斑马纹、hover 行底", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-2", "hex": "#F2F3F5", "role": "`--color-neutral-2` / `--color-fill-2`，常规填充、表头底色、输入框底色", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-3", "hex": "#E5E6EB", "role": "`--color-neutral-3` / `--color-border`，默认边框、分割线", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-4", "hex": "#C9CDD4", "role": "`--color-neutral-4`，深边框、置灰文字（text-4）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-5", "hex": "#A9AEB8", "role": "`--color-neutral-5`，排序图标默认色、禁用边框", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-6", "hex": "#86909C", "role": "`--color-neutral-6` / `--color-text-3`，次要信息、占位符", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-8", "hex": "#4E5969", "role": "`--color-neutral-8` / `--color-text-2`，正文次强调", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"},
-          {"name": "gray-10", "hex": "#1D2129", "role": "`--color-neutral-10` / `--color-text-1`，标题与正文主色", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"}
+          {
+            "name": "gray-1",
+            "hex": "#F7F8FA",
+            "role": "`--color-neutral-1` / `--color-fill-1`，最浅填充、斑马纹、hover 行底",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-2",
+            "hex": "#F2F3F5",
+            "role": "`--color-neutral-2` / `--color-fill-2`，常规填充、表头底色、输入框底色",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-3",
+            "hex": "#E5E6EB",
+            "role": "`--color-neutral-3` / `--color-border`，默认边框、分割线",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-4",
+            "hex": "#C9CDD4",
+            "role": "`--color-neutral-4`，深边框、置灰文字（text-4）",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-5",
+            "hex": "#A9AEB8",
+            "role": "`--color-neutral-5`，排序图标默认色、禁用边框",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-6",
+            "hex": "#86909C",
+            "role": "`--color-neutral-6` / `--color-text-3`，次要信息、占位符",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-8",
+            "hex": "#4E5969",
+            "role": "`--color-neutral-8` / `--color-text-2`，正文次强调",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          },
+          {
+            "name": "gray-10",
+            "hex": "#1D2129",
+            "role": "`--color-neutral-10` / `--color-text-1`，标题与正文主色",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/color/colors.less"
+          }
         ]
       },
       {
         "title": "背景、填充与语义别名",
         "note": "语义层不直接给色值，而是引用 neutral 灰阶；这一层的价值在于深色模式下整体换映射。",
         "colors": [
-          {"name": "color-bg-1 整体背景", "hex": "#FFFFFF", "role": "`--color-bg-1`，页面整体背景（浅色模式五级容器全为 #FFF）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-          {"name": "color-bg-2 一级容器", "hex": "#FFFFFF", "role": "`--color-bg-2`，卡片、表格 body 背景", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-          {"name": "color-fill-2 常规填充", "hex": "#F2F3F5", "role": "`--color-fill-2`，输入框底色、secondary 按钮底色", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "color-secondary 次按钮底", "hex": "#F2F3F5", "role": "`--color-secondary`，secondary 按钮默认背景（hover `#E5E6EB`、active `#C9CDD4`）", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "color-border 边框", "hex": "#E5E6EB", "role": "`--color-border` = `--gray-3`，卡片、表格、分割线", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "color-text-1 标题", "hex": "#1D2129", "role": "`--color-text-1` = `--color-neutral-10`", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "color-text-4 置灰", "hex": "#C9CDD4", "role": "`--color-text-4` = `--color-neutral-4`，禁用文字", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-          {"name": "mask-color-bg 蒙层", "hex": "rgba(29,33,41,0.6)", "role": "弹层蒙层，`rgba(@gray-10, 60%)`", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"}
+          {
+            "name": "color-bg-1 整体背景",
+            "hex": "#FFFFFF",
+            "role": "`--color-bg-1`，页面整体背景（浅色模式五级容器全为 #FFF）",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+          },
+          {
+            "name": "color-bg-2 一级容器",
+            "hex": "#FFFFFF",
+            "role": "`--color-bg-2`，卡片、表格 body 背景",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+          },
+          {
+            "name": "color-fill-2 常规填充",
+            "hex": "#F2F3F5",
+            "role": "`--color-fill-2`，输入框底色、secondary 按钮底色",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "color-secondary 次按钮底",
+            "hex": "#F2F3F5",
+            "role": "`--color-secondary`，secondary 按钮默认背景（hover `#E5E6EB`、active `#C9CDD4`）",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "color-border 边框",
+            "hex": "#E5E6EB",
+            "role": "`--color-border` = `--gray-3`，卡片、表格、分割线",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "color-text-1 标题",
+            "hex": "#1D2129",
+            "role": "`--color-text-1` = `--color-neutral-10`",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "color-text-4 置灰",
+            "hex": "#C9CDD4",
+            "role": "`--color-text-4` = `--color-neutral-4`，禁用文字",
+            "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+          },
+          {
+            "name": "mask-color-bg 蒙层",
+            "hex": "rgba(29,33,41,0.6)",
+            "role": "弹层蒙层，`rgba(@gray-10, 60%)`",
+            "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+          }
         ]
       }
     ],
     "dark": {
       "note": "Arco 的深色模式是完整独立的一套变量（`body[arco-theme='dark']`）：灰阶从「浅→深」整体反转为「深→浅」，品牌色与状态色的 1–10 档也由 `color-palette-dark()` 重新生成，而不是简单反色。",
       "pairs": [
-        {"name": "整体背景 bg-1", "light": "#FFFFFF", "dark": "#17171A", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "一级容器 bg-2", "light": "#FFFFFF", "dark": "#232324", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "二级容器 bg-3", "light": "#FFFFFF", "dark": "#2A2A2B", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "三级容器 bg-4", "light": "#FFFFFF", "dark": "#313132", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "弹层 bg-5", "light": "#FFFFFF", "dark": "#373739", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "标题文字 text-1", "light": "#1D2129", "dark": "rgba(255,255,255,0.9)", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "次强调 text-2", "light": "#4E5969", "dark": "rgba(255,255,255,0.7)", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "次要信息 text-3", "light": "#86909C", "dark": "rgba(255,255,255,0.5)", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "置灰信息 text-4", "light": "#C9CDD4", "dark": "rgba(255,255,255,0.3)", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "填充 fill-2", "light": "#F2F3F5", "dark": "rgba(255,255,255,0.08)", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "边框 border", "light": "#E5E6EB", "dark": "#333335", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "主色 arcoblue-6", "light": "#165DFF", "dark": "#3C7EFF", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "危险 red-6", "light": "#F53F3F", "dark": "#F76965", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "成功 green-6", "light": "#00B42A", "dark": "#27C346", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "警示 orange-6", "light": "#FF7D00", "dark": "#FF9626", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-        {"name": "灰阶 gray-1", "light": "#F7F8FA", "dark": "#17171A", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"}
+        {
+          "name": "整体背景 bg-1",
+          "light": "#FFFFFF",
+          "dark": "#17171A",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "一级容器 bg-2",
+          "light": "#FFFFFF",
+          "dark": "#232324",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "二级容器 bg-3",
+          "light": "#FFFFFF",
+          "dark": "#2A2A2B",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "三级容器 bg-4",
+          "light": "#FFFFFF",
+          "dark": "#313132",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "弹层 bg-5",
+          "light": "#FFFFFF",
+          "dark": "#373739",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "标题文字 text-1",
+          "light": "#1D2129",
+          "dark": "rgba(255,255,255,0.9)",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "次强调 text-2",
+          "light": "#4E5969",
+          "dark": "rgba(255,255,255,0.7)",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "次要信息 text-3",
+          "light": "#86909C",
+          "dark": "rgba(255,255,255,0.5)",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "置灰信息 text-4",
+          "light": "#C9CDD4",
+          "dark": "rgba(255,255,255,0.3)",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "填充 fill-2",
+          "light": "#F2F3F5",
+          "dark": "rgba(255,255,255,0.08)",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "边框 border",
+          "light": "#E5E6EB",
+          "dark": "#333335",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "主色 arcoblue-6",
+          "light": "#165DFF",
+          "dark": "#3C7EFF",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "危险 red-6",
+          "light": "#F53F3F",
+          "dark": "#F76965",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "成功 green-6",
+          "light": "#00B42A",
+          "dark": "#27C346",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "警示 orange-6",
+          "light": "#FF7D00",
+          "dark": "#FF9626",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        },
+        {
+          "name": "灰阶 gray-1",
+          "light": "#F7F8FA",
+          "dark": "#17171A",
+          "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+        }
       ]
     },
     "flat": [
-      {"name": "Primary", "hex": "#165DFF", "role": "主色 arcoblue-6 / 主按钮"},
-      {"name": "Primary Hover", "hex": "#4080FF", "role": "arcoblue-5 / 主按钮 hover"},
-      {"name": "Primary Active", "hex": "#0E42D2", "role": "arcoblue-7 / 主按钮点击"},
-      {"name": "Primary Light", "hex": "#E8F3FF", "role": "arcoblue-1 / 选中行浅底"},
-      {"name": "Success", "hex": "#00B42A", "role": "green-6 / 成功态"},
-      {"name": "Warning", "hex": "#FF7D00", "role": "orange-6 / 警示态"},
-      {"name": "Danger", "hex": "#F53F3F", "role": "red-6 / 错误与删除"},
-      {"name": "Gold", "hex": "#F7BA1E", "role": "gold-6 / 徽章"},
-      {"name": "Gray-1", "hex": "#F7F8FA", "role": "fill-1 / 斑马纹与 hover 行"},
-      {"name": "Gray-2", "hex": "#F2F3F5", "role": "fill-2 / 输入框与次按钮底"},
-      {"name": "Gray-3", "hex": "#E5E6EB", "role": "border / 边框分割线"},
-      {"name": "Gray-4", "hex": "#C9CDD4", "role": "text-4 / 禁用文字"},
-      {"name": "Gray-6", "hex": "#86909C", "role": "text-3 / 次要信息"},
-      {"name": "Gray-8", "hex": "#4E5969", "role": "text-2 / 正文次强调"},
-      {"name": "Gray-10", "hex": "#1D2129", "role": "text-1 / 标题正文"},
-      {"name": "BG", "hex": "#FFFFFF", "role": "bg-1..5 / 容器背景"},
-      {"name": "Menu Dark BG", "hex": "#232324", "role": "深色侧边菜单背景"},
-      {"name": "Tooltip BG", "hex": "#373739", "role": "深色 Tooltip 背景"},
-      {"name": "Mask", "hex": "rgba(29,33,41,0.6)", "role": "弹层蒙层"},
-      {"name": "Success Light", "hex": "#E8FFEA", "role": "green-1 / 成功浅底"}
+      {
+        "name": "Primary",
+        "hex": "#165DFF",
+        "role": "主色 arcoblue-6 / 主按钮"
+      },
+      {
+        "name": "Primary Hover",
+        "hex": "#4080FF",
+        "role": "arcoblue-5 / 主按钮 hover"
+      },
+      {
+        "name": "Primary Active",
+        "hex": "#0E42D2",
+        "role": "arcoblue-7 / 主按钮点击"
+      },
+      {
+        "name": "Primary Light",
+        "hex": "#E8F3FF",
+        "role": "arcoblue-1 / 选中行浅底"
+      },
+      {
+        "name": "Success",
+        "hex": "#00B42A",
+        "role": "green-6 / 成功态"
+      },
+      {
+        "name": "Warning",
+        "hex": "#FF7D00",
+        "role": "orange-6 / 警示态"
+      },
+      {
+        "name": "Danger",
+        "hex": "#F53F3F",
+        "role": "red-6 / 错误与删除"
+      },
+      {
+        "name": "Gold",
+        "hex": "#F7BA1E",
+        "role": "gold-6 / 徽章"
+      },
+      {
+        "name": "Gray-1",
+        "hex": "#F7F8FA",
+        "role": "fill-1 / 斑马纹与 hover 行"
+      },
+      {
+        "name": "Gray-2",
+        "hex": "#F2F3F5",
+        "role": "fill-2 / 输入框与次按钮底"
+      },
+      {
+        "name": "Gray-3",
+        "hex": "#E5E6EB",
+        "role": "border / 边框分割线"
+      },
+      {
+        "name": "Gray-4",
+        "hex": "#C9CDD4",
+        "role": "text-4 / 禁用文字"
+      },
+      {
+        "name": "Gray-6",
+        "hex": "#86909C",
+        "role": "text-3 / 次要信息"
+      },
+      {
+        "name": "Gray-8",
+        "hex": "#4E5969",
+        "role": "text-2 / 正文次强调"
+      },
+      {
+        "name": "Gray-10",
+        "hex": "#1D2129",
+        "role": "text-1 / 标题正文"
+      },
+      {
+        "name": "BG",
+        "hex": "#FFFFFF",
+        "role": "bg-1..5 / 容器背景"
+      },
+      {
+        "name": "Menu Dark BG",
+        "hex": "#232324",
+        "role": "深色侧边菜单背景"
+      },
+      {
+        "name": "Tooltip BG",
+        "hex": "#373739",
+        "role": "深色 Tooltip 背景"
+      },
+      {
+        "name": "Mask",
+        "hex": "rgba(29,33,41,0.6)",
+        "role": "弹层蒙层"
+      },
+      {
+        "name": "Success Light",
+        "hex": "#E8FFEA",
+        "role": "green-1 / 成功浅底"
+      }
     ]
   },
   "typography": {
@@ -142,18 +475,102 @@
     "digits": "Consolas, Menlo",
     "family_note": "官方 `theme/index.less` 声明 `@font-family: Inter, \"-apple-system\", BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"noto sans\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif`，西文首选 Inter（字节自研的界面字体），中文回落到苹方 / 冬青黑体 / 思源 / 微软雅黑。代码块用 `@code-family: Consolas, Menlo`。Inter 未加载时页面不会崩，但会退化成系统西文字体，视觉密度略变。",
     "scale": [
-      {"token": "font-size-display-3", "size": "56px", "weight": "需人工复核", "lh": "需人工复核", "usage": "运营标题-大（数据大屏）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-display-2", "size": "48px", "weight": "需人工复核", "lh": "需人工复核", "usage": "运营标题-中", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-display-1", "size": "36px", "weight": "需人工复核", "lh": "需人工复核", "usage": "运营标题-小", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-title-3", "size": "24px", "weight": "需人工复核", "lh": "需人工复核", "usage": "标题-大（页面主标题）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-title-2", "size": "20px", "weight": "需人工复核", "lh": "需人工复核", "usage": "标题-中（卡片/弹窗标题）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-title-1", "size": "16px", "weight": "500", "lh": "1.5715", "usage": "标题-小（卡片标题、Modal 头部）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-body-3", "size": "14px", "weight": "400", "lh": "1.5715", "usage": "全局正文基准、按钮文字、输入框、表格单元格", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-body-2", "size": "13px", "weight": "400", "lh": "1.5715", "usage": "正文-常规-小（密集表格）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-body-1", "size": "12px", "weight": "400", "lh": "1.5715", "usage": "辅助文案 / 次要文案 / mini 按钮 / 输入框字数提示", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "font-size-caption", "size": "12px", "weight": "400", "lh": "1.5715", "usage": "水印文本", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "Tag 文字", "size": "12px", "weight": "500", "lh": "1.5715", "usage": "标签文字（`@tag-text-font-weight: 500`）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/button/style/token.less"},
-      {"token": "Table 表头", "size": "14px", "weight": "500", "lh": "1.5715", "usage": "表格 header 文字（`@table-font-weight-header-text: 500`）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/table/style/token.less"}
+      {
+        "token": "font-size-display-3",
+        "size": "56px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "运营标题-大（数据大屏）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-display-2",
+        "size": "48px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "运营标题-中",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-display-1",
+        "size": "36px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "运营标题-小",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-title-3",
+        "size": "24px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "标题-大（页面主标题）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-title-2",
+        "size": "20px",
+        "weight": "需人工复核",
+        "lh": "需人工复核",
+        "usage": "标题-中（卡片/弹窗标题）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-title-1",
+        "size": "16px",
+        "weight": "500",
+        "lh": "1.5715",
+        "usage": "标题-小（卡片标题、Modal 头部）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-body-3",
+        "size": "14px",
+        "weight": "400",
+        "lh": "1.5715",
+        "usage": "全局正文基准、按钮文字、输入框、表格单元格",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-body-2",
+        "size": "13px",
+        "weight": "400",
+        "lh": "1.5715",
+        "usage": "正文-常规-小（密集表格）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-body-1",
+        "size": "12px",
+        "weight": "400",
+        "lh": "1.5715",
+        "usage": "辅助文案 / 次要文案 / mini 按钮 / 输入框字数提示",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "font-size-caption",
+        "size": "12px",
+        "weight": "400",
+        "lh": "1.5715",
+        "usage": "水印文本",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "Tag 文字",
+        "size": "12px",
+        "weight": "500",
+        "lh": "1.5715",
+        "usage": "标签文字（`@tag-text-font-weight: 500`）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/button/style/token.less"
+      },
+      {
+        "token": "Table 表头",
+        "size": "14px",
+        "weight": "500",
+        "lh": "1.5715",
+        "usage": "表格 header 文字（`@table-font-weight-header-text: 500`）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/table/style/token.less"
+      }
     ],
     "principles": [
       "**14px 是 Arco 的正文基准**（`@font-size-body: 14px`，写在 body 上）。按钮、输入框、表格单元格全部对齐 14px，层级靠字重与灰阶拉开。",
@@ -169,16 +586,46 @@
       "title": "按钮 Button",
       "intro": "四档高度（24/28/32/36px）+ 五种类型（primary / secondary / outline / dashed / text），圆角统一 2px。",
       "states": [
-        {"state": "primary default", "desc": "背景 `rgb(var(--primary-6))` 即 `#165DFF`，文字 `#FFFFFF`，边框 transparent，字重 400"},
-        {"state": "primary hover", "desc": "背景 `rgb(var(--primary-5))` 即 `#4080FF`，文字 `#FFFFFF`"},
-        {"state": "primary active", "desc": "背景 `rgb(var(--primary-7))` 即 `#0E42D2`；`:active` 时 transition 被置为 none，点击立即变色"},
-        {"state": "primary focus-visible", "desc": "`box-shadow: 0 0 0 0.25em rgb(var(--primary-3))`，即外扩 0.25em 的 `#94BFFF` 光环"},
-        {"state": "primary disabled", "desc": "背景 `var(--color-primary-light-3)` 即 `#94BFFF`，文字仍为 `#FFFFFF`，cursor: not-allowed"},
-        {"state": "secondary default", "desc": "背景 `var(--color-secondary)` `#F2F3F5`，文字 `var(--color-text-2)` `#4E5969`"},
-        {"state": "secondary hover / active", "desc": "hover 背景 `#E5E6EB`（neutral-3），active 背景 `#C9CDD4`（neutral-4）"},
-        {"state": "outline", "desc": "背景透明，边框与文字均为 `rgb(var(--primary-6))` `#165DFF`；hover 全部换 5 档、active 换 7 档"},
-        {"state": "text", "desc": "背景透明、文字 `#165DFF`；hover 背景 `var(--color-fill-2)` `#F2F3F5`，active 背景 `var(--color-fill-3)` `#E5E6EB`"},
-        {"state": "loading", "desc": "叠加一层 `#fff` 的 `::before` 遮罩，opacity 0.4，圆角继承按钮"}
+        {
+          "state": "primary default",
+          "desc": "背景 `rgb(var(--primary-6))` 即 `#165DFF`，文字 `#FFFFFF`，边框 transparent，字重 400"
+        },
+        {
+          "state": "primary hover",
+          "desc": "背景 `rgb(var(--primary-5))` 即 `#4080FF`，文字 `#FFFFFF`"
+        },
+        {
+          "state": "primary active",
+          "desc": "背景 `rgb(var(--primary-7))` 即 `#0E42D2`；`:active` 时 transition 被置为 none，点击立即变色"
+        },
+        {
+          "state": "primary focus-visible",
+          "desc": "`box-shadow: 0 0 0 0.25em rgb(var(--primary-3))`，即外扩 0.25em 的 `#94BFFF` 光环"
+        },
+        {
+          "state": "primary disabled",
+          "desc": "背景 `var(--color-primary-light-3)` 即 `#94BFFF`，文字仍为 `#FFFFFF`，cursor: not-allowed"
+        },
+        {
+          "state": "secondary default",
+          "desc": "背景 `var(--color-secondary)` `#F2F3F5`，文字 `var(--color-text-2)` `#4E5969`"
+        },
+        {
+          "state": "secondary hover / active",
+          "desc": "hover 背景 `#E5E6EB`（neutral-3），active 背景 `#C9CDD4`（neutral-4）"
+        },
+        {
+          "state": "outline",
+          "desc": "背景透明，边框与文字均为 `rgb(var(--primary-6))` `#165DFF`；hover 全部换 5 档、active 换 7 档"
+        },
+        {
+          "state": "text",
+          "desc": "背景透明、文字 `#165DFF`；hover 背景 `var(--color-fill-2)` `#F2F3F5`，active 背景 `var(--color-fill-3)` `#E5E6EB`"
+        },
+        {
+          "state": "loading",
+          "desc": "叠加一层 `#fff` 的 `::before` 遮罩，opacity 0.4，圆角继承按钮"
+        }
       ],
       "css": ".arco-btn{\n  display:inline-flex; align-items:center; justify-content:center;\n  height:32px; padding:0 15px;\n  font-size:14px; font-weight:400; line-height:1.5715;\n  border-radius:var(--border-radius-small); /* 2px */\n  transition:all 0.1s cubic-bezier(0,0,1,1);\n}\n.arco-btn-primary{ color:#fff; background:rgb(var(--primary-6)); border:1px solid transparent; }\n.arco-btn-primary:hover{ background:rgb(var(--primary-5)); }\n.arco-btn-primary:active{ background:rgb(var(--primary-7)); transition:none; }\n.arco-btn-primary:focus-visible{ box-shadow:0 0 0 .25em rgb(var(--primary-3)); }\n.arco-btn-size-mini{ height:24px; padding:0 11px; font-size:12px; }\n.arco-btn-size-large{ height:36px; padding:0 19px; }",
       "bullets": [
@@ -188,18 +635,49 @@
         "圆角固定 `var(--border-radius-small)` = 2px；`shape-round` 变体用 `calc(height * 0.5)`，即 32px 按钮为 16px。",
         "两个汉字的按钮文字会加 `letter-spacing: 0.3em` 并右移 `-0.3em` 视觉居中（`.arco-btn-two-chinese-chars`）。",
         "按钮组（`.arco-btn-group`）内相邻按钮去圆角，primary/secondary 之间用 1px `hover` 色分隔。"
+      ],
+      "html": "<div class=\"arco-btn-group\" role=\"group\" aria-label=\"订单操作\">\n  <button type=\"button\" class=\"arco-btn arco-btn-primary arco-btn-size-medium\">\n    新建订单\n  </button>\n  <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-medium\">\n    导出数据\n  </button>\n  <button type=\"button\" class=\"arco-btn arco-btn-outline arco-btn-size-medium\">\n    查看详情\n  </button>\n  <button type=\"button\" class=\"arco-btn arco-btn-text arco-btn-size-medium\">\n    稍后处理\n  </button>\n</div>\n<div class=\"arco-btn-group\" role=\"group\" aria-label=\"尺寸档位\">\n  <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-mini\">24px</button>\n  <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-small\">28px</button>\n  <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-medium\">32px</button>\n  <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-large\">36px</button>\n</div>\n<button type=\"button\" class=\"arco-btn arco-btn-primary arco-btn-size-medium arco-btn-status-danger\">\n  删除订单\n</button>\n<button type=\"button\" class=\"arco-btn arco-btn-primary arco-btn-size-medium arco-btn-loading\"\n        aria-busy=\"true\" aria-live=\"polite\">\n  <span class=\"arco-btn-icon\"><span class=\"arco-icon arco-icon-loading arco-icon-spin\" aria-hidden=\"true\"></span></span>\n  正在提交\n</button>\n<button type=\"button\" class=\"arco-btn arco-btn-primary arco-btn-size-medium arco-btn-disabled\"\n        disabled aria-disabled=\"true\">\n  权限不足\n</button>\n<a href=\"/order/detail\" class=\"arco-btn arco-btn-link arco-btn-size-medium\" role=\"button\">\n  打开订单详情\n</a>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { Button, Space } from '@arco-design/web-react';\nimport '@arco-design/web-react/dist/css/arco.css';\n\n// 主题定制：覆盖 Arco 的 CSS 变量（值取自本 spec 色板），不改组件源码\nconst themeCss = `\n:root{\n  --arcoblue-6: 22,93,255;   /* #165DFF 主色 */\n  --arcoblue-5: 64,128,255;  /* #4080FF hover */\n  --arcoblue-7: 14,66,210;   /* #0E42D2 active */\n  --arcoblue-1: 232,243,255; /* #E8F3FF 浅底 */\n  --border-radius-small: 2px;\n}\n`;\n\nexport default function OrderActions({ submitting, onCreate, onExport, onCancel }) {\n  return (\n    <>\n      <style>{themeCss}</style>\n      <Space size={12} role=\"group\" aria-label=\"订单操作\">\n        <Button\n          type=\"primary\"\n          size=\"medium\"\n          loading={submitting}\n          loadingFixedWidth\n          onClick={onCreate}\n        >\n          新建订单\n        </Button>\n        <Button type=\"secondary\" size=\"medium\" onClick={onExport}>\n          导出数据\n        </Button>\n        <Button type=\"outline\" size=\"medium\">查看详情</Button>\n        <Button type=\"text\" size=\"medium\" onClick={onCancel}>稍后处理</Button>\n        <Button type=\"primary\" status=\"danger\" size=\"medium\">删除订单</Button>\n        <Button type=\"secondary\" size=\"medium\" disabled>权限不足</Button>\n        <Button type=\"primary\" size=\"mini\">24px 档</Button>\n        <Button type=\"primary\" size=\"large\" long>通栏提交</Button>\n      </Space>\n    </>\n  );\n}"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { ref } from 'vue';\nimport { Button, Space } from '@arco-design/web-vue';\nimport '@arco-design/web-vue/dist/arco.css';\n\nconst submitting = ref(false);\n\nfunction createOrder() {\n  submitting.value = true;\n  setTimeout(() => { submitting.value = false; }, 1500);\n}\n</script>\n\n<template>\n  <!-- 主题定制：覆盖 Arco 的 CSS 变量（值取自本 spec 色板），不改组件源码 -->\n  <Space :size=\"12\" role=\"group\" aria-label=\"订单操作\">\n    <a-button\n      type=\"primary\"\n      size=\"medium\"\n      :loading=\"submitting\"\n      :loading-fixed-width=\"true\"\n      @click=\"createOrder\"\n    >\n      新建订单\n    </a-button>\n    <a-button type=\"secondary\" size=\"medium\">导出数据</a-button>\n    <a-button type=\"outline\" size=\"medium\">查看详情</a-button>\n    <a-button type=\"text\" size=\"medium\">稍后处理</a-button>\n    <a-button type=\"primary\" status=\"danger\" size=\"medium\">删除订单</a-button>\n    <a-button type=\"secondary\" size=\"medium\" disabled>权限不足</a-button>\n    <a-button type=\"primary\" size=\"mini\">24px 档</a-button>\n    <a-button type=\"primary\" size=\"large\" long>通栏提交</a-button>\n  </Space>\n</template>\n\n<style>\n:root{\n  --arcoblue-6: 22,93,255;   /* #165DFF 主色 */\n  --arcoblue-5: 64,128,255;  /* #4080FF hover */\n  --arcoblue-7: 14,66,210;   /* #0E42D2 active */\n  --arcoblue-1: 232,243,255; /* #E8F3FF 浅底 */\n  --border-radius-small: 2px;\n}\n</style>"
+        }
       ]
     },
     {
       "title": "输入框 Input",
       "intro": "默认无边框、灰底；聚焦时底色变白并出现主色边框。",
       "states": [
-        {"state": "default", "desc": "背景 `var(--color-fill-2)` `#F2F3F5`，边框 transparent，文字 `var(--color-text-1)` `#1D2129`"},
-        {"state": "hover", "desc": "背景 `var(--color-fill-3)` `#E5E6EB`"},
-        {"state": "focus", "desc": "背景 `var(--color-bg-2)` `#FFFFFF`，边框 `rgb(var(--primary-6))` `#165DFF`，外发光 `var(--color-primary-light-2)` `#BEDAFF`"},
-        {"state": "disabled", "desc": "背景保持 `#F2F3F5`，文字 `var(--color-text-4)` `#C9CDD4`"},
-        {"state": "error", "desc": "背景 `var(--color-danger-light-1)` `#FFECE8`，聚焦边框 `rgb(var(--danger-6))` `#F53F3F`"},
-        {"state": "placeholder", "desc": "文字色 `var(--color-text-3)` `#86909C`"}
+        {
+          "state": "default",
+          "desc": "背景 `var(--color-fill-2)` `#F2F3F5`，边框 transparent，文字 `var(--color-text-1)` `#1D2129`"
+        },
+        {
+          "state": "hover",
+          "desc": "背景 `var(--color-fill-3)` `#E5E6EB`"
+        },
+        {
+          "state": "focus",
+          "desc": "背景 `var(--color-bg-2)` `#FFFFFF`，边框 `rgb(var(--primary-6))` `#165DFF`，外发光 `var(--color-primary-light-2)` `#BEDAFF`"
+        },
+        {
+          "state": "disabled",
+          "desc": "背景保持 `#F2F3F5`，文字 `var(--color-text-4)` `#C9CDD4`"
+        },
+        {
+          "state": "error",
+          "desc": "背景 `var(--color-danger-light-1)` `#FFECE8`，聚焦边框 `rgb(var(--danger-6))` `#F53F3F`"
+        },
+        {
+          "state": "placeholder",
+          "desc": "文字色 `var(--color-text-3)` `#86909C`"
+        }
       ],
       "css": ".arco-input{\n  height:32px; padding:0 12px;\n  font-size:14px; line-height:1.5715;\n  color:var(--color-text-1);\n  background:var(--color-fill-2);      /* #F2F3F5 */\n  border:1px solid transparent;\n  border-radius:var(--border-radius-small); /* 2px */\n}\n.arco-input:hover{ background:var(--color-fill-3); }\n.arco-input:focus{ background:var(--color-bg-2); border-color:rgb(var(--primary-6)); box-shadow:0 0 0 2px var(--color-primary-light-2); }\n.arco-input::placeholder{ color:var(--color-text-3); }",
       "bullets": [
@@ -208,17 +686,45 @@
         "mini 档字号降到 12px，其余三档都是 14px。",
         "圆角 2px；前后缀 addon 之间用 1px `var(--color-neutral-3)` 分隔。",
         "字数提示、清除图标、眼睛图标尺寸：default/small/large 为 14px，mini 为 12px。"
+      ],
+      "html": "<label class=\"arco-form-item-label\" for=\"order-no\">订单编号</label>\n<span class=\"arco-input-wrapper\">\n  <span class=\"arco-input-prefix\">\n    <span class=\"arco-icon arco-icon-plus\" aria-hidden=\"true\"></span>\n  </span>\n  <input id=\"order-no\" type=\"text\" class=\"arco-input arco-input-size-medium\"\n         placeholder=\"搜索订单号\" maxlength=\"32\" autocomplete=\"off\">\n  <span class=\"arco-input-suffix\">\n    <span class=\"arco-input-word-limit\">0/32</span>\n  </span>\n</span>\n<span class=\"arco-input-wrapper arco-input-focus\">\n  <input type=\"text\" class=\"arco-input arco-input-size-medium\" value=\"SO-20261120-0042\"\n         aria-label=\"客户名称\" readonly>\n</span>\n<span class=\"arco-input-wrapper arco-input-error\">\n  <input type=\"text\" class=\"arco-input arco-input-size-medium\" value=\"abc\"\n         aria-invalid=\"true\" aria-describedby=\"order-no-msg\">\n</span>\n<span id=\"order-no-msg\" class=\"arco-form-item-message\" role=\"alert\">\n  订单编号只能包含数字与连字符\n</span>\n<span class=\"arco-input-wrapper arco-input-disabled\">\n  <input type=\"text\" class=\"arco-input arco-input-size-medium\" value=\"已归档订单\"\n         disabled aria-disabled=\"true\">\n</span>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { useState } from 'react';\nimport { Input, Form } from '@arco-design/web-react';\nimport '@arco-design/web-react/dist/css/arco.css';\n\nexport default function OrderFilter() {\n  const [orderNo, setOrderNo] = useState('');\n\n  return (\n    <Form layout=\"inline\">\n      <Form.Item label=\"订单编号\" field=\"orderNo\">\n        <Input\n          allowClear\n          maxLength={32}\n          showWordLimit\n          placeholder=\"搜索订单号\"\n          value={orderNo}\n          onChange={setOrderNo}\n          prefix={<span className=\"arco-icon arco-icon-plus\" aria-hidden=\"true\" />}\n        />\n      </Form.Item>\n      <Form.Item label=\"归档订单\" disabled>\n        <Input value=\"已归档订单\" disabled />\n      </Form.Item>\n    </Form>\n  );\n}\n\n// 主题定制：把输入框底色与边框写回 Arco 变量，而不是改 .arco-input 源码\n// :root{ --color-fill-2: #F2F3F5; --color-fill-3: #E5E6EB; --color-border: #E5E6EB; }\n// 深色：body[arco-theme='dark']{ --color-fill-2: rgba(255,255,255,0.08); }"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { ref } from 'vue';\nimport { Input, Form } from '@arco-design/web-vue';\nimport '@arco-design/web-vue/dist/arco.css';\n\nconst orderNo = ref('');\n</script>\n\n<template>\n  <a-form layout=\"inline\">\n    <a-form-item label=\"订单编号\" field=\"orderNo\">\n      <a-input\n        v-model=\"orderNo\"\n        allow-clear\n        :max-length=\"32\"\n        show-word-limit\n        placeholder=\"搜索订单号\"\n      >\n        <template #prefix>\n          <span class=\"arco-icon arco-icon-plus\" aria-hidden=\"true\"></span>\n        </template>\n      </a-input>\n    </a-form-item>\n    <a-form-item label=\"归档订单\" disabled>\n      <a-input model-value=\"已归档订单\" disabled />\n    </a-form-item>\n  </a-form>\n</template>\n\n<style>\n/* 主题定制：覆盖 Arco 变量，不改 .arco-input 源码 */\n:root{\n  --color-fill-2: #F2F3F5;   /* 输入框默认底色 */\n  --color-fill-3: #E5E6EB;   /* hover 底色 */\n  --color-border: #E5E6EB;   /* 边框 / 分割线 */\n}\nbody[arco-theme='dark']{\n  --color-fill-2: rgba(255,255,255,0.08);\n  --color-fill-3: rgba(255,255,255,0.12);\n  --color-border: #333335;\n}\n</style>"
+        }
       ]
     },
     {
       "title": "卡片 Card",
       "intro": "默认无边框无圆角（纯色块）；加 `bordered` 才出现 1px 边框 + 2px 圆角。",
       "states": [
-        {"state": "default（无边框）", "desc": "背景 `var(--color-bg-2)` `#FFFFFF`，`border-radius: var(--border-radius-none)` = 0"},
-        {"state": "bordered", "desc": "`border: 1px solid var(--color-neutral-3)` `#E5E6EB`，`border-radius: var(--border-radius-small)` 2px"},
-        {"state": "hoverable hover", "desc": "`box-shadow: 0 4px 10px rgb(var(--gray-2))`，即 `#F2F3F5` 色阴影，transition 0.2s 线性"},
-        {"state": "hoverable hover（dark）", "desc": "`box-shadow: 0 4px 10px rgba(var(--gray-1), 40%)`"},
-        {"state": "loading", "desc": "body 内容居中并隐藏溢出，等待骨架"}
+        {
+          "state": "default（无边框）",
+          "desc": "背景 `var(--color-bg-2)` `#FFFFFF`，`border-radius: var(--border-radius-none)` = 0"
+        },
+        {
+          "state": "bordered",
+          "desc": "`border: 1px solid var(--color-neutral-3)` `#E5E6EB`，`border-radius: var(--border-radius-small)` 2px"
+        },
+        {
+          "state": "hoverable hover",
+          "desc": "`box-shadow: 0 4px 10px rgb(var(--gray-2))`，即 `#F2F3F5` 色阴影，transition 0.2s 线性"
+        },
+        {
+          "state": "hoverable hover（dark）",
+          "desc": "`box-shadow: 0 4px 10px rgba(var(--gray-1), 40%)`"
+        },
+        {
+          "state": "loading",
+          "desc": "body 内容居中并隐藏溢出，等待骨架"
+        }
       ],
       "css": ".arco-card{ background:var(--color-bg-2); border-radius:0; transition:box-shadow .2s cubic-bezier(0,0,1,1); }\n.arco-card-bordered{ border:1px solid var(--color-neutral-3); border-radius:var(--border-radius-small); }\n.arco-card-header{ height:46px; padding:10px 16px; border-bottom:1px solid var(--color-neutral-3); }\n.arco-card-header-title{ font-size:16px; font-weight:500; color:var(--color-text-1); }\n.arco-card-body{ padding:16px; font-size:14px; color:var(--color-text-2); }\n.arco-card-hoverable:hover{ box-shadow:0 4px 10px rgb(var(--gray-2)); }",
       "bullets": [
@@ -227,20 +733,57 @@
         "小尺寸（`size-small`）header 高 40px（`@size-10`），title 仍是 16px。",
         "footer 与 action 区域上间距 20px（`@spacing-8`），action 项之间 12px。",
         "卡片标题下边框 1px `var(--color-neutral-3)`。"
+      ],
+      "html": "<div class=\"arco-card arco-card-size-medium arco-card-bordered arco-card-hoverable\">\n  <div class=\"arco-card-header\">\n    <div class=\"arco-card-header-title\">订单列表</div>\n    <div class=\"arco-card-header-extra\">\n      <a href=\"/order/all\" class=\"arco-btn arco-btn-text arco-btn-size-mini\" role=\"button\">全部订单</a>\n    </div>\n  </div>\n  <div class=\"arco-card-body\">\n    <p>今日新增订单 128 笔，待发货 37 笔，已完成 91 笔。</p>\n    <p>数据每 5 分钟同步一次，统计口径以支付成功时间为准。</p>\n  </div>\n  <div class=\"arco-card-actions\">\n    <div class=\"arco-card-actions-right\">\n      <span class=\"arco-card-actions-item\">\n        <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-small\">导出数据</button>\n      </span>\n      <span class=\"arco-card-actions-item\">\n        <button type=\"button\" class=\"arco-btn arco-btn-primary arco-btn-size-small\">新建订单</button>\n      </span>\n    </div>\n  </div>\n</div>\n<div class=\"arco-card arco-card-size-small\" role=\"region\" aria-label=\"数据概览\">\n  <div class=\"arco-card-body\">\n    <span class=\"arco-card-meta-description\">本月成交额</span>\n    <span class=\"arco-card-meta-title\">¥ 1,284,300</span>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { Card, Button, Space } from '@arco-design/web-react';\nimport '@arco-design/web-react/dist/css/arco.css';\n\nexport default function OrderCard({ stats }) {\n  return (\n    <Card\n      title=\"订单列表\"\n      bordered\n      hoverable\n      size=\"medium\"\n      extra={\n        <a href=\"/order/all\" className=\"arco-btn arco-btn-text arco-btn-size-mini\" role=\"button\">\n          全部订单\n        </a>\n      }\n      actions={[\n        <Button key=\"export\" type=\"secondary\" size=\"small\">导出数据</Button>,\n        <Button key=\"create\" type=\"primary\" size=\"small\">新建订单</Button>,\n      ]}\n    >\n      <p>今日新增订单 {stats.created} 笔，待发货 {stats.pending} 笔。</p>\n      <p>数据每 5 分钟同步一次，统计口径以支付成功时间为准。</p>\n    </Card>\n  );\n}\n\n// 主题定制：卡片层级靠填充色与 1px 边框，hover 阴影走官方 token\n// :root{ --color-bg-2: #FFFFFF; --color-neutral-3: #E5E6EB; --border-radius-small: 2px; }\n// body[arco-theme='dark']{ --color-bg-2: #232324; --color-neutral-3: #333335; }"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { Card, Button } from '@arco-design/web-vue';\nimport '@arco-design/web-vue/dist/arco.css';\n\ndefineProps({\n  created: { type: Number, default: 128 },\n  pending: { type: Number, default: 37 },\n});\n</script>\n\n<template>\n  <a-card title=\"订单列表\" bordered hoverable size=\"medium\">\n    <template #extra>\n      <a href=\"/order/all\" class=\"arco-btn arco-btn-text arco-btn-size-mini\" role=\"button\">全部订单</a>\n    </template>\n    <p>今日新增订单 {{ created }} 笔，待发货 {{ pending }} 笔。</p>\n    <p>数据每 5 分钟同步一次，统计口径以支付成功时间为准。</p>\n    <template #actions>\n      <a-button type=\"secondary\" size=\"small\">导出数据</a-button>\n      <a-button type=\"primary\" size=\"small\">新建订单</a-button>\n    </template>\n  </a-card>\n</template>\n\n<style>\n/* 主题定制：只覆盖 Arco 变量，不给卡片加自定义阴影 */\n:root{\n  --color-bg-2: #FFFFFF;\n  --color-neutral-3: #E5E6EB;\n  --border-radius-small: 2px;\n}\nbody[arco-theme='dark']{\n  --color-bg-2: #232324;\n  --color-neutral-3: #333335;\n}\n</style>"
+        }
       ]
     },
     {
       "title": "表格 Table",
       "intro": "中后台的核心组件。表头灰底 + 500 字重，body 白底 + 400 字重，圆角 4px。",
       "states": [
-        {"state": "header cell", "desc": "背景 `var(--color-neutral-2)` `#F2F3F5`，文字 `rgb(var(--gray-10))` `#1D2129`，字重 500"},
-        {"state": "body cell", "desc": "背景 `var(--color-bg-2)` `#FFFFFF`，文字 `#1D2129`，下边框 1px `#E5E6EB`"},
-        {"state": "row hover", "desc": "背景 `var(--color-fill-1)` `#F7F8FA`"},
-        {"state": "row checked / active", "desc": "背景 `var(--color-fill-1)` `#F7F8FA`（深色模式下为 `var(--color-neutral-2)`）"},
-        {"state": "stripe 斑马纹", "desc": "偶数行背景 `var(--color-fill-1)` `#F7F8FA`"},
-        {"state": "sorted header", "desc": "背景 `var(--color-neutral-3)` `#E5E6EB`；排序图标激活态为 `rgb(var(--primary-6))` `#165DFF`"},
-        {"state": "expand content", "desc": "展开行背景 `var(--color-fill-1)` `#F7F8FA`"},
-        {"state": "fixed column 阴影", "desc": "左侧 `inset 6px 0 8px -3px rgba(0,0,0,0.15)`，右侧 `inset -6px 0 8px -3px rgba(0,0,0,0.15)`"}
+        {
+          "state": "header cell",
+          "desc": "背景 `var(--color-neutral-2)` `#F2F3F5`，文字 `rgb(var(--gray-10))` `#1D2129`，字重 500"
+        },
+        {
+          "state": "body cell",
+          "desc": "背景 `var(--color-bg-2)` `#FFFFFF`，文字 `#1D2129`，下边框 1px `#E5E6EB`"
+        },
+        {
+          "state": "row hover",
+          "desc": "背景 `var(--color-fill-1)` `#F7F8FA`"
+        },
+        {
+          "state": "row checked / active",
+          "desc": "背景 `var(--color-fill-1)` `#F7F8FA`（深色模式下为 `var(--color-neutral-2)`）"
+        },
+        {
+          "state": "stripe 斑马纹",
+          "desc": "偶数行背景 `var(--color-fill-1)` `#F7F8FA`"
+        },
+        {
+          "state": "sorted header",
+          "desc": "背景 `var(--color-neutral-3)` `#E5E6EB`；排序图标激活态为 `rgb(var(--primary-6))` `#165DFF`"
+        },
+        {
+          "state": "expand content",
+          "desc": "展开行背景 `var(--color-fill-1)` `#F7F8FA`"
+        },
+        {
+          "state": "fixed column 阴影",
+          "desc": "左侧 `inset 6px 0 8px -3px rgba(0,0,0,0.15)`，右侧 `inset -6px 0 8px -3px rgba(0,0,0,0.15)`"
+        }
       ],
       "css": ".arco-table-th{ padding:9px 16px; font-size:14px; font-weight:500; color:rgb(var(--gray-10)); background:var(--color-neutral-2); }\n.arco-table-td{ padding:9px 16px; font-size:14px; color:rgb(var(--gray-10)); background:var(--color-bg-2); border-bottom:1px solid var(--color-neutral-3); }\n.arco-table-container{ border-radius:var(--border-radius-medium); /* 4px */ }\n.arco-table-hover .arco-table-tr:hover .arco-table-td{ background:var(--color-fill-1); }\n.arco-table-stripe .arco-table-tr:nth-child(even) .arco-table-td{ background:var(--color-fill-1); }",
       "bullets": [
@@ -250,19 +793,41 @@
         "选择列、展开列、拖拽列固定宽 40px；body 最小宽 40px。",
         "排序图标宽 14px 高 8px，字号 12px；筛选图标区宽 24px、字号 16px。",
         "分页器在表格下方，右对齐，上间距 12px（`@table-spacing-pagination-margin`）。"
-      ]
+      ],
+      "html": "<div class=\"arco-table arco-table-container arco-table-size-medium arco-table-hover arco-table-stripe\">\n  <div class=\"arco-table-content\">\n    <table class=\"arco-table-element\" cellpadding=\"0\" cellspacing=\"0\">\n      <thead>\n        <tr class=\"arco-table-tr\">\n          <th class=\"arco-table-th\" scope=\"col\">\n            <span class=\"arco-table-cell arco-table-cell-with-sorter\">\n              <span class=\"arco-table-th-title\">订单编号</span>\n              <span class=\"arco-table-sorter\" aria-hidden=\"true\">\n                <div class=\"arco-table-sorter-icon\"><span class=\"arco-icon arco-icon-caret-up\"></span></div>\n                <div class=\"arco-table-sorter-icon\"><span class=\"arco-icon arco-icon-caret-down\"></span></div>\n              </span>\n            </span>\n          </th>\n          <th class=\"arco-table-th\" scope=\"col\">\n            <span class=\"arco-table-cell\"><span class=\"arco-table-th-title\">客户名称</span></span>\n          </th>\n          <th class=\"arco-table-th arco-table-th-align-right\" scope=\"col\">\n            <span class=\"arco-table-cell arco-table-cell-align-right\">\n              <span class=\"arco-table-th-title\">订单金额</span>\n            </span>\n          </th>\n          <th class=\"arco-table-th\" scope=\"col\">\n            <span class=\"arco-table-cell\"><span class=\"arco-table-th-title\">状态</span></span>\n          </th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"arco-table-tr arco-table-tr-checked\" aria-selected=\"true\">\n          <td class=\"arco-table-td\"><span class=\"arco-table-cell\"><span class=\"arco-table-td-content\">SO-20261120-0041</span></span></td>\n          <td class=\"arco-table-td\"><span class=\"arco-table-cell\"><span class=\"arco-table-td-content\">深圳前海优选供应链</span></span></td>\n          <td class=\"arco-table-td\"><span class=\"arco-table-cell arco-table-cell-align-right\"><span class=\"arco-table-td-content\">¥ 3,060.00</span></span></td>\n          <td class=\"arco-table-td\"><span class=\"arco-table-cell\"><span class=\"arco-table-td-content\">已完成</span></span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n<div class=\"arco-table-pagination\" role=\"navigation\" aria-label=\"订单分页\">共 128 条，每页 20 条</div>"
     },
     {
       "title": "标签 Tag",
       "intro": "12px / 500 的小徽章，四档高度，默认圆角 2px；彩色标签采用「浅底 + 同色文字」。",
       "states": [
-        {"state": "default", "desc": "背景 `var(--color-fill-2)` `#F2F3F5`，文字 `var(--color-text-1)` `#1D2129`，边框 transparent"},
-        {"state": "default hover", "desc": "背景 `var(--color-fill-3)` `#E5E6EB`"},
-        {"state": "arcoblue", "desc": "背景 `rgb(var(--arcoblue-1))` `#E8F3FF`，文字 `rgb(var(--arcoblue-6))` `#165DFF`；hover 背景升到 2 档 `#BEDAFF`"},
-        {"state": "green", "desc": "背景 `#E8FFEA`，文字 `#00B42A`；hover 背景 2 档 `#AFF0B5`"},
-        {"state": "red", "desc": "背景 `#FFECE8`，文字 `#F53F3F`；hover 背景 2 档 `#FDCDC5`"},
-        {"state": "gray", "desc": "背景 `rgb(var(--gray-2))` `#F2F3F5`，文字 `rgb(var(--gray-6))` `#86909C`"},
-        {"state": "bordered", "desc": "边框取对应色板的 6 档（如 arcoblue 为 `#165DFF`），背景不变"}
+        {
+          "state": "default",
+          "desc": "背景 `var(--color-fill-2)` `#F2F3F5`，文字 `var(--color-text-1)` `#1D2129`，边框 transparent"
+        },
+        {
+          "state": "default hover",
+          "desc": "背景 `var(--color-fill-3)` `#E5E6EB`"
+        },
+        {
+          "state": "arcoblue",
+          "desc": "背景 `rgb(var(--arcoblue-1))` `#E8F3FF`，文字 `rgb(var(--arcoblue-6))` `#165DFF`；hover 背景升到 2 档 `#BEDAFF`"
+        },
+        {
+          "state": "green",
+          "desc": "背景 `#E8FFEA`，文字 `#00B42A`；hover 背景 2 档 `#AFF0B5`"
+        },
+        {
+          "state": "red",
+          "desc": "背景 `#FFECE8`，文字 `#F53F3F`；hover 背景 2 档 `#FDCDC5`"
+        },
+        {
+          "state": "gray",
+          "desc": "背景 `rgb(var(--gray-2))` `#F2F3F5`，文字 `rgb(var(--gray-6))` `#86909C`"
+        },
+        {
+          "state": "bordered",
+          "desc": "边框取对应色板的 6 档（如 arcoblue 为 `#165DFF`），背景不变"
+        }
       ],
       "css": ".arco-tag{\n  display:inline-flex; align-items:center;\n  height:24px; padding:0 8px;\n  font-size:12px; font-weight:500;\n  border-radius:var(--border-radius-small); /* 2px */\n}\n.arco-tag-size-small{ height:20px; }\n.arco-tag-size-medium{ height:28px; font-size:14px; }\n.arco-tag-size-large{ height:32px; font-size:14px; }\n.arco-tag-arcoblue{ background:rgb(var(--arcoblue-1)); color:rgb(var(--arcoblue-6)); }",
       "bullets": [
@@ -270,25 +835,45 @@
         "字号：small/default 12px，medium/large 14px；字重统一 500。",
         "水平 padding 8px，上下 padding 0；图标右间距 4px。",
         "custom（自定义色）标签文字为 `var(--color-white)`，图标 hover 底为 `rgba(255,255,255,0.2)`。"
-      ]
+      ],
+      "html": "<div class=\"arco-tag arco-tag-size-medium arco-tag-gray\" role=\"status\">全部</div>\n<div class=\"arco-tag arco-tag-size-medium arco-tag-arcoblue\" role=\"status\">进行中</div>\n<div class=\"arco-tag arco-tag-size-medium arco-tag-green\" role=\"status\">已完成</div>\n<div class=\"arco-tag arco-tag-size-medium arco-tag-orange\" role=\"status\">待审核</div>\n<div class=\"arco-tag arco-tag-size-medium arco-tag-red\" role=\"status\">已取消</div>\n<div class=\"arco-tag arco-tag-size-medium arco-tag-gold\" role=\"status\">会员专享</div>\n<div class=\"arco-tag arco-tag-size-medium arco-tag-arcoblue arco-tag-bordered\" role=\"status\">已选中</div>\n<span class=\"arco-tag arco-tag-size-small arco-tag-arcoblue\">\n  <span class=\"arco-tag-icon\"><span class=\"arco-icon arco-icon-check\" aria-hidden=\"true\"></span></span>\n  <span class=\"arco-tag-text\">已实名认证</span>\n</span>\n<span class=\"arco-tag arco-tag-size-large arco-tag-red\">\n  <span class=\"arco-tag-text\">库存告急</span>\n  <span class=\"arco-tag-close-btn\" role=\"button\" tabindex=\"-1\" aria-label=\"移除库存告急标签\">\n    <span class=\"arco-icon arco-icon-close\" aria-hidden=\"true\"></span>\n  </span>\n</span>"
     },
     {
       "title": "模态框 Modal",
       "intro": "默认宽 520px、圆角 4px，标题居中 16px。",
       "states": [
-        {"state": "default", "desc": "宽 520px，`border-radius: var(--border-radius-medium)` 4px，背景 `var(--color-bg-2)`"},
-        {"state": "header", "desc": "高 48px（`@size-12`），标题 16px / 400，居中，文字 `var(--color-text-1)`"},
-        {"state": "content", "desc": "上下 padding 24px（`@spacing-9`），左右 20px（`@spacing-8`），字号 14px"},
-        {"state": "footer", "desc": "上下 padding 16px（`@spacing-7`），按钮左间距 12px（`@spacing-6`）"},
-        {"state": "simple 变体", "desc": "宽 400px，左右 padding 32px，上 padding 24px、下 padding 32px，内容上间距 24px，footer 上间距 32px"},
-        {"state": "close icon", "desc": "右距 16px，字号 12px"}
+        {
+          "state": "default",
+          "desc": "宽 520px，`border-radius: var(--border-radius-medium)` 4px，背景 `var(--color-bg-2)`"
+        },
+        {
+          "state": "header",
+          "desc": "高 48px（`@size-12`），标题 16px / 400，居中，文字 `var(--color-text-1)`"
+        },
+        {
+          "state": "content",
+          "desc": "上下 padding 24px（`@spacing-9`），左右 20px（`@spacing-8`），字号 14px"
+        },
+        {
+          "state": "footer",
+          "desc": "上下 padding 16px（`@spacing-7`），按钮左间距 12px（`@spacing-6`）"
+        },
+        {
+          "state": "simple 变体",
+          "desc": "宽 400px，左右 padding 32px，上 padding 24px、下 padding 32px，内容上间距 24px，footer 上间距 32px"
+        },
+        {
+          "state": "close icon",
+          "desc": "右距 16px，字号 12px"
+        }
       ],
       "css": ".arco-modal{ width:520px; border-radius:var(--border-radius-medium); /* 4px */ background:var(--color-bg-2); }\n.arco-modal-header{ height:48px; padding:0 20px; text-align:center; font-size:16px; color:var(--color-text-1); }\n.arco-modal-body{ padding:24px 20px; font-size:14px; }\n.arco-modal-footer{ padding:16px 20px; }\n.arco-modal-footer .arco-btn + .arco-btn{ margin-left:12px; }",
       "bullets": [
         "默认顶部外边距 `@modal-margin-top: 100px`。",
         "边框色 `var(--color-neutral-3)` `#E5E6EB`（bordered 变体）。",
         "simple 变体用于「确认 / 取消」类短文案，宽度收到 400px。"
-      ]
+      ],
+      "html": "<div class=\"arco-modal-container\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"arco-modal-title\">\n  <div class=\"arco-modal-mask\"></div>\n  <div class=\"arco-modal-wrapper\">\n    <div class=\"arco-modal\">\n      <div class=\"arco-modal-header\">\n        <div class=\"arco-modal-title arco-modal-title-align-center\" id=\"arco-modal-title\">新建订单</div>\n        <div class=\"arco-modal-close-btn\" tabindex=\"-1\" role=\"button\" aria-label=\"Close\">\n          <span class=\"arco-icon-hover arco-icon-hover-size-mini\">\n            <span class=\"arco-icon arco-icon-close\" aria-hidden=\"true\"></span>\n          </span>\n        </div>\n      </div>\n      <div class=\"arco-modal-body\">\n        <p>请填写客户名称与收货地址，提交后订单将进入「待发货」状态。</p>\n        <span class=\"arco-input-wrapper\">\n          <input type=\"text\" class=\"arco-input arco-input-size-medium\" placeholder=\"客户名称\" aria-label=\"客户名称\">\n        </span>\n      </div>\n      <div class=\"arco-modal-footer\">\n        <button type=\"button\" class=\"arco-btn arco-btn-secondary arco-btn-size-medium\">取消</button>\n        <button type=\"button\" class=\"arco-btn arco-btn-primary arco-btn-size-medium\">确认创建</button>\n      </div>\n    </div>\n  </div>\n</div>"
     }
   ],
   "layout": {
@@ -297,14 +882,54 @@
       "容器尺寸与间距是同一套 4px 栅格：`@size-N = (4 * N)px`。控件高度 24 / 28 / 32 / 36px 正好是 size-6 ~ size-9；卡片 header 高 46px、Modal header 高 48px（size-12）。表格这类高密度组件会把纵向 padding 收到 9px / 7px / 5px / 2px 四档，这是 Arco 密度高于同类中后台库的来源。"
     ],
     "spacing": [
-      {"token": "spacing-2", "value": "4px", "usage": "图标与文字间距、mini 按钮图标间距、Tag 图标右间距、textarea 上下 padding", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "spacing-4", "value": "8px", "usage": "默认按钮图标间距、表格排序图标左间距、输入框清除图标右间距", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "spacing-6", "value": "12px", "usage": "输入框水平 padding、small 卡片 body 上下 padding、Modal footer 按钮间距、表格分页上间距", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "spacing-7", "value": "16px", "usage": "卡片 header/body 水平与上下 padding、表格单元格水平 padding、Modal footer 上下 padding", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "spacing-8", "value": "20px", "usage": "卡片 footer / action 上间距、Modal 左右 padding", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "spacing-9", "value": "24px", "usage": "Modal 内容上下 padding、simple Modal 上 padding 与内容上间距", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "spacing-10", "value": "32px", "usage": "simple Modal 左右与下 padding、footer 上间距", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"token": "table cell 纵向", "value": "9px", "usage": "表格 default/large 单元格上下 padding（middle 7px、small 5px、mini 2px）", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/table/style/token.less"}
+      {
+        "token": "spacing-2",
+        "value": "4px",
+        "usage": "图标与文字间距、mini 按钮图标间距、Tag 图标右间距、textarea 上下 padding",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "spacing-4",
+        "value": "8px",
+        "usage": "默认按钮图标间距、表格排序图标左间距、输入框清除图标右间距",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "spacing-6",
+        "value": "12px",
+        "usage": "输入框水平 padding、small 卡片 body 上下 padding、Modal footer 按钮间距、表格分页上间距",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "spacing-7",
+        "value": "16px",
+        "usage": "卡片 header/body 水平与上下 padding、表格单元格水平 padding、Modal footer 上下 padding",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "spacing-8",
+        "value": "20px",
+        "usage": "卡片 footer / action 上间距、Modal 左右 padding",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "spacing-9",
+        "value": "24px",
+        "usage": "Modal 内容上下 padding、simple Modal 上 padding 与内容上间距",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "spacing-10",
+        "value": "32px",
+        "usage": "simple Modal 左右与下 padding、footer 上间距",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "token": "table cell 纵向",
+        "value": "9px",
+        "usage": "表格 default/large 单元格上下 padding（middle 7px、small 5px、mini 2px）",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/table/style/token.less"
+      }
     ],
     "grid": [
       "尺寸栅格 `@size-N = (4 * N)px`，N 从 1（4px）到 50（200px）。控件高度直接引用 size-6 ~ size-9。",
@@ -328,14 +953,54 @@
       "阴影是三级固定刻度，全部以 `rgba(0,0,0,0.1)` 为基色，模糊半径 5 / 10 / 20px 对应 shadow1 / shadow2 / shadow3，并各带 8 个方向变体（center / up / down / left / right / 四个角）。弹层默认用 `@popup-box-shadow-base = @shadow1-down`（`0 2px 5px rgba(0,0,0,0.1)`）。"
     ],
     "levels": [
-      {"level": "Flat（0）", "treatment": "none", "use": "按钮、输入框、表格、标签、默认卡片——全部无阴影", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"level": "Hairline（1px）", "treatment": "1px solid var(--color-neutral-3) = #E5E6EB", "use": "bordered 卡片、表格边框、卡片标题下边、Modal 边框", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"level": "Fill（色阶）", "treatment": "#FFFFFF 容器 / #F7F8FA fill-1 / #F2F3F5 fill-2 / #E5E6EB fill-3", "use": "表头底色、斑马纹、hover 行、输入框底色、次按钮底色", "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"},
-      {"level": "shadow1（弹层）", "treatment": "0 2px 5px rgba(0,0,0,0.1)（`@popup-box-shadow-base`）", "use": "下拉、Tooltip、Popover 等一级浮层", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"level": "shadow2", "treatment": "0 0 10px rgba(0,0,0,0.1)", "use": "二级浮层、Drawer", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"level": "shadow3", "treatment": "0 0 20px rgba(0,0,0,0.1)", "use": "Modal 等最高层级浮层", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"},
-      {"level": "Card hover", "treatment": "0 4px 10px rgb(var(--gray-2))（浅色）/ 0 4px 10px rgba(var(--gray-1),40%)（深色）", "use": "hoverable 卡片与 grid 卡片悬停态", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/card/style/token.less"},
-      {"level": "Mask（蒙层）", "treatment": "rgba(29,33,41,0.6)；深色模式 rgba(23,23,26,0.6)", "use": "Modal / Drawer 背景蒙层", "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"}
+      {
+        "level": "Flat（0）",
+        "treatment": "none",
+        "use": "按钮、输入框、表格、标签、默认卡片——全部无阴影",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "level": "Hairline（1px）",
+        "treatment": "1px solid var(--color-neutral-3) = #E5E6EB",
+        "use": "bordered 卡片、表格边框、卡片标题下边、Modal 边框",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "level": "Fill（色阶）",
+        "treatment": "#FFFFFF 容器 / #F7F8FA fill-1 / #F2F3F5 fill-2 / #E5E6EB fill-3",
+        "use": "表头底色、斑马纹、hover 行、输入框底色、次按钮底色",
+        "source": "https://unpkg.com/@arco-design/web-vue@2.59.0/dist/arco.css"
+      },
+      {
+        "level": "shadow1（弹层）",
+        "treatment": "0 2px 5px rgba(0,0,0,0.1)（`@popup-box-shadow-base`）",
+        "use": "下拉、Tooltip、Popover 等一级浮层",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "level": "shadow2",
+        "treatment": "0 0 10px rgba(0,0,0,0.1)",
+        "use": "二级浮层、Drawer",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "level": "shadow3",
+        "treatment": "0 0 20px rgba(0,0,0,0.1)",
+        "use": "Modal 等最高层级浮层",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      },
+      {
+        "level": "Card hover",
+        "treatment": "0 4px 10px rgb(var(--gray-2))（浅色）/ 0 4px 10px rgba(var(--gray-1),40%)（深色）",
+        "use": "hoverable 卡片与 grid 卡片悬停态",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/card/style/token.less"
+      },
+      {
+        "level": "Mask（蒙层）",
+        "treatment": "rgba(29,33,41,0.6)；深色模式 rgba(23,23,26,0.6)",
+        "use": "Modal / Drawer 背景蒙层",
+        "source": "https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less"
+      }
     ]
   },
   "dos": [
@@ -366,9 +1031,24 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "官方仓库 `packages/web-vue/components/style/theme/` 下未找到 breakpoint / media 变量文件；尝试 `theme/breakpoint.less`（HTTP 404）、`components/grid/style/token.less`（HTTP 404）。Arco 的响应式由业务侧栅格（`a-grid` / `a-row`）在 JS 层声明，仓库内无集中断点变量。"},
-      {"name": "未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "同上；`arco-vue-docs` 文档站亦未声明断点 token。"},
-      {"name": "未公开", "width": "需人工复核", "layout": "需人工复核", "notes": "同上。生成界面时建议按 1440 / 1200 / 992 / 768 自行设定，但需人工复核。"}
+      {
+        "name": "未公开",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "官方仓库 `packages/web-vue/components/style/theme/` 下未找到 breakpoint / media 变量文件；尝试 `theme/breakpoint.less`（HTTP 404）、`components/grid/style/token.less`（HTTP 404）。Arco 的响应式由业务侧栅格（`a-grid` / `a-row`）在 JS 层声明，仓库内无集中断点变量。"
+      },
+      {
+        "name": "未公开",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "同上；`arco-vue-docs` 文档站亦未声明断点 token。"
+      },
+      {
+        "name": "未公开",
+        "width": "需人工复核",
+        "layout": "需人工复核",
+        "notes": "同上。生成界面时建议按 1440 / 1200 / 992 / 768 自行设定，但需人工复核。"
+      }
     ],
     "touch": [
       "控件最小档为 24px（mini），不满足 44px 触控下限——Arco 是桌面优先的中后台系统，移动端需业务侧放大。",
@@ -387,22 +1067,86 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--primary-6", "value": "#165DFF", "role": "主色 arcoblue-6 / 主按钮 / 链接 / 选中"},
-      {"var": "--primary-5", "value": "#4080FF", "role": "hover"},
-      {"var": "--primary-7", "value": "#0E42D2", "role": "active"},
-      {"var": "--primary-3", "value": "#94BFFF", "role": "禁用背景 / focus 环"},
-      {"var": "--primary-1", "value": "#E8F3FF", "role": "选中行浅底 / 蓝色标签底"},
-      {"var": "--success-6", "value": "#00B42A", "role": "成功态"},
-      {"var": "--warning-6", "value": "#FF7D00", "role": "警示态"},
-      {"var": "--danger-6", "value": "#F53F3F", "role": "错误态 / 删除"},
-      {"var": "--color-text-1", "value": "#1D2129", "role": "标题与正文主色（gray-10）"},
-      {"var": "--color-text-2", "value": "#4E5969", "role": "正文次强调（gray-8）"},
-      {"var": "--color-text-3", "value": "#86909C", "role": "次要信息 / 占位符（gray-6）"},
-      {"var": "--color-text-4", "value": "#C9CDD4", "role": "置灰 / 禁用文字（gray-4）"},
-      {"var": "--color-fill-1", "value": "#F7F8FA", "role": "hover 行 / 斑马纹"},
-      {"var": "--color-fill-2", "value": "#F2F3F5", "role": "输入框底 / 次按钮底 / 表头底"},
-      {"var": "--color-border", "value": "#E5E6EB", "role": "边框与分割线（gray-3）"},
-      {"var": "--color-bg-2", "value": "#FFFFFF", "role": "卡片 / 表格 / Modal 背景"}
+      {
+        "var": "--primary-6",
+        "value": "#165DFF",
+        "role": "主色 arcoblue-6 / 主按钮 / 链接 / 选中"
+      },
+      {
+        "var": "--primary-5",
+        "value": "#4080FF",
+        "role": "hover"
+      },
+      {
+        "var": "--primary-7",
+        "value": "#0E42D2",
+        "role": "active"
+      },
+      {
+        "var": "--primary-3",
+        "value": "#94BFFF",
+        "role": "禁用背景 / focus 环"
+      },
+      {
+        "var": "--primary-1",
+        "value": "#E8F3FF",
+        "role": "选中行浅底 / 蓝色标签底"
+      },
+      {
+        "var": "--success-6",
+        "value": "#00B42A",
+        "role": "成功态"
+      },
+      {
+        "var": "--warning-6",
+        "value": "#FF7D00",
+        "role": "警示态"
+      },
+      {
+        "var": "--danger-6",
+        "value": "#F53F3F",
+        "role": "错误态 / 删除"
+      },
+      {
+        "var": "--color-text-1",
+        "value": "#1D2129",
+        "role": "标题与正文主色（gray-10）"
+      },
+      {
+        "var": "--color-text-2",
+        "value": "#4E5969",
+        "role": "正文次强调（gray-8）"
+      },
+      {
+        "var": "--color-text-3",
+        "value": "#86909C",
+        "role": "次要信息 / 占位符（gray-6）"
+      },
+      {
+        "var": "--color-text-4",
+        "value": "#C9CDD4",
+        "role": "置灰 / 禁用文字（gray-4）"
+      },
+      {
+        "var": "--color-fill-1",
+        "value": "#F7F8FA",
+        "role": "hover 行 / 斑马纹"
+      },
+      {
+        "var": "--color-fill-2",
+        "value": "#F2F3F5",
+        "role": "输入框底 / 次按钮底 / 表头底"
+      },
+      {
+        "var": "--color-border",
+        "value": "#E5E6EB",
+        "role": "边框与分割线（gray-3）"
+      },
+      {
+        "var": "--color-bg-2",
+        "value": "#FFFFFF",
+        "role": "卡片 / 表格 / Modal 背景"
+      }
     ],
     "quick_type": [
       "字体：`Inter, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"noto sans\", \"Microsoft YaHei\", sans-serif`",
@@ -415,20 +1159,62 @@
       "标签 Tag：12px / 500（medium/large 档为 14px）"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "height:32px; padding:0 15px; font-size:14px; font-weight:400; color:#fff; background:#165DFF; border:1px solid transparent; border-radius:2px;"},
-      {"name": "主按钮 hover", "css": "background:#4080FF;"},
-      {"name": "主按钮 active", "css": "background:#0E42D2; transition:none;"},
-      {"name": "次按钮", "css": "height:32px; padding:0 15px; font-size:14px; color:#4E5969; background:#F2F3F5; border:1px solid transparent; border-radius:2px;"},
-      {"name": "描边按钮", "css": "height:32px; padding:0 15px; font-size:14px; color:#165DFF; background:transparent; border:1px solid #165DFF; border-radius:2px;"},
-      {"name": "禁用按钮", "css": "background:#94BFFF; color:#fff; cursor:not-allowed;"},
-      {"name": "输入框", "css": "height:32px; padding:0 12px; font-size:14px; color:#1D2129; background:#F2F3F5; border:1px solid transparent; border-radius:2px;"},
-      {"name": "输入框 focus", "css": "background:#FFFFFF; border-color:#165DFF; box-shadow:0 0 0 2px #BEDAFF;"},
-      {"name": "卡片", "css": "background:#FFFFFF; border:1px solid #E5E6EB; border-radius:2px; padding:16px;"},
-      {"name": "表格表头", "css": "padding:9px 16px; font-size:14px; font-weight:500; color:#1D2129; background:#F2F3F5;"},
-      {"name": "表格单元格", "css": "padding:9px 16px; font-size:14px; color:#1D2129; background:#FFFFFF; border-bottom:1px solid #E5E6EB;"},
-      {"name": "标签", "css": "display:inline-flex; align-items:center; height:24px; padding:0 8px; font-size:12px; font-weight:500; background:#E8F3FF; color:#165DFF; border-radius:2px;"},
-      {"name": "弹层阴影", "css": "box-shadow:0 2px 5px rgba(0,0,0,0.1);"},
-      {"name": "蒙层", "css": "background:rgba(29,33,41,0.6);"}
+      {
+        "name": "主按钮",
+        "css": "height:32px; padding:0 15px; font-size:14px; font-weight:400; color:#fff; background:#165DFF; border:1px solid transparent; border-radius:2px;"
+      },
+      {
+        "name": "主按钮 hover",
+        "css": "background:#4080FF;"
+      },
+      {
+        "name": "主按钮 active",
+        "css": "background:#0E42D2; transition:none;"
+      },
+      {
+        "name": "次按钮",
+        "css": "height:32px; padding:0 15px; font-size:14px; color:#4E5969; background:#F2F3F5; border:1px solid transparent; border-radius:2px;"
+      },
+      {
+        "name": "描边按钮",
+        "css": "height:32px; padding:0 15px; font-size:14px; color:#165DFF; background:transparent; border:1px solid #165DFF; border-radius:2px;"
+      },
+      {
+        "name": "禁用按钮",
+        "css": "background:#94BFFF; color:#fff; cursor:not-allowed;"
+      },
+      {
+        "name": "输入框",
+        "css": "height:32px; padding:0 12px; font-size:14px; color:#1D2129; background:#F2F3F5; border:1px solid transparent; border-radius:2px;"
+      },
+      {
+        "name": "输入框 focus",
+        "css": "background:#FFFFFF; border-color:#165DFF; box-shadow:0 0 0 2px #BEDAFF;"
+      },
+      {
+        "name": "卡片",
+        "css": "background:#FFFFFF; border:1px solid #E5E6EB; border-radius:2px; padding:16px;"
+      },
+      {
+        "name": "表格表头",
+        "css": "padding:9px 16px; font-size:14px; font-weight:500; color:#1D2129; background:#F2F3F5;"
+      },
+      {
+        "name": "表格单元格",
+        "css": "padding:9px 16px; font-size:14px; color:#1D2129; background:#FFFFFF; border-bottom:1px solid #E5E6EB;"
+      },
+      {
+        "name": "标签",
+        "css": "display:inline-flex; align-items:center; height:24px; padding:0 8px; font-size:12px; font-weight:500; background:#E8F3FF; color:#165DFF; border-radius:2px;"
+      },
+      {
+        "name": "弹层阴影",
+        "css": "box-shadow:0 2px 5px rgba(0,0,0,0.1);"
+      },
+      {
+        "name": "蒙层",
+        "css": "background:rgba(29,33,41,0.6);"
+      }
     ],
     "prompts": [
       "做一个 Arco Design 风格的中后台列表页：页面背景 `#FFFFFF`，顶部筛选区用 32px 高的输入框（背景 `#F2F3F5`、圆角 2px、14px 文字 `#1D2129`、占位符 `#86909C`）横向排列、间距 12px；右侧主按钮 32px 高、背景 `#165DFF`、文字 `#FFFFFF`、圆角 2px；下方表格 container 圆角 4px，表头背景 `#F2F3F5`、文字 `#1D2129` 14px/500、单元格 padding 9px 16px、行下边框 1px `#E5E6EB`、hover 行背景 `#F7F8FA`。全页无阴影。",
@@ -538,16 +1324,193 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "订单列表", "text": "容器 #FFFFFF + 1px #E5E6EB 边框，圆角 2px，无阴影。", "foot": "卡片"},
-      {"title": "数据概览", "text": "正文 14px / 行高 1.5715，次要信息 #86909C。", "foot": "正文"},
-      {"title": "筛选条件", "text": "填充色 #F2F3F5 承担层级，不依赖阴影。", "foot": "填充"}
+      {
+        "title": "订单列表",
+        "text": "容器 #FFFFFF + 1px #E5E6EB 边框，圆角 2px，无阴影。",
+        "foot": "卡片"
+      },
+      {
+        "title": "数据概览",
+        "text": "正文 14px / 行高 1.5715，次要信息 #86909C。",
+        "foot": "正文"
+      },
+      {
+        "title": "筛选条件",
+        "text": "填充色 #F2F3F5 承担层级，不依赖阴影。",
+        "foot": "填充"
+      }
     ],
-    "tabs": ["概览", "列表", "分析", "设置"],
-    "tags": ["全部", "进行中", "已完成", "已归档"],
+    "tabs": [
+      "概览",
+      "列表",
+      "分析",
+      "设置"
+    ],
+    "tags": [
+      "全部",
+      "进行中",
+      "已完成",
+      "已归档"
+    ],
     "nav_title": "Arco Design",
     "primary_label": "新建订单",
     "secondary_label": "导出数据",
     "ghost_label": "查看详情",
     "placeholder": "搜索订单号"
+  },
+  "host_env": {
+    "intro": "Arco Design 是官方开源组件库（`@arco-design/web-react` / `@arco-design/web-vue`），宿主环境这一章要讲的是**主题定制机制**而不是小程序约束：色值、圆角、字号全部以 CSS 变量挂在 `body` 上，业务方在运行时替换整套 token 而不改组件源码。核心变量体系是双层的——色板层 `--arcoblue-1..10`（RGB 三元组，需配合 `rgb(var(--arcoblue-6))` 使用）与语义层 `--primary-6` / `--color-fill-2` / `--color-text-1`（已解析成可直接用的值）。浅色与深色由 `body[arco-theme='dark']` 切换，色板 1–5 / 7–10 档由 `@arco-design/color` 的 `generate()` 在构建期计算，less 源文件里只写 6 档种子。**官方不支持断点**：`theme/breakpoint.less` 与 `components/grid/style/token.less` 均 HTTP 404（见本 spec 的 verify 记录），响应式由业务侧栅格在 JS 层声明。",
+    "blocks": [
+      {
+        "title": "主题定制：a-config-provider 与 CSS 变量体系",
+        "note": "以下变量名与取值全部来自官方 `theme/global.less`、`color/css-variables.less` 与官方产物 `@arco-design/web-vue@2.59.0/dist/arco.css`，可直接引用。",
+        "rows": [
+          {
+            "key": "组件名前缀",
+            "value": "A（默认）/ arco",
+            "desc": "`@arco-design/web-vue` 的 `_utils/global-config.js` 声明 `COMPONENT_PREFIX = 'A'`、`CLASS_PREFIX = 'arco'`；`ConfigProvider` 的 `prefixCls` prop 默认 `arco`，可用 `classPrefix` 全局改类名前缀"
+          },
+          {
+            "key": "主色种子",
+            "value": "@arcoblue-6: #165dff",
+            "desc": "less 里只写 6 档种子；`--arcoblue-6: 22,93,255` 即 `#165DFF`，语义别名 `--primary-6: var(--arcoblue-6)`"
+          },
+          {
+            "key": "色板生成",
+            "value": "generate()（构建期）",
+            "desc": "`@arco-design/color` 的 `generate()` 运行时算出 1–5、7–10 档；light 值如 `--arcoblue-5: 64,128,255`（`#4080FF`）、`--arcoblue-7: 14,66,210`（`#0E42D2`）"
+          },
+          {
+            "key": "深色切换",
+            "value": "body[arco-theme='dark']",
+            "desc": "由 `color/palette.js` 与 `color/palette-dark.js` 两套色板驱动；`ConfigProvider` 挂 `theme` 时改写 `body` 的 `arco-theme` 属性"
+          },
+          {
+            "key": "圆角 token",
+            "value": "none 0 / small 2px / medium 4px / large 8px / circle 50%",
+            "desc": "`--border-radius-*`，控件用 small、弹层与表格用 medium、大容器用 large"
+          },
+          {
+            "key": "语义层映射",
+            "value": "--color-fill-2 / --color-text-1 / --color-border",
+            "desc": "语义层不直接给色值而是引用 neutral 灰阶，深色模式下整体换映射（`#F2F3F5` → `rgba(255,255,255,0.08)`）"
+          },
+          {
+            "key": "响应式断点",
+            "value": "官方不支持",
+            "desc": "`theme/breakpoint.less`（HTTP 404）、`components/grid/style/token.less`（HTTP 404）均未找到；`a-grid` 由业务方传 `span` / `xs` / `sm` prop 自行声明断点"
+          },
+          {
+            "key": "样式入口",
+            "value": "dist/css/arco.css",
+            "desc": "React 包 `@arco-design/web-react/dist/css/arco.css`；Vue 包 `@arco-design/web-vue/dist/arco.css`，两者都已含 `:root` 与 `body[arco-theme='dark']` 两个变量块"
+          }
+        ],
+        "css": "/* 运行时主题定制：只覆盖 token，不改组件源码 */\n:root{\n  --arcoblue-6: 22,93,255;    /* #165DFF 主色 */\n  --arcoblue-5: 64,128,255;   /* #4080FF hover */\n  --arcoblue-7: 14,66,210;    /* #0E42D2 active */\n  --arcoblue-1: 232,243,255;  /* #E8F3FF 浅底 */\n  --border-radius-small: 2px;\n  --border-radius-medium: 4px;\n}\n/* 语义层跟随色板联动，无需重复声明 */\n\n/* 深色：官方 body[arco-theme='dark'] 已声明整套 dark 值 */\nbody[arco-theme='dark']{\n  --color-bg-1: #17171A;\n  --color-bg-2: #232324;\n  --color-border: #333335;\n}\n\n/* 组件侧只引用变量 */\n.arco-btn-primary{ background: rgb(var(--primary-6)); color: #FFFFFF; }",
+        "bullets": [
+          "色板层是 RGB 三元组（`22,93,255`）不是 hex，用的时候必须写 `rgb(var(--arcoblue-6))`；语义层（`--color-fill-2`）已是解析好的值，直接 `var()` 引用。",
+          "定制主题的正规做法是覆盖 `:root` 下的 token 变量，而不是去改 `.arco-btn-primary { background: ... }` 这类组件样式——后者会被组件的 `:hover` / `:active` 状态规则覆盖。",
+          "深色不要自己写反色：`palette-dark.js` 已经把 1–10 档整体重算（`--arcoblue-6: 60,126,255` 即 `#3C7EFF`），只切 `body` 的 `arco-theme` 属性即可。",
+          "`a-config-provider` 负责 `prefixCls` / `size` / `locale` / `rtl` 等运行时配置，不负责色值——色值一律走 CSS 变量。",
+          "Arco 没有集中断点变量，任何 `@media` 断点都要业务侧自己声明，属**需人工复核**范畴。"
+        ]
+      },
+      {
+        "title": "官方包接入与按需引入",
+        "note": "两个官方包的入口与样式路径已在 npm 元数据中核实；`@arco-design/web-react@2.66.19` 的 `main` 为 `./lib/index.js`、`module` 为 `./es/index.js`。",
+        "rows": [
+          {
+            "key": "React 包",
+            "value": "@arco-design/web-react",
+            "desc": "npm latest `2.66.19`；`es/index.d.ts` 中 `Button` / `Input` / `Card` / `Tag` / `Modal` / `Table` / `ConfigProvider` 均已导出"
+          },
+          {
+            "key": "Vue 3 包",
+            "value": "@arco-design/web-vue",
+            "desc": "npm latest `2.59.0`；组件以 `A` 前缀注册（`app.component(componentPrefix + _Button.name, _Button)`），模板里写 `<a-button>` / `<a-input>`"
+          },
+          {
+            "key": "React 样式",
+            "value": "@arco-design/web-react/dist/css/arco.css",
+            "desc": "已验证可下载（675,982 字节），含完整 `:root` 与 `body[arco-theme='dark']` 变量块"
+          },
+          {
+            "key": "Vue 样式",
+            "value": "@arco-design/web-vue/dist/arco.css",
+            "desc": "已验证可下载（472,791 字节），与 React 版共用同一套 token 命名"
+          },
+          {
+            "key": "图标",
+            "value": "arco-icon-* / IconSearch 等",
+            "desc": "React 侧从 `@arco-design/web-react/icon` 导出 `IconSearch` / `IconClose` / `IconPlus` / `IconCaretUp` / `IconCaretDown` / `IconLoading`，渲染为 `<svg class=\"arco-icon arco-icon-close\">`"
+          },
+          {
+            "key": "类名不可改",
+            "value": "arco-* 前缀",
+            "desc": "`getPrefixCls('btn')` 决定 `arco-btn`；组件内部通过类名选择器互相定位状态，替换类名等于破坏组件"
+          }
+        ],
+        "css": "/* 接入示例：样式必须先于业务样式引入，业务侧只覆盖变量 */\n@import '@arco-design/web-react/dist/css/arco.css';\n\n/* 业务主题：覆盖 token，不动组件类名 */\n:root{\n  --arcoblue-6: 22,93,255;\n  --color-fill-2: #F2F3F5;\n  --color-border: #E5E6EB;\n}",
+        "bullets": [
+          "样式表要在业务样式之前引入，否则自定义 token 会被官方默认值覆盖。",
+          "按需引入时每个组件有独立 `style/css.js`（如 `es/Button/style/css.js`），可配合 `babel-plugin-import` 使用。",
+          "换主题色只需改 `--arcoblue-6` 等色板变量，`--primary-*`、`--link-*` 这些别名会自动跟随。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。核心原则：主题定制走 CSS 变量覆盖、不改组件类名与 DOM 层级、深色模式切 `body[arco-theme]`、不把组件库 token 与 App 品牌 token 混用。",
+    "items": [
+      {
+        "title": "主题定制覆盖 CSS 变量，不改组件源码",
+        "note": "Arco 的所有色值都是挂在 `body` 上的 CSS 变量，官方文档与 `css-variables.less` 明确以变量为定制入口。",
+        "good": "/* 覆盖 token：所有状态（hover/active/disabled）自动跟随 */\n:root{\n  --arcoblue-6: 22,93,255;   /* #165DFF */\n  --arcoblue-5: 64,128,255;  /* #4080FF hover */\n  --arcoblue-7: 14,66,210;   /* #0E42D2 active */\n  --arcoblue-3: 148,191,255; /* #94BFFF 禁用 */\n}\n.arco-btn-primary{ background: rgb(var(--primary-6)); }",
+        "bad": "/* 直接改组件样式：只改到默认态，hover/active 仍是官方色 */\n.arco-btn-primary{ background: #165DFF; }\n.arco-btn-primary:hover{ background: #165DFF; }\n.arco-btn-primary:active{ background: #165DFF; }\n.arco-btn-primary:focus-visible{ box-shadow: none; }",
+        "why": "Arco 的状态色是色板档位映射（6 常规 / 5 hover / 7 active / 3 禁用）。硬编码 hex 只覆盖了 default 态，`:hover` 与 `:active` 仍走 `rgb(var(--primary-5))` / `rgb(var(--primary-7))`，结果是一个按钮上同时出现两套品牌色；focus 光环 `0 0 0 0.25em rgb(var(--primary-3))` 也被一并抹掉。"
+      },
+      {
+        "title": "类名与 DOM 层级不能改",
+        "note": "组件内部靠类名互相定位状态：`arco-input-wrapper` 下的 `arco-input-suffix` / `arco-input-clear-btn`、`arco-table-th` 内的 `arco-table-cell-with-sorter`。",
+        "good": "/* 保持官方层级：wrapper > input + prefix/suffix */\n<span class=\"arco-input-wrapper\">\n  <span class=\"arco-input-prefix\">…</span>\n  <input class=\"arco-input arco-input-size-medium\" placeholder=\"搜索订单号\">\n  <span class=\"arco-input-suffix\"><span class=\"arco-input-word-limit\">0/32</span></span>\n</span>\n/* 样式只在外层加，不动内部结构 */\n.arco-input-wrapper{ width: 320px; }",
+        "bad": "/* 改层级与类名：suffix 被当成兄弟节点，focus 态与字数提示全部失效 */\n<div class=\"my-input\">\n  <input class=\"arco-input\" placeholder=\"搜索订单号\">\n  <div class=\"my-input__count\">0/32</div>\n</div>\n.my-input .arco-input{ border: 1px solid #E5E6EB; border-radius: 4px; }",
+        "why": "Arco 的 focus 态靠 `.arco-input-wrapper-focus` / `.arco-input-wrapper-error` 挂在 wrapper 上，字数提示与清除按钮靠 `arco-input-suffix` 的 flex 布局定位。把 input 提到外层或换掉 wrapper 类名后，focus 白底 + `#165DFF` 边框 + `#BEDAFF` 外发光这套官方状态链整条断掉，组件也失去 `aria-invalid` 的注入位置。"
+      },
+      {
+        "title": "深色模式切 body[arco-theme]，不要自己反色",
+        "note": "官方 `palette-dark.js` 与 `css-variables.less` 的 dark 块已经声明整套深色值，灰阶从「浅→深」整体反转为「深→浅」。",
+        "good": "/* 用官方选择器切主题，值全部由官方 dark 块提供 */\n:root[data-theme='dark'] body{ }\nbody[arco-theme='dark']{\n  --color-bg-1: #17171A;\n  --color-bg-2: #232324;\n  --color-bg-3: #2A2A2B;\n  --color-bg-4: #313132;\n  --color-bg-5: #373739;\n  --color-border: #333335;\n  --color-text-1: rgba(255,255,255,0.9);\n  --color-fill-2: rgba(255,255,255,0.08);\n  --arcoblue-6: 60,126,255;  /* #3C7EFF */\n}",
+        "bad": "/* 手工反色：拿浅色灰阶当深色底，品牌色不换档，层级与对比全错 */\nbody.dark{ background: #1D2129; color: #FFFFFF; }\nbody.dark .arco-btn-primary{ background: #165DFF; }\nbody.dark .arco-card{ background: #4E5969; border-color: #86909C; }\nbody.dark .arco-table-td{ color: #FFFFFF; border-bottom-color: #86909C; }",
+        "why": "Arco 的深色不是浅色反相：容器是 `#17171A` / `#232324` / `#2A2A2B` / `#313132` / `#373739` 五级近黑，主色换成 `#3C7EFF`、危险 `#F76965`、成功 `#27C346`、警示 `#FF9626`，文字走 alpha 分级（0.9 / 0.7 / 0.5 / 0.3）。自己反色会得到纯黑底 + 浅色档品牌色，饱和色在黑底上刺眼，表格斑马纹 `#F7F8FA` 也没有对应换档。"
+      },
+      {
+        "title": "组件库 token 与 App 品牌 token 分层，不要混用",
+        "note": "Arco 的 token 是组件库的内部契约（`--primary-6`、`--color-fill-2`），App 自己的品牌 token 应单独命名并单向映射到 Arco。",
+        "good": "/* App 品牌 token 单独一层，显式映射到 Arco token */\n:root{\n  --brand-primary: #165DFF;\n  --brand-primary-hover: #4080FF;\n  --brand-surface: #FFFFFF;\n  --brand-line: #E5E6EB;\n  /* 单向映射：Arco 组件吃 Arco token */\n  --arcoblue-6: 22,93,255;\n  --color-bg-2: var(--brand-surface);\n  --color-border: var(--brand-line);\n}",
+        "bad": "/* 把 Arco token 当品牌 token 直接改写，并塞进组件样式 */\n:root{\n  --primary-6: 245,63,63;    /* 换成危险红 #F53F3F，全屏交互色跟着变 */\n  --color-text-1: #1D2129;\n}\n.arco-btn-primary{ background: rgb(var(--primary-6)); }\n.arco-tag-arcoblue{ background: rgb(var(--primary-6)); }\n.arco-modal-header{ background: rgb(var(--primary-6)); }",
+        "why": "`--primary-6` 在 Arco 内部是 `--arcoblue-6` 的别名，被按钮、链接、选中态、focus 边框、排序图标激活态等十几处共用。把它改成红色等于让全屏所有「可交互」语义同时变成危险色——这正是 Arco「一个强调色原则」要禁止的。正确做法是 App 品牌 token 与组件库 token 分两层，只做单向映射。"
+      },
+      {
+        "title": "按压与禁用用色板档位，不用透明度遮罩",
+        "note": "Arco 的状态是色阶表达：hover 用 5 档、active 用 7 档、disabled 用 3 档。",
+        "good": ".arco-btn-primary{ background: rgb(var(--primary-6)); }          /* #165DFF */\n.arco-btn-primary:hover{ background: rgb(var(--primary-5)); }    /* #4080FF */\n.arco-btn-primary:active{ background: rgb(var(--primary-7)); transition: none; }\n.arco-btn-primary:disabled{ background: var(--color-primary-light-3); } /* #94BFFF */\n.arco-btn-primary:focus-visible{ box-shadow: 0 0 0 0.25em rgb(var(--primary-3)); }",
+        "bad": ".arco-btn-primary{ background: #165DFF; }\n.arco-btn-primary:hover{ background: rgba(29,33,41,0.6); }  /* 蒙层当 hover */\n.arco-btn-primary:active{ transform: translateY(1px) scale(0.98); }\n.arco-btn-primary:disabled{ background: rgba(29,33,41,0.6); }\n.arco-btn-primary:focus-visible{ outline: 2px solid #165DFF; }",
+        "why": "透明度遮罩是 Vant / WeUI 的语言，Arco 不用：disabled 是换成 3 档 `#94BFFF`（文字仍为 `#FFFFFF`），不是整体降透明度；active 是 7 档 `#0E42D2` 并把 transition 置 none 做即时变色，不是位移缩放；focus 是外扩光环而不是 outline。混用两套语言会让同一屏出现两种按压反馈。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "Arco 的深色模式是**官方完整声明的一整套变量**，由 `color/palette-dark.js` 与 `color/css-variables.less` 的 dark 块驱动，不是把浅色值反相：灰阶从 `#F7F8FA → #1D2129` 整体反转为 `#17171A → #F6F6F6`，主色从 `#165DFF` 换档到 `#3C7EFF`，危险 / 成功 / 警示同步换档（`#F76965` / `#27C346` / `#FF9626`），文字改走 alpha 分级（0.9 / 0.7 / 0.5 / 0.3），填充色改成白墨 alpha（0.04 / 0.08 / 0.12 / 0.16）。切换开关是 `body` 上的 `arco-theme` 属性。",
+    "strategy": "prefers-color-scheme 跟随系统 + 手动覆盖（写 body[arco-theme='light'|'dark']，优先级高于系统）",
+    "css": "/* 1. 浅色默认（官方 :root 值） */\n:root{\n  --arcoblue-6: 22,93,255;                        /* #165DFF */\n  --color-bg-1: #FFFFFF; --color-bg-2: #FFFFFF;\n  --color-bg-3: #FFFFFF; --color-bg-4: #FFFFFF; --color-bg-5: #FFFFFF;\n  --color-text-1: #1D2129; --color-text-2: #4E5969;\n  --color-text-3: #86909C; --color-text-4: #C9CDD4;\n  --color-fill-1: #F7F8FA; --color-fill-2: #F2F3F5; --color-fill-3: #E5E6EB;\n  --color-border: #E5E6EB; --color-mask-bg: rgba(29,33,41,0.6);\n}\n\n/* 2. 跟随系统深色（官方 palette-dark.js 值） */\n@media (prefers-color-scheme: dark){\n  body:not([arco-theme='light']){\n    --arcoblue-6: 60,126,255;                      /* #3C7EFF */\n    --color-bg-1: #17171A; --color-bg-2: #232324; --color-bg-3: #2A2A2B;\n    --color-bg-4: #313132; --color-bg-5: #373739;\n    --color-text-1: rgba(255,255,255,0.9); --color-text-2: rgba(255,255,255,0.7);\n    --color-text-3: rgba(255,255,255,0.5); --color-text-4: rgba(255,255,255,0.3);\n    --color-fill-1: rgba(255,255,255,0.04); --color-fill-2: rgba(255,255,255,0.08);\n    --color-fill-3: rgba(255,255,255,0.12);\n    --color-border: #333335; --color-mask-bg: rgba(23,23,26,0.6);\n  }\n}\n\n/* 3. 手动覆盖（优先级高于系统） */\nbody[arco-theme='light']{ --arcoblue-6: 22,93,255; --color-bg-1: #FFFFFF; --color-text-1: #1D2129; --color-fill-2: #F2F3F5; --color-border: #E5E6EB; }\nbody[arco-theme='dark']{ --arcoblue-6: 60,126,255; --color-bg-1: #17171A; --color-bg-2: #232324; --color-text-1: rgba(255,255,255,0.9); --color-fill-2: rgba(255,255,255,0.08); --color-border: #333335; }\n\n/* 4. 组件只引用变量，不出现字面 hex */\nbody{ background: var(--color-bg-1); color: var(--color-text-1); }\n.arco-card{ background: var(--color-bg-2); border: 1px solid var(--color-border); }\n.arco-btn-primary{ background: rgb(var(--primary-6)); color: #FFFFFF; }\n.arco-table-th{ background: var(--color-fill-2); color: var(--color-text-1); }",
+    "bullets": [
+      "深色不是纯黑：官方五级容器是 `#17171A` / `#232324` / `#2A2A2B` / `#313132` / `#373739`，全在近黑区间内靠色差分层，不要写成 `#000000`。",
+      "品牌色与状态色**换档不反色**：`--arcoblue-6` 从 `#165DFF` 变成 `#3C7EFF`，危险 `#F53F3F → #F76965`、成功 `#00B42A → #27C346`、警示 `#FF7D00 → #FF9626`，都是官方 `palette-dark.js` 的 dark 档值。",
+      "文字改走 alpha 分级：`rgba(255,255,255,0.9 / 0.7 / 0.5 / 0.3)` 对应浅色的 `#1D2129` / `#4E5969` / `#86909C` / `#C9CDD4`。",
+      "填充色从实色改成白墨 alpha：浅色 `#F7F8FA / #F2F3F5 / #E5E6EB` 对应深色 `rgba(255,255,255,0.04 / 0.08 / 0.12)`，边框从 `#E5E6EB` 换到 `#333335`。",
+      "色板 1–10 档整体重算而非逐档取反：深色 `--arcoblue-1: 0,13,77`、`--arcoblue-10: 234,244,255`，语义正好与浅色相反（浅色 1 档最浅，深色 1 档最深）。",
+      "蒙层从 `rgba(29,33,41,0.6)` 换成 `rgba(23,23,26,0.6)`，基色跟随深色灰阶。",
+      "结构、间距、字号、圆角在两版完全一致，深色只改色值；组件 CSS 一律引用 `var(--*)`，不出现字面 hex。"
+    ]
   }
 }

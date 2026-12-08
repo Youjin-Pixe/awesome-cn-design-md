@@ -199,6 +199,168 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="tb-btn-area" role="group" aria-label="商品操作">
+  <button type="button" class="tb-btn tb-btn-primary" aria-label="加入购物车">
+    加入购物车
+  </button>
+  <button type="button" class="tb-btn tb-btn-ghost" aria-label="收藏宝贝">
+    收藏宝贝
+  </button>
+  <button type="button" class="tb-btn tb-btn-tint" aria-label="领券立减">
+    领券立减
+  </button>
+  <button type="button" class="tb-btn tb-btn-primary" disabled aria-disabled="true">
+    已售罄
+  </button>
+  <button type="button" class="tb-btn tb-btn-primary is-success"
+          aria-live="polite" aria-label="关注店铺成功">
+    关注成功
+  </button>
+  <button type="button" class="tb-btn tb-btn-primary is-error"
+          aria-live="assertive" aria-label="关注店铺失败">
+    关注失败
+  </button>
+</div>
+<div class="tb-btn-row" role="group" aria-label="结算操作">
+  <button type="button" class="tb-btn tb-btn-primary" aria-busy="true">
+    <span class="tb-btn__spinner" aria-hidden="true"></span>
+    <span class="tb-btn__label">正在提交订单</span>
+  </button>
+  <a href="/cart" class="tb-btn tb-btn-ghost" role="button">查看购物车</a>
+</div>
+```
+
+**React：**
+
+```jsx
+const btnCss = `
+.tb-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; border-radius:8px; padding:5px 12px;
+  font-family:'PingFang SC',sans-serif;
+  font-size:14px; font-weight:500; line-height:22px;
+  color:var(--tbpc-white-color); background:var(--tbpc-primary-theme-color);
+  box-shadow:none; transition:all .2s;
+}
+.tb-btn-primary{ background:var(--tbpc-primary-theme-color); color:var(--tbpc-white-color); }
+.tb-btn-primary:hover{ background:var(--tbpc-theme-hover-color); }
+.tb-btn-primary:active{ background:var(--tbpc-theme-pressed-color); }
+.tb-btn-primary:disabled{ background:var(--tbpc-theme-disabled-color); cursor:not-allowed; }
+.tb-btn-primary.is-success{ background:var(--tbpc-success-color); cursor:default; }
+.tb-btn-primary.is-error{ background:var(--tbpc-error-color); cursor:default; }
+.tb-btn-ghost{
+  background:var(--tbpc-white-color); color:var(--tbpc-primary-theme-color);
+  border:1px solid var(--tbpc-border-theme-color);
+}
+.tb-btn-tint{ background:var(--tbpc-background-theme--color); color:var(--tbpc-primary-theme-color); }
+.tb-btn_loading{ pointer-events:none; }
+.tb-btn__spinner{
+  width:12px; height:12px; margin-right:6px; border-radius:50%;
+  border:2px solid var(--tbpc-white-color); border-top-color:transparent;
+  animation:tb-spin .8s linear infinite;
+}
+@keyframes tb-spin{ to{ transform:rotate(360deg); } }
+`;
+
+export function TbButton({
+  variant = 'primary', loading = false, disabled = false,
+  status, children, onClick, ...rest
+}) {
+  const cls = [
+    'tb-btn', `tb-btn-${variant}`,
+    status && `is-${status}`,
+    loading && 'tb-btn_loading',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick}
+        {...rest}
+      >
+        {loading && <span className="tb-btn__spinner" aria-hidden="true" />}
+        <span className="tb-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  status: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="tb-btn"
+    :class="[
+      `tb-btn-${variant}`,
+      status && `is-${status}`,
+      loading && 'tb-btn_loading'
+    ]"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick"
+  >
+    <span v-if="loading" class="tb-btn__spinner" aria-hidden="true"></span>
+    <span class="tb-btn__label"><slot>加入购物车</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.tb-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; border-radius:8px; padding:5px 12px;
+  font-family:'PingFang SC',sans-serif;
+  font-size:14px; font-weight:500; line-height:22px;
+  color:var(--tbpc-white-color); background:var(--tbpc-primary-theme-color);
+  box-shadow:none; transition:all .2s;
+}
+.tb-btn-primary{ background:var(--tbpc-primary-theme-color); color:var(--tbpc-white-color); }
+.tb-btn-primary:hover{ background:var(--tbpc-theme-hover-color); }
+.tb-btn-primary:active{ background:var(--tbpc-theme-pressed-color); }
+.tb-btn-primary:disabled{ background:var(--tbpc-theme-disabled-color); cursor:not-allowed; }
+.tb-btn-primary.is-success{ background:var(--tbpc-success-color); cursor:default; }
+.tb-btn-primary.is-error{ background:var(--tbpc-error-color); cursor:default; }
+.tb-btn-ghost{
+  background:var(--tbpc-white-color); color:var(--tbpc-primary-theme-color);
+  border:1px solid var(--tbpc-border-theme-color);
+}
+.tb-btn-tint{ background:var(--tbpc-background-theme--color); color:var(--tbpc-primary-theme-color); }
+.tb-btn_loading{ pointer-events:none; }
+.tb-btn__spinner{
+  width:12px; height:12px; margin-right:6px; border-radius:50%;
+  border:2px solid var(--tbpc-white-color); border-top-color:transparent;
+  animation:tb-spin .8s linear infinite;
+}
+@keyframes tb-spin{ to{ transform:rotate(360deg); } }
+</style>
+```
+
 - **按钮圆角是 8px，不是胶囊。** 官方 `border-radius:1000px` 仅用于 `::-webkit-scrollbar-thumb`（5 处全部是滚动条），本文此前把它当按钮圆角是错误的，已更正。
 - **disabled 用主色 50% alpha**（`rgba(255,80,0,.5)`），不是 `rgba(108,20,20,.2)`——后者是 `--tbpc-disable-alpha-color` token，本次抓取中未在任何按钮选择器上出现。
 - 按钮高度官方未在 token 层暴露；官方 `.follow-shop-btn` 实测 `height:32px; padding:8px 12px; line-height:16px`，可作为参考。**36px / 40px 仍为推荐值，需人工复核**。
@@ -221,6 +383,138 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 .tb-price__dec{ font-size:12px; line-height:28px; }
 .tb-price__origin{ font-size:12px; font-weight:400; color:#999999; text-decoration:line-through; }
 .tb-price__tag{ background:#FFF1EB; color:#FF5000; border-radius:4px; padding:2px 6px; font-size:12px; font-weight:500; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="tb-price" role="group" aria-label="到手价 128.50 元">
+  <span class="tb-price__tag">到手价</span>
+  <span class="tb-price__sym" aria-hidden="true">¥</span>
+  <span class="tb-price__int">128</span>
+  <span class="tb-price__dec">.50</span>
+  <del class="tb-price__origin" aria-label="原价 199 元">¥199.00</del>
+</div>
+<p class="tb-price-note">
+  <span class="tb-price__tag">官方立减</span>
+  <span class="tb-price__desc">跨店满 300 减 50，上不封顶</span>
+</p>
+<ul class="tb-price-list" role="list" aria-label="规格价格">
+  <li class="tb-price-list__item" role="listitem">
+    <span class="tb-price__int">89</span><span class="tb-price__dec">.00</span>
+    <span class="tb-price__desc">标准装 500g</span>
+  </li>
+  <li class="tb-price-list__item" role="listitem">
+    <span class="tb-price__int">149</span><span class="tb-price__dec">.00</span>
+    <span class="tb-price__desc">家庭装 1kg</span>
+  </li>
+</ul>
+```
+
+**React：**
+
+```jsx
+const priceCss = `
+.tb-price{
+  display:inline-flex; align-items:baseline; gap:2px;
+  font-family:'Inter V','PingFang SC',sans-serif;
+  color:var(--tbpc-price-color); font-weight:700;
+}
+.tb-price__int{ font-size:20px; line-height:28px; }
+.tb-price__dec{ font-size:12px; line-height:28px; }
+.tb-price__sym{ font-size:12px; line-height:28px; }
+.tb-price__origin{
+  margin-left:4px; font-size:12px; font-weight:400;
+  color:var(--tbpc-tertiary-color); text-decoration:line-through;
+}
+.tb-price__tag{
+  margin-right:4px; padding:2px 6px; border-radius:4px;
+  background:var(--tbpc-background-theme--color); color:var(--tbpc-price-color);
+  font-size:12px; font-weight:500;
+}
+.tb-price_loading{ opacity:.4; }
+`;
+
+export function TbPrice({
+  int = '0', dec = '00', origin, tag, loading = false, currency = '¥', ...rest
+}) {
+  return (
+    <>
+      <style>{priceCss}</style>
+      <span
+        className={loading ? 'tb-price tb-price_loading' : 'tb-price'}
+        role="group"
+        aria-label={`到手价 ${int}.${dec} 元`}
+        aria-busy={loading || undefined}
+        {...rest}
+      >
+        {tag && <span className="tb-price__tag">{tag}</span>}
+        <span className="tb-price__sym" aria-hidden="true">{currency}</span>
+        <span className="tb-price__int">{int}</span>
+        <span className="tb-price__dec">.{dec}</span>
+        {origin && (
+          <del className="tb-price__origin" aria-label={`原价 ${origin} 元`}>
+            {currency}{origin}
+          </del>
+        )}
+      </span>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  int: { type: String, default: '0' },
+  dec: { type: String, default: '00' },
+  origin: { type: String, default: '' },
+  tag: { type: String, default: '' },
+  currency: { type: String, default: '¥' },
+  loading: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <span
+    class="tb-price"
+    :class="{ 'tb-price_loading': loading }"
+    role="group"
+    :aria-label="`到手价 ${int}.${dec} 元`"
+    :aria-busy="loading || undefined"
+  >
+    <span v-if="tag" class="tb-price__tag">{{ tag }}</span>
+    <span class="tb-price__sym" aria-hidden="true">{{ currency }}</span>
+    <span class="tb-price__int">{{ int }}</span>
+    <span class="tb-price__dec">.{{ dec }}</span>
+    <del v-if="origin" class="tb-price__origin" :aria-label="`原价 ${origin} 元`">
+      {{ currency }}{{ origin }}
+    </del>
+  </span>
+</template>
+
+<style scoped>
+.tb-price{
+  display:inline-flex; align-items:baseline; gap:2px;
+  font-family:'Inter V','PingFang SC',sans-serif;
+  color:var(--tbpc-price-color); font-weight:700;
+}
+.tb-price__int{ font-size:20px; line-height:28px; }
+.tb-price__dec{ font-size:12px; line-height:28px; }
+.tb-price__sym{ font-size:12px; line-height:28px; }
+.tb-price__origin{
+  margin-left:4px; font-size:12px; font-weight:400;
+  color:var(--tbpc-tertiary-color); text-decoration:line-through;
+}
+.tb-price__tag{
+  margin-right:4px; padding:2px 6px; border-radius:4px;
+  background:var(--tbpc-background-theme--color); color:var(--tbpc-price-color);
+  font-size:12px; font-weight:500;
+}
+.tb-price_loading{ opacity:.4; }
+</style>
 ```
 
 - 价格 token 与主题 token **同值**：`--tbpc-price-color:#ff5000` 与 `--tbpc-primary-theme-color` 完全一致。这是官方刻意的复用。
@@ -249,6 +543,161 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 .tb-card__meta{ font-size:12px; line-height:16px; color:#999999; margin-top:4px; }
 .tb-card__tags{ display:flex; gap:4px; margin-top:8px; }
 .tb-card:hover{ border-radius:20px; box-shadow:0 12px 36px 0 rgba(31,31,51,.12); }  /* 官方实测 */
+```
+
+**HTML 结构：**
+
+```html
+<article class="tb-card" aria-labelledby="tb-card-title-1">
+  <a class="tb-card__link" href="/item/7429183" aria-label="查看商品详情">
+    <img class="tb-card__img" src="/img/7429183.jpg"
+         alt="新疆阿克苏冰糖心苹果 5 斤装" width="220" height="220">
+    <div class="tb-card__body">
+      <h3 class="tb-card__title" id="tb-card-title-1">
+        新疆阿克苏冰糖心苹果 5 斤装 当季现摘
+      </h3>
+      <div class="tb-card__tags" role="list" aria-label="促销标签">
+        <span class="tb-tag tb-tag--solid" role="listitem">满减</span>
+        <span class="tb-tag tb-tag--tint" role="listitem">官方补贴</span>
+      </div>
+      <div class="tb-price" aria-label="现价 39.90 元">
+        <span class="tb-price__sym" aria-hidden="true">¥</span>
+        <span class="tb-price__int">39</span>
+        <span class="tb-price__dec">.90</span>
+        <del class="tb-price__origin">¥69.00</del>
+      </div>
+      <p class="tb-card__meta">已售 10 万+ · 浙江杭州</p>
+    </div>
+  </a>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `
+.tb-card{
+  background:var(--tbpc-white-color); border-radius:8px;
+  border:0; box-shadow:none; overflow:hidden;
+  transition:border-radius .2s, box-shadow .2s;
+}
+.tb-card:hover{
+  border-radius:20px;
+  box-shadow:0 12px 36px 0 rgba(31,31,51,.12);
+}
+.tb-card__img{ display:block; width:100%; border-radius:8px 8px 0 0; }
+.tb-card__body{ padding:12px; }
+.tb-card__title{
+  margin:0; font-size:14px; line-height:22px; font-weight:400;
+  color:var(--tbpc-primary-color);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.tb-card__meta{
+  margin:4px 0 0; font-size:12px; line-height:16px;
+  color:var(--tbpc-tertiary-color);
+}
+.tb-card__tags{ display:flex; gap:4px; margin-top:8px; }
+.tb-card_disabled{ opacity:.5; pointer-events:none; }
+`;
+
+export function TbProductCard({
+  title, img, priceInt, priceDec, meta = '', tags = [], href, disabled = false,
+}) {
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className={disabled ? 'tb-card tb-card_disabled' : 'tb-card'}>
+        <a className="tb-card__link" href={disabled ? undefined : href}
+           aria-disabled={disabled || undefined} aria-label={`查看商品详情：${title}`}>
+          <img className="tb-card__img" src={img} alt={title} />
+          <div className="tb-card__body">
+            <h3 className="tb-card__title">{title}</h3>
+            <div className="tb-card__tags">
+              {tags.map((t) => (
+                <span key={t.label} className={`tb-tag tb-tag--${t.type || 'solid'}`}>
+                  {t.label}
+                </span>
+              ))}
+            </div>
+            <div className="tb-price" aria-label={`现价 ${priceInt}.${priceDec} 元`}>
+              <span className="tb-price__int">{priceInt}</span>
+              <span className="tb-price__dec">.{priceDec}</span>
+            </div>
+            <p className="tb-card__meta">{meta}</p>
+          </div>
+        </a>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '' },
+  img: { type: String, default: '' },
+  priceInt: { type: String, default: '0' },
+  priceDec: { type: String, default: '00' },
+  meta: { type: String, default: '' },
+  tags: { type: Array, default: () => [] },
+  href: { type: String, default: '' },
+  disabled: { type: Boolean, default: false }
+}), {})
+</script>
+
+<template>
+  <article class="tb-card" :class="{ 'tb-card_disabled': disabled }">
+    <a class="tb-card__link" :href="disabled ? undefined : href"
+       :aria-disabled="disabled || undefined"
+       :aria-label="`查看商品详情：${title}`">
+      <img class="tb-card__img" :src="img" :alt="title">
+      <div class="tb-card__body">
+        <h3 class="tb-card__title">{{ title }}</h3>
+        <div class="tb-card__tags">
+          <span v-for="t in tags" :key="t.label"
+                class="tb-tag" :class="`tb-tag--${t.type || 'solid'}`">
+            {{ t.label }}
+          </span>
+        </div>
+        <div class="tb-price" :aria-label="`现价 ${priceInt}.${priceDec} 元`">
+          <span class="tb-price__int">{{ priceInt }}</span>
+          <span class="tb-price__dec">.{{ priceDec }}</span>
+        </div>
+        <p class="tb-card__meta">{{ meta }}</p>
+      </div>
+    </a>
+  </article>
+</template>
+
+<style scoped>
+.tb-card{
+  background:var(--tbpc-white-color); border-radius:8px;
+  border:0; box-shadow:none; overflow:hidden;
+  transition:border-radius .2s, box-shadow .2s;
+}
+.tb-card:hover{
+  border-radius:20px;
+  box-shadow:0 12px 36px 0 rgba(31,31,51,.12);
+}
+.tb-card__img{ display:block; width:100%; border-radius:8px 8px 0 0; }
+.tb-card__body{ padding:12px; }
+.tb-card__title{
+  margin:0; font-size:14px; line-height:22px; font-weight:400;
+  color:var(--tbpc-primary-color);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.tb-card__meta{
+  margin:4px 0 0; font-size:12px; line-height:16px;
+  color:var(--tbpc-tertiary-color);
+}
+.tb-card__tags{ display:flex; gap:4px; margin-top:8px; }
+.tb-card_disabled{ opacity:.5; pointer-events:none; }
+</style>
 ```
 
 - 卡片内信息层级固定为五层：图 → 标题（14/22）→ 卖点/标签 → 价格（20/700 橙红）→ 销量（12/16 `#999`）。
@@ -284,6 +733,31 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 .tb-search:focus-within{ border-color:#FF5000; }  /* 推断，需人工复核 */
 ```
 
+**HTML 结构：**
+
+```html
+<form class="tb-search" role="search" aria-label="站内搜索">
+  <label class="tb-search__label" for="tb-search-input">搜索淘宝商品</label>
+  <input class="tb-search__input" id="tb-search-input" type="search"
+         name="q" placeholder="搜索你想要的商品"
+         autocomplete="off" aria-describedby="tb-search-hint">
+  <button type="submit" class="tb-search__btn" aria-label="搜索">搜索</button>
+</form>
+<p class="tb-search__hint" id="tb-search-hint">
+  热门：连衣裙 · 蓝牙耳机 · 猫粮
+</p>
+<ul class="tb-search__sug" role="listbox" aria-label="搜索建议">
+  <li class="tb-search__sug-item" role="option" aria-selected="false">
+    连衣裙 2026 春季新款
+  </li>
+  <li class="tb-search__sug-item" role="option" aria-selected="true">
+    蓝牙耳机 降噪 长续航
+  </li>
+</ul>
+<input class="tb-search__input" type="text" value="已下单的收货地址"
+       disabled aria-disabled="true" aria-label="收货地址（不可编辑）">
+```
+
 - 搜索按钮圆角与输入框一致（`8px`），不做胶囊——官方 `1000px` 只用于滚动条。
 - 搜索框高度官方未公开 token，40px 为推荐值，**需人工复核**。
 
@@ -306,6 +780,28 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 .tb-tag--line{ background:transparent; color:#FF5000; border:1px solid #FFD5C2; }
 .tb-tag--gold{ background:transparent; color:#B88449; border:1px solid #B88449; }
 .tb-badge{ min-width:16px; height:16px; padding:0 6px; border-radius:10px; background:#FF5000; color:#FFFFFF; font-size:12px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
+```
+
+**HTML 结构：**
+
+```html
+<div class="tb-tag-row" role="list" aria-label="促销标签">
+  <span class="tb-tag tb-tag--solid" role="listitem">跨店满减</span>
+  <span class="tb-tag tb-tag--tint" role="listitem">官方补贴</span>
+  <span class="tb-tag tb-tag--line" role="listitem">限时</span>
+  <span class="tb-tag tb-tag--gold" role="listitem">88VIP 专享</span>
+</div>
+<a class="tb-cart-entry" href="/cart" aria-label="购物车，已加入 3 件商品">
+  <span class="tb-cart-entry__icon" aria-hidden="true"></span>
+  <span class="tb-badge" aria-hidden="true">3</span>
+  <span class="tb-badge" role="status" aria-label="购物车有 128 件商品">128</span>
+</a>
+<div class="tb-tag-row" role="list" aria-label="频道标签">
+  <span class="tb-tag tb-tag--solid" role="listitem">新品</span>
+  <span class="tb-tag tb-tag--tint" role="listitem">包邮</span>
+  <span class="tb-tag tb-tag--line" role="listitem">7 天无理由</span>
+  <span class="tb-tag tb-tag--gold" role="listitem">品质好物</span>
+</div>
 ```
 
 - 标签圆角用 `4px`（官方 `543.css` 中出现 20 次），不要用胶囊——官方 `1000px` 只用于滚动条。
@@ -336,6 +832,31 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 .tb-img-mask{ background:rgba(0,0,0,.08); } /* 官方 .img-mask */
 ```
 
+**HTML 结构：**
+
+```html
+<div class="tb-scrim" aria-hidden="true"></div>
+<div class="tb-modal" role="dialog" aria-modal="true"
+     aria-labelledby="tb-modal-title" aria-describedby="tb-modal-desc">
+  <h2 class="tb-modal__title" id="tb-modal-title">确认删除收货地址</h2>
+  <p class="tb-modal__desc" id="tb-modal-desc">
+    删除后该地址将无法恢复，订单将无法使用该地址。
+  </p>
+  <div class="tb-modal__foot" role="group" aria-label="弹窗操作">
+    <button type="button" class="tb-btn tb-btn-ghost" data-action="cancel">
+      取消
+    </button>
+    <button type="button" class="tb-btn tb-btn-primary" data-action="ok">
+      确认删除
+    </button>
+  </div>
+</div>
+<div class="tb-popover" role="tooltip" id="tb-pop-price">
+  <p class="tb-popover__row">满 300 减 50 · 上不封顶</p>
+  <p class="tb-popover__row">88VIP 再享 95 折</p>
+</div>
+```
+
 - **注意两套阴影的墨色不同**：一套用纯黑 `rgba(0,0,0,*)`，另一套用蓝紫墨 `rgba(31,31,51,*)` 与 `rgba(10,10,51,*)`。复刻时按原文照抄，不要统一成纯黑。
 - 淘宝的浮层圆角是 `8px`（popover）与 `12px`（modal），底部抽屉官方 `main.css` 中为 `18px 18px 0 0`。
 
@@ -354,6 +875,114 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 .tb-sheet__handle{ width:36px; height:4px; border-radius:2px; background:#D6D6D6; margin:8px auto 0; }
 .tb-sheet--left{ border-radius:0 0 0 18px; }
 ```
+
+**HTML 结构：**
+
+```html
+<div class="tb-scrim" aria-hidden="true"></div>
+<section class="tb-sheet" role="dialog" aria-modal="true"
+         aria-labelledby="tb-sheet-title">
+  <span class="tb-sheet__handle" aria-hidden="true"></span>
+  <h2 class="tb-sheet__title" id="tb-sheet-title">选择规格</h2>
+  <ul class="tb-sheet__list" role="radiogroup" aria-label="商品规格">
+    <li class="tb-sheet__item" role="radio" aria-checked="true" tabindex="0">
+      标准装 500g · ¥89.00
+    </li>
+    <li class="tb-sheet__item" role="radio" aria-checked="false" tabindex="-1">
+      家庭装 1kg · ¥149.00
+    </li>
+  </ul>
+  <div class="tb-sheet__foot" role="group" aria-label="抽屉操作">
+    <button type="button" class="tb-btn tb-btn-primary" aria-label="确定">
+      确定
+    </button>
+    <button type="button" class="tb-btn tb-btn-ghost" aria-label="关闭抽屉">
+      关闭
+    </button>
+  </div>
+</section>
+<aside class="tb-sheet tb-sheet--left" role="dialog" aria-label="分类导航">
+  <nav class="tb-sheet__nav" aria-label="商品分类">
+    <a class="tb-sheet__link" href="/c/1" aria-current="page">女装</a>
+    <a class="tb-sheet__link" href="/c/2">男装</a>
+  </nav>
+</aside>
+```
+
+### 宿主环境规范
+
+淘宝的官方 token 全部来自 **PC 官网**（`--tbpc-*` 命名空间）。落到小程序与移动端 Web 宿主时，尺寸体系、导航栏与容器上限都会被宿主层重写——下面把「官方可核实」与「宿主约定、需人工复核」严格分开。
+
+#### 淘宝小程序（宿主环境约定）
+
+本块的数值属于小程序宿主层约定，淘宝官方 PC CSS（`--tbpc-*`）未声明，**需人工复核**；官方可核实的值在下一块。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 设计稿宽度 | `750rpx` | 小程序通用约定以 750rpx 为设计稿基准；淘宝官方 CSS 中不存在 rpx 声明，**需人工复核** |
+| rpx 换算 | `1rpx = 屏宽 / 750` | 在 375px 宽设备上 2rpx = 1px，因此 PC 端 14px 主字号对应 28rpx。宿主约定，**需人工复核** |
+| rem 方案 | `lib-flexible / amfe-flexible` | 移动端 Web 侧官方常用 flex.js 动态设定 `html{font-size}`，PC 官方 CSS 中不存在，**需人工复核** |
+| 自定义导航栏 | `需人工复核` | 淘宝小程序导航栏高度、状态栏叠加方式与右上角胶囊尺寸未在本 spec 的来源中记录；应通过 `my.getSystemInfo()` / `my.getMenuButtonBoundingClientRect()` 实测后写入 CSS 变量，不要硬编码 |
+| 底部安全区 | `env(safe-area-inset-bottom)` | 全面屏机型底部安全区用 `env(safe-area-inset-bottom)` 叠加；官方 PC CSS 未声明，属宿主约定，**需人工复核** |
+
+```css
+/* 宿主层：状态栏 + 导航栏 + 底部安全区合成（数值需人工复核） */
+.tb-page{
+  --tb-status-bar: 0px;  /* 由 my.getSystemInfo().statusBarHeight 注入 */
+  --tb-nav-height: 44px; /* 宿主约定，需人工复核 */
+  padding-top: var(--tb-status-bar);
+  background: var(--tbpc-bg1-color);
+}
+.tb-navbar-custom{
+  height: calc(var(--tb-nav-height) + var(--tb-status-bar));
+  padding-top: var(--tb-status-bar);
+  background: var(--tbpc-white-color);
+  border-bottom: 1px solid var(--tbpc-divider-color);
+}
+.tb-tabbar{
+  height: 50px;                      /* 需人工复核 */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--tbpc-white-color);
+}
+.tb-safe-bottom{ padding-bottom: env(safe-area-inset-bottom, 0px); }
+```
+
+- 小程序端不要直接照抄 PC 的 px 值：先用 750rpx 换算，14px 主字号 → 28rpx，22px 行高 → 44rpx。
+- 自定义导航栏必须同时容纳状态栏与右上角胶囊，用 `my.getMenuButtonBoundingClientRect()` 实测，不要写死右边距。
+- 底部固定元素（tabBar、底部抽屉、Toast）一律叠加 `env(safe-area-inset-bottom)`。
+- 官方 PC 的 8px 按钮圆角在小程序端保持不变——`border-radius:1000px` 只属于 `::-webkit-scrollbar-thumb`，不要在小程序里用胶囊圆角。
+
+#### 淘宝 PC 官网 / 移动端 Web（官方可核实）
+
+以下数值全部来自淘宝官方线上 CSS（`@ali/pegasus-project-tbhome-2024@1.11.41` 的 `main.css` / `543.css` / `fdabd03d.css`），可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 主容器上限 | `1264px` | **官方声明，已核实**：`max-width:1264px` 与 `@media screen and (max-width:1264px)` |
+| 媒体查询（宽度） | `min-width:912 / 1120 / 1200px` | **官方声明，已核实**：3 条 `min-width` 断点（Small PC / Laptop / Desktop） |
+| 媒体查询（宽度上限） | `max-width:1200 / 1264px` | **官方声明，已核实**：2 条 `max-width` 断点 |
+| 媒体查询（高度） | `max-height:999px` | **官方声明，已核实**：`@media screen and (max-height:999px)`，矮屏首屏元素收紧 |
+| 主字号 / 行高 | `14px / 22px` | **官方声明，已核实**：`font-size:14px` 出现 65 次、`line-height:22px` 出现 47 次，是全站最常用配对 |
+| 主按钮圆角 / padding | `8px / 5px 12px` | **官方声明，已核实**：`.my-follow-empty-btn{border-radius:8px;padding:5px 12px}` |
+| 第二类按钮高度 | `32px` | **官方声明，已核实**：`.follow-shop-btn{height:32px;padding:8px 12px;font-size:12px;font-weight:500;line-height:16px}` |
+| 移动端断点 | `750px` | 淘宝移动端设计稿通用基准，**官方 PC CSS 中不存在，需人工复核** |
+| 栅格列数 | `需人工复核` | 24 列 / 四列商品网格为归纳结论，官方 CSS 未公开列数 |
+
+```css
+/* 官方 4 条媒体查询（宽度 3 条 + 高度 1 条），原文照抄 */
+.tb-container{ width:100%; margin:0 auto; background:var(--tbpc-bg1-color); }
+@media screen and (min-width:912px){ .tb-container{ width:912px; } }
+@media screen and (min-width:1120px){ .tb-container{ width:1120px; } }
+@media screen and (min-width:1200px){ .tb-container{ width:1200px; } }
+@media screen and (max-width:1264px){ .tb-container{ max-width:1264px; } }
+@media screen and (max-width:1200px){ .tb-container{ max-width:1200px; } }
+@media screen and (max-height:999px){ .tb-hero{ padding-top:8px; } }
+```
+
+- 官方共 4 类媒体查询条件、6 条规则：`min-width:912px` / `1120px` / `1200px`、`max-width:1200px` / `1264px`、`max-height:999px`。
+- 主容器上限是 **1264px**（官方声明），不是此前推断的 1190px。
+- 750px 移动端断点在官方 PC CSS 中不存在，不要把它当成官方断点写进规范。
+- 桌面端只用外层限宽 + 上述 4 类断点，官方未定义 24 列栅格 token。
 
 ## 5. Layout Principles
 
@@ -408,6 +1037,94 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 | Img Mask（图片蒙层） | `rgba(0,0,0,.08)` | **官方实测**：`.img-mask` / `.resource-img-mask` / `.resource2-img-mask` 的 hover 蒙层 | [来源](https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css) |
 | Cover Gradient（封面渐变） | `linear-gradient(180deg,transparent,rgba(0,0,0,.4))` | **官方实测**：`.business-entry-live-card-inner-mask`，高 30px，直播卡底部渐变 | [来源](https://g.alicdn.com/code/npm/@ali/pegasus-project-tbhome-2024/1.11.41/css/543.css) |
 
+### 深色模式实现
+
+**淘宝官方 `--tbpc-*` 主题未声明任何深色 token**，本次抓取的官方 CSS（`main.css` / `543.css` / `fdabd03d.css`）中不存在 dark 媒体查询或深色变量；淘宝 App 存在深色模式但未公开 token。**因此下面整套深色值全部是推导值，非官方，需人工复核。** 浅色列中标注「官方」的值来自官方 CSS 实测，可直接引用；标注「推导」的深色列由浅色值按 alpha 语义反推，不得当作淘宝官方深色规范。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）；品牌主题色在两版不换档
+
+```css
+/* 1. 浅色默认 —— 标注「官方」的值来自官方 CSS 实测 */
+:root{
+  --tbpc-primary-theme-color:#FF5000;      /* 官方 */
+  --tbpc-price-color:#FF5000;              /* 官方 */
+  --tbpc-background-theme--color:#FFF1EB;  /* 官方 */
+  --tbpc-border-theme-color:#FFD5C2;       /* 官方 */
+  --tbpc-gold-theme-color:#B88449;         /* 官方 */
+  --tbpc-theme-hover-color:#FF6633;        /* 官方 #f63 */
+  --tbpc-theme-pressed-color:#E64500;      /* 官方 */
+  --tbpc-theme-disabled-color:rgba(255,80,0,.5); /* 官方 */
+  --tbpc-success-color:#4CAF50;            /* 官方 */
+  --tbpc-error-color:#F44336;              /* 官方 */
+  --tbpc-primary-color:#1F1F1F;            /* 官方 */
+  --tbpc-secondary-color:#7A7A7A;          /* 官方 */
+  --tbpc-tertiary-color:#999999;           /* 官方 */
+  --tbpc-border-color:#D6D6D6;             /* 官方 */
+  --tbpc-divider-color:#EBEBEB;            /* 官方 */
+  --tbpc-white-color:#FFFFFF;              /* 官方 */
+  --tbpc-bg1-color:#F5F5F5;                /* 官方 */
+}
+
+/* 2. 跟随系统深色 —— 全部为推导值，非官方，需人工复核 */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --tbpc-primary-theme-color:#FF5000;    /* 推导：品牌色不换档 */
+    --tbpc-price-color:#FF5000;            /* 推导：与主题同值 */
+    --tbpc-background-theme--color:rgba(255,80,0,.16); /* 推导 */
+    --tbpc-border-theme-color:rgba(255,80,0,.4);       /* 推导 */
+    --tbpc-gold-theme-color:#B88449;       /* 推导：保持不变 */
+    --tbpc-theme-hover-color:#FF6633;      /* 推导：沿用官方浅色值 */
+    --tbpc-theme-pressed-color:#E64500;    /* 推导：沿用官方浅色值 */
+    --tbpc-theme-disabled-color:rgba(255,80,0,.5);     /* 推导 */
+    --tbpc-success-color:#4CAF50;          /* 推导：保持不变 */
+    --tbpc-error-color:#F44336;            /* 推导：保持不变 */
+    --tbpc-primary-color:rgba(255,255,255,.88);  /* 推导：对应 rgba(0,0,0,.88) */
+    --tbpc-secondary-color:rgba(255,255,255,.52);/* 推导：对应 rgba(0,0,0,.52) */
+    --tbpc-tertiary-color:rgba(255,255,255,.40); /* 推导：对应 rgba(0,0,0,.4) */
+    --tbpc-border-color:rgba(255,255,255,.16);   /* 推导 */
+    --tbpc-divider-color:rgba(255,255,255,.08);  /* 推导 */
+    --tbpc-white-color:#1F1F1F;            /* 推导：卡片表面 */
+    --tbpc-bg1-color:#141414;              /* 推导：页面底 */
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='light']{
+  --tbpc-primary-color:#1F1F1F;
+  --tbpc-secondary-color:#7A7A7A;
+  --tbpc-tertiary-color:#999999;
+  --tbpc-border-color:#D6D6D6;
+  --tbpc-divider-color:#EBEBEB;
+  --tbpc-white-color:#FFFFFF;
+  --tbpc-bg1-color:#F5F5F5;
+  --tbpc-background-theme--color:#FFF1EB;
+}
+:root[data-theme='dark']{
+  --tbpc-primary-color:rgba(255,255,255,.88);
+  --tbpc-secondary-color:rgba(255,255,255,.52);
+  --tbpc-tertiary-color:rgba(255,255,255,.40);
+  --tbpc-border-color:rgba(255,255,255,.16);
+  --tbpc-divider-color:rgba(255,255,255,.08);
+  --tbpc-white-color:#1F1F1F;
+  --tbpc-bg1-color:#141414;
+  --tbpc-background-theme--color:rgba(255,80,0,.16);
+}
+
+/* 4. 组件只引用变量 */
+body{ background:var(--tbpc-bg1-color); color:var(--tbpc-primary-color); }
+.tb-card{ background:var(--tbpc-white-color); }
+.tb-btn-primary{ background:var(--tbpc-primary-theme-color); color:#FFFFFF; }
+.tb-price{ color:var(--tbpc-price-color); }
+```
+
+- **深色整套为推导值，非官方，需人工复核。** 淘宝官方 `--tbpc-*` 未声明 dark token，官方 CSS 中不存在 `prefers-color-scheme` 媒体查询。
+- **来自官方实测、浅深两版都可直接引用**：`#FF5000`（主题色与价格色）、`#FF6633`（hover）、`#E64500`（active）、`rgba(255,80,0,.5)`（disabled）、`#4CAF50` / `#F44336`（成功 / 失败终态）、`#B88449`（金色）、`8px` 按钮圆角。
+- **仅浅色侧为官方值**：`#1F1F1F` / `#7A7A7A` / `#999999` 文字、`#D6D6D6` / `#EBEBEB` 线条、`#FFFFFF` / `#F5F5F5` / `#F7F7F7` / `#FAFAFA` 背景、`#FFF1EB` / `#FFD5C2` 主题浅底与描边。
+- **深色侧全部为推导**：`#141414` 页面底、`#1F1F1F` 卡片表面、`rgba(255,255,255,.88/.52/.40)` 三档文字（由官方 `rgba(0,0,0,.88/.52/.4)` 反推）、`rgba(255,255,255,.16/.08)` 线条、`rgba(255,80,0,.16)` 主题浅底。
+- **品牌色不换档**：主题橙红 `#FF5000`、成功绿 `#4CAF50`、失败红 `#F44336`、金色 `#B88449` 在深浅两版保持一致——它们已经是高饱和色，在近黑底上对比度充足。
+- 组件 CSS 一律引用 `var(--tbpc-*)`，不出现字面 hex，这样切换主题不需要第二份样式表。
+- 结构、间距、字号在两版完全一致；深色只改色值。`8px` 按钮圆角、`14px/22px` 排版在两版都不变。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -438,6 +1155,147 @@ font-family: Inter V, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue'
 - ❌ 不要把阴影统一成纯黑。蓝紫墨阴影 `rgba(31,31,51,.12)` 是官方的一半。
 - ❌ 不要用 `#33C900` 做成功色——官方 CSS 中不存在（实测 0 次）；官方成功终态是 `#4CAF50`。
 - ❌ 不要用 `rgba(0,0,0,.52)` 做蒙层——官方全屏蒙层实测为 `rgba(0,0,0,.75)`。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### 按钮圆角是 8px，不是胶囊
+
+官方 `border-radius:1000px` 的 5 处声明**全部**在 `::-webkit-scrollbar-thumb` / `::-webkit-scrollbar-track` 上。
+
+**✅ 正确：**
+
+```css
+.tb-btn-primary{
+  background:var(--tbpc-primary-theme-color);
+  color:var(--tbpc-white-color);
+  border-radius:8px;            /* 官方 .my-follow-empty-btn */
+  padding:5px 12px;
+}
+```
+
+**❌ 错误：**
+
+```css
+.tb-btn-primary{
+  background:var(--tbpc-primary-theme-color);
+  color:var(--tbpc-white-color);
+  border-radius:9999px;         /* 淘宝没有胶囊按钮 */
+  padding:5px 20px;
+}
+```
+
+**为什么：** 官方主按钮 `.my-follow-empty-btn` / `.follow-shop-btn` / `.suggestPop .rightButton` 均为 `border-radius:8px`。`1000px` 只服务于滚动条滑块，套到按钮上会把淘宝的货架感变成营销号的胶囊感，也会让搜索按钮与输入框的 8px 圆角对不齐。
+
+#### 按钮状态色用官方实测值，不要推导
+
+hover `#FF6633`（`#f63`）、active `#E64500`、disabled `rgba(255,80,0,.5)` 都是官方 `543.css` 原文。
+
+**✅ 正确：**
+
+```css
+.tb-btn-primary{ background:var(--tbpc-primary-theme-color); }
+.tb-btn-primary:hover{ background:var(--tbpc-theme-hover-color); }   /* #FF6633 */
+.tb-btn-primary:active{ background:var(--tbpc-theme-pressed-color); } /* #E64500 */
+.tb-btn-primary:disabled{
+  background:var(--tbpc-theme-disabled-color);                          /* rgba(255,80,0,.5) */
+  cursor:not-allowed;
+}
+```
+
+**❌ 错误：**
+
+```css
+.tb-btn-primary:hover{ background:#FF6100; }        /* 官方 CSS 中实测 0 次 */
+.tb-btn-primary:active{ background:#D94800; }      /* 自行推导 */
+.tb-btn-primary:disabled{
+  background:rgba(108,20,20,.2);                     /* 是 token，不是按钮态 */
+}
+```
+
+**为什么：** 官方对 hover 用的是**变亮**（`#f63`），对 active 用的是**变深**（`#e64500`），方向相反，不能用一条亮度公式推导。disabled 用主色 50% alpha（`rgba(255,80,0,.5)`），而 `--tbpc-disable-alpha-color` 的 `rgba(108,20,20,.2)` 从未出现在任何按钮选择器上——用它会让禁用按钮在暖色页面里发灰发脏。
+
+#### 成功 / 失败用官方语义色，不要用 Material 猜测值
+
+`#4CAF50` = `.follow-shop-btn-success`，`#F44336` = `.follow-shop-btn-error`，均有明确选择器。
+
+**✅ 正确：**
+
+```css
+.tb-btn-primary.is-success{
+  background:var(--tbpc-success-color);   /* #4CAF50 */
+  cursor:default;
+}
+.tb-btn-primary.is-error{
+  background:var(--tbpc-error-color);     /* #F44336 */
+  cursor:default;
+}
+```
+
+**❌ 错误：**
+
+```css
+.tb-btn-primary.is-success{ background:#33C900; }
+.tb-btn-primary.is-error{ background:#FF2626; }  /* 这是校验提示文字色 */
+```
+
+**为什么：** `#4CAF50` / `#F44336` 数值上与 Material 相同，但在淘宝官方 CSS 中有具体选择器（关注操作的成功 / 失败终态），是**官方语义**而非遗留色。`#33C900` 在官方 CSS 中实测 0 次；`#FF2626` 只出现在 `.longTextQuestionWrapper .tips` / `.imgUploadQuestionWrapper .tips` 的**文字**上，不是按钮底色。
+
+#### 价格色就是主题色，不要另起一个红
+
+官方 `--tbpc-price-color:#ff5000` 与 `--tbpc-primary-theme-color` 完全同值。
+
+**✅ 正确：**
+
+```css
+.tb-price{
+  color:var(--tbpc-price-color);     /* #FF5000 */
+  font-weight:700;
+  font-family:'Inter V','PingFang SC',sans-serif;
+}
+.tb-price__int{ font-size:20px; line-height:28px; }
+.tb-price__dec{ font-size:12px; line-height:28px; }
+```
+
+**❌ 错误：**
+
+```css
+.tb-price{
+  color:#FF0036;                    /* 天猫红，不属于淘宝 */
+  font-weight:700;
+}
+.tb-price__int{ font-size:32px; }  /* 淘宝字阶上限是 20px */
+```
+
+**为什么：** 价格 token 与主题 token 同值是官方刻意的复用——淘宝只有一个饱和色。引入天猫红 `#FF0036` 等于凭空制造第二个饱和色，会立刻把界面变成「天猫感」；32px 也超出官方字阶上限 20px（大促主视觉除外），会让货架密度崩掉。
+
+#### 分隔靠页面底色，不靠描边
+
+卡片之间用 `#F5F5F5` 页面底色区分，卡片自身无边框无阴影。
+
+**✅ 正确：**
+
+```css
+.tb-page{ background:var(--tbpc-bg1-color); }      /* #F5F5F5 */
+.tb-card{
+  background:var(--tbpc-white-color);                 /* #FFFFFF */
+  border:0; border-radius:8px; box-shadow:none;
+}
+```
+
+**❌ 错误：**
+
+```css
+.tb-page{ background:var(--tbpc-white-color); }
+.tb-card{
+  background:var(--tbpc-white-color);
+  border:1px solid var(--tbpc-border-color);        /* #D6D6D6 */
+  border-radius:8px;
+}
+```
+
+**为什么：** 淘宝的信息层级靠「三档极浅暖灰背景」表达：`#F5F5F5` 页面 / `#F7F7F7` 区块 / `#FAFAFA` 列表 hover，台阶只差 1~2 个亮度。给每张卡加 1px 描边会让 4 列商品网格的视觉噪声线性叠加，一屏商品数下降，也破坏了「白卡浮在灰底上」的货架模型。卡片 hover 时的阴影是官方单独声明的 `0 12px 36px 0 rgba(31,31,51,.12)`，不是常态。
 
 ## 8. Responsive Behavior
 

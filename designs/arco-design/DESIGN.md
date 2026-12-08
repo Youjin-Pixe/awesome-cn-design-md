@@ -205,6 +205,141 @@ font-family: Consolas, Menlo;
 .arco-btn-size-large{ height:36px; padding:0 19px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="arco-btn-group" role="group" aria-label="订单操作">
+  <button type="button" class="arco-btn arco-btn-primary arco-btn-size-medium">
+    新建订单
+  </button>
+  <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-medium">
+    导出数据
+  </button>
+  <button type="button" class="arco-btn arco-btn-outline arco-btn-size-medium">
+    查看详情
+  </button>
+  <button type="button" class="arco-btn arco-btn-text arco-btn-size-medium">
+    稍后处理
+  </button>
+</div>
+<div class="arco-btn-group" role="group" aria-label="尺寸档位">
+  <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-mini">24px</button>
+  <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-small">28px</button>
+  <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-medium">32px</button>
+  <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-large">36px</button>
+</div>
+<button type="button" class="arco-btn arco-btn-primary arco-btn-size-medium arco-btn-status-danger">
+  删除订单
+</button>
+<button type="button" class="arco-btn arco-btn-primary arco-btn-size-medium arco-btn-loading"
+        aria-busy="true" aria-live="polite">
+  <span class="arco-btn-icon"><span class="arco-icon arco-icon-loading arco-icon-spin" aria-hidden="true"></span></span>
+  正在提交
+</button>
+<button type="button" class="arco-btn arco-btn-primary arco-btn-size-medium arco-btn-disabled"
+        disabled aria-disabled="true">
+  权限不足
+</button>
+<a href="/order/detail" class="arco-btn arco-btn-link arco-btn-size-medium" role="button">
+  打开订单详情
+</a>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Button, Space } from '@arco-design/web-react';
+import '@arco-design/web-react/dist/css/arco.css';
+
+// 主题定制：覆盖 Arco 的 CSS 变量（值取自本 spec 色板），不改组件源码
+const themeCss = `
+:root{
+  --arcoblue-6: 22,93,255;   /* #165DFF 主色 */
+  --arcoblue-5: 64,128,255;  /* #4080FF hover */
+  --arcoblue-7: 14,66,210;   /* #0E42D2 active */
+  --arcoblue-1: 232,243,255; /* #E8F3FF 浅底 */
+  --border-radius-small: 2px;
+}
+`;
+
+export default function OrderActions({ submitting, onCreate, onExport, onCancel }) {
+  return (
+    <>
+      <style>{themeCss}</style>
+      <Space size={12} role="group" aria-label="订单操作">
+        <Button
+          type="primary"
+          size="medium"
+          loading={submitting}
+          loadingFixedWidth
+          onClick={onCreate}
+        >
+          新建订单
+        </Button>
+        <Button type="secondary" size="medium" onClick={onExport}>
+          导出数据
+        </Button>
+        <Button type="outline" size="medium">查看详情</Button>
+        <Button type="text" size="medium" onClick={onCancel}>稍后处理</Button>
+        <Button type="primary" status="danger" size="medium">删除订单</Button>
+        <Button type="secondary" size="medium" disabled>权限不足</Button>
+        <Button type="primary" size="mini">24px 档</Button>
+        <Button type="primary" size="large" long>通栏提交</Button>
+      </Space>
+    </>
+  );
+}
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Button, Space } from '@arco-design/web-vue';
+import '@arco-design/web-vue/dist/arco.css';
+
+const submitting = ref(false);
+
+function createOrder() {
+  submitting.value = true;
+  setTimeout(() => { submitting.value = false; }, 1500);
+}
+</script>
+
+<template>
+  <!-- 主题定制：覆盖 Arco 的 CSS 变量（值取自本 spec 色板），不改组件源码 -->
+  <Space :size="12" role="group" aria-label="订单操作">
+    <a-button
+      type="primary"
+      size="medium"
+      :loading="submitting"
+      :loading-fixed-width="true"
+      @click="createOrder"
+    >
+      新建订单
+    </a-button>
+    <a-button type="secondary" size="medium">导出数据</a-button>
+    <a-button type="outline" size="medium">查看详情</a-button>
+    <a-button type="text" size="medium">稍后处理</a-button>
+    <a-button type="primary" status="danger" size="medium">删除订单</a-button>
+    <a-button type="secondary" size="medium" disabled>权限不足</a-button>
+    <a-button type="primary" size="mini">24px 档</a-button>
+    <a-button type="primary" size="large" long>通栏提交</a-button>
+  </Space>
+</template>
+
+<style>
+:root{
+  --arcoblue-6: 22,93,255;   /* #165DFF 主色 */
+  --arcoblue-5: 64,128,255;  /* #4080FF hover */
+  --arcoblue-7: 14,66,210;   /* #0E42D2 active */
+  --arcoblue-1: 232,243,255; /* #E8F3FF 浅底 */
+  --border-radius-small: 2px;
+}
+</style>
+```
+
 - 高度四档：mini 24px / small 28px / medium(default) 32px / large 36px，对应 `@size-6` ~ `@size-9`。
 - 水平 padding：mini 11px、small 15px、default 15px、large 19px。
 - 图标与文字间距：mini 4px、small 6px、default 8px、large 8px。
@@ -239,6 +374,119 @@ font-family: Consolas, Menlo;
 .arco-input::placeholder{ color:var(--color-text-3); }
 ```
 
+**HTML 结构：**
+
+```html
+<label class="arco-form-item-label" for="order-no">订单编号</label>
+<span class="arco-input-wrapper">
+  <span class="arco-input-prefix">
+    <span class="arco-icon arco-icon-plus" aria-hidden="true"></span>
+  </span>
+  <input id="order-no" type="text" class="arco-input arco-input-size-medium"
+         placeholder="搜索订单号" maxlength="32" autocomplete="off">
+  <span class="arco-input-suffix">
+    <span class="arco-input-word-limit">0/32</span>
+  </span>
+</span>
+<span class="arco-input-wrapper arco-input-focus">
+  <input type="text" class="arco-input arco-input-size-medium" value="SO-20261120-0042"
+         aria-label="客户名称" readonly>
+</span>
+<span class="arco-input-wrapper arco-input-error">
+  <input type="text" class="arco-input arco-input-size-medium" value="abc"
+         aria-invalid="true" aria-describedby="order-no-msg">
+</span>
+<span id="order-no-msg" class="arco-form-item-message" role="alert">
+  订单编号只能包含数字与连字符
+</span>
+<span class="arco-input-wrapper arco-input-disabled">
+  <input type="text" class="arco-input arco-input-size-medium" value="已归档订单"
+         disabled aria-disabled="true">
+</span>
+```
+
+**React（官方包）：**
+
+```jsx
+import { useState } from 'react';
+import { Input, Form } from '@arco-design/web-react';
+import '@arco-design/web-react/dist/css/arco.css';
+
+export default function OrderFilter() {
+  const [orderNo, setOrderNo] = useState('');
+
+  return (
+    <Form layout="inline">
+      <Form.Item label="订单编号" field="orderNo">
+        <Input
+          allowClear
+          maxLength={32}
+          showWordLimit
+          placeholder="搜索订单号"
+          value={orderNo}
+          onChange={setOrderNo}
+          prefix={<span className="arco-icon arco-icon-plus" aria-hidden="true" />}
+        />
+      </Form.Item>
+      <Form.Item label="归档订单" disabled>
+        <Input value="已归档订单" disabled />
+      </Form.Item>
+    </Form>
+  );
+}
+
+// 主题定制：把输入框底色与边框写回 Arco 变量，而不是改 .arco-input 源码
+// :root{ --color-fill-2: #F2F3F5; --color-fill-3: #E5E6EB; --color-border: #E5E6EB; }
+// 深色：body[arco-theme='dark']{ --color-fill-2: rgba(255,255,255,0.08); }
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Input, Form } from '@arco-design/web-vue';
+import '@arco-design/web-vue/dist/arco.css';
+
+const orderNo = ref('');
+</script>
+
+<template>
+  <a-form layout="inline">
+    <a-form-item label="订单编号" field="orderNo">
+      <a-input
+        v-model="orderNo"
+        allow-clear
+        :max-length="32"
+        show-word-limit
+        placeholder="搜索订单号"
+      >
+        <template #prefix>
+          <span class="arco-icon arco-icon-plus" aria-hidden="true"></span>
+        </template>
+      </a-input>
+    </a-form-item>
+    <a-form-item label="归档订单" disabled>
+      <a-input model-value="已归档订单" disabled />
+    </a-form-item>
+  </a-form>
+</template>
+
+<style>
+/* 主题定制：覆盖 Arco 变量，不改 .arco-input 源码 */
+:root{
+  --color-fill-2: #F2F3F5;   /* 输入框默认底色 */
+  --color-fill-3: #E5E6EB;   /* hover 底色 */
+  --color-border: #E5E6EB;   /* 边框 / 分割线 */
+}
+body[arco-theme='dark']{
+  --color-fill-2: rgba(255,255,255,0.08);
+  --color-fill-3: rgba(255,255,255,0.12);
+  --color-border: #333335;
+}
+</style>
+```
+
 - 高度与按钮同档：mini 24px / small 28px / default 32px / large 36px。
 - 水平 padding `@input-padding-horizontal: @spacing-6` = 12px。
 - mini 档字号降到 12px，其余三档都是 14px。
@@ -264,6 +512,114 @@ font-family: Consolas, Menlo;
 .arco-card-header-title{ font-size:16px; font-weight:500; color:var(--color-text-1); }
 .arco-card-body{ padding:16px; font-size:14px; color:var(--color-text-2); }
 .arco-card-hoverable:hover{ box-shadow:0 4px 10px rgb(var(--gray-2)); }
+```
+
+**HTML 结构：**
+
+```html
+<div class="arco-card arco-card-size-medium arco-card-bordered arco-card-hoverable">
+  <div class="arco-card-header">
+    <div class="arco-card-header-title">订单列表</div>
+    <div class="arco-card-header-extra">
+      <a href="/order/all" class="arco-btn arco-btn-text arco-btn-size-mini" role="button">全部订单</a>
+    </div>
+  </div>
+  <div class="arco-card-body">
+    <p>今日新增订单 128 笔，待发货 37 笔，已完成 91 笔。</p>
+    <p>数据每 5 分钟同步一次，统计口径以支付成功时间为准。</p>
+  </div>
+  <div class="arco-card-actions">
+    <div class="arco-card-actions-right">
+      <span class="arco-card-actions-item">
+        <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-small">导出数据</button>
+      </span>
+      <span class="arco-card-actions-item">
+        <button type="button" class="arco-btn arco-btn-primary arco-btn-size-small">新建订单</button>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="arco-card arco-card-size-small" role="region" aria-label="数据概览">
+  <div class="arco-card-body">
+    <span class="arco-card-meta-description">本月成交额</span>
+    <span class="arco-card-meta-title">¥ 1,284,300</span>
+  </div>
+</div>
+```
+
+**React（官方包）：**
+
+```jsx
+import { Card, Button, Space } from '@arco-design/web-react';
+import '@arco-design/web-react/dist/css/arco.css';
+
+export default function OrderCard({ stats }) {
+  return (
+    <Card
+      title="订单列表"
+      bordered
+      hoverable
+      size="medium"
+      extra={
+        <a href="/order/all" className="arco-btn arco-btn-text arco-btn-size-mini" role="button">
+          全部订单
+        </a>
+      }
+      actions={[
+        <Button key="export" type="secondary" size="small">导出数据</Button>,
+        <Button key="create" type="primary" size="small">新建订单</Button>,
+      ]}
+    >
+      <p>今日新增订单 {stats.created} 笔，待发货 {stats.pending} 笔。</p>
+      <p>数据每 5 分钟同步一次，统计口径以支付成功时间为准。</p>
+    </Card>
+  );
+}
+
+// 主题定制：卡片层级靠填充色与 1px 边框，hover 阴影走官方 token
+// :root{ --color-bg-2: #FFFFFF; --color-neutral-3: #E5E6EB; --border-radius-small: 2px; }
+// body[arco-theme='dark']{ --color-bg-2: #232324; --color-neutral-3: #333335; }
+```
+
+**Vue 3（官方包）：**
+
+```vue
+<script setup>
+import { Card, Button } from '@arco-design/web-vue';
+import '@arco-design/web-vue/dist/arco.css';
+
+defineProps({
+  created: { type: Number, default: 128 },
+  pending: { type: Number, default: 37 },
+});
+</script>
+
+<template>
+  <a-card title="订单列表" bordered hoverable size="medium">
+    <template #extra>
+      <a href="/order/all" class="arco-btn arco-btn-text arco-btn-size-mini" role="button">全部订单</a>
+    </template>
+    <p>今日新增订单 {{ created }} 笔，待发货 {{ pending }} 笔。</p>
+    <p>数据每 5 分钟同步一次，统计口径以支付成功时间为准。</p>
+    <template #actions>
+      <a-button type="secondary" size="small">导出数据</a-button>
+      <a-button type="primary" size="small">新建订单</a-button>
+    </template>
+  </a-card>
+</template>
+
+<style>
+/* 主题定制：只覆盖 Arco 变量，不给卡片加自定义阴影 */
+:root{
+  --color-bg-2: #FFFFFF;
+  --color-neutral-3: #E5E6EB;
+  --border-radius-small: 2px;
+}
+body[arco-theme='dark']{
+  --color-bg-2: #232324;
+  --color-neutral-3: #333335;
+}
+</style>
 ```
 
 - 默认尺寸 header 高 46px，title 16px / 500，extra 14px 且为主色 `#165DFF`。
@@ -293,6 +649,50 @@ font-family: Consolas, Menlo;
 .arco-table-container{ border-radius:var(--border-radius-medium); /* 4px */ }
 .arco-table-hover .arco-table-tr:hover .arco-table-td{ background:var(--color-fill-1); }
 .arco-table-stripe .arco-table-tr:nth-child(even) .arco-table-td{ background:var(--color-fill-1); }
+```
+
+**HTML 结构：**
+
+```html
+<div class="arco-table arco-table-container arco-table-size-medium arco-table-hover arco-table-stripe">
+  <div class="arco-table-content">
+    <table class="arco-table-element" cellpadding="0" cellspacing="0">
+      <thead>
+        <tr class="arco-table-tr">
+          <th class="arco-table-th" scope="col">
+            <span class="arco-table-cell arco-table-cell-with-sorter">
+              <span class="arco-table-th-title">订单编号</span>
+              <span class="arco-table-sorter" aria-hidden="true">
+                <div class="arco-table-sorter-icon"><span class="arco-icon arco-icon-caret-up"></span></div>
+                <div class="arco-table-sorter-icon"><span class="arco-icon arco-icon-caret-down"></span></div>
+              </span>
+            </span>
+          </th>
+          <th class="arco-table-th" scope="col">
+            <span class="arco-table-cell"><span class="arco-table-th-title">客户名称</span></span>
+          </th>
+          <th class="arco-table-th arco-table-th-align-right" scope="col">
+            <span class="arco-table-cell arco-table-cell-align-right">
+              <span class="arco-table-th-title">订单金额</span>
+            </span>
+          </th>
+          <th class="arco-table-th" scope="col">
+            <span class="arco-table-cell"><span class="arco-table-th-title">状态</span></span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="arco-table-tr arco-table-tr-checked" aria-selected="true">
+          <td class="arco-table-td"><span class="arco-table-cell"><span class="arco-table-td-content">SO-20261120-0041</span></span></td>
+          <td class="arco-table-td"><span class="arco-table-cell"><span class="arco-table-td-content">深圳前海优选供应链</span></span></td>
+          <td class="arco-table-td"><span class="arco-table-cell arco-table-cell-align-right"><span class="arco-table-td-content">¥ 3,060.00</span></span></td>
+          <td class="arco-table-td"><span class="arco-table-cell"><span class="arco-table-td-content">已完成</span></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="arco-table-pagination" role="navigation" aria-label="订单分页">共 128 条，每页 20 条</div>
 ```
 
 - 单元格 padding：large/default 上下 9px、middle 7px、small 5px、mini 2px；左右统一 16px。
@@ -329,6 +729,28 @@ font-family: Consolas, Menlo;
 .arco-tag-arcoblue{ background:rgb(var(--arcoblue-1)); color:rgb(var(--arcoblue-6)); }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="arco-tag arco-tag-size-medium arco-tag-gray" role="status">全部</div>
+<div class="arco-tag arco-tag-size-medium arco-tag-arcoblue" role="status">进行中</div>
+<div class="arco-tag arco-tag-size-medium arco-tag-green" role="status">已完成</div>
+<div class="arco-tag arco-tag-size-medium arco-tag-orange" role="status">待审核</div>
+<div class="arco-tag arco-tag-size-medium arco-tag-red" role="status">已取消</div>
+<div class="arco-tag arco-tag-size-medium arco-tag-gold" role="status">会员专享</div>
+<div class="arco-tag arco-tag-size-medium arco-tag-arcoblue arco-tag-bordered" role="status">已选中</div>
+<span class="arco-tag arco-tag-size-small arco-tag-arcoblue">
+  <span class="arco-tag-icon"><span class="arco-icon arco-icon-check" aria-hidden="true"></span></span>
+  <span class="arco-tag-text">已实名认证</span>
+</span>
+<span class="arco-tag arco-tag-size-large arco-tag-red">
+  <span class="arco-tag-text">库存告急</span>
+  <span class="arco-tag-close-btn" role="button" tabindex="-1" aria-label="移除库存告急标签">
+    <span class="arco-icon arco-icon-close" aria-hidden="true"></span>
+  </span>
+</span>
+```
+
 - 四档高度：small 20px、default 24px、medium 28px、large 32px。
 - 字号：small/default 12px，medium/large 14px；字重统一 500。
 - 水平 padding 8px，上下 padding 0；图标右间距 4px。
@@ -355,9 +777,116 @@ font-family: Consolas, Menlo;
 .arco-modal-footer .arco-btn + .arco-btn{ margin-left:12px; }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="arco-modal-container" role="dialog" aria-modal="true" aria-labelledby="arco-modal-title">
+  <div class="arco-modal-mask"></div>
+  <div class="arco-modal-wrapper">
+    <div class="arco-modal">
+      <div class="arco-modal-header">
+        <div class="arco-modal-title arco-modal-title-align-center" id="arco-modal-title">新建订单</div>
+        <div class="arco-modal-close-btn" tabindex="-1" role="button" aria-label="Close">
+          <span class="arco-icon-hover arco-icon-hover-size-mini">
+            <span class="arco-icon arco-icon-close" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+      <div class="arco-modal-body">
+        <p>请填写客户名称与收货地址，提交后订单将进入「待发货」状态。</p>
+        <span class="arco-input-wrapper">
+          <input type="text" class="arco-input arco-input-size-medium" placeholder="客户名称" aria-label="客户名称">
+        </span>
+      </div>
+      <div class="arco-modal-footer">
+        <button type="button" class="arco-btn arco-btn-secondary arco-btn-size-medium">取消</button>
+        <button type="button" class="arco-btn arco-btn-primary arco-btn-size-medium">确认创建</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
 - 默认顶部外边距 `@modal-margin-top: 100px`。
 - 边框色 `var(--color-neutral-3)` `#E5E6EB`（bordered 变体）。
 - simple 变体用于「确认 / 取消」类短文案，宽度收到 400px。
+
+### 宿主环境规范
+
+Arco Design 是官方开源组件库（`@arco-design/web-react` / `@arco-design/web-vue`），宿主环境这一章要讲的是**主题定制机制**而不是小程序约束：色值、圆角、字号全部以 CSS 变量挂在 `body` 上，业务方在运行时替换整套 token 而不改组件源码。核心变量体系是双层的——色板层 `--arcoblue-1..10`（RGB 三元组，需配合 `rgb(var(--arcoblue-6))` 使用）与语义层 `--primary-6` / `--color-fill-2` / `--color-text-1`（已解析成可直接用的值）。浅色与深色由 `body[arco-theme='dark']` 切换，色板 1–5 / 7–10 档由 `@arco-design/color` 的 `generate()` 在构建期计算，less 源文件里只写 6 档种子。**官方不支持断点**：`theme/breakpoint.less` 与 `components/grid/style/token.less` 均 HTTP 404（见本 spec 的 verify 记录），响应式由业务侧栅格在 JS 层声明。
+
+#### 主题定制：a-config-provider 与 CSS 变量体系
+
+以下变量名与取值全部来自官方 `theme/global.less`、`color/css-variables.less` 与官方产物 `@arco-design/web-vue@2.59.0/dist/arco.css`，可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 组件名前缀 | `A（默认）/ arco` | `@arco-design/web-vue` 的 `_utils/global-config.js` 声明 `COMPONENT_PREFIX = 'A'`、`CLASS_PREFIX = 'arco'`；`ConfigProvider` 的 `prefixCls` prop 默认 `arco`，可用 `classPrefix` 全局改类名前缀 |
+| 主色种子 | `@arcoblue-6: #165dff` | less 里只写 6 档种子；`--arcoblue-6: 22,93,255` 即 `#165DFF`，语义别名 `--primary-6: var(--arcoblue-6)` |
+| 色板生成 | `generate()（构建期）` | `@arco-design/color` 的 `generate()` 运行时算出 1–5、7–10 档；light 值如 `--arcoblue-5: 64,128,255`（`#4080FF`）、`--arcoblue-7: 14,66,210`（`#0E42D2`） |
+| 深色切换 | `body[arco-theme='dark']` | 由 `color/palette.js` 与 `color/palette-dark.js` 两套色板驱动；`ConfigProvider` 挂 `theme` 时改写 `body` 的 `arco-theme` 属性 |
+| 圆角 token | `none 0 / small 2px / medium 4px / large 8px / circle 50%` | `--border-radius-*`，控件用 small、弹层与表格用 medium、大容器用 large |
+| 语义层映射 | `--color-fill-2 / --color-text-1 / --color-border` | 语义层不直接给色值而是引用 neutral 灰阶，深色模式下整体换映射（`#F2F3F5` → `rgba(255,255,255,0.08)`） |
+| 响应式断点 | `官方不支持` | `theme/breakpoint.less`（HTTP 404）、`components/grid/style/token.less`（HTTP 404）均未找到；`a-grid` 由业务方传 `span` / `xs` / `sm` prop 自行声明断点 |
+| 样式入口 | `dist/css/arco.css` | React 包 `@arco-design/web-react/dist/css/arco.css`；Vue 包 `@arco-design/web-vue/dist/arco.css`，两者都已含 `:root` 与 `body[arco-theme='dark']` 两个变量块 |
+
+```css
+/* 运行时主题定制：只覆盖 token，不改组件源码 */
+:root{
+  --arcoblue-6: 22,93,255;    /* #165DFF 主色 */
+  --arcoblue-5: 64,128,255;   /* #4080FF hover */
+  --arcoblue-7: 14,66,210;    /* #0E42D2 active */
+  --arcoblue-1: 232,243,255;  /* #E8F3FF 浅底 */
+  --border-radius-small: 2px;
+  --border-radius-medium: 4px;
+}
+/* 语义层跟随色板联动，无需重复声明 */
+
+/* 深色：官方 body[arco-theme='dark'] 已声明整套 dark 值 */
+body[arco-theme='dark']{
+  --color-bg-1: #17171A;
+  --color-bg-2: #232324;
+  --color-border: #333335;
+}
+
+/* 组件侧只引用变量 */
+.arco-btn-primary{ background: rgb(var(--primary-6)); color: #FFFFFF; }
+```
+
+- 色板层是 RGB 三元组（`22,93,255`）不是 hex，用的时候必须写 `rgb(var(--arcoblue-6))`；语义层（`--color-fill-2`）已是解析好的值，直接 `var()` 引用。
+- 定制主题的正规做法是覆盖 `:root` 下的 token 变量，而不是去改 `.arco-btn-primary { background: ... }` 这类组件样式——后者会被组件的 `:hover` / `:active` 状态规则覆盖。
+- 深色不要自己写反色：`palette-dark.js` 已经把 1–10 档整体重算（`--arcoblue-6: 60,126,255` 即 `#3C7EFF`），只切 `body` 的 `arco-theme` 属性即可。
+- `a-config-provider` 负责 `prefixCls` / `size` / `locale` / `rtl` 等运行时配置，不负责色值——色值一律走 CSS 变量。
+- Arco 没有集中断点变量，任何 `@media` 断点都要业务侧自己声明，属**需人工复核**范畴。
+
+#### 官方包接入与按需引入
+
+两个官方包的入口与样式路径已在 npm 元数据中核实；`@arco-design/web-react@2.66.19` 的 `main` 为 `./lib/index.js`、`module` 为 `./es/index.js`。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| React 包 | `@arco-design/web-react` | npm latest `2.66.19`；`es/index.d.ts` 中 `Button` / `Input` / `Card` / `Tag` / `Modal` / `Table` / `ConfigProvider` 均已导出 |
+| Vue 3 包 | `@arco-design/web-vue` | npm latest `2.59.0`；组件以 `A` 前缀注册（`app.component(componentPrefix + _Button.name, _Button)`），模板里写 `<a-button>` / `<a-input>` |
+| React 样式 | `@arco-design/web-react/dist/css/arco.css` | 已验证可下载（675,982 字节），含完整 `:root` 与 `body[arco-theme='dark']` 变量块 |
+| Vue 样式 | `@arco-design/web-vue/dist/arco.css` | 已验证可下载（472,791 字节），与 React 版共用同一套 token 命名 |
+| 图标 | `arco-icon-* / IconSearch 等` | React 侧从 `@arco-design/web-react/icon` 导出 `IconSearch` / `IconClose` / `IconPlus` / `IconCaretUp` / `IconCaretDown` / `IconLoading`，渲染为 `<svg class="arco-icon arco-icon-close">` |
+| 类名不可改 | `arco-* 前缀` | `getPrefixCls('btn')` 决定 `arco-btn`；组件内部通过类名选择器互相定位状态，替换类名等于破坏组件 |
+
+```css
+/* 接入示例：样式必须先于业务样式引入，业务侧只覆盖变量 */
+@import '@arco-design/web-react/dist/css/arco.css';
+
+/* 业务主题：覆盖 token，不动组件类名 */
+:root{
+  --arcoblue-6: 22,93,255;
+  --color-fill-2: #F2F3F5;
+  --color-border: #E5E6EB;
+}
+```
+
+- 样式表要在业务样式之前引入，否则自定义 token 会被官方默认值覆盖。
+- 按需引入时每个组件有独立 `style/css.js`（如 `es/Button/style/css.js`），可配合 `babel-plugin-import` 使用。
+- 换主题色只需改 `--arcoblue-6` 等色板变量，`--primary-*`、`--link-*` 这些别名会自动跟随。
 
 ## 5. Layout Principles
 
@@ -412,6 +941,57 @@ Arco 的默认层级是「零阴影 + 色阶」。浅色模式下五级容器背
 | Card hover | `0 4px 10px rgb(var(--gray-2))（浅色）/ 0 4px 10px rgba(var(--gray-1),40%)（深色）` | hoverable 卡片与 grid 卡片悬停态 | [来源](https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/card/style/token.less) |
 | Mask（蒙层） | `rgba(29,33,41,0.6)；深色模式 rgba(23,23,26,0.6)` | Modal / Drawer 背景蒙层 | [来源](https://raw.githubusercontent.com/arco-design/arco-design-vue/main/packages/web-vue/components/style/theme/global.less) |
 
+### 深色模式实现
+
+Arco 的深色模式是**官方完整声明的一整套变量**，由 `color/palette-dark.js` 与 `color/css-variables.less` 的 dark 块驱动，不是把浅色值反相：灰阶从 `#F7F8FA → #1D2129` 整体反转为 `#17171A → #F6F6F6`，主色从 `#165DFF` 换档到 `#3C7EFF`，危险 / 成功 / 警示同步换档（`#F76965` / `#27C346` / `#FF9626`），文字改走 alpha 分级（0.9 / 0.7 / 0.5 / 0.3），填充色改成白墨 alpha（0.04 / 0.08 / 0.12 / 0.16）。切换开关是 `body` 上的 `arco-theme` 属性。
+
+**切换策略：** prefers-color-scheme 跟随系统 + 手动覆盖（写 body[arco-theme='light'|'dark']，优先级高于系统）
+
+```css
+/* 1. 浅色默认（官方 :root 值） */
+:root{
+  --arcoblue-6: 22,93,255;                        /* #165DFF */
+  --color-bg-1: #FFFFFF; --color-bg-2: #FFFFFF;
+  --color-bg-3: #FFFFFF; --color-bg-4: #FFFFFF; --color-bg-5: #FFFFFF;
+  --color-text-1: #1D2129; --color-text-2: #4E5969;
+  --color-text-3: #86909C; --color-text-4: #C9CDD4;
+  --color-fill-1: #F7F8FA; --color-fill-2: #F2F3F5; --color-fill-3: #E5E6EB;
+  --color-border: #E5E6EB; --color-mask-bg: rgba(29,33,41,0.6);
+}
+
+/* 2. 跟随系统深色（官方 palette-dark.js 值） */
+@media (prefers-color-scheme: dark){
+  body:not([arco-theme='light']){
+    --arcoblue-6: 60,126,255;                      /* #3C7EFF */
+    --color-bg-1: #17171A; --color-bg-2: #232324; --color-bg-3: #2A2A2B;
+    --color-bg-4: #313132; --color-bg-5: #373739;
+    --color-text-1: rgba(255,255,255,0.9); --color-text-2: rgba(255,255,255,0.7);
+    --color-text-3: rgba(255,255,255,0.5); --color-text-4: rgba(255,255,255,0.3);
+    --color-fill-1: rgba(255,255,255,0.04); --color-fill-2: rgba(255,255,255,0.08);
+    --color-fill-3: rgba(255,255,255,0.12);
+    --color-border: #333335; --color-mask-bg: rgba(23,23,26,0.6);
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+body[arco-theme='light']{ --arcoblue-6: 22,93,255; --color-bg-1: #FFFFFF; --color-text-1: #1D2129; --color-fill-2: #F2F3F5; --color-border: #E5E6EB; }
+body[arco-theme='dark']{ --arcoblue-6: 60,126,255; --color-bg-1: #17171A; --color-bg-2: #232324; --color-text-1: rgba(255,255,255,0.9); --color-fill-2: rgba(255,255,255,0.08); --color-border: #333335; }
+
+/* 4. 组件只引用变量，不出现字面 hex */
+body{ background: var(--color-bg-1); color: var(--color-text-1); }
+.arco-card{ background: var(--color-bg-2); border: 1px solid var(--color-border); }
+.arco-btn-primary{ background: rgb(var(--primary-6)); color: #FFFFFF; }
+.arco-table-th{ background: var(--color-fill-2); color: var(--color-text-1); }
+```
+
+- 深色不是纯黑：官方五级容器是 `#17171A` / `#232324` / `#2A2A2B` / `#313132` / `#373739`，全在近黑区间内靠色差分层，不要写成 `#000000`。
+- 品牌色与状态色**换档不反色**：`--arcoblue-6` 从 `#165DFF` 变成 `#3C7EFF`，危险 `#F53F3F → #F76965`、成功 `#00B42A → #27C346`、警示 `#FF7D00 → #FF9626`，都是官方 `palette-dark.js` 的 dark 档值。
+- 文字改走 alpha 分级：`rgba(255,255,255,0.9 / 0.7 / 0.5 / 0.3)` 对应浅色的 `#1D2129` / `#4E5969` / `#86909C` / `#C9CDD4`。
+- 填充色从实色改成白墨 alpha：浅色 `#F7F8FA / #F2F3F5 / #E5E6EB` 对应深色 `rgba(255,255,255,0.04 / 0.08 / 0.12)`，边框从 `#E5E6EB` 换到 `#333335`。
+- 色板 1–10 档整体重算而非逐档取反：深色 `--arcoblue-1: 0,13,77`、`--arcoblue-10: 234,244,255`，语义正好与浅色相反（浅色 1 档最浅，深色 1 档最深）。
+- 蒙层从 `rgba(29,33,41,0.6)` 换成 `rgba(23,23,26,0.6)`，基色跟随深色灰阶。
+- 结构、间距、字号、圆角在两版完全一致，深色只改色值；组件 CSS 一律引用 `var(--*)`，不出现字面 hex。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -441,6 +1021,164 @@ Arco 的默认层级是「零阴影 + 色阶」。浅色模式下五级容器背
 - ❌ 不要用渐变背景、彩色底卡片、装饰插画。Arco 是零装饰的。
 - ❌ 不要在深色模式把背景设成纯黑 `#000000`。官方深色底是 `#17171A`。
 - ❌ 不要给表格行加圆角或阴影。表格圆角只作用在 container 上。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。核心原则：主题定制走 CSS 变量覆盖、不改组件类名与 DOM 层级、深色模式切 `body[arco-theme]`、不把组件库 token 与 App 品牌 token 混用。
+
+#### 主题定制覆盖 CSS 变量，不改组件源码
+
+Arco 的所有色值都是挂在 `body` 上的 CSS 变量，官方文档与 `css-variables.less` 明确以变量为定制入口。
+
+**✅ 正确：**
+
+```css
+/* 覆盖 token：所有状态（hover/active/disabled）自动跟随 */
+:root{
+  --arcoblue-6: 22,93,255;   /* #165DFF */
+  --arcoblue-5: 64,128,255;  /* #4080FF hover */
+  --arcoblue-7: 14,66,210;   /* #0E42D2 active */
+  --arcoblue-3: 148,191,255; /* #94BFFF 禁用 */
+}
+.arco-btn-primary{ background: rgb(var(--primary-6)); }
+```
+
+**❌ 错误：**
+
+```css
+/* 直接改组件样式：只改到默认态，hover/active 仍是官方色 */
+.arco-btn-primary{ background: #165DFF; }
+.arco-btn-primary:hover{ background: #165DFF; }
+.arco-btn-primary:active{ background: #165DFF; }
+.arco-btn-primary:focus-visible{ box-shadow: none; }
+```
+
+**为什么：** Arco 的状态色是色板档位映射（6 常规 / 5 hover / 7 active / 3 禁用）。硬编码 hex 只覆盖了 default 态，`:hover` 与 `:active` 仍走 `rgb(var(--primary-5))` / `rgb(var(--primary-7))`，结果是一个按钮上同时出现两套品牌色；focus 光环 `0 0 0 0.25em rgb(var(--primary-3))` 也被一并抹掉。
+
+#### 类名与 DOM 层级不能改
+
+组件内部靠类名互相定位状态：`arco-input-wrapper` 下的 `arco-input-suffix` / `arco-input-clear-btn`、`arco-table-th` 内的 `arco-table-cell-with-sorter`。
+
+**✅ 正确：**
+
+```css
+/* 保持官方层级：wrapper > input + prefix/suffix */
+<span class="arco-input-wrapper">
+  <span class="arco-input-prefix">…</span>
+  <input class="arco-input arco-input-size-medium" placeholder="搜索订单号">
+  <span class="arco-input-suffix"><span class="arco-input-word-limit">0/32</span></span>
+</span>
+/* 样式只在外层加，不动内部结构 */
+.arco-input-wrapper{ width: 320px; }
+```
+
+**❌ 错误：**
+
+```css
+/* 改层级与类名：suffix 被当成兄弟节点，focus 态与字数提示全部失效 */
+<div class="my-input">
+  <input class="arco-input" placeholder="搜索订单号">
+  <div class="my-input__count">0/32</div>
+</div>
+.my-input .arco-input{ border: 1px solid #E5E6EB; border-radius: 4px; }
+```
+
+**为什么：** Arco 的 focus 态靠 `.arco-input-wrapper-focus` / `.arco-input-wrapper-error` 挂在 wrapper 上，字数提示与清除按钮靠 `arco-input-suffix` 的 flex 布局定位。把 input 提到外层或换掉 wrapper 类名后，focus 白底 + `#165DFF` 边框 + `#BEDAFF` 外发光这套官方状态链整条断掉，组件也失去 `aria-invalid` 的注入位置。
+
+#### 深色模式切 body[arco-theme]，不要自己反色
+
+官方 `palette-dark.js` 与 `css-variables.less` 的 dark 块已经声明整套深色值，灰阶从「浅→深」整体反转为「深→浅」。
+
+**✅ 正确：**
+
+```css
+/* 用官方选择器切主题，值全部由官方 dark 块提供 */
+:root[data-theme='dark'] body{ }
+body[arco-theme='dark']{
+  --color-bg-1: #17171A;
+  --color-bg-2: #232324;
+  --color-bg-3: #2A2A2B;
+  --color-bg-4: #313132;
+  --color-bg-5: #373739;
+  --color-border: #333335;
+  --color-text-1: rgba(255,255,255,0.9);
+  --color-fill-2: rgba(255,255,255,0.08);
+  --arcoblue-6: 60,126,255;  /* #3C7EFF */
+}
+```
+
+**❌ 错误：**
+
+```css
+/* 手工反色：拿浅色灰阶当深色底，品牌色不换档，层级与对比全错 */
+body.dark{ background: #1D2129; color: #FFFFFF; }
+body.dark .arco-btn-primary{ background: #165DFF; }
+body.dark .arco-card{ background: #4E5969; border-color: #86909C; }
+body.dark .arco-table-td{ color: #FFFFFF; border-bottom-color: #86909C; }
+```
+
+**为什么：** Arco 的深色不是浅色反相：容器是 `#17171A` / `#232324` / `#2A2A2B` / `#313132` / `#373739` 五级近黑，主色换成 `#3C7EFF`、危险 `#F76965`、成功 `#27C346`、警示 `#FF9626`，文字走 alpha 分级（0.9 / 0.7 / 0.5 / 0.3）。自己反色会得到纯黑底 + 浅色档品牌色，饱和色在黑底上刺眼，表格斑马纹 `#F7F8FA` 也没有对应换档。
+
+#### 组件库 token 与 App 品牌 token 分层，不要混用
+
+Arco 的 token 是组件库的内部契约（`--primary-6`、`--color-fill-2`），App 自己的品牌 token 应单独命名并单向映射到 Arco。
+
+**✅ 正确：**
+
+```css
+/* App 品牌 token 单独一层，显式映射到 Arco token */
+:root{
+  --brand-primary: #165DFF;
+  --brand-primary-hover: #4080FF;
+  --brand-surface: #FFFFFF;
+  --brand-line: #E5E6EB;
+  /* 单向映射：Arco 组件吃 Arco token */
+  --arcoblue-6: 22,93,255;
+  --color-bg-2: var(--brand-surface);
+  --color-border: var(--brand-line);
+}
+```
+
+**❌ 错误：**
+
+```css
+/* 把 Arco token 当品牌 token 直接改写，并塞进组件样式 */
+:root{
+  --primary-6: 245,63,63;    /* 换成危险红 #F53F3F，全屏交互色跟着变 */
+  --color-text-1: #1D2129;
+}
+.arco-btn-primary{ background: rgb(var(--primary-6)); }
+.arco-tag-arcoblue{ background: rgb(var(--primary-6)); }
+.arco-modal-header{ background: rgb(var(--primary-6)); }
+```
+
+**为什么：** `--primary-6` 在 Arco 内部是 `--arcoblue-6` 的别名，被按钮、链接、选中态、focus 边框、排序图标激活态等十几处共用。把它改成红色等于让全屏所有「可交互」语义同时变成危险色——这正是 Arco「一个强调色原则」要禁止的。正确做法是 App 品牌 token 与组件库 token 分两层，只做单向映射。
+
+#### 按压与禁用用色板档位，不用透明度遮罩
+
+Arco 的状态是色阶表达：hover 用 5 档、active 用 7 档、disabled 用 3 档。
+
+**✅ 正确：**
+
+```css
+.arco-btn-primary{ background: rgb(var(--primary-6)); }          /* #165DFF */
+.arco-btn-primary:hover{ background: rgb(var(--primary-5)); }    /* #4080FF */
+.arco-btn-primary:active{ background: rgb(var(--primary-7)); transition: none; }
+.arco-btn-primary:disabled{ background: var(--color-primary-light-3); } /* #94BFFF */
+.arco-btn-primary:focus-visible{ box-shadow: 0 0 0 0.25em rgb(var(--primary-3)); }
+```
+
+**❌ 错误：**
+
+```css
+.arco-btn-primary{ background: #165DFF; }
+.arco-btn-primary:hover{ background: rgba(29,33,41,0.6); }  /* 蒙层当 hover */
+.arco-btn-primary:active{ transform: translateY(1px) scale(0.98); }
+.arco-btn-primary:disabled{ background: rgba(29,33,41,0.6); }
+.arco-btn-primary:focus-visible{ outline: 2px solid #165DFF; }
+```
+
+**为什么：** 透明度遮罩是 Vant / WeUI 的语言，Arco 不用：disabled 是换成 3 档 `#94BFFF`（文字仍为 `#FFFFFF`），不是整体降透明度；active 是 7 档 `#0E42D2` 并把 transition 置 none 做即时变色，不是位移缩放；focus 是外扩光环而不是 outline。混用两套语言会让同一屏出现两种按压反馈。
 
 ## 8. Responsive Behavior
 

@@ -268,6 +268,109 @@ font-family: PingFang SC, "PingFangSC-Regular", "PingFangSC-Medium", "Microsoft 
 .btn-secondary{background:#FFFFFF;color:#181C1F;border-color:rgba(24,28,31,0.2)}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="dtd-btn-area" role="group" aria-label="审批操作">
+  <button type="button" class="dtd-btn dtd-btn_primary" aria-label="同意该审批单">
+    同意
+  </button>
+  <button type="button" class="dtd-btn dtd-btn_secondary" aria-label="转交给他人处理">
+    转交
+  </button>
+  <button type="button" class="dtd-btn dtd-btn_secondary" aria-label="退回发起人">
+    退回
+  </button>
+  <button type="button" class="dtd-btn dtd-btn_primary" disabled aria-disabled="true">
+    无权限操作
+  </button>
+  <button type="button" class="dtd-btn dtd-btn_primary dtd-btn_loading"
+          aria-busy="true" aria-live="polite">
+    <span class="dtd-btn__spinner" aria-hidden="true"></span>
+    <span class="dtd-btn__label">正在提交</span>
+  </button>
+</div>
+<div class="dtm-btn-area" role="group" aria-label="移动端打卡操作">
+  <button type="button" class="dtm-button dtm-button_primary">上班打卡</button>
+  <button type="button" class="dtm-button dtm-button_default">下班打卡</button>
+</div>
+```
+
+**React：**
+
+```jsx
+const btnCss = `.dtd-btn{ padding: var(--padding-y, 7px) var(--padding-x, 16px); font-size: var(--font-size, 14px); line-height: var(--line-height, 20px); border-radius: var(--common_border_radius_l); /* 8px */ border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; }
+.dtd-btn_primary{ background: var(--theme_primary1_color); color: #FFFFFF; }
+.dtd-btn_primary:hover{ background: var(--theme_primary_hover_color); }
+.dtd-btn_primary:active{ background: var(--theme_primary_press_color); }
+.dtd-btn_secondary{ background: var(--common_bg_z1_color); color: var(--common_level1_base_color); border-color: var(--common_line_hard_color); }
+.dtd-btn[disabled]{ color: var(--common_level4_base_color); background: var(--common_overlay_area_color); cursor: not-allowed; }
+.dtd-btn_loading{ pointer-events: none; }
+.dtd-btn__spinner{ width: 14px; height: 14px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--common_overlay_press_color); border-top-color: var(--common_bg_z1_color); }`;
+
+export function DtdButton({
+  variant = 'primary', size = 'md', loading = false, disabled = false,
+  children, onClick, ...rest
+}) {
+  const cls = ['dtd-btn', `dtd-btn_${variant}`,
+    size !== 'md' && `dtd-btn-${size}`,
+    loading && 'dtd-btn_loading'].filter(Boolean).join(' ');
+  return (
+    <>
+      <style>{btnCss}</style>
+      <button type="button" className={cls} disabled={disabled || loading}
+        aria-busy={loading || undefined} aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick} {...rest}>
+        {loading && <span className="dtd-btn__spinner" aria-hidden="true" />}
+        <span className="dtd-btn__label">{children}</span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  variant: { type: String, default: 'primary' },
+  size: { type: String, default: 'md' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['click'])
+function onClick (e) {
+  if (props.disabled || props.loading) return
+  emit('click', e)
+}
+</script>
+
+<template>
+  <button type="button" class="dtd-btn"
+    :class="[`dtd-btn_${variant}`, size !== 'md' && `dtd-btn-${size}`,
+             loading && 'dtd-btn_loading']"
+    :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    @click="onClick">
+    <span v-if="loading" class="dtd-btn__spinner" aria-hidden="true"></span>
+    <span class="dtd-btn__label"><slot>同意</slot></span>
+  </button>
+</template>
+
+<style scoped>
+.dtd-btn{ padding: var(--padding-y, 7px) var(--padding-x, 16px); font-size: var(--font-size, 14px); line-height: var(--line-height, 20px); border-radius: var(--common_border_radius_l); /* 8px */ border: 1px solid transparent; cursor: pointer; }
+.dtd-btn_primary{ background: var(--theme_primary1_color); color: #FFFFFF; }
+.dtd-btn_primary:hover{ background: var(--theme_primary_hover_color); }
+.dtd-btn_primary:active{ background: var(--theme_primary_press_color); }
+.dtd-btn_secondary{ background: var(--common_bg_z1_color); color: var(--common_level1_base_color); border-color: var(--common_line_hard_color); }
+.dtd-btn[disabled]{ color: var(--common_level4_base_color); background: var(--common_overlay_area_color); cursor: not-allowed; }
+.dtd-btn_loading{ pointer-events: none; }
+.dtd-btn__spinner{ width: 14px; height: 14px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--common_overlay_press_color); border-top-color: var(--common_bg_z1_color); }
+</style>
+```
+
 - 按钮高度不是固定值：官方桌面端按钮由 padding 7px + line-height 20px 撑出约 34px，lg 约 40px，sm 约 28px；移动端 dtm-button 由 padding 6px 16px + line-height 22px 撑出约 34px，small 约 28px，large 约 44px。此前文档的 btn_h 36px 是推荐值。
 - disabled 态官方明文：背景 --common_overlay_area_color（index.css 值 rgba(132,139,153,0.1)），文字 --common_level4_base_color。
 - 移动端 dtm-button 默认圆角是 1000px 全圆角（--dtm-button-border-radius），与桌面端 8px 差异很大，跨端复用时需注意。
@@ -308,6 +411,128 @@ font-family: PingFang SC, "PingFangSC-Regular", "PingFangSC-Medium", "Microsoft 
 .chat-item .tag-top{background:rgba(45,132,250,0.24);border-radius:4px;font-size:10px;line-height:1.6}
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="dtm-list" role="list" aria-label="会话列表">
+  <li class="dtm-list-item dtm-list-thumb" role="listitem">
+    <img class="dtm-list-item-icon" src="/avatar/zhangsan.png"
+         alt="张三的头像" width="28" height="28">
+    <div class="dtm-list-item__main">
+      <span class="dtm-list-item__title">张三</span>
+      <span class="dtm-list-item__desc">审批单已通过，请查收</span>
+    </div>
+    <span class="dtm-list-item__extra">09:24</span>
+  </li>
+  <li class="dtm-list-item dtm-list-thumb-brief" role="listitem"
+      aria-current="true">
+    <img class="dtm-list-item-icon" src="/avatar/qunzu.png"
+         alt="研发周会群头像" width="40" height="40">
+    <div class="dtm-list-item__main">
+      <span class="dtm-list-item__title">研发周会群</span>
+      <span class="dtm-list-item__desc">李四：今天下午三点开会</span>
+    </div>
+    <span class="dtm-tag-top">置顶</span>
+  </li>
+  <li class="dtm-list-item" role="listitem">
+    <div class="dtm-list-item__main">
+      <span class="dtm-list-item__title">考勤小助手</span>
+      <span class="dtm-list-item__desc">您本月还有 2 次补卡机会</span>
+    </div>
+  </li>
+</ul>
+```
+
+**React：**
+
+```jsx
+const listCss = `.dtm-list-item{ display: flex; align-items: center; gap: 12px; min-height: 48px; padding: var(--list-item-padding, 16px 16px 16px 0); font-size: var(--list-item-font-size, 17px); line-height: var(--list-item-line-height, 24px); color: var(--common_level1_base_color); border-bottom: 1px solid var(--common_line_light_color); }
+.dtm-list-thumb .dtm-list-item-icon{ width: 28px; height: 28px; }
+.dtm-list-thumb-brief .dtm-list-item-icon{ width: 40px; height: 40px; }
+.dtm-list-item:hover{ background: var(--im_chatlist_hover_bg_color); }
+.dtm-list-item:active{ background: var(--im_chatlist_press_bg_color); }
+.dtm-list-item__desc{ color: var(--im_chat_name_text_color); font-size: 13px; }
+.dtm-tag-top{ background: var(--im_chat_top_tag_bg_color); border-radius: var(--common_border_radius_s); /* 4px */ font-size: 10px; line-height: 1.6; }`;
+
+export function DtmChatListItem({
+  title, desc, extra, avatar, avatarAlt = '', brief = false,
+  pinned = false, active = false, loading = false, disabled = false,
+  onClick, ...rest
+}) {
+  const cls = ['dtm-list-item', avatar && 'dtm-list-thumb',
+    brief && 'dtm-list-thumb-brief', active && 'is-active']
+    .filter(Boolean).join(' ');
+  return (
+    <>
+      <style>{listCss}</style>
+      <li className={cls} role="listitem"
+        aria-current={active || undefined} aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled || loading ? undefined : onClick} {...rest}>
+        {avatar && <img className="dtm-list-item-icon" src={avatar}
+          alt={avatarAlt} />}
+        <div className="dtm-list-item__main">
+          <span className="dtm-list-item__title">{title}</span>
+          <span className="dtm-list-item__desc">{desc}</span>
+        </div>
+        {pinned && <span className="dtm-tag-top">置顶</span>}
+        {extra && <span className="dtm-list-item__extra">{extra}</span>}
+      </li>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  title: { type: String, default: '' },
+  desc: { type: String, default: '' },
+  extra: { type: String, default: '' },
+  avatar: { type: String, default: '' },
+  avatarAlt: { type: String, default: '' },
+  brief: { type: Boolean, default: false },
+  pinned: { type: Boolean, default: false },
+  active: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['select'])
+function onSelect () {
+  if (props.disabled || props.loading) return
+  emit('select')
+}
+</script>
+
+<template>
+  <li class="dtm-list-item"
+    :class="[avatar && 'dtm-list-thumb', brief && 'dtm-list-thumb-brief',
+             active && 'is-active']" role="listitem"
+    :aria-current="active || undefined" :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined" @click="onSelect">
+    <img v-if="avatar" class="dtm-list-item-icon" :src="avatar" :alt="avatarAlt">
+    <div class="dtm-list-item__main">
+      <span class="dtm-list-item__title">{{ title }}</span>
+      <span class="dtm-list-item__desc">{{ desc }}</span>
+    </div>
+    <span v-if="pinned" class="dtm-tag-top">置顶</span>
+    <span v-if="extra" class="dtm-list-item__extra">{{ extra }}</span>
+  </li>
+</template>
+
+<style scoped>
+.dtm-list-item{ display: flex; align-items: center; gap: 12px; min-height: 48px; padding: var(--list-item-padding, 16px 16px 16px 0); font-size: var(--list-item-font-size, 17px); line-height: var(--list-item-line-height, 24px); color: var(--common_level1_base_color); border-bottom: 1px solid var(--common_line_light_color); }
+.dtm-list-thumb .dtm-list-item-icon{ width: 28px; height: 28px; }
+.dtm-list-thumb-brief .dtm-list-item-icon{ width: 40px; height: 40px; }
+.dtm-list-item:hover{ background: var(--im_chatlist_hover_bg_color); }
+.dtm-list-item:active{ background: var(--im_chatlist_press_bg_color); }
+.dtm-list-item__desc{ color: var(--im_chat_name_text_color); font-size: 13px; }
+.dtm-tag-top{ background: var(--im_chat_top_tag_bg_color); border-radius: var(--common_border_radius_s); /* 4px */ font-size: 10px; line-height: 1.6; }
+</style>
+```
+
 - 会话列表行高官方为 min-height 48px（基础档）与 56px（带 thumb 档），此前文档的 56px 是推荐值，现已核实为官方档位之一。
 - 头像官方两档：28×28（基础 thumb）与 40×40（brief thumb），此前文档的 40×40 需人工复核已更正。
 - 移动端列表项字号是 17px / 行高 24px，桌面端是 14px / 20px——跨端差异由 --list-item-*-desktop 变量控制。
@@ -342,6 +567,27 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 .bubble.is-announce:active{background:#E8DAC7}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="im-chat" role="log" aria-label="与张三的会话"
+     aria-live="polite">
+  <div class="im-bubble im-bubble_other">
+    <span class="im-bubble__text">周报我已经提交了，麻烦看一下</span>
+  </div>
+  <div class="im-bubble im-bubble_self">
+    <span class="im-bubble__text">收到，稍后回复你</span>
+  </div>
+  <div class="im-bubble im-bubble_announce" role="note"
+       aria-label="群公告">
+    <span class="im-bubble__text">本周五下午三点开季度复盘会</span>
+  </div>
+  <div class="im-bubble im-bubble_self" aria-busy="true">
+    <span class="im-bubble__text">正在发送…</span>
+  </div>
+</div>
+```
+
 - 气泡背景色全部为官方 dingtalk-x 主题一手值。
 - 气泡 padding 与 max-width 官方未公开，仍为推荐值，需人工复核。
 - 气泡圆角 12px 取自 --common_border_radius_xl，为官方 token。
@@ -374,6 +620,31 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 .card .card-region{background:#F2F2F6;border-radius:8px;padding:12px}
 ```
 
+**HTML 结构：**
+
+```html
+<section class="dtd-card" aria-labelledby="card-title-1">
+  <header class="dtd-card__header">
+    <h3 id="card-title-1" class="dtd-card__title">费用报销申请</h3>
+    <span class="dtd-card__meta">2026-11-20</span>
+  </header>
+  <div class="dtd-card__body">
+    <dl class="dtd-card__facts">
+      <dt>申请人</dt><dd>张三</dd>
+      <dt>金额</dt><dd>1,280.00 元</dd>
+      <dt>状态</dt><dd>待部门主管审批</dd>
+    </dl>
+  </div>
+  <footer class="dtd-card__actions" role="group" aria-label="报销操作">
+    <button type="button" class="dtd-btn dtd-btn_primary">同意</button>
+    <button type="button" class="dtd-btn dtd-btn_secondary">查看明细</button>
+  </footer>
+</section>
+<section class="dtd-card dtd-card_flat" aria-label="无背景卡片">
+  <p class="dtd-card__body">官方原则：除非内容需要，不要给最外层卡片设背景。</p>
+</section>
+```
+
 - 官方明确「不要给最外层卡片设背景」——这是钉钉卡片与其他设计系统最大的差异。
 - 三档投影的透明度只有 0.16 / 0.16 / 0.24，模糊半径 4 / 24 / 32px，整体偏轻。
 - 官网产品卡片的投影更轻（0.1 透明度、32px 模糊），说明官网与客户端的阴影强度不同。
@@ -404,6 +675,120 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 .input:focus{border-color:var(--theme_primary_hover_color);outline:0}
 .input.is-error{border-color:var(--common_red1_color)}
 .input.is-error:focus{border-color:var(--common_red1_hover_color)}
+```
+
+**HTML 结构：**
+
+```html
+<form class="dtd-form" aria-label="新建审批">
+  <label class="dtd-field">
+    <span class="dtd-field__label" id="f-title">审批标题</span>
+    <input type="text" class="dtd-input" name="title"
+           placeholder="请输入审批标题" aria-describedby="f-title-hint">
+    <span class="dtd-field__hint" id="f-title-hint">不超过 30 个字</span>
+  </label>
+  <label class="dtd-field">
+    <span class="dtd-field__label" id="f-amount">报销金额</span>
+    <input type="number" class="dtd-input dtd-input-lg is-error" name="amount"
+           value="-1" aria-invalid="true" aria-describedby="f-amount-err">
+    <span class="dtd-field__error" id="f-amount-err" role="alert">
+      金额必须大于 0
+    </span>
+  </label>
+  <label class="dtd-field">
+    <span class="dtd-field__label">审批说明</span>
+    <textarea class="dtd-input dtd-textarea" name="remark"
+              placeholder="补充说明（选填）"></textarea>
+  </label>
+  <input type="text" class="dtd-input dtd-input-sm" value="只读字段"
+         readonly aria-readonly="true">
+  <input type="text" class="dtd-input" value="不可编辑" disabled
+         aria-disabled="true">
+</form>
+```
+
+**React：**
+
+```jsx
+const inputCss = `.dtd-field{ display: block; margin-bottom: 16px; }
+.dtd-field__label{ display: block; margin-bottom: 4px; font-size: var(--common_description_font_size); /* 12px */ color: var(--common_level2_base_color); }
+.dtd-input{ width: 100%; height: 32px; padding: 4px 11px; border: 1px solid var(--common_line_hard_color); border-radius: var(--common_border_radius_l); /* 8px */ background: var(--common_bg_z1_color); color: var(--common_level1_base_color); font-size: 14px; line-height: 1.5715; }
+.dtd-input-lg{ height: 36px; }
+.dtd-input-sm{ height: 28px; }
+.dtd-textarea{ height: auto; min-height: 32px; }
+.dtd-input:focus{ border-color: var(--theme_primary_hover_color); outline: 0; }
+.dtd-input.is-error{ border-color: var(--common_red1_color); }
+.dtd-input.is-error:focus{ border-color: var(--common_red1_hover_color); }
+.dtd-input[disabled]{ color: var(--common_level4_base_color); background: var(--common_overlay_area_color); }
+.dtd-field__error{ color: var(--common_red1_color); font-size: 12px; }`;
+
+export function DtdInput({
+  size = 'md', error = '', hint = '', loading = false, disabled = false,
+  label, id, ...rest
+}) {
+  const cls = ['dtd-input', size !== 'md' && `dtd-input-${size}`,
+    error && 'is-error'].filter(Boolean).join(' ');
+  const ids = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean);
+  return (
+    <>
+      <style>{inputCss}</style>
+      <label className="dtd-field">
+        {label && <span className="dtd-field__label">{label}</span>}
+        <input id={id} className={cls} disabled={disabled || loading}
+          aria-invalid={error ? 'true' : undefined}
+          aria-busy={loading || undefined}
+          aria-describedby={ids.length ? ids.join(' ') : undefined} {...rest} />
+        {hint && <span className="dtd-field__hint" id={`${id}-hint`}>{hint}</span>}
+        {error && <span className="dtd-field__error" id={`${id}-err`}
+          role="alert">{error}</span>}
+      </label>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  modelValue: { type: [String, Number], default: '' },
+  size: { type: String, default: 'md' },
+  error: { type: String, default: '' },
+  hint: { type: String, default: '' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  label: { type: String, default: '' }
+}), {})
+const emit = defineEmits(['update:modelValue'])
+function onInput (e) { emit('update:modelValue', e.target.value) }
+</script>
+
+<template>
+  <label class="dtd-field">
+    <span v-if="label" class="dtd-field__label">{{ label }}</span>
+    <input class="dtd-input"
+      :class="[size !== 'md' && `dtd-input-${size}`, error && 'is-error']"
+      :value="modelValue" :disabled="disabled || loading"
+      :aria-invalid="error ? 'true' : undefined"
+      :aria-busy="loading || undefined" @input="onInput">
+    <span v-if="hint" class="dtd-field__hint">{{ hint }}</span>
+    <span v-if="error" class="dtd-field__error" role="alert">{{ error }}</span>
+  </label>
+</template>
+
+<style scoped>
+.dtd-field{ display: block; margin-bottom: 16px; }
+.dtd-field__label{ display: block; margin-bottom: 4px; font-size: var(--common_description_font_size); /* 12px */ color: var(--common_level2_base_color); }
+.dtd-input{ width: 100%; height: 32px; padding: 4px 11px; border: 1px solid var(--common_line_hard_color); border-radius: var(--common_border_radius_l); /* 8px */ background: var(--common_bg_z1_color); color: var(--common_level1_base_color); font-size: 14px; line-height: 1.5715; }
+.dtd-input-lg{ height: 36px; }
+.dtd-input-sm{ height: 28px; }
+.dtd-input:focus{ border-color: var(--theme_primary_hover_color); outline: 0; }
+.dtd-input.is-error{ border-color: var(--common_red1_color); }
+.dtd-input.is-error:focus{ border-color: var(--common_red1_hover_color); }
+.dtd-input[disabled]{ color: var(--common_level4_base_color); background: var(--common_overlay_area_color); }
+.dtd-field__error{ color: var(--common_red1_color); font-size: 12px; }
+</style>
 ```
 
 - 输入框默认高度官方为 32px（lg 36px / sm 28px），此前文档的 36px 是推导值，已更正。
@@ -439,10 +824,194 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 .tab[disabled] .ico{background:rgba(0,106,254,0.24)}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="dd-tabs" role="tablist" aria-label="产品分类">
+  <button type="button" class="dd-tab is-active" role="tab"
+          id="tab-im" aria-selected="true" aria-controls="panel-im"
+          tabindex="0">
+    <span class="dd-tab__ico" aria-hidden="true"></span>
+    <span class="dd-tab__label">即时沟通</span>
+  </button>
+  <button type="button" class="dd-tab" role="tab"
+          id="tab-approval" aria-selected="false" aria-controls="panel-approval"
+          tabindex="-1">
+    <span class="dd-tab__ico" aria-hidden="true"></span>
+    <span class="dd-tab__label">审批</span>
+  </button>
+  <button type="button" class="dd-tab" role="tab"
+          id="tab-attend" aria-selected="false" aria-controls="panel-attend"
+          tabindex="-1" disabled aria-disabled="true">
+    <span class="dd-tab__ico" aria-hidden="true"></span>
+    <span class="dd-tab__label">考勤</span>
+  </button>
+</div>
+<div class="dd-tab-panel" role="tabpanel" id="panel-im"
+     aria-labelledby="tab-im">
+  <p>钉钉即时沟通：会话列表、消息气泡与群公告。</p>
+</div>
+```
+
 - 官网 Tab 是 999px 胶囊容器 + 透明底按钮，激活态字号从 12px 放大到 14px、高度从 40px 收到 26px——这是官网的动效型 Tab。
 - 客户端 Tab 的图标色与官网不同：客户端用 rgba(0,106,254,1) / rgba(45,132,250,1)，不要与品牌蓝 #007FFF 混用。
 - Tab 容器背景 #EEF0F4 是官方独立 token，不是页面背景 #F2F2F6。
 - 官网 Tab 的 transition 参数（height .2s ease, color .2s ease, font-size .2s ease）为实测值。
+
+### 宿主环境规范
+
+钉钉的宿主环境不是「一套样式跑所有端」，而是**同一套 token 名在不同端解析出不同值**：官方 CDN 上并列存在 dingtalk-x/index.css（移动/Web，默认 :root）、dingtalk-x/pc.css（PC 端）与 build/dingtalk-x/native/…/index.css（原生端）三份同源主题文件。官方主题文件**不含任何 @media 媒体查询**，端差异靠 `:root[data-dingtalk-platform="pc"]` 属性选择器实现（由官方 entry.js 按 UA 写入）。下面三个块分别覆盖分端主题、官方桌面组件库与官方移动组件库，所有数值均取自 spec 已核实的官方来源；官方未公开的项标为「需人工复核」。
+
+#### 分端主题：PC 端 pc.css vs 移动/Web 端 index.css（核心）
+
+这是钉钉最关键的宿主约束：同名 token `--theme_primary1_color` 在 index.css 是 `#005FFF`、在 pc.css 是 `#007FFF`。spec 已核实：pc.css 的 :root 块有 **96 个 token** 与 index.css 不同，**深色块另有 98 个 token 不同**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 移动/Web 端主题主色 | `#005FFF` | dingtalk-x/index.css 的 :root 默认块 `--theme_primary1_color`；原生构建 build/dingtalk-x/native/1646656944964/index.css 同为 #005FFF |
+| PC 端主题主色 | `#007FFF` | dingtalk-x/pc.css 的 `--theme_primary1_color: rgba(0,127,255,1)`；与官网品牌蓝 #007FFF 同值 |
+| 端差异实现方式 | `:root[data-dingtalk-platform="pc"]` | 官方主题文件**无 @media 媒体查询**；平台由 entry.js 按 UA 写入 data-dingtalk-platform 属性 |
+| token 差异规模 | `浅色 96 个 / 深色 98 个` | pc.css 的 :root 浅色块有 96 个 token 与 index.css 不同，深色块另有 98 个不同（spec 已核实） |
+| PC 端一级文字 | `rgba(23,26,29,1)` | `--common_level1_base_color`；index.css 为 #181C1F，两套墨色体系不可混用 |
+| PC 端禁用文字 | `rgba(23,26,29,0.24)` | `--common_level4_base_color`；index.css 为 rgba(24,28,31,0.2)，透明度档位都不同 |
+| PC 端页面背景 | `#EBEBEB` | `--common_bg_color`；index.css 为 #F2F2F6 |
+| PC 端强分割线 | `rgba(126,134,142,0.24)` | `--common_line_hard_color`；index.css 为 rgba(24,28,31,0.2) |
+| PC 端危险色 | `rgba(255,82,25,1)` | `--theme_danger1_color`（即 #FF5219）；index.css 为 #F2510C |
+| PC 端深色容器 | `rgba(28,29,31,1)` | pc.css 深色 `--common_bg_z1_color`（#1C1D1F）；index.css 深色为 #18191A |
+| PC 端深色主色 | `rgba(0,127,255,1)` | pc.css 深色 `--theme_primary1_color` 仍为 #007FFF；index.css 深色为 #578DE8 |
+| 主题读取 | `dingtalk.platform.getCurrentTheme()` | 官方 entry.js 调用该客户端 API 写入 data-dingtalk-theme 属性，与客户端主题状态直接联动 |
+
+```css
+/* 官方无 @media，用属性选择器做端区分 */
+:root{
+  /* 移动 / Web 端（index.css 默认值） */
+  --theme_primary1_color: #005FFF;
+  --common_level1_base_color: #181C1F;
+  --common_bg_color: #F2F2F6;
+}
+:root[data-dingtalk-platform="pc"]{
+  /* PC 端（pc.css 覆盖值） */
+  --theme_primary1_color: #007FFF;
+  --common_level1_base_color: rgba(23,26,29,1);
+  --common_bg_color: #EBEBEB;
+}
+
+/* 组件只引用 token，不写死 hex —— 同一份样式表跑两端 */
+.dtd-btn_primary{
+  background: var(--theme_primary1_color);
+  color: var(--common_bg_z1_color);
+}
+body{
+  background: var(--common_bg_color);
+  color: var(--common_level1_base_color);
+}
+```
+
+- **不要把 #007FFF 与 #005FFF 当成新旧版本**：spec 已核实它们是「PC 端主题主色 vs 移动/Web 端主题主色」。
+- 跨端复用样式表时只写 `var(--theme_primary1_color)`，让端属性选择器去解析，端差异不写进组件 CSS。
+- 因为官方没有 @media，桌面网页里的「响应式」不会触发钉钉的端 token 切换——想要 PC 端色值必须显式挂 `data-dingtalk-platform="pc"`。
+- 深色下端差异更大（98 个 token 不同），PC 端深色主色仍是 #007FFF，而移动端深色主色是 #578DE8。
+
+#### 钉钉桌面端组件库 dingtalk-design-desktop@3.0.0（官方 npm 包）
+
+本块数值全部取自官方 npm 包内 es/input/style/index.css 与 es/button/style/index.css 的明文，属于可核实的官方实现值。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 输入框默认高度 | `32px` | `.dtd-input{height:32px;padding:4px 11px}`；lg 档 `.dtd-input-lg` 36px、sm 档 `.dtd-input-sm` 28px |
+| 输入框内边距 | `4px 11px` | 官方 .dtd-input 硬编码，spec 已核实 |
+| 输入框圆角 | `8px` | 官方 .dtd-input 硬编码 8px，与 `--common_border_radius_l` 同值 |
+| 输入框描边 | `var(--common_line_hard_color, rgba(126,134,142,0.24))` | 官方 fallback 值即 PC 端强分割线 |
+| 输入框 focus 描边 | `var(--theme_primary_hover_color, #0075eb)` | 官方明文；**focus 用 hover token 而不是 primary1**，写死 #005FFF 是错的 |
+| 输入框 error 描边 | `var(--common_red1_color, #ff5219)` | error+focus 为 `var(--common_red1_hover_color, #FF642B)`；warning focus 为 #ffc53d；**error 官方不改背景** |
+| 文本域最小高度 | `min-height:32px` | 官方 .dtd-textarea 明文 |
+| 按钮内边距 / 行高 | `padding 7px 16px / line-height 20px` | `.dtd-btn{padding:var(--padding-y,7px) var(--padding-x,16px);font-size:var(--font-size,14px);line-height:var(--line-height,20px)}`，默认高度约 34px |
+| 按钮档位 | `lg 8px 20px / 24px；sm 4px 12px` | `.dtd-btn-lg` 与 `.dtd-btn-sm` 官方明文；`.dtd-btn-circle` min-width 32px（lg 36px / sm 28px） |
+| 按钮 disabled 态 | `color var(--common_level4_base_color, rgba(24,28,31,0.24)) / background var(--common_overlay_area_color, rgba(132,139,153,0.1))` | 官方明文，border-color:transparent |
+| 官方无障碍/触控最小尺寸 | `需人工复核` | 官方组件库与主题文件均未声明桌面端最小点击热区，需人工复核 |
+
+```css
+/* 直接引用官方 .dtd-input / .dtd-btn 的实现值 */
+.dtd-input{
+  height: 32px; padding: 4px 11px;
+  border: 1px solid var(--common_line_hard_color, rgba(126,134,142,0.24));
+  border-radius: 8px;
+  font-size: 14px; line-height: 1.5715;
+  background: var(--common_bg_z1_color);
+  color: var(--common_level1_base_color);
+}
+.dtd-input-lg{ height: 36px; }
+.dtd-input-sm{ height: 28px; }
+.dtd-input:focus{ border-color: var(--theme_primary_hover_color, #0075eb); outline: 0; }
+.dtd-input.is-error{ border-color: var(--common_red1_color, #ff5219); }
+
+.dtd-btn{
+  padding: var(--padding-y, 7px) var(--padding-x, 16px);
+  font-size: var(--font-size, 14px);
+  line-height: var(--line-height, 20px);
+  border-radius: var(--common_border_radius_l);
+}
+.dtd-btn[disabled]{
+  color: var(--common_level4_base_color, rgba(24,28,31,0.24));
+  border-color: transparent;
+  background: var(--common_overlay_area_color, rgba(132,139,153,0.1));
+}
+```
+
+- 输入框高度官方是 **32px**，36px 是 lg 档、28px 是 sm 档——不要把 36px 当默认值。
+- focus 描边用 `--theme_primary_hover_color`（桌面 fallback #0075eb），不是 `--theme_primary1_color`。
+- error 态**只改描边不改背景**：官方 .dtd-input 的 error 规则里没有 background 声明。
+- 按钮高度不是固定值，由 padding + line-height 撑出（约 34px），需要精确高度时用 lg/sm 档而不是改 height。
+
+#### 钉钉移动端组件库 dingtalk-design-mobile@3.0.2（官方 npm 包）
+
+本块数值取自官方 npm 包 es/list/style/index.css、es/button 样式与官方 dingdesign-site-demo 样式表。移动端与桌面端差异最大的是**按钮圆角**与**字号**。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 会话列表行高 | `min-height 48px（基础档）/ 56px（带 thumb 档）` | `.dtm-list-item{min-height:48px}` 与 `.dtm-list-item{min-height:56px;padding-left:16px}`，同一文件两处，均为官方明文 |
+| 列表头像尺寸 | `28×28 / 40×40` | `.dtm-list-thumb .dtm-list-item-icon,img{height:28px;width:28px}`；`.dtm-list-thumb-brief …{height:40px;width:40px}` |
+| 列表项内边距 | `16px 16px 16px 0` | `--list-item-padding`；small 档 14px 16px 14px 0；desktop 档 12px 12px 12px 0 |
+| 列表项字号 | `17px / 24px（desktop 14px / 20px）` | `--list-item-font-size` / `--list-item-line-height` 官方明文，跨端由 desktop 变量切换 |
+| 列表圆角 | `--common_border_radius_3xl 20px（desktop _2xl 16px）` | `--list-border-radius` 官方明文；`--list-item-border-radius` 为 1000px |
+| 移动端按钮圆角 | `1000px（全圆角）` | `--button-border-radius: 1000px` 官方明文——**与桌面端 8px 差异极大**，跨端复用必须单独处理 |
+| 移动端按钮内边距 | `small 4px 12px / middle 6px 16px / large 10px 24px` | `--button-padding-small / -middle / -large` 官方明文 |
+| 移动端按钮行高 | `small 20px / middle 22px / large 24px` | `--button-line-height-small / -middle / -large` 官方明文 |
+| 聊天气泡内边距 / 最大宽度 | `需人工复核` | 官方主题文件、移动/桌面组件库与 dingdesign-site-demo 均未声明气泡 padding 与 max-width，spec 标为推荐值 |
+| 卡片内边距 | `需人工复核` | 官方未声明卡片 padding，spec 中 16px 为推荐值 |
+| 移动端最小触控热区 | `需人工复核` | 官方组件库未公开移动端最小点击热区，需人工复核 |
+
+```css
+/* 移动端：官方 dtm-* 变量，全圆角按钮 + 17px 列表 */
+.dtm-list-item{
+  min-height: 48px;
+  padding: var(--list-item-padding, 16px 16px 16px 0);
+  font-size: var(--list-item-font-size, 17px);
+  line-height: var(--list-item-line-height, 24px);
+}
+.dtm-list-thumb .dtm-list-item-icon{ width: 28px; height: 28px; }
+.dtm-list-thumb-brief .dtm-list-item-icon{ width: 40px; height: 40px; }
+
+.dtm-button{
+  padding: var(--button-padding-middle, 6px 16px);
+  line-height: var(--button-line-height-middle, 22px);
+  border-radius: var(--button-border-radius, 1000px);   /* 全圆角 */
+  background: var(--theme_primary1_color);
+  color: var(--common_bg_z1_color);
+}
+
+/* 桌面端同一语义组件，圆角与字号都不同 */
+.dtd-btn{ border-radius: var(--common_border_radius_l); }   /* 8px */
+.dtd-list-item{
+  font-size: var(--list-item-font-size-desktop, 14px);
+  line-height: var(--list-item-line-height-desktop, 20px);
+}
+```
+
+- 移动端按钮是 **1000px 全圆角**、桌面端是 **8px**——这是钉钉跨端差异最大的一处，共用类名会直接串味。
+- 会话列表行高官方两档：基础 48px、带 thumb 56px；头像两档：28×28 与 40×40。
+- 移动端列表字号 17px/24px，桌面端 14px/20px，由 `--list-item-*-desktop` 变量切换，不要在 PC 端写 17px 正文。
+- 气泡 padding/max-width 与卡片 padding 官方未公开，实现时按实际客户端走查，spec 中的值为推荐值。
 
 ## 5. Layout Principles
 
@@ -506,6 +1075,60 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 | 遮罩层 | `background:rgba(0,0,0,0.2)（--common_overlay_color）；深色 rgba(10,10,9,0.4)` | 页面遮罩 | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 | 透明度叠加层 | `hover rgba(24,28,31,0.051) / press rgba(24,28,31,0.102) / 弱线 0.102 / 强线 0.2` | 所有交互态与分割线的统一表达 | [来源](https://g.alicdn.com/dingding/dingtalk-theme/dingtalk-x/index.css) |
 
+### 深色模式实现
+
+钉钉的深色**不是推导值，而是官方一手值**：dingtalk-x 主题文件包含完整的 `:root[data-dingtalk-theme="dark"]` 块，spec 已核实 23 组配对。浅色与深色两版共用同一套 token 名，组件 CSS 一行不改即可换肤。**但端差异在深色下更大**：spec 已核实 pc.css 的深色块另有 98 个 token 与 index.css 不同——例如 pc.css 深色 `--common_bg_z1_color` 是 rgba(28,29,31,1)（#1C1D1F）而 index.css 是 #18191A，pc.css 深色 `--theme_primary1_color` 仍是 #007FFF 而 index.css 是 #578DE8。下面的 CSS 取移动/Web 端 index.css 的官方深色值；elev1 / elev2 的深色透明度是按官方深色遮罩 `--color-overlay-page-mask rgba(10,10,9,0.4)` 推导的，需人工复核。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`），端差异叠加 `:root[data-dingtalk-platform="pc"]`；官方主题本身用 `data-dingtalk-theme` 属性由 entry.js 写入
+
+```css
+/* 1. 浅色默认（dingtalk-x/index.css 移动/Web 端 :root 官方值） */
+
+:root{ --common_level1_base_color: #181C1F; --common_level2_base_color: rgba(24,28,31,0.6); --common_level3_base_color: rgba(24,28,31,0.4); --common_level4_base_color: rgba(24,28,31,0.2); --common_bg_color: #F2F2F6; --common_bg_z1_color: #FFFFFF; --common_line_light_color: rgba(24,28,31,0.102); --common_line_hard_color: rgba(24,28,31,0.2); --common_overlay_hover_color: rgba(126,134,142,0.12); --common_overlay_press_color: rgba(126,134,142,0.16); --theme_primary1_color: #005FFF; --theme_primary_hover_color: #1F70FF; --theme_primary_press_color: #0052DB; --theme_primary3_color: #E6EFFF; --common_red1_color: #F2510C; --im_chat_message_bg_color: #C9E7FF; }
+
+/* 2. 跟随系统深色（官方 :root[data-dingtalk-theme="dark"] 一手值） */
+
+@media (prefers-color-scheme: dark){
+:root:not([data-theme='light']){ --common_level1_base_color: #FFFFFF; --common_level2_base_color: rgba(255,255,255,0.502); --common_level3_base_color: rgba(255,255,255,0.4); --common_level4_base_color: rgba(255,255,255,0.2); --common_bg_color: #111112; --common_bg_z1_color: #18191A; --common_line_light_color: rgba(255,255,255,0.0588); --common_line_hard_color: rgba(255,255,255,0.0902); --common_overlay_hover_color: rgba(255,255,255,0.0588); --common_overlay_press_color: rgba(255,255,255,0.0902); --theme_primary1_color: #578DE8; --theme_primary_hover_color: #2E74EB; --theme_primary_press_color: #7BA5ED; --theme_primary3_color: #011840; --common_red1_color: #EA671F; --im_chat_message_bg_color: rgba(23,50,84,1); }
+
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+
+:root[data-theme='light']{ --common_bg_color: #F2F2F6; --common_bg_z1_color: #FFFFFF; --common_level1_base_color: #181C1F; --theme_primary1_color: #005FFF; }
+
+:root[data-theme='dark']{ --common_bg_color: #111112; --common_bg_z1_color: #18191A; --common_level1_base_color: #FFFFFF; --theme_primary1_color: #578DE8; }
+
+/* 4. 端覆盖（官方无 @media，用属性选择器） */
+
+:root[data-dingtalk-platform="pc"]{ --theme_primary1_color: #007FFF; /* pc.css 浅色 */ --common_level1_base_color: rgba(23,26,29,1); --common_bg_color: #EBEBEB; }
+
+:root[data-dingtalk-platform="pc"][data-theme='dark']{ --theme_primary1_color: #007FFF; /* pc.css 深色仍为 #007FFF */ --common_bg_z1_color: rgba(28,29,31,1); }
+
+/* 5. 组件只引用变量 */
+
+body{ background: var(--common_bg_color); color: var(--common_level1_base_color); }
+
+.dtd-card{ background: var(--common_bg_z1_color); border: 1px solid var(--common_line_light_color); }
+
+.dtd-btn_primary{ background: var(--theme_primary1_color); color: #FFFFFF; }
+
+.dtd-input{ background: var(--common_bg_z1_color); border-color: var(--common_line_hard_color); }
+
+.dtm-list-item:hover{ background: var(--common_overlay_hover_color); }
+
+.im-bubble_self{ background: var(--im_chat_message_bg_color); }
+
+```
+
+- **官方一手深色值**（dingtalk-x/index.css 的 `:root[data-dingtalk-theme="dark"]` 块，spec 已核实 23 组配对）：一级文字 #FFFFFF、二级 rgba(255,255,255,0.502)、三级 rgba(255,255,255,0.4)、禁用 rgba(255,255,255,0.2)、页面 #111112、容器 #18191A、悬浮 #353638、对话框 #2C2D2E、Tooltip #3A3A3A、主色 #578DE8、hover #2E74EB、press #7BA5ED、主题背景 #011840、输入框底 #29292A、分割线 rgba(255,255,255,0.0588)、hover rgba(255,255,255,0.0588)、press rgba(255,255,255,0.0902)、自己气泡 rgba(23,50,84,1)、会话区 rgba(17,18,19,1)、危险 #EA671F。
+- **PC 端深色另有一套官方值**（pc.css 深色块，spec 已核实 98 个 token 与 index.css 不同）：一级文字 rgba(255,255,255,0.8)（index.css 深色是 #FFFFFF）、容器 rgba(28,29,31,1)（index.css 是 #18191A）、主色仍是 #007FFF（index.css 是 #578DE8）。
+- **推导值（需人工复核）**：深色投影 elev1 `0px 1px 4px rgba(0,0,0,0.4)` 与 elev2 `0px 12px 32px rgba(0,0,0,0.48)` 是按官方深色遮罩 `--color-overlay-page-mask rgba(10,10,9,0.4)` 推导的，官方主题文件未直接给出投影 token 的深色值。
+- 深色不是把浅色反相：浅色的墨色体系（#181C1F 的透明度）在深色下整体换成白墨（#FFFFFF 的透明度），档位数量与语义保持一一对应。
+- 主色在深色下**换档而不换语义**：移动端 #005FFF → #578DE8（提亮以保证对比），但 PC 端深色仍是 #007FFF 不变。
+- 深色下自己发的气泡从 #C9E7FF 换成 rgba(23,50,84,1)——浅蓝底变深蓝底，避免在近黑背景上出现过亮色块。
+- 组件 CSS 一律引用 `var(--common_* / --theme_*)`，不出现字面 hex，这样换端与换主题都不需要第二份样式表。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -537,6 +1160,170 @@ IM 会话区的消息气泡，官方给出自己/对方两套完整色值含按�
 - ❌ 不要把会话名称色 #7D8082 替换成通用二级文字 rgba(24,28,31,0.6)——它是官方独立 token。
 - ❌ 不要给投影加 X 偏移——官方三档投影的 X 恒为 0px。
 - ❌ 不要从官方 JSON 卡片规范里编造 hex——该文档明确「协议不固定色值」，色值只能取自 dingtalk-x 主题文件。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。所有 hex 均取自官方 dingtalk-x 主题文件或官方组件库明文。
+
+#### PC 端与移动端主题主色不同，不要混用 #007FFF / #005FFF
+
+官方 CDN 上 pc.css 的 `--theme_primary1_color` 是 #007FFF，index.css 是 #005FFF——spec 已核实这是「PC 端 vs 移动/Web 端」而非新旧版本。
+
+**✅ 正确：**
+
+```css
+/* 组件只引用 token，端差异交给属性选择器 */
+:root{ --theme_primary1_color: #005FFF; }
+:root[data-dingtalk-platform="pc"]{ --theme_primary1_color: #007FFF; }
+
+.dtd-btn_primary{
+  background: var(--theme_primary1_color);
+  color: var(--common_bg_z1_color);
+}
+.dtd-link{ color: var(--common_link_color); }
+```
+
+**❌ 错误：**
+
+```css
+/* 在一份样式里同时写死两个蓝，跨端必然串色 */
+.dtd-btn_primary{ background: #005FFF; }
+.dtd-btn_primary.is-pc{ background: #007FFF; }
+.dtd-link{ color: #007FFF; }
+```
+
+**为什么：** 钉钉的端差异是 token 层的解析差异（官方主题文件无 @media，靠 `data-dingtalk-platform` 属性）。把两个 hex 写进组件 CSS，等于把端判断从主题层搬到组件层：一旦某个组件忘了加 `.is-pc` 分支，PC 端就会渲染成移动端的 #005FFF；而且 pc.css 有 96 个 token 与 index.css 不同，不止主色一项，写死必然顾此失彼。
+
+#### 输入框 focus 描边是 --theme_primary_hover_color，不是 #005FFF
+
+官方 dingtalk-design-desktop@3.0.0 明文：focus 时 `border-color: var(--theme_primary_hover_color, #0075eb)`。
+
+**✅ 正确：**
+
+```css
+.dtd-input{
+  height: 32px; padding: 4px 11px;
+  border: 1px solid var(--common_line_hard_color, rgba(126,134,142,0.24));
+  border-radius: 8px;
+  background: var(--common_bg_z1_color);
+}
+.dtd-input:focus{
+  border-color: var(--theme_primary_hover_color, #0075eb);
+  outline: 0;
+}
+```
+
+**❌ 错误：**
+
+```css
+.dtd-input{
+  height: 36px; padding: 4px 11px;
+  border: 1px solid rgba(24,28,31,0.2);
+  border-radius: 8px;
+}
+.dtd-input:focus{
+  border-color: #005FFF;   /* 误用主题主色 */
+  box-shadow: 0 0 0 3px rgba(0,95,255,0.25);
+}
+```
+
+**为什么：** 钉钉把 focus 态映射到 **hover token**（桌面 fallback #0075eb），而不是 primary1 #005FFF——这是官方组件库的明文约定。写成 #005FFF 会让 focus 与 hover 失去同一档语义，在 pc.css 下更是直接错色（PC 端 primary1 是 #007FFF，hover 是 #389BFF）。同时 focus 用的是描边换色而不是外发光，钉钉的投影体系里没有彩色光晕。
+
+#### 输入框 error 态只改描边，官方不改背景
+
+官方 .dtd-input 的 error 规则只声明 border-color，没有任何 background 声明；`#FFEDE3` 是危险色的第三档浅色，用于状态标记而非输入框底色。
+
+**✅ 正确：**
+
+```css
+.dtd-input.is-error{
+  border-color: var(--common_red1_color, #ff5219);
+}
+.dtd-input.is-error:focus{
+  border-color: var(--common_red1_hover_color, #FF642B);
+}
+.dtd-field__error{
+  color: var(--common_red1_color);
+  font-size: var(--common_description_font_size);   /* 12px */
+}
+```
+
+**❌ 错误：**
+
+```css
+.dtd-input.is-error{
+  border-color: #F2510C;
+  background: #FFEDE3;        /* 官方不改背景 */
+  box-shadow: 0 0 0 3px rgba(242,81,12,0.2);
+}
+```
+
+**为什么：** 钉钉的危险色是橙红 #F2510C 三档（#F2510C / #FF9C66 / #FFEDE3），第三档 #FFEDE3 是给「状态徽标、标签底色」用的浅色档，官方输入框 error 只换描边色。加背景会让输入框在表单里变成一块色块，破坏「蓝白留白」的气质；而且 PC 端 `--common_red1_color` 是 #FF5219、写死 #F2510C 在 PC 上就是错的。
+
+#### JSON 卡片里不要硬编码 hex——官方明确「协议不固定色值」
+
+官方 JSON 卡片设计规范明文：「实际色值与透明度由客户端按当前平台与主题解析，协议不固定色值」。
+
+**✅ 正确：**
+
+```css
+/* 卡片只引用 token 语义名 + 客户端背景，色值由客户端解析 */
+.dtd-card{
+  background: var(--common_bg_z1_color);
+  border-radius: var(--common_border_radius_xl);   /* 12px */
+  border: 1px solid var(--common_line_light_color);
+}
+.dtd-card__title{ color: var(--common_level1_base_color); }
+.dtd-card__meta{ color: var(--common_level2_base_color); }
+.dtd-card.is-flat{ background: transparent; border-color: transparent; }
+```
+
+**❌ 错误：**
+
+```css
+.dtd-card{
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid rgba(24,28,31,0.102);
+}
+.dtd-card__title{ color: #181C1F; }
+.dtd-card__meta{ color: #666666; }
+```
+
+**为什么：** 钉钉卡片是**协议层**产物：JSON 卡片规范明确色值由客户端按当前平台与主题解析。硬编码 hex 意味着卡片在 PC 端（墨色 rgba(23,26,29)、主色 #007FFF）与移动端（墨色 #181C1F、主色 #005FFF）以及深色主题下都会失配——官方 dark 块的一级文字是 #FFFFFF、容器是 #18191A，写死 #181C1F 的卡片在深色下直接不可读。写死 #666666 更是违反「中性色全部是同一墨色的透明度」这条规则。
+
+#### 文字层级用 #181C1F 的透明度，不用独立灰阶
+
+官方 dingtalk-x 主题的中性色全部是同一个墨色 #181C1F 的不同透明度：100% / 60% / 40% / 20% / 5.1% / 10.2%。
+
+**✅ 正确：**
+
+```css
+.dtd-cell__title{
+  font-size: 14px; font-weight: 500;
+  color: var(--common_level1_base_color);        /* #181C1F */
+}
+.dtd-cell__desc{
+  font-size: 12px;
+  color: var(--common_level2_base_color);        /* rgba(24,28,31,0.6) */
+}
+.dtd-cell__meta{
+  font-size: 12px;
+  color: var(--common_level3_base_color);        /* rgba(24,28,31,0.4) */
+}
+.dtd-cell__divider{ background: var(--common_line_light_color); }  /* rgba(24,28,31,0.102) */
+```
+
+**❌ 错误：**
+
+```css
+.dtd-cell__title{ color: #181C1F; }
+.dtd-cell__desc{ color: #666666; }
+.dtd-cell__meta{ color: #999999; }
+.dtd-cell__divider{ background: #E5E5E5; }
+```
+
+**为什么：** 钉钉的层级不靠换颜色，靠换透明度——官网首页 #181C1F 出现 15 次，是全站出现最多的色值。换成 #666666 / #999999 / #E5E5E5 后，层级关系脱离 alpha 语义体系，深色模式下也没法整体换档（官方深色侧是 #FFFFFF / rgba(255,255,255,0.502) / rgba(255,255,255,0.4) / rgba(255,255,255,0.0588)）。
 
 ## 8. Responsive Behavior
 

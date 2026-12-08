@@ -10,8 +10,22 @@
       "与 `alipay` 的第二个区别是**中性色的派生方式**。桌面版不写死灰阶 hex，而是用 `colorTextBase`（默认 `#000`）+ alpha 派生文字四级：`colorText` 0.88、`colorTextSecondary` 0.65、`colorTextTertiary` 0.45、`colorTextQuaternary` 0.25；用 `colorBgBase`（默认 `#fff`）+ `FastColor.darken()` 派生背景：`colorBgLayout` = darken(4) = `#f5f5f5`、`colorBgContainer` = `#ffffff`、`colorBorder` = darken(15) = `#d9d9d9`、`colorBorderSecondary` = darken(6) = `#f0f0f0`。而 `ant-design-mobile` 是移动优先的精简版，把这些值直接写成静态 Less 变量，没有 seed→map→alias 三层结构。",
       "第三个区别是**暗黑模式是独立算法而不是反色**。`themes/dark/colors.ts` 用 `presetDarkPalettes` 预置色板（`#1677ff` → `#111a2c / #112545 / #15325b / #15417e / #1554ad / #1668dc / #3c89e8 / #65a9f3 / #8dc5f8 / #b7dcfa`），`generateColorPalettes` 的档位映射也被反转（`5: colors[6]`、`6: colors[5]`、`7: colors[4]`），`colorBgBase` 默认 `#000`、`colorTextBase` 默认 `#fff`，`getSolidColor` 从 `darken` 换成 `lighten`。结果是深色下 `colorPrimary` 变成 `#1668dc`、`colorBgContainer` 变成 `#141414`、`colorBgElevated` 变成 `#1f1f1f`、`colorBgLayout` 变成 `#000000`——主色略微压暗而不是提亮，这与 `alipay` 深色把主色提亮到 `#3086FF` 的做法方向相反。"
     ],
-    "keywords": ["seed token", "派生算法", "colorMap", "企业级中后台", "蓝色主导", "6px 圆角", "14px 基准", "暗色算法"],
-    "mood": ["专业", "稳定", "中性", "可扩展"],
+    "keywords": [
+      "seed token",
+      "派生算法",
+      "colorMap",
+      "企业级中后台",
+      "蓝色主导",
+      "6px 圆角",
+      "14px 基准",
+      "暗色算法"
+    ],
+    "mood": [
+      "专业",
+      "稳定",
+      "中性",
+      "可扩展"
+    ],
     "density": "中高。桌面表单页可容纳 8–12 行 32px 控件，行间距 16px，卡片内边距 24px，表格单元格上下 padding 各 16px。",
     "philosophy": [
       "设计师只给 seed，工程师拿到 map 与 alias：三层 token 结构（Seed → Map → Alias）是它的骨架。",
@@ -41,128 +55,583 @@
         "title": "主色派生 10 档（colorPrimary → 语义映射）",
         "note": "`generate('#1677ff')` 的 10 档输出；`genColorMapToken` 把第 1/2/3/4/5/6/7/8/9/10 档分别映射为 Bg / BgHover / Border / BorderHover / Hover / Base / Active / TextHover / Text / TextActive。注意第 8/9/10 档复用第 5/6/7 档（`8: colors[4]`、`9: colors[5]`、`10: colors[6]`）。",
         "colors": [
-          {"name": "colorPrimaryBg", "hex": "#E6F4FF", "role": "第 1 档：主色浅底（选中项背景 `controlItemBgActive`、按钮 light 底）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryBgHover", "hex": "#BAE0FF", "role": "第 2 档：主色浅底 hover（`controlItemBgActiveHover`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryBorder", "hex": "#91CAFF", "role": "第 3 档：主色描边（按钮 light active 底）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryBorderHover", "hex": "#69B1FF", "role": "第 4 档：主色描边 hover", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryHover", "hex": "#4096FF", "role": "第 5 档：主按钮 hover、default 按钮 hover 边框与文字", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimary", "hex": "#1677FF", "role": "第 6 档：品牌主色（主按钮底、链接、选中菜单项文字）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "colorPrimaryActive", "hex": "#0958D9", "role": "第 7 档：主按钮 active、default 按钮 active 边框与文字", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryTextHover", "hex": "#4096FF", "role": "第 8 档（复用第 5 档）：主色文字 hover", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryText", "hex": "#1677FF", "role": "第 9 档（复用第 6 档）：主色文字", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorPrimaryTextActive", "hex": "#0958D9", "role": "第 10 档（复用第 7 档）：主色文字 active", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"}
+          {
+            "name": "colorPrimaryBg",
+            "hex": "#E6F4FF",
+            "role": "第 1 档：主色浅底（选中项背景 `controlItemBgActive`、按钮 light 底）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryBgHover",
+            "hex": "#BAE0FF",
+            "role": "第 2 档：主色浅底 hover（`controlItemBgActiveHover`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryBorder",
+            "hex": "#91CAFF",
+            "role": "第 3 档：主色描边（按钮 light active 底）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryBorderHover",
+            "hex": "#69B1FF",
+            "role": "第 4 档：主色描边 hover",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryHover",
+            "hex": "#4096FF",
+            "role": "第 5 档：主按钮 hover、default 按钮 hover 边框与文字",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimary",
+            "hex": "#1677FF",
+            "role": "第 6 档：品牌主色（主按钮底、链接、选中菜单项文字）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "colorPrimaryActive",
+            "hex": "#0958D9",
+            "role": "第 7 档：主按钮 active、default 按钮 active 边框与文字",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryTextHover",
+            "hex": "#4096FF",
+            "role": "第 8 档（复用第 5 档）：主色文字 hover",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryText",
+            "hex": "#1677FF",
+            "role": "第 9 档（复用第 6 档）：主色文字",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorPrimaryTextActive",
+            "hex": "#0958D9",
+            "role": "第 10 档（复用第 7 档）：主色文字 active",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          }
         ]
       },
       {
         "title": "功能色与预设色（seed 声明值）",
         "note": "这些是 `seed.ts` 里写死的 seed 值，不是派生值。它们的 10 档色阶同样由 `generate()` 生成。",
         "colors": [
-          {"name": "colorSuccess", "hex": "#52C41A", "role": "成功 seed（`green` 预设色）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "colorWarning", "hex": "#FAAD14", "role": "警告 seed（`gold` 预设色）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "colorError", "hex": "#FF4D4F", "role": "错误 seed（注意不是预设 `red` 的 `#F5222D`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "colorInfo", "hex": "#1677FF", "role": "信息 seed（与主色同值）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset red", "hex": "#F5222D", "role": "`defaultPresetColors.red`，预设色板基准", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset orange", "hex": "#FA8C16", "role": "`defaultPresetColors.orange`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset volcano", "hex": "#FA541C", "role": "`defaultPresetColors.volcano`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset geekblue", "hex": "#2F54EB", "role": "`defaultPresetColors.geekblue`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset purple", "hex": "#722ED1", "role": "`defaultPresetColors.purple`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset cyan", "hex": "#13C2C2", "role": "`defaultPresetColors.cyan`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset magenta", "hex": "#EB2F96", "role": "`defaultPresetColors.magenta`（`pink` 是它的废弃别名）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset yellow", "hex": "#FADB14", "role": "`defaultPresetColors.yellow`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "preset lime", "hex": "#A0D911", "role": "`defaultPresetColors.lime`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-          {"name": "colorErrorBgFilledHover", "hex": "#FFDFDC", "role": "`mix(errorColors[1], errorColors[3], 50)`，危险按钮 light 态 hover 底", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"}
+          {
+            "name": "colorSuccess",
+            "hex": "#52C41A",
+            "role": "成功 seed（`green` 预设色）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "colorWarning",
+            "hex": "#FAAD14",
+            "role": "警告 seed（`gold` 预设色）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "colorError",
+            "hex": "#FF4D4F",
+            "role": "错误 seed（注意不是预设 `red` 的 `#F5222D`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "colorInfo",
+            "hex": "#1677FF",
+            "role": "信息 seed（与主色同值）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset red",
+            "hex": "#F5222D",
+            "role": "`defaultPresetColors.red`，预设色板基准",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset orange",
+            "hex": "#FA8C16",
+            "role": "`defaultPresetColors.orange`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset volcano",
+            "hex": "#FA541C",
+            "role": "`defaultPresetColors.volcano`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset geekblue",
+            "hex": "#2F54EB",
+            "role": "`defaultPresetColors.geekblue`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset purple",
+            "hex": "#722ED1",
+            "role": "`defaultPresetColors.purple`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset cyan",
+            "hex": "#13C2C2",
+            "role": "`defaultPresetColors.cyan`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset magenta",
+            "hex": "#EB2F96",
+            "role": "`defaultPresetColors.magenta`（`pink` 是它的废弃别名）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset yellow",
+            "hex": "#FADB14",
+            "role": "`defaultPresetColors.yellow`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "preset lime",
+            "hex": "#A0D911",
+            "role": "`defaultPresetColors.lime`",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+          },
+          {
+            "name": "colorErrorBgFilledHover",
+            "hex": "#FFDFDC",
+            "role": "`mix(errorColors[1], errorColors[3], 50)`，危险按钮 light 态 hover 底",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          }
         ]
       },
       {
         "title": "中性色派生（colorTextBase / colorBgBase）",
         "note": "全部由 `themes/default/colors.ts` 的 `generateNeutralColorPalettes` 从 `#000` / `#fff` 派生：`getAlphaColor` 给文字与填充加 alpha，`getSolidColor`（`FastColor.darken`）给背景与边框降亮度。",
         "colors": [
-          {"name": "colorText", "hex": "rgba(0,0,0,0.88)", "role": "主要文字、标题（`colorTextHeading` 别名）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorTextSecondary", "hex": "rgba(0,0,0,0.65)", "role": "次要文字、标签文字（`colorTextLabel`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorTextTertiary", "hex": "rgba(0,0,0,0.45)", "role": "三级文字、描述、图标（`colorIcon`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorTextQuaternary", "hex": "rgba(0,0,0,0.25)", "role": "四级文字、占位符、禁用文字（`colorTextPlaceholder` / `colorTextDisabled`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorFill", "hex": "rgba(0,0,0,0.15)", "role": "填充最强档（`colorBgTextActive`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorFillSecondary", "hex": "rgba(0,0,0,0.06)", "role": "次级填充（`colorFillContent`、`colorBgTextHover`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorFillTertiary", "hex": "rgba(0,0,0,0.04)", "role": "三级填充（`colorBgContainerDisabled`、`controlItemBgHover`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorFillQuaternary", "hex": "rgba(0,0,0,0.02)", "role": "四级填充（`colorFillAlter`、`controlTmpOutline`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorBgLayout", "hex": "#F5F5F5", "role": "`darken('#fff', 4)`：页面级底色、Layout footer 背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorBgContainer", "hex": "#FFFFFF", "role": "`darken('#fff', 0)`：容器、卡片、输入框、表格底", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorBorder", "hex": "#D9D9D9", "role": "`darken('#fff', 15)`：组件描边、default 按钮边框", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorBorderSecondary", "hex": "#F0F0F0", "role": "`darken('#fff', 6)`：次级描边、表格表头分隔线", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-          {"name": "colorBgMask", "hex": "rgba(0,0,0,0.45)", "role": "`new FastColor('#000').setA(0.45)`：Modal / Drawer 蒙层", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-          {"name": "colorSplit", "hex": "rgba(5,5,5,0.06)", "role": "`getAlphaColor(colorBorderSecondary, colorBgContainer)`：分割线", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-          {"name": "controlOutline", "hex": "rgba(5,145,255,0.1)", "role": "`getAlphaColor(colorPrimaryBg, colorBgContainer)`：输入框聚焦外环、主按钮阴影色", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"}
+          {
+            "name": "colorText",
+            "hex": "rgba(0,0,0,0.88)",
+            "role": "主要文字、标题（`colorTextHeading` 别名）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorTextSecondary",
+            "hex": "rgba(0,0,0,0.65)",
+            "role": "次要文字、标签文字（`colorTextLabel`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorTextTertiary",
+            "hex": "rgba(0,0,0,0.45)",
+            "role": "三级文字、描述、图标（`colorIcon`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorTextQuaternary",
+            "hex": "rgba(0,0,0,0.25)",
+            "role": "四级文字、占位符、禁用文字（`colorTextPlaceholder` / `colorTextDisabled`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorFill",
+            "hex": "rgba(0,0,0,0.15)",
+            "role": "填充最强档（`colorBgTextActive`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorFillSecondary",
+            "hex": "rgba(0,0,0,0.06)",
+            "role": "次级填充（`colorFillContent`、`colorBgTextHover`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorFillTertiary",
+            "hex": "rgba(0,0,0,0.04)",
+            "role": "三级填充（`colorBgContainerDisabled`、`controlItemBgHover`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorFillQuaternary",
+            "hex": "rgba(0,0,0,0.02)",
+            "role": "四级填充（`colorFillAlter`、`controlTmpOutline`）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorBgLayout",
+            "hex": "#F5F5F5",
+            "role": "`darken('#fff', 4)`：页面级底色、Layout footer 背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorBgContainer",
+            "hex": "#FFFFFF",
+            "role": "`darken('#fff', 0)`：容器、卡片、输入框、表格底",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorBorder",
+            "hex": "#D9D9D9",
+            "role": "`darken('#fff', 15)`：组件描边、default 按钮边框",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorBorderSecondary",
+            "hex": "#F0F0F0",
+            "role": "`darken('#fff', 6)`：次级描边、表格表头分隔线",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+          },
+          {
+            "name": "colorBgMask",
+            "hex": "rgba(0,0,0,0.45)",
+            "role": "`new FastColor('#000').setA(0.45)`：Modal / Drawer 蒙层",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+          },
+          {
+            "name": "colorSplit",
+            "hex": "rgba(5,5,5,0.06)",
+            "role": "`getAlphaColor(colorBorderSecondary, colorBgContainer)`：分割线",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+          },
+          {
+            "name": "controlOutline",
+            "hex": "rgba(5,145,255,0.1)",
+            "role": "`getAlphaColor(colorPrimaryBg, colorBgContainer)`：输入框聚焦外环、主按钮阴影色",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+          }
         ]
       },
       {
         "title": "组件级固定色（Layout / Table / Menu）",
         "note": "这些值写死在组件 style 里，不参与 seed 派生，是 Ant Design 桌面版中后台气质的来源。",
         "colors": [
-          {"name": "Layout headerBg", "hex": "#001529", "role": "Layout Header 默认背景（深蓝）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/layout/style/index.ts"},
-          {"name": "Layout siderBg", "hex": "#001529", "role": "Layout Sider 默认背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/layout/style/index.ts"},
-          {"name": "Layout triggerBg", "hex": "#002140", "role": "Sider 折叠触发条背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/layout/style/index.ts"},
-          {"name": "Menu darkItemBg", "hex": "#001529", "role": "深色菜单项背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/menu/style/index.ts"},
-          {"name": "Table headerBg", "hex": "#FAFAFA", "role": "`onBackground(colorFillAlter, colorBgContainer)`：表头背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/table/style/index.ts"},
-          {"name": "Table rowHoverBg", "hex": "#FAFAFA", "role": "表格行 hover 背景（与表头同值）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/table/style/index.ts"},
-          {"name": "Menu itemSelectedBg", "hex": "#E6F4FF", "role": "`controlItemBgActive` = `colorPrimaryBg`：选中菜单项背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/menu/style/index.ts"},
-          {"name": "Menu itemHoverBg", "hex": "rgba(0,0,0,0.06)", "role": "`colorBgTextHover` = `colorFillSecondary`：菜单项 hover 背景", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/menu/style/index.ts"},
-          {"name": "colorTextLightSolid", "hex": "#FFFFFF", "role": "`colorWhite`：主按钮文字、深色菜单选中项文字", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-          {"name": "colorErrorOutline", "hex": "rgba(255,38,5,0.06)", "role": "`getAlphaColor(colorErrorBg, colorBgContainer)`：错误态输入框聚焦外环", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"}
+          {
+            "name": "Layout headerBg",
+            "hex": "#001529",
+            "role": "Layout Header 默认背景（深蓝）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/layout/style/index.ts"
+          },
+          {
+            "name": "Layout siderBg",
+            "hex": "#001529",
+            "role": "Layout Sider 默认背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/layout/style/index.ts"
+          },
+          {
+            "name": "Layout triggerBg",
+            "hex": "#002140",
+            "role": "Sider 折叠触发条背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/layout/style/index.ts"
+          },
+          {
+            "name": "Menu darkItemBg",
+            "hex": "#001529",
+            "role": "深色菜单项背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/menu/style/index.ts"
+          },
+          {
+            "name": "Table headerBg",
+            "hex": "#FAFAFA",
+            "role": "`onBackground(colorFillAlter, colorBgContainer)`：表头背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/table/style/index.ts"
+          },
+          {
+            "name": "Table rowHoverBg",
+            "hex": "#FAFAFA",
+            "role": "表格行 hover 背景（与表头同值）",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/table/style/index.ts"
+          },
+          {
+            "name": "Menu itemSelectedBg",
+            "hex": "#E6F4FF",
+            "role": "`controlItemBgActive` = `colorPrimaryBg`：选中菜单项背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/menu/style/index.ts"
+          },
+          {
+            "name": "Menu itemHoverBg",
+            "hex": "rgba(0,0,0,0.06)",
+            "role": "`colorBgTextHover` = `colorFillSecondary`：菜单项 hover 背景",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/menu/style/index.ts"
+          },
+          {
+            "name": "colorTextLightSolid",
+            "hex": "#FFFFFF",
+            "role": "`colorWhite`：主按钮文字、深色菜单选中项文字",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+          },
+          {
+            "name": "colorErrorOutline",
+            "hex": "rgba(255,38,5,0.06)",
+            "role": "`getAlphaColor(colorErrorBg, colorBgContainer)`：错误态输入框聚焦外环",
+            "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+          }
         ]
       }
     ],
     "dark": {
       "note": "深色主题由 `themes/dark/colors.ts` + `themes/dark/index.ts` 独立实现：`presetDarkPalettes` 预置色板替代 `generate()`，`generateColorPalettes` 的档位映射反转（`5: colors[6]`、`6: colors[5]`、`7: colors[4]`、`8: colors[6]`、`9: colors[5]`、`10: colors[4]`），`getSolidColor` 从 `darken` 换成 `lighten`，`colorBgBase` 默认 `#000`、`colorTextBase` 默认 `#fff`。`dark/index.ts` 还额外把 `colorPrimaryBg` 覆写为 `colorPrimaryBorder`、`colorPrimaryBgHover` 覆写为 `colorPrimaryBorderHover`。",
       "pairs": [
-        {"name": "colorPrimary", "light": "#1677FF", "dark": "#1668DC", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorPrimaryHover", "light": "#4096FF", "dark": "#3C89E8", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorPrimaryActive", "light": "#0958D9", "dark": "#1554AD", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorPrimaryBg", "light": "#E6F4FF", "dark": "#15325B", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/index.ts"},
-        {"name": "colorPrimaryBgHover", "light": "#BAE0FF", "dark": "#15417E", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/index.ts"},
-        {"name": "colorPrimaryBorder", "light": "#91CAFF", "dark": "#15325B", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorSuccess", "light": "#52C41A", "dark": "#49AA19", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorWarning", "light": "#FAAD14", "dark": "#D89614", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorError", "light": "#FF4D4F", "dark": "#DC4446", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorText", "light": "rgba(0,0,0,0.88)", "dark": "rgba(255,255,255,0.85)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorTextSecondary", "light": "rgba(0,0,0,0.65)", "dark": "rgba(255,255,255,0.65)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorTextTertiary", "light": "rgba(0,0,0,0.45)", "dark": "rgba(255,255,255,0.45)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorTextQuaternary", "light": "rgba(0,0,0,0.25)", "dark": "rgba(255,255,255,0.25)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorFill", "light": "rgba(0,0,0,0.15)", "dark": "rgba(255,255,255,0.18)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorFillSecondary", "light": "rgba(0,0,0,0.06)", "dark": "rgba(255,255,255,0.12)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorFillTertiary", "light": "rgba(0,0,0,0.04)", "dark": "rgba(255,255,255,0.08)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorFillQuaternary", "light": "rgba(0,0,0,0.02)", "dark": "rgba(255,255,255,0.04)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBgLayout", "light": "#F5F5F5", "dark": "#000000", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBgContainer", "light": "#FFFFFF", "dark": "#141414", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBgElevated", "light": "#FFFFFF", "dark": "#1F1F1F", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBgSpotlight", "light": "rgba(0,0,0,0.85)", "dark": "#424242", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBorder", "light": "#D9D9D9", "dark": "#424242", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBorderSecondary", "light": "#F0F0F0", "dark": "#303030", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"},
-        {"name": "colorBgMask", "light": "rgba(0,0,0,0.45)", "dark": "rgba(0,0,0,0.45)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"},
-        {"name": "controlOutline", "light": "rgba(5,145,255,0.1)", "dark": "rgba(23,117,249,0.31)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-        {"name": "colorErrorOutline", "light": "rgba(255,38,5,0.06)", "dark": "rgba(238,38,56,0.11)", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"}
+        {
+          "name": "colorPrimary",
+          "light": "#1677FF",
+          "dark": "#1668DC",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorPrimaryHover",
+          "light": "#4096FF",
+          "dark": "#3C89E8",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorPrimaryActive",
+          "light": "#0958D9",
+          "dark": "#1554AD",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorPrimaryBg",
+          "light": "#E6F4FF",
+          "dark": "#15325B",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/index.ts"
+        },
+        {
+          "name": "colorPrimaryBgHover",
+          "light": "#BAE0FF",
+          "dark": "#15417E",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/index.ts"
+        },
+        {
+          "name": "colorPrimaryBorder",
+          "light": "#91CAFF",
+          "dark": "#15325B",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorSuccess",
+          "light": "#52C41A",
+          "dark": "#49AA19",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorWarning",
+          "light": "#FAAD14",
+          "dark": "#D89614",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorError",
+          "light": "#FF4D4F",
+          "dark": "#DC4446",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorText",
+          "light": "rgba(0,0,0,0.88)",
+          "dark": "rgba(255,255,255,0.85)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorTextSecondary",
+          "light": "rgba(0,0,0,0.65)",
+          "dark": "rgba(255,255,255,0.65)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorTextTertiary",
+          "light": "rgba(0,0,0,0.45)",
+          "dark": "rgba(255,255,255,0.45)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorTextQuaternary",
+          "light": "rgba(0,0,0,0.25)",
+          "dark": "rgba(255,255,255,0.25)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorFill",
+          "light": "rgba(0,0,0,0.15)",
+          "dark": "rgba(255,255,255,0.18)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorFillSecondary",
+          "light": "rgba(0,0,0,0.06)",
+          "dark": "rgba(255,255,255,0.12)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorFillTertiary",
+          "light": "rgba(0,0,0,0.04)",
+          "dark": "rgba(255,255,255,0.08)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorFillQuaternary",
+          "light": "rgba(0,0,0,0.02)",
+          "dark": "rgba(255,255,255,0.04)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBgLayout",
+          "light": "#F5F5F5",
+          "dark": "#000000",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBgContainer",
+          "light": "#FFFFFF",
+          "dark": "#141414",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBgElevated",
+          "light": "#FFFFFF",
+          "dark": "#1F1F1F",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBgSpotlight",
+          "light": "rgba(0,0,0,0.85)",
+          "dark": "#424242",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBorder",
+          "light": "#D9D9D9",
+          "dark": "#424242",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBorderSecondary",
+          "light": "#F0F0F0",
+          "dark": "#303030",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/dark/colors.ts"
+        },
+        {
+          "name": "colorBgMask",
+          "light": "rgba(0,0,0,0.45)",
+          "dark": "rgba(0,0,0,0.45)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+        },
+        {
+          "name": "controlOutline",
+          "light": "rgba(5,145,255,0.1)",
+          "dark": "rgba(23,117,249,0.31)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+        },
+        {
+          "name": "colorErrorOutline",
+          "light": "rgba(255,38,5,0.06)",
+          "dark": "rgba(238,38,56,0.11)",
+          "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+        }
       ]
     },
     "flat": [
-      {"name": "Primary", "hex": "#1677FF", "role": "主色 / 主按钮 / 链接"},
-      {"name": "Primary Hover", "hex": "#4096FF", "role": "主按钮 hover"},
-      {"name": "Primary Active", "hex": "#0958D9", "role": "主按钮 active"},
-      {"name": "Primary Bg", "hex": "#E6F4FF", "role": "主色浅底 / 选中项背景"},
-      {"name": "Primary Border", "hex": "#91CAFF", "role": "主色描边"},
-      {"name": "Success", "hex": "#52C41A", "role": "成功"},
-      {"name": "Warning", "hex": "#FAAD14", "role": "警告"},
-      {"name": "Error", "hex": "#FF4D4F", "role": "错误 / 危险按钮"},
-      {"name": "Error Bg", "hex": "#FFF2F0", "role": "错误浅底"},
-      {"name": "Text", "hex": "rgba(0,0,0,0.88)", "role": "主要文字"},
-      {"name": "Text 2", "hex": "rgba(0,0,0,0.65)", "role": "次要文字"},
-      {"name": "Text 3", "hex": "rgba(0,0,0,0.45)", "role": "三级文字 / 图标"},
-      {"name": "Text 4", "hex": "rgba(0,0,0,0.25)", "role": "占位符 / 禁用"},
-      {"name": "BgLayout", "hex": "#F5F5F5", "role": "页面底色"},
-      {"name": "BgContainer", "hex": "#FFFFFF", "role": "容器 / 卡片 / 表格"},
-      {"name": "Border", "hex": "#D9D9D9", "role": "组件描边"},
-      {"name": "Border 2", "hex": "#F0F0F0", "role": "次级描边"},
-      {"name": "Mask", "hex": "rgba(0,0,0,0.45)", "role": "Modal 蒙层"},
-      {"name": "Layout Header", "hex": "#001529", "role": "Layout Header / Sider / 深色菜单"},
-      {"name": "Dark Container", "hex": "#141414", "role": "深色主题容器底"}
+      {
+        "name": "Primary",
+        "hex": "#1677FF",
+        "role": "主色 / 主按钮 / 链接"
+      },
+      {
+        "name": "Primary Hover",
+        "hex": "#4096FF",
+        "role": "主按钮 hover"
+      },
+      {
+        "name": "Primary Active",
+        "hex": "#0958D9",
+        "role": "主按钮 active"
+      },
+      {
+        "name": "Primary Bg",
+        "hex": "#E6F4FF",
+        "role": "主色浅底 / 选中项背景"
+      },
+      {
+        "name": "Primary Border",
+        "hex": "#91CAFF",
+        "role": "主色描边"
+      },
+      {
+        "name": "Success",
+        "hex": "#52C41A",
+        "role": "成功"
+      },
+      {
+        "name": "Warning",
+        "hex": "#FAAD14",
+        "role": "警告"
+      },
+      {
+        "name": "Error",
+        "hex": "#FF4D4F",
+        "role": "错误 / 危险按钮"
+      },
+      {
+        "name": "Error Bg",
+        "hex": "#FFF2F0",
+        "role": "错误浅底"
+      },
+      {
+        "name": "Text",
+        "hex": "rgba(0,0,0,0.88)",
+        "role": "主要文字"
+      },
+      {
+        "name": "Text 2",
+        "hex": "rgba(0,0,0,0.65)",
+        "role": "次要文字"
+      },
+      {
+        "name": "Text 3",
+        "hex": "rgba(0,0,0,0.45)",
+        "role": "三级文字 / 图标"
+      },
+      {
+        "name": "Text 4",
+        "hex": "rgba(0,0,0,0.25)",
+        "role": "占位符 / 禁用"
+      },
+      {
+        "name": "BgLayout",
+        "hex": "#F5F5F5",
+        "role": "页面底色"
+      },
+      {
+        "name": "BgContainer",
+        "hex": "#FFFFFF",
+        "role": "容器 / 卡片 / 表格"
+      },
+      {
+        "name": "Border",
+        "hex": "#D9D9D9",
+        "role": "组件描边"
+      },
+      {
+        "name": "Border 2",
+        "hex": "#F0F0F0",
+        "role": "次级描边"
+      },
+      {
+        "name": "Mask",
+        "hex": "rgba(0,0,0,0.45)",
+        "role": "Modal 蒙层"
+      },
+      {
+        "name": "Layout Header",
+        "hex": "#001529",
+        "role": "Layout Header / Sider / 深色菜单"
+      },
+      {
+        "name": "Dark Container",
+        "hex": "#141414",
+        "role": "深色主题容器底"
+      }
     ]
   },
   "typography": {
@@ -170,17 +639,94 @@
     "digits": "",
     "family_note": "字体族是 seed token `fontFamily` 的原样值（`seed.ts` 第 38–40 行），优先系统界面字体，后接 Roboto / Helvetica Neue / Arial / Noto Sans 备用，末尾补四个 emoji 字体以保证彩色表情在 Windows / macOS / Linux 上一致。代码用 `fontFamilyCode: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace`。**没有中文字体声明**——Ant Design 桌面版把中文交给系统回退，这是它与 `ant-design-mobile`（明确写 PingFang SC）的一个差异。字阶不是手写的：`genFontSizes(14)` 用 `14 × e^(i/5)` 生成 10 级再向下取偶数，行高统一用 `(fontSize + 8) / fontSize`。",
     "scale": [
-      {"token": "fontSizeHeading1", "size": "38px", "weight": "600", "lh": "1.2105", "usage": "一级标题（`fontSizes[6]`，`fontWeightStrong`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSizeHeading2", "size": "30px", "weight": "600", "lh": "1.2667", "usage": "二级标题（`fontSizes[5]`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSizeHeading3", "size": "24px", "weight": "600", "lh": "1.3333", "usage": "三级标题（`fontSizes[4]`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSizeHeading4", "size": "20px", "weight": "600", "lh": "1.4", "usage": "四级标题（`fontSizes[3]` = `fontSizeXL`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSizeHeading5", "size": "16px", "weight": "600", "lh": "1.5", "usage": "五级标题、Modal 标题、Card 头部（`fontSizes[2]` = `fontSizeLG`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSizeXL", "size": "20px", "weight": "400", "lh": "1.4", "usage": "超大正文（`fontSizes[3]`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSizeLG", "size": "16px", "weight": "400", "lh": "1.5", "usage": "大号正文、大号按钮与输入框（`fontSizes[2]`，`fontHeightLG` 24）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "fontSize", "size": "14px", "weight": "400", "lh": "1.5714", "usage": "全局正文基准、按钮与输入框默认字号、表格单元格（`fontSizes[1]`，`fontHeight` 22）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-      {"token": "fontSizeSM", "size": "12px", "weight": "400", "lh": "1.6667", "usage": "小号文字、Tag 文字、图标尺寸 `fontSizeIcon`（`fontSizes[0]`，`fontHeightSM` 20）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "display-56", "size": "56px", "weight": "需人工复核", "lh": "1.1429", "usage": "算法产出的第 9 级（`fontSizes[8]`），官方未映射到具名 token", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"},
-      {"token": "display-68", "size": "68px", "weight": "需人工复核", "lh": "1.1176", "usage": "算法产出的第 10 级（`fontSizes[9]`），官方未映射到具名 token", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"}
+      {
+        "token": "fontSizeHeading1",
+        "size": "38px",
+        "weight": "600",
+        "lh": "1.2105",
+        "usage": "一级标题（`fontSizes[6]`，`fontWeightStrong`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSizeHeading2",
+        "size": "30px",
+        "weight": "600",
+        "lh": "1.2667",
+        "usage": "二级标题（`fontSizes[5]`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSizeHeading3",
+        "size": "24px",
+        "weight": "600",
+        "lh": "1.3333",
+        "usage": "三级标题（`fontSizes[4]`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSizeHeading4",
+        "size": "20px",
+        "weight": "600",
+        "lh": "1.4",
+        "usage": "四级标题（`fontSizes[3]` = `fontSizeXL`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSizeHeading5",
+        "size": "16px",
+        "weight": "600",
+        "lh": "1.5",
+        "usage": "五级标题、Modal 标题、Card 头部（`fontSizes[2]` = `fontSizeLG`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSizeXL",
+        "size": "20px",
+        "weight": "400",
+        "lh": "1.4",
+        "usage": "超大正文（`fontSizes[3]`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSizeLG",
+        "size": "16px",
+        "weight": "400",
+        "lh": "1.5",
+        "usage": "大号正文、大号按钮与输入框（`fontSizes[2]`，`fontHeightLG` 24）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "fontSize",
+        "size": "14px",
+        "weight": "400",
+        "lh": "1.5714",
+        "usage": "全局正文基准、按钮与输入框默认字号、表格单元格（`fontSizes[1]`，`fontHeight` 22）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+      },
+      {
+        "token": "fontSizeSM",
+        "size": "12px",
+        "weight": "400",
+        "lh": "1.6667",
+        "usage": "小号文字、Tag 文字、图标尺寸 `fontSizeIcon`（`fontSizes[0]`，`fontHeightSM` 20）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "display-56",
+        "size": "56px",
+        "weight": "需人工复核",
+        "lh": "1.1429",
+        "usage": "算法产出的第 9 级（`fontSizes[8]`），官方未映射到具名 token",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      },
+      {
+        "token": "display-68",
+        "size": "68px",
+        "weight": "需人工复核",
+        "lh": "1.1176",
+        "usage": "算法产出的第 10 级（`fontSizes[9]`），官方未映射到具名 token",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genFontSizes.ts"
+      }
     ],
     "principles": [
       "**字阶是算出来的**：改 `fontSize` seed 一个值，10 级字号与全部行高同步重算（`base × e^(i/5)`，取偶数）。",
@@ -196,16 +742,46 @@
       "title": "按钮 Button",
       "intro": "高度由 `controlHeight` 决定，字号由 `fontSize` 决定，横向内边距由 `paddingContentHorizontal - lineWidth` 决定——按钮几乎没有写死的尺寸。",
       "states": [
-        {"state": "primary default", "desc": "背景 `colorPrimary` `#1677FF`，文字 `colorTextLightSolid` `#FFFFFF`，阴影 `0 2px 0 rgba(5,145,255,0.1)`（`primaryShadow`）"},
-        {"state": "primary hover", "desc": "背景切到 `colorPrimaryHover` `#4096FF`（`--ant-button-bg-color-hover`）"},
-        {"state": "primary active", "desc": "背景切到 `colorPrimaryActive` `#0958D9`"},
-        {"state": "default default", "desc": "背景 `colorBgContainer` `#FFFFFF`、边框 `colorBorder` `#D9D9D9`、文字 `colorText`、阴影 `0 2px 0 rgba(0,0,0,0.02)`（`defaultShadow`）"},
-        {"state": "default hover", "desc": "边框与文字都切到 `colorPrimaryHover` `#4096FF`，背景不变"},
-        {"state": "default active", "desc": "边框与文字都切到 `colorPrimaryActive` `#0958D9`，背景不变"},
-        {"state": "disabled", "desc": "背景 `colorBgContainerDisabled` = `colorFillTertiary` `rgba(0,0,0,0.04)`，边框 `colorBorderDisabled` `#D9D9D9`，文字 `colorTextDisabled` `rgba(0,0,0,0.25)`"},
-        {"state": "danger", "desc": "背景 `colorError` `#FF4D4F`、阴影 `0 2px 0 rgba(255,38,5,0.06)`；hover `#FF7875`、active `#D9363E`；light 态 hover 底 `#FFDFDC`"},
-        {"state": "text / link", "desc": "文字态 hover 背景 `textHoverBg` = `colorFillTertiary` `rgba(0,0,0,0.04)`；link 态 hover 背景 `transparent`，颜色走 `colorLinkHover`"},
-        {"state": "focus", "desc": "`lineWidthFocus` = `lineWidth × 3` = 3px，`focusOutline` 默认 true"}
+        {
+          "state": "primary default",
+          "desc": "背景 `colorPrimary` `#1677FF`，文字 `colorTextLightSolid` `#FFFFFF`，阴影 `0 2px 0 rgba(5,145,255,0.1)`（`primaryShadow`）"
+        },
+        {
+          "state": "primary hover",
+          "desc": "背景切到 `colorPrimaryHover` `#4096FF`（`--ant-button-bg-color-hover`）"
+        },
+        {
+          "state": "primary active",
+          "desc": "背景切到 `colorPrimaryActive` `#0958D9`"
+        },
+        {
+          "state": "default default",
+          "desc": "背景 `colorBgContainer` `#FFFFFF`、边框 `colorBorder` `#D9D9D9`、文字 `colorText`、阴影 `0 2px 0 rgba(0,0,0,0.02)`（`defaultShadow`）"
+        },
+        {
+          "state": "default hover",
+          "desc": "边框与文字都切到 `colorPrimaryHover` `#4096FF`，背景不变"
+        },
+        {
+          "state": "default active",
+          "desc": "边框与文字都切到 `colorPrimaryActive` `#0958D9`，背景不变"
+        },
+        {
+          "state": "disabled",
+          "desc": "背景 `colorBgContainerDisabled` = `colorFillTertiary` `rgba(0,0,0,0.04)`，边框 `colorBorderDisabled` `#D9D9D9`，文字 `colorTextDisabled` `rgba(0,0,0,0.25)`"
+        },
+        {
+          "state": "danger",
+          "desc": "背景 `colorError` `#FF4D4F`、阴影 `0 2px 0 rgba(255,38,5,0.06)`；hover `#FF7875`、active `#D9363E`；light 态 hover 底 `#FFDFDC`"
+        },
+        {
+          "state": "text / link",
+          "desc": "文字态 hover 背景 `textHoverBg` = `colorFillTertiary` `rgba(0,0,0,0.04)`；link 态 hover 背景 `transparent`，颜色走 `colorLinkHover`"
+        },
+        {
+          "state": "focus",
+          "desc": "`lineWidthFocus` = `lineWidth × 3` = 3px，`focusOutline` 默认 true"
+        }
       ],
       "css": ".ant-btn{\n  height: 32px;                     /* controlHeight */\n  padding-inline: 15px;              /* paddingContentHorizontal(16) - lineWidth(1) */\n  font-size: 14px; font-weight: 400;\n  line-height: 1.5714;               /* getLineHeight(14) */\n  border-radius: 6px;                /* borderRadius */\n  border: 1px solid #d9d9d9;         /* lineWidth + colorBorder */\n}\n.ant-btn-primary{ background:#1677ff; border-color:#1677ff; color:#fff; box-shadow:0 2px 0 rgba(5,145,255,.1); }\n.ant-btn-primary:hover{ background:#4096ff; border-color:#4096ff; }\n.ant-btn-primary:active{ background:#0958d9; border-color:#0958d9; }\n.ant-btn-default:hover{ color:#4096ff; border-color:#4096ff; }\n.ant-btn-default:active{ color:#0958d9; border-color:#0958d9; }\n.ant-btn[disabled]{ background:rgba(0,0,0,.04); border-color:#d9d9d9; color:rgba(0,0,0,.25); }",
       "bullets": [
@@ -215,18 +791,49 @@
         "纵向内边距由公式反推：`max((controlHeight - fontSize × lineHeight) / 2 - lineWidth, 0)`，默认档算出约 4px。",
         "图标与文字间距 `iconGap` = `marginXS` 8px。",
         "按钮有 5 种 variant：outlined / dashed / solid / filled / text，另有 `ghost` 背景变体。"
+      ],
+      "html": "<div class=\"ant-btn-group\" role=\"group\" aria-label=\"订单操作\">\n  <button type=\"button\" class=\"ant-btn ant-btn-primary ant-btn-default\">\n    <span>立即购买</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-default\">\n    <span>加入购物车</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-dashed ant-btn-default\">\n    <span>稍后再看</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-primary ant-btn-dangerous\">\n    <span>取消订单</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-text\" aria-label=\"查看物流\">\n    <span>查看物流</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-link\" aria-label=\"查看账单详情\">\n    <span>查看账单详情</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-primary\" disabled aria-disabled=\"true\">\n    <span>余额不足</span>\n  </button>\n  <button type=\"button\" class=\"ant-btn ant-btn-primary ant-btn-loading\"\n          aria-busy=\"true\" aria-live=\"polite\">\n    <span class=\"ant-btn-loading-icon\" aria-hidden=\"true\"></span>\n    <span>正在提交</span>\n  </button>\n</div>\n<button type=\"button\" class=\"ant-btn ant-btn-primary ant-btn-lg ant-btn-block\">\n  <span>确认收货</span>\n</button>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { Button, ConfigProvider } from 'antd';\n\nexport default function Demo() {\n  return (\n    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>\n      <Button type=\"primary\" loading={false}>立即购买</Button>\n      <Button type=\"default\">加入购物车</Button>\n      <Button type=\"dashed\">稍后再看</Button>\n      <Button type=\"primary\" danger>取消订单</Button>\n      <Button type=\"text\">查看物流</Button>\n      <Button type=\"link\" href=\"/bill/detail\">查看账单详情</Button>\n      <Button type=\"primary\" disabled>余额不足</Button>\n      <Button type=\"primary\" size=\"large\" block>确认收货</Button>\n    </ConfigProvider>\n  );\n}\n\n// 改 seed 一个值 → 10 档色阶与 hover / active / border / bg / text 全部重算\n// export const BrandTheme = {\n//   token: { colorPrimary: '#1677FF', borderRadius: 6, controlHeight: 32, fontSize: 14 },\n//   components: { Button: { fontWeight: 400 } }\n// };"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { ref } from 'vue';\nimport { Button, ConfigProvider } from 'ant-design-vue';\n\nconst loading = ref(false);\nconst theme = {\n  token: {\n    colorPrimary: '#1677FF',\n    borderRadius: 6,\n    controlHeight: 32,\n    fontSize: 14,\n  },\n};\nfunction onBuy() {\n  loading.value = true;\n  setTimeout(() => { loading.value = false; }, 800);\n}\n</script>\n\n<template>\n  <ConfigProvider :theme=\"theme\">\n    <Button type=\"primary\" :loading=\"loading\" @click=\"onBuy\">立即购买</Button>\n    <Button type=\"default\">加入购物车</Button>\n    <Button type=\"dashed\">稍后再看</Button>\n    <Button type=\"primary\" danger>取消订单</Button>\n    <Button type=\"text\">查看物流</Button>\n    <Button type=\"primary\" size=\"large\" block>确认收货</Button>\n  </ConfigProvider>\n</template>\n\n<style>\n/* 组件 CSS 变量由 ConfigProvider 注入，类名与 DOM 层级保持官方原样 */\n.ant-btn{ height: 32px; padding-inline: 15px; border-radius: 6px; }\n</style>"
+        }
       ]
     },
     {
       "title": "输入框 Input",
       "intro": "高度与内边距完全由公式推导，聚焦时用 `controlOutlineWidth` 2px 的外环而不是改边框色。",
       "states": [
-        {"state": "default", "desc": "背景 `colorBgContainer` `#FFFFFF`、边框 `colorBorder` `#D9D9D9`、文字 14px `colorText`、占位符 `colorTextPlaceholder` `rgba(0,0,0,0.25)`"},
-        {"state": "hover", "desc": "边框切到 `hoverBorderColor` = `colorPrimaryHover` `#4096FF`，背景不变（`hoverBg` = `colorBgContainer`）"},
-        {"state": "active / focus", "desc": "边框切到 `activeBorderColor` = `colorPrimary` `#1677FF`，外环 `activeShadow` = `0 0 0 2px rgba(5,145,255,0.1)`"},
-        {"state": "error focus", "desc": "外环 `errorActiveShadow` = `0 0 0 2px rgba(255,38,5,0.06)`（`colorErrorOutline`）"},
-        {"state": "warning focus", "desc": "外环 `warningActiveShadow` = `0 0 0 2px rgba(255,215,5,0.1)`（`colorWarningOutline`）"},
-        {"state": "disabled", "desc": "文字 `colorTextDisabled` `rgba(0,0,0,0.25)`，背景 `colorBgContainerDisabled` `rgba(0,0,0,0.04)`"}
+        {
+          "state": "default",
+          "desc": "背景 `colorBgContainer` `#FFFFFF`、边框 `colorBorder` `#D9D9D9`、文字 14px `colorText`、占位符 `colorTextPlaceholder` `rgba(0,0,0,0.25)`"
+        },
+        {
+          "state": "hover",
+          "desc": "边框切到 `hoverBorderColor` = `colorPrimaryHover` `#4096FF`，背景不变（`hoverBg` = `colorBgContainer`）"
+        },
+        {
+          "state": "active / focus",
+          "desc": "边框切到 `activeBorderColor` = `colorPrimary` `#1677FF`，外环 `activeShadow` = `0 0 0 2px rgba(5,145,255,0.1)`"
+        },
+        {
+          "state": "error focus",
+          "desc": "外环 `errorActiveShadow` = `0 0 0 2px rgba(255,38,5,0.06)`（`colorErrorOutline`）"
+        },
+        {
+          "state": "warning focus",
+          "desc": "外环 `warningActiveShadow` = `0 0 0 2px rgba(255,215,5,0.1)`（`colorWarningOutline`）"
+        },
+        {
+          "state": "disabled",
+          "desc": "文字 `colorTextDisabled` `rgba(0,0,0,0.25)`，背景 `colorBgContainerDisabled` `rgba(0,0,0,0.04)`"
+        }
       ],
       "css": ".ant-input{\n  height: 32px;                                  /* controlHeight */\n  padding-block: 4px;                             /* round((32 - 14*1.5714)/2) - 1 */\n  padding-inline: 11px;                           /* paddingSM(12) - lineWidth(1) */\n  font-size: 14px; line-height: 1.5714;\n  border: 1px solid #d9d9d9;\n  border-radius: 6px;\n  background: #ffffff;\n}\n.ant-input:hover{ border-color:#4096ff; }\n.ant-input:focus{ border-color:#1677ff; box-shadow:0 0 0 2px rgba(5,145,255,.1); }\n.ant-input::placeholder{ color: rgba(0,0,0,.25); }",
       "bullets": [
@@ -235,15 +842,37 @@
         "前后置标签（addon）背景 `addonBg` = `colorFillAlter` `rgba(0,0,0,0.02)`。",
         "前缀后缀内边距 `inputAffixPadding` = `paddingXXS` 4px。",
         "聚焦外环宽度 `controlOutlineWidth` = `lineWidth × 2` = 2px。"
+      ],
+      "html": "<div class=\"ant-form-item\">\n  <label class=\"ant-form-item-label\" for=\"ad-input-name\" id=\"ad-label-name\">\n    <span class=\"ant-form-item-required\" aria-hidden=\"true\">*</span>收货人\n  </label>\n  <div class=\"ant-form-item-control\">\n    <span class=\"ant-input-affix-wrapper ant-input-affix-wrapper-lg\">\n      <span class=\"ant-input-prefix\" aria-hidden=\"true\"></span>\n      <input id=\"ad-input-name\" class=\"ant-input\" type=\"text\"\n             placeholder=\"请输入收货人姓名\"\n             aria-labelledby=\"ad-label-name\"\n             aria-required=\"true\" aria-invalid=\"false\" autocomplete=\"name\">\n      <span class=\"ant-input-suffix\" aria-hidden=\"true\"></span>\n    </span>\n    <div class=\"ant-form-item-explain ant-form-item-explain-error\" role=\"alert\">\n      请输入收货人姓名\n    </div>\n  </div>\n</div>\n<div class=\"ant-input-group-wrapper\">\n  <div class=\"ant-input-group\">\n    <span class=\"ant-input-group-addon\">订单号</span>\n    <input class=\"ant-input\" type=\"text\" value=\"TB202611200001\"\n           aria-label=\"订单号\" readonly>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { Input, Form, ConfigProvider } from 'antd';\n\nexport default function AddressForm() {\n  return (\n    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>\n      <Form layout=\"vertical\">\n        <Form.Item\n          label=\"收货人\"\n          name=\"receiver\"\n          rules={[{ required: true, message: '请输入收货人姓名' }]}\n        >\n          <Input placeholder=\"请输入收货人姓名\" allowClear maxLength={20} />\n        </Form.Item>\n        <Form.Item label=\"订单号\" name=\"orderNo\">\n          <Input addonBefore=\"订单号\" defaultValue=\"TB202611200001\" readOnly />\n        </Form.Item>\n        <Form.Item label=\"备注\" name=\"remark\" validateStatus=\"error\" help=\"请输入备注\">\n          <Input.TextArea rows={3} status=\"error\" placeholder=\"选填\" />\n        </Form.Item>\n      </Form>\n    </ConfigProvider>\n  );\n}\n\n// 聚焦反馈是 2px 外环（controlOutlineWidth = lineWidth × 2），不是改边框色\n// token: { controlOutlineWidth: 2, colorPrimary: '#1677FF', colorError: '#FF4D4F' }"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { reactive } from 'vue';\nimport { Input, Form, ConfigProvider } from 'ant-design-vue';\n\nconst form = reactive({ receiver: '', orderNo: 'TB202611200001', remark: '' });\nconst theme = { token: { colorPrimary: '#1677FF', borderRadius: 6, controlHeight: 32 } };\n\nfunction onFinish(values) {\n  console.log('提交', values);\n}\n</script>\n\n<template>\n  <ConfigProvider :theme=\"theme\">\n    <Form layout=\"vertical\" :model=\"form\" @finish=\"onFinish\">\n      <Form.Item label=\"收货人\" name=\"receiver\"\n                 :rules=\"[{ required: true, message: '请输入收货人姓名' }]\">\n        <Input v-model:value=\"form.receiver\" placeholder=\"请输入收货人姓名\" allow-clear />\n      </Form.Item>\n      <Form.Item label=\"订单号\" name=\"orderNo\">\n        <Input v-model:value=\"form.orderNo\" addon-before=\"订单号\" readonly />\n      </Form.Item>\n    </Form>\n  </ConfigProvider>\n</template>\n\n<style>\n/* 官方：padding-block 由 (controlHeight - fontSize × lineHeight) / 2 - lineWidth 反推 */\n.ant-input{ height: 32px; padding-block: 4px; padding-inline: 11px; }\n.ant-input:hover{ border-color: var(--ant-color-primary-hover); }\n.ant-input:focus{ border-color: var(--ant-color-primary); box-shadow: 0 0 0 2px rgba(5,145,255,.1); }\n</style>"
+        }
       ]
     },
     {
       "title": "卡片 Card",
       "intro": "头部高度由字号与行高反推，body 内边距取 `paddingLG` 24px。",
       "states": [
-        {"state": "default", "desc": "背景 `colorBgContainer` `#FFFFFF`，头部文字 `fontSizeLG` 16px `colorTextHeading`"},
-        {"state": "small", "desc": "头部高度 `fontSize × lineHeight + paddingXS × 2` = 14×1.5714+16 ≈ 38px，头部与 body 内边距都固定 12px"},
-        {"state": "actions", "desc": "操作区背景 `actionsBg` = `colorBgContainer`，每项外边距 `12px 0`（`paddingSM`）"}
+        {
+          "state": "default",
+          "desc": "背景 `colorBgContainer` `#FFFFFF`，头部文字 `fontSizeLG` 16px `colorTextHeading`"
+        },
+        {
+          "state": "small",
+          "desc": "头部高度 `fontSize × lineHeight + paddingXS × 2` = 14×1.5714+16 ≈ 38px，头部与 body 内边距都固定 12px"
+        },
+        {
+          "state": "actions",
+          "desc": "操作区背景 `actionsBg` = `colorBgContainer`，每项外边距 `12px 0`（`paddingSM`）"
+        }
       ],
       "css": ".ant-card{ background:#ffffff; border-radius:8px; }   /* borderRadiusLG */\n.ant-card-head{ min-height: 56px; }                   /* fontSizeLG*lineHeightLG + padding*2 = 24+32 */\n.ant-card-head-title{ font-size:16px; }               /* headerFontSize = fontSizeLG */\n.ant-card-body{ padding: 24px; }                      /* bodyPadding = paddingLG */\n.ant-card-small .ant-card-body{ padding: 12px; }       /* bodyPaddingSM 固定 12 */",
       "bullets": [
@@ -252,17 +881,33 @@
         "头部与 body 内边距默认都取 `paddingLG` 24px，小号固定 12px。",
         "头部 extra 文字颜色 `extraColor` = `colorText`。",
         "圆角取 `borderRadiusLG` 8px。"
-      ]
+      ],
+      "html": "<div class=\"ant-card ant-card-bordered\">\n  <div class=\"ant-card-head\">\n    <div class=\"ant-card-head-title\">收货信息</div>\n    <div class=\"ant-card-extra\">\n      <a class=\"ant-btn ant-btn-link\" href=\"/address/edit\">编辑</a>\n    </div>\n  </div>\n  <div class=\"ant-card-body\">\n    <p class=\"ant-typography\">收货人：张小明</p>\n    <p class=\"ant-typography ant-typography-secondary\">浙江省杭州市余杭区文一西路 969 号</p>\n  </div>\n  <ul class=\"ant-card-actions\">\n    <li><span>设为默认</span></li>\n    <li><span>删除地址</span></li>\n  </ul>\n</div>\n<div class=\"ant-card ant-card-small ant-card-bordered\">\n  <div class=\"ant-card-head\">\n    <div class=\"ant-card-head-title\">物流轨迹</div>\n  </div>\n  <div class=\"ant-card-body\">包裹已到达杭州转运中心</div>\n</div>"
     },
     {
       "title": "模态框 Modal",
       "intro": "圆角 `borderRadiusLG` 8px，标题用 `fontSizeHeading5` 16px，默认非线框模式下 header / body / footer 都不加内边距。",
       "states": [
-        {"state": "default", "desc": "背景 `contentBg` = `colorBgElevated`（浅色 `#FFFFFF`、深色 `#1F1F1F`），标题 16px `colorTextHeading`，圆角 8px"},
-        {"state": "wireframe: false（默认）", "desc": "`contentPadding` = `20px 24px`（`paddingMD` + `paddingContentHorizontalLG`），`bodyPadding` = 0，`footerPadding` = 0"},
-        {"state": "wireframe: true", "desc": "`contentPadding` = 0、`bodyPadding` = `paddingLG` 24px、`footerPadding` = `8px 16px`"},
-        {"state": "footer", "desc": "`footerBg` = `transparent`"},
-        {"state": "mask", "desc": "`colorBgMask` `rgba(0,0,0,0.45)`"}
+        {
+          "state": "default",
+          "desc": "背景 `contentBg` = `colorBgElevated`（浅色 `#FFFFFF`、深色 `#1F1F1F`），标题 16px `colorTextHeading`，圆角 8px"
+        },
+        {
+          "state": "wireframe: false（默认）",
+          "desc": "`contentPadding` = `20px 24px`（`paddingMD` + `paddingContentHorizontalLG`），`bodyPadding` = 0，`footerPadding` = 0"
+        },
+        {
+          "state": "wireframe: true",
+          "desc": "`contentPadding` = 0、`bodyPadding` = `paddingLG` 24px、`footerPadding` = `8px 16px`"
+        },
+        {
+          "state": "footer",
+          "desc": "`footerBg` = `transparent`"
+        },
+        {
+          "state": "mask",
+          "desc": "`colorBgMask` `rgba(0,0,0,0.45)`"
+        }
       ],
       "css": ".ant-modal-content{ background:#ffffff; border-radius:8px; }   /* colorBgElevated + borderRadiusLG */\n.ant-modal-header{ padding: 20px 24px; }                      /* contentPadding */\n.ant-modal-title{ font-size:16px; line-height:1.5; }         /* fontSizeHeading5 + lineHeightHeading5 */\n.ant-modal-body{ padding: 0; }                                /* wireframe=false */\n.ant-modal-footer{ background: transparent; padding: 0; }",
       "bullets": [
@@ -271,17 +916,45 @@
         "默认（非线框）模式下 body 与 footer 的 padding 都是 0，间距由业务内容自行控制。",
         "背景用 `colorBgElevated` 而不是 `colorBgContainer`——深色主题下这两者不同（`#1F1F1F` vs `#141414`）。",
         "线框模式（`wireframe: true`）会改回 V4 的带内边距样式。"
+      ],
+      "html": "<div class=\"ant-modal-root\">\n  <div class=\"ant-modal-mask\" aria-hidden=\"true\"></div>\n  <div class=\"ant-modal-wrap\" role=\"dialog\" aria-modal=\"true\"\n       aria-labelledby=\"ad-modal-title\" aria-describedby=\"ad-modal-body\">\n    <div class=\"ant-modal\" role=\"document\">\n      <div class=\"ant-modal-content\">\n        <button type=\"button\" class=\"ant-modal-close\" aria-label=\"关闭\">\n          <span class=\"ant-modal-close-x\" aria-hidden=\"true\"></span>\n        </button>\n        <div class=\"ant-modal-header\">\n          <div class=\"ant-modal-title\" id=\"ad-modal-title\">确认删除该收货地址？</div>\n        </div>\n        <div class=\"ant-modal-body\" id=\"ad-modal-body\">\n          <p>删除后该地址将不再出现在结算页，此操作不可撤销。</p>\n        </div>\n        <div class=\"ant-modal-footer\">\n          <button type=\"button\" class=\"ant-btn ant-btn-default\"><span>取消</span></button>\n          <button type=\"button\" class=\"ant-btn ant-btn-primary\"><span>确认删除</span></button>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { useState } from 'react';\nimport { Modal, Button, ConfigProvider, theme } from 'antd';\n\nexport default function DeleteConfirm() {\n  const [open, setOpen] = useState(false);\n  return (\n    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>\n      <Button type=\"primary\" danger onClick={() => setOpen(true)}>删除地址</Button>\n      <Modal\n        open={open}\n        title=\"确认删除该收货地址？\"\n        onOk={() => setOpen(false)}\n        onCancel={() => setOpen(false)}\n        okText=\"确认删除\"\n        cancelText=\"取消\"\n        maskClosable={false}\n      >\n        <p>删除后该地址将不再出现在结算页，此操作不可撤销。</p>\n      </Modal>\n    </ConfigProvider>\n  );\n}\n\n// 深色用官方算法，不要手写深色 hex：\n// <ConfigProvider theme={{ algorithm: theme.darkAlgorithm, token: { colorPrimary: '#1677FF' } }}>\n// → colorPrimary #1668DC / colorBgContainer #141414 / colorBgElevated #1F1F1F"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { ref } from 'vue';\nimport { Modal, Button, ConfigProvider } from 'ant-design-vue';\n\nconst open = ref(false);\nconst themeConfig = { token: { colorPrimary: '#1677FF', borderRadiusLG: 8 } };\n\nfunction onOk() { open.value = false; }\nfunction onCancel() { open.value = false; }\n</script>\n\n<template>\n  <ConfigProvider :theme=\"themeConfig\">\n    <Button type=\"primary\" danger @click=\"open = true\">删除地址</Button>\n    <Modal\n      v-model:open=\"open\"\n      title=\"确认删除该收货地址？\"\n      ok-text=\"确认删除\"\n      cancel-text=\"取消\"\n      :mask-closable=\"false\"\n      @ok=\"onOk\"\n      @cancel=\"onCancel\"\n    >\n      <p>删除后该地址将不再出现在结算页，此操作不可撤销。</p>\n    </Modal>\n  </ConfigProvider>\n</template>\n\n<style>\n/* 官方默认（非 wireframe）：header padding 20px 24px，body / footer padding 0 */\n.ant-modal-content{ background: var(--ant-color-bg-elevated); border-radius: 8px; }\n.ant-modal-header{ padding: 20px 24px; }\n.ant-modal-body{ padding: 0; }\n.ant-modal-footer{ background: transparent; padding: 0; }\n</style>"
+        }
       ]
     },
     {
       "title": "菜单 Menu（侧边导航）",
       "intro": "中后台导航主力。项高 `controlHeightLG` 40px，折叠宽度 80px，选中项背景取 `controlItemBgActive`。",
       "states": [
-        {"state": "item default", "desc": "文字 `colorText` `rgba(0,0,0,0.88)`、背景 `colorBgContainer` `#FFFFFF`、内边距 `padding` 16px"},
-        {"state": "item hover", "desc": "背景 `itemHoverBg` = `colorBgTextHover` `rgba(0,0,0,0.06)`，文字颜色不变"},
-        {"state": "item selected", "desc": "文字 `colorPrimary` `#1677FF`、背景 `itemSelectedBg` = `controlItemBgActive` `#E6F4FF`"},
-        {"state": "dark theme", "desc": "背景 `darkItemBg` `#001529`、选中文字 `colorTextLightSolid` `#FFFFFF`、选中背景 `colorPrimary` `#1677FF`、hover 背景 `transparent`"},
-        {"state": "collapsed", "desc": "宽度 `collapsedWidth` = `controlHeightLG × 2` = 80px，图标放大到 `fontSizeLG` 16px"}
+        {
+          "state": "item default",
+          "desc": "文字 `colorText` `rgba(0,0,0,0.88)`、背景 `colorBgContainer` `#FFFFFF`、内边距 `padding` 16px"
+        },
+        {
+          "state": "item hover",
+          "desc": "背景 `itemHoverBg` = `colorBgTextHover` `rgba(0,0,0,0.06)`，文字颜色不变"
+        },
+        {
+          "state": "item selected",
+          "desc": "文字 `colorPrimary` `#1677FF`、背景 `itemSelectedBg` = `controlItemBgActive` `#E6F4FF`"
+        },
+        {
+          "state": "dark theme",
+          "desc": "背景 `darkItemBg` `#001529`、选中文字 `colorTextLightSolid` `#FFFFFF`、选中背景 `colorPrimary` `#1677FF`、hover 背景 `transparent`"
+        },
+        {
+          "state": "collapsed",
+          "desc": "宽度 `collapsedWidth` = `controlHeightLG × 2` = 80px，图标放大到 `fontSizeLG` 16px"
+        }
       ],
       "css": ".ant-menu-item{ height:40px; padding-inline:16px; border-radius:8px; }  /* controlHeightLG / padding / borderRadiusLG */\n.ant-menu-item:hover{ background: rgba(0,0,0,.06); }                        /* colorBgTextHover */\n.ant-menu-item-selected{ color:#1677ff; background:#e6f4ff; }            /* controlItemBgActive */\n.ant-menu-dark .ant-menu-item{ background:#001529; color:rgba(255,255,255,.85); }\n.ant-menu-dark .ant-menu-item-selected{ background:#1677ff; color:#fff; }\n.ant-menu-inline-collapsed{ width:80px; }",
       "bullets": [
@@ -291,18 +964,37 @@
         "图标右间距 `iconMarginInlineEnd` = `controlHeightSM - fontSize` = 24 - 14 = 10px。",
         "横向菜单行高 `controlHeightLG × 1.15` = 46px，选中时底部 2px（`lineWidthBold`）色条。",
         "子菜单项圆角 `borderRadiusSM` 4px，菜单项圆角 `borderRadiusLG` 8px。"
-      ]
+      ],
+      "html": "<nav class=\"ant-menu ant-menu-light ant-menu-inline\" role=\"menu\"\n     aria-label=\"系统导航\" style=\"width: 200px;\">\n  <div class=\"ant-menu-item ant-menu-item-selected\" role=\"menuitem\"\n       aria-selected=\"true\" tabindex=\"0\">\n    <span class=\"ant-menu-item-icon\" aria-hidden=\"true\"></span>\n    <span class=\"ant-menu-title-content\">订单管理</span>\n  </div>\n  <div class=\"ant-menu-item\" role=\"menuitem\" aria-selected=\"false\" tabindex=\"-1\">\n    <span class=\"ant-menu-item-icon\" aria-hidden=\"true\"></span>\n    <span class=\"ant-menu-title-content\">商品管理</span>\n  </div>\n  <div class=\"ant-menu-submenu ant-menu-submenu-inline\" role=\"none\">\n    <div class=\"ant-menu-submenu-title\" role=\"menuitem\" aria-expanded=\"true\"\n         aria-haspopup=\"true\" tabindex=\"0\">\n      <span class=\"ant-menu-item-icon\" aria-hidden=\"true\"></span>\n      <span class=\"ant-menu-title-content\">数据报表</span>\n      <i class=\"ant-menu-submenu-arrow\" aria-hidden=\"true\"></i>\n    </div>\n    <ul class=\"ant-menu-sub ant-menu-inline\" role=\"menu\">\n      <li class=\"ant-menu-item\" role=\"menuitem\" aria-selected=\"false\" tabindex=\"-1\">\n        <span class=\"ant-menu-title-content\">销售日报</span>\n      </li>\n    </ul>\n  </div>\n</nav>"
     },
     {
       "title": "表格 Table",
       "intro": "表头背景由 `colorFillAlter` 叠到 `colorBgContainer` 上算出，单元格内边距取 `padding` 16px。",
       "states": [
-        {"state": "header", "desc": "背景 `#FAFAFA`（`onBackground(colorFillAlter, colorBgContainer)`）、文字 `colorTextHeading` `rgba(0,0,0,0.88)`、分隔线 `colorBorderSecondary` `#F0F0F0`"},
-        {"state": "row default", "desc": "背景 `colorBgContainer` `#FFFFFF`，单元格 14px，padding 16px"},
-        {"state": "row hover", "desc": "背景 `rowHoverBg` `#FAFAFA`"},
-        {"state": "row selected", "desc": "背景 `controlItemBgActive` `#E6F4FF`，hover 时切到 `controlItemBgActiveHover` `#BAE0FF`"},
-        {"state": "sort active", "desc": "表头背景 `colorFillSecondarySolid` `#F0F0F0`"},
-        {"state": "middle size", "desc": "单元格 padding 降为 `paddingSM` 12px"}
+        {
+          "state": "header",
+          "desc": "背景 `#FAFAFA`（`onBackground(colorFillAlter, colorBgContainer)`）、文字 `colorTextHeading` `rgba(0,0,0,0.88)`、分隔线 `colorBorderSecondary` `#F0F0F0`"
+        },
+        {
+          "state": "row default",
+          "desc": "背景 `colorBgContainer` `#FFFFFF`，单元格 14px，padding 16px"
+        },
+        {
+          "state": "row hover",
+          "desc": "背景 `rowHoverBg` `#FAFAFA`"
+        },
+        {
+          "state": "row selected",
+          "desc": "背景 `controlItemBgActive` `#E6F4FF`，hover 时切到 `controlItemBgActiveHover` `#BAE0FF`"
+        },
+        {
+          "state": "sort active",
+          "desc": "表头背景 `colorFillSecondarySolid` `#F0F0F0`"
+        },
+        {
+          "state": "middle size",
+          "desc": "单元格 padding 降为 `paddingSM` 12px"
+        }
       ],
       "css": ".ant-table-thead > tr > th{ background:#fafafa; color:rgba(0,0,0,.88); padding:16px; }\n.ant-table-tbody > tr > td{ padding:16px; font-size:14px; background:#ffffff; }\n.ant-table-tbody > tr:hover > td{ background:#fafafa; }\n.ant-table-tbody > tr.ant-table-row-selected > td{ background:#e6f4ff; }\n.ant-table-wrapper{ border-radius: 8px; }   /* headerBorderRadius = borderRadiusLG */",
       "bullets": [
@@ -311,17 +1003,45 @@
         "表头与行 hover 共用同一个 `#FAFAFA`（都来自 `colorFillAlter` 叠加）。",
         "表头排序激活背景 `#F0F0F0` 来自 `colorFillSecondary` 叠加。",
         "表格底部背景与表头相同（`footerBg`）。"
+      ],
+      "html": "<div class=\"ant-table-wrapper\">\n  <table class=\"ant-table ant-table-bordered\" role=\"table\" aria-label=\"订单列表\">\n    <thead class=\"ant-table-thead\">\n      <tr>\n        <th class=\"ant-table-cell ant-table-cell-ellipsis\" scope=\"col\"\n            aria-sort=\"ascending\">\n          <span class=\"ant-table-column-title\">订单号</span>\n          <span class=\"ant-table-column-sorter\" aria-hidden=\"true\"></span>\n        </th>\n        <th class=\"ant-table-cell\" scope=\"col\">收货人</th>\n        <th class=\"ant-table-cell\" scope=\"col\">金额</th>\n      </tr>\n    </thead>\n    <tbody class=\"ant-table-tbody\">\n      <tr class=\"ant-table-row ant-table-row-selected\" aria-selected=\"true\">\n        <td class=\"ant-table-cell\">TB202611200001</td>\n        <td class=\"ant-table-cell\">张小明</td>\n        <td class=\"ant-table-cell\">¥ 299.00</td>\n      </tr>\n      <tr class=\"ant-table-row\">\n        <td class=\"ant-table-cell\">TB202611200002</td>\n        <td class=\"ant-table-cell\">李小红</td>\n        <td class=\"ant-table-cell\">¥ 1,280.00</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "frameworks": [
+        {
+          "name": "React（官方包）",
+          "lang": "jsx",
+          "code": "import { Table, Tag, ConfigProvider } from 'antd';\n\nconst columns = [\n  { title: '订单号', dataIndex: 'orderNo', key: 'orderNo', sorter: (a, b) => a.orderNo.localeCompare(b.orderNo) },\n  { title: '收货人', dataIndex: 'receiver', key: 'receiver' },\n  { title: '金额', dataIndex: 'amount', key: 'amount', align: 'right' },\n  {\n    title: '状态',\n    dataIndex: 'status',\n    key: 'status',\n    render: (s) => <Tag color={s === 'done' ? 'success' : 'warning'}>{s === 'done' ? '已完成' : '待付款'}</Tag>,\n  },\n];\n\nconst data = [\n  { key: '1', orderNo: 'TB202611200001', receiver: '张小明', amount: '¥ 299.00', status: 'done' },\n  { key: '2', orderNo: 'TB202611200002', receiver: '李小红', amount: '¥ 1,280.00', status: 'pending' },\n];\n\nexport default function OrderTable() {\n  return (\n    <ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>\n      <Table columns={columns} dataSource={data} rowSelection={{}} size=\"default\" />\n    </ConfigProvider>\n  );\n}"
+        },
+        {
+          "name": "Vue 3（官方包）",
+          "lang": "vue",
+          "code": "<script setup>\nimport { Table, Tag, ConfigProvider } from 'ant-design-vue';\n\nconst columns = [\n  { title: '订单号', dataIndex: 'orderNo', key: 'orderNo', sorter: true },\n  { title: '收货人', dataIndex: 'receiver', key: 'receiver' },\n  { title: '金额', dataIndex: 'amount', key: 'amount', align: 'right' },\n  { title: '状态', dataIndex: 'status', key: 'status' },\n];\nconst data = [\n  { key: '1', orderNo: 'TB202611200001', receiver: '张小明', amount: '¥ 299.00', status: 'done' },\n  { key: '2', orderNo: 'TB202611200002', receiver: '李小红', amount: '¥ 1,280.00', status: 'pending' },\n];\nconst themeConfig = { token: { colorPrimary: '#1677FF', borderRadiusLG: 8 } };\n</script>\n\n<template>\n  <ConfigProvider :theme=\"themeConfig\">\n    <Table :columns=\"columns\" :data-source=\"data\" row-key=\"key\">\n      <template #bodyCell=\"{ column, record }\">\n        <template v-if=\"column.key === 'status'\">\n          <Tag :color=\"record.status === 'done' ? 'success' : 'warning'\">\n            {{ record.status === 'done' ? '已完成' : '待付款' }}\n          </Tag>\n        </template>\n      </template>\n    </Table>\n  </ConfigProvider>\n</template>\n\n<style>\n/* 表头与行 hover 共用 #FAFAFA（colorFillAlter 叠到 colorBgContainer） */\n.ant-table-thead > tr > th{ background: #fafafa; padding: 16px; }\n.ant-table-tbody > tr > td{ padding: 16px; }\n</style>"
+        }
       ]
     },
     {
       "title": "布局 Layout 与标签 Tag",
       "intro": "Layout 的 Header 高 = `controlHeight × 2` = 64px；Tag 的高度为 `auto`，靠内边距与 `lineHeightSM × fontSizeSM` 撑开。",
       "states": [
-        {"state": "Layout Header", "desc": "高 64px、背景 `#001529`、内边距 `0 16px`、文字 `colorText`"},
-        {"state": "Layout Footer", "desc": "背景 `colorBgLayout` `#F5F5F5`、内边距 `24px 16px`（`controlHeightSM` + `paddingInline`）"},
-        {"state": "Sider trigger", "desc": "高 `controlHeightLG + marginXXS × 2` = 48px、背景 `#002140`"},
-        {"state": "Tag default", "desc": "字号 `fontSizeSM` 12px、行高 `lineHeightSM × 12` = 20px、圆角 `borderRadiusSM` 4px、内边距 `tagPaddingHorizontal - lineWidth`"},
-        {"state": "Tag icon", "desc": "图标尺寸 `fontSizeIcon` = `fontSizeSM` 12px，图标左间距 `paddingXXS - lineWidth` = 3px"}
+        {
+          "state": "Layout Header",
+          "desc": "高 64px、背景 `#001529`、内边距 `0 16px`、文字 `colorText`"
+        },
+        {
+          "state": "Layout Footer",
+          "desc": "背景 `colorBgLayout` `#F5F5F5`、内边距 `24px 16px`（`controlHeightSM` + `paddingInline`）"
+        },
+        {
+          "state": "Sider trigger",
+          "desc": "高 `controlHeightLG + marginXXS × 2` = 48px、背景 `#002140`"
+        },
+        {
+          "state": "Tag default",
+          "desc": "字号 `fontSizeSM` 12px、行高 `lineHeightSM × 12` = 20px、圆角 `borderRadiusSM` 4px、内边距 `tagPaddingHorizontal - lineWidth`"
+        },
+        {
+          "state": "Tag icon",
+          "desc": "图标尺寸 `fontSizeIcon` = `fontSizeSM` 12px，图标左间距 `paddingXXS - lineWidth` = 3px"
+        }
       ],
       "css": ".ant-layout-header{ height:64px; padding:0 16px; background:#001529; line-height:64px; }\n.ant-layout-footer{ padding:24px 16px; background:#f5f5f5; }\n.ant-layout-sider-trigger{ height:48px; background:#002140; }\n.ant-tag{ height:auto; font-size:12px; line-height:20px; border-radius:4px; padding-inline:7px; }",
       "bullets": [
@@ -330,7 +1050,8 @@
         "Sider 折叠触发条高 48px，零宽触发高 `controlHeightLG` 40px。",
         "Tag 行高由 `lineHeightSM × fontSizeSM` 算出为 20px，不是固定值。",
         "Tag 圆角用 `borderRadiusSM` 4px，与按钮的 6px 区分。"
-      ]
+      ],
+      "html": "<div class=\"ant-layout\" style=\"min-height: 100vh;\">\n  <header class=\"ant-layout-header\" role=\"banner\">\n    <div class=\"ant-typography ant-typography-strong\" style=\"color: #FFFFFF;\">订单中心</div>\n  </header>\n  <div class=\"ant-layout\">\n    <aside class=\"ant-layout-sider ant-layout-sider-dark\" style=\"width: 200px;\"\n           aria-label=\"侧边导航\"></aside>\n    <main class=\"ant-layout-content\" role=\"main\">\n      <div class=\"ant-tag-group\" role=\"group\" aria-label=\"订单状态\">\n        <span class=\"ant-tag ant-tag-blue\">进行中</span>\n        <span class=\"ant-tag ant-tag-success\">已完成</span>\n        <span class=\"ant-tag ant-tag-warning\">待付款</span>\n        <span class=\"ant-tag ant-tag-error\">已取消</span>\n        <span class=\"ant-tag ant-tag-default\">已归档</span>\n      </div>\n    </main>\n  </div>\n  <footer class=\"ant-layout-footer\" role=\"contentinfo\">\n    © 2026 示例站点\n  </footer>\n</div>"
     }
   ],
   "layout": {
@@ -339,18 +1060,78 @@
       "响应式断点是硬编码的 7 档（`alias.ts` 第 35–41 行）：`screenXS` 480、`screenSM` 576、`screenMD` 768、`screenLG` 992、`screenXL` 1200、`screenXXL` 1600、`screenXXXL` 1920，并配套 `Min` / `Max` 边界值。布局骨架是 Layout 三段式：Header 64px + Sider（可折叠到 80px）+ Content，Content 内用 Row/Col 24 列栅格。"
     ],
     "spacing": [
-      {"token": "sizeXXS / paddingXXS", "value": "4px", "usage": "最小间距、输入框前后缀内边距、Tag 图标左间距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "sizeXS / paddingXS / marginXS", "value": "8px", "usage": "小间距、按钮图标与文字间距（`iconGap`）、小号卡片头部内边距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "sizeSM / paddingSM / marginSM", "usage": "中小的间距、输入框横向内边距基数、表格 middle 档单元格内边距、卡片操作项外边距", "value": "12px", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "size / padding / margin", "value": "16px", "usage": "默认间距、菜单项内边距、Layout Header 横向内边距、表格单元格内边距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "sizeMD / paddingMD / marginMD", "value": "20px", "usage": "Modal 头部上内边距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "sizeLG / paddingLG / marginLG", "value": "24px", "usage": "卡片 body 与头部内边距、Modal 头部横向内边距、Layout Footer 纵向内边距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "sizeXL / paddingXL / marginXL", "value": "32px", "usage": "大区块间距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "sizeXXL / marginXXL", "value": "48px", "usage": "页面级最大间距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"},
-      {"token": "paddingContentHorizontal", "value": "16px", "usage": "内容区横向内边距（`sizeMS`）；按钮横向内边距 = 它减 `lineWidth`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-      {"token": "paddingContentHorizontalLG", "value": "24px", "usage": "大号内容区横向内边距（`sizeLG`）；Modal 头部横向内边距", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-      {"token": "paddingContentVertical", "value": "12px", "usage": "内容区纵向内边距（`sizeSM`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-      {"token": "controlPaddingHorizontal", "value": "12px", "usage": "控件横向内边距基数；大号输入框用它减 `lineWidth`", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"}
+      {
+        "token": "sizeXXS / paddingXXS",
+        "value": "4px",
+        "usage": "最小间距、输入框前后缀内边距、Tag 图标左间距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "sizeXS / paddingXS / marginXS",
+        "value": "8px",
+        "usage": "小间距、按钮图标与文字间距（`iconGap`）、小号卡片头部内边距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "sizeSM / paddingSM / marginSM",
+        "usage": "中小的间距、输入框横向内边距基数、表格 middle 档单元格内边距、卡片操作项外边距",
+        "value": "12px",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "size / padding / margin",
+        "value": "16px",
+        "usage": "默认间距、菜单项内边距、Layout Header 横向内边距、表格单元格内边距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "sizeMD / paddingMD / marginMD",
+        "value": "20px",
+        "usage": "Modal 头部上内边距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "sizeLG / paddingLG / marginLG",
+        "value": "24px",
+        "usage": "卡片 body 与头部内边距、Modal 头部横向内边距、Layout Footer 纵向内边距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "sizeXL / paddingXL / marginXL",
+        "value": "32px",
+        "usage": "大区块间距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "sizeXXL / marginXXL",
+        "value": "48px",
+        "usage": "页面级最大间距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genSizeMapToken.ts"
+      },
+      {
+        "token": "paddingContentHorizontal",
+        "value": "16px",
+        "usage": "内容区横向内边距（`sizeMS`）；按钮横向内边距 = 它减 `lineWidth`",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      },
+      {
+        "token": "paddingContentHorizontalLG",
+        "value": "24px",
+        "usage": "大号内容区横向内边距（`sizeLG`）；Modal 头部横向内边距",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      },
+      {
+        "token": "paddingContentVertical",
+        "value": "12px",
+        "usage": "内容区纵向内边距（`sizeSM`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      },
+      {
+        "token": "controlPaddingHorizontal",
+        "value": "12px",
+        "usage": "控件横向内边距基数；大号输入框用它减 `lineWidth`",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      }
     ],
     "grid": [
       "Row/Col 24 列栅格；断点 7 档：480 / 576 / 768 / 992 / 1200 / 1600 / 1920。",
@@ -375,15 +1156,60 @@
       "深色主题下 `colorShadow` 变成 `rgba(255, 255, 255, 0.2)`，投影 alpha 再乘 0.2，于是深色模式的阴影几乎不可见（`boxShadow` 的三层 alpha 只有 0.016 / 0.024 / 0.01）。这是官方设计意图：深色下靠色阶差而不是阴影分层。此外按钮自带一层「底部 2px 阴影」作为立体感（`defaultShadow` / `primaryShadow` / `dangerShadow`），宽度取 `controlOutlineWidth`。"
     ],
     "levels": [
-      {"level": "Flat（0）", "treatment": "none", "use": "表格行、菜单项、Tag、Layout 骨架默认无阴影", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/table/style/index.ts"},
-      {"level": "Border（1px）", "treatment": "1px solid colorBorder #D9D9D9", "use": "按钮、输入框、卡片、表格边框（`lineWidth` 1）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"},
-      {"level": "Fill（背景色阶）", "treatment": "#F5F5F5 页面 → #FFFFFF 容器 → #FAFAFA 表头/hover → #F0F0F0 排序激活", "use": "页面 / 容器 / 表头 的层级分离", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"},
-      {"level": "Tertiary", "treatment": "0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 6px -1px rgba(0,0,0,0.03), 0 2px 4px 0 rgba(0,0,0,0.03)", "use": "最轻浮起（`boxShadowTertiary`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-      {"level": "Card", "treatment": "0 1px 2px -2px rgba(0,0,0,0.16), 0 3px 6px 0 rgba(0,0,0,0.12), 0 5px 12px 4px rgba(0,0,0,0.09)", "use": "卡片浮起（`boxShadowCard`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-      {"level": "Popup", "treatment": "0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05)", "use": "下拉、Tooltip、Modal 等浮层（`boxShadow` / `boxShadowSecondary`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"},
-      {"level": "Button Press", "treatment": "0 2px 0 rgba(5,145,255,0.1)（primary）/ 0 2px 0 rgba(0,0,0,0.02)（default）/ 0 2px 0 rgba(255,38,5,0.06)（danger）", "use": "按钮底部的 2px 立体阴影（宽度 = `controlOutlineWidth`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/button/style/token.ts"},
-      {"level": "Focus Outline", "treatment": "0 0 0 2px rgba(5,145,255,0.1)", "use": "输入框聚焦外环（`activeShadow`，宽度 `controlOutlineWidth` 2px）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/input/style/token.ts"},
-      {"level": "Scrim（蒙层）", "treatment": "rgba(0,0,0,0.45)", "use": "Modal / Drawer 蒙层（`colorBgMask`）", "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"}
+      {
+        "level": "Flat（0）",
+        "treatment": "none",
+        "use": "表格行、菜单项、Tag、Layout 骨架默认无阴影",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/table/style/index.ts"
+      },
+      {
+        "level": "Border（1px）",
+        "treatment": "1px solid colorBorder #D9D9D9",
+        "use": "按钮、输入框、卡片、表格边框（`lineWidth` 1）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/seed.ts"
+      },
+      {
+        "level": "Fill（背景色阶）",
+        "treatment": "#F5F5F5 页面 → #FFFFFF 容器 → #FAFAFA 表头/hover → #F0F0F0 排序激活",
+        "use": "页面 / 容器 / 表头 的层级分离",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/default/colors.ts"
+      },
+      {
+        "level": "Tertiary",
+        "treatment": "0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 6px -1px rgba(0,0,0,0.03), 0 2px 4px 0 rgba(0,0,0,0.03)",
+        "use": "最轻浮起（`boxShadowTertiary`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      },
+      {
+        "level": "Card",
+        "treatment": "0 1px 2px -2px rgba(0,0,0,0.16), 0 3px 6px 0 rgba(0,0,0,0.12), 0 5px 12px 4px rgba(0,0,0,0.09)",
+        "use": "卡片浮起（`boxShadowCard`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      },
+      {
+        "level": "Popup",
+        "treatment": "0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05)",
+        "use": "下拉、Tooltip、Modal 等浮层（`boxShadow` / `boxShadowSecondary`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/util/alias.ts"
+      },
+      {
+        "level": "Button Press",
+        "treatment": "0 2px 0 rgba(5,145,255,0.1)（primary）/ 0 2px 0 rgba(0,0,0,0.02)（default）/ 0 2px 0 rgba(255,38,5,0.06)（danger）",
+        "use": "按钮底部的 2px 立体阴影（宽度 = `controlOutlineWidth`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/button/style/token.ts"
+      },
+      {
+        "level": "Focus Outline",
+        "treatment": "0 0 0 2px rgba(5,145,255,0.1)",
+        "use": "输入框聚焦外环（`activeShadow`，宽度 `controlOutlineWidth` 2px）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/input/style/token.ts"
+      },
+      {
+        "level": "Scrim（蒙层）",
+        "treatment": "rgba(0,0,0,0.45)",
+        "use": "Modal / Drawer 蒙层（`colorBgMask`）",
+        "source": "https://raw.githubusercontent.com/ant-design/ant-design/master/components/theme/themes/shared/genColorMapToken.ts"
+      }
     ]
   },
   "dos": [
@@ -416,13 +1242,48 @@
   ],
   "responsive": {
     "breakpoints": [
-      {"name": "screenXS", "width": "480px（Min 480 / Max 575）", "layout": "手机竖屏：单列，控件可降为 SM 档", "notes": "`alias.ts` 硬编码值"},
-      {"name": "screenSM", "width": "576px（Min 576 / Max 767）", "layout": "大屏手机 / 小平板：两列栅格", "notes": "`alias.ts` 硬编码值"},
-      {"name": "screenMD", "width": "768px（Min 768 / Max 991）", "layout": "平板：Sider 折叠为 80px，内容区两到三列", "notes": "`alias.ts` 硬编码值"},
-      {"name": "screenLG", "width": "992px（Min 992 / Max 1199）", "layout": "笔记本：Sider 展开 200px，内容区三到四列", "notes": "`alias.ts` 硬编码值"},
-      {"name": "screenXL", "width": "1200px（Min 1200 / Max 1599）", "layout": "桌面：完整中后台布局", "notes": "`alias.ts` 硬编码值"},
-      {"name": "screenXXL", "width": "1600px（Min 1600 / Max 1919）", "layout": "大屏：内容区放宽，卡片网格加列", "notes": "`alias.ts` 硬编码值"},
-      {"name": "screenXXXL", "width": "1920px（Min 1920）", "layout": "超大屏", "notes": "`alias.ts` 硬编码值，无 Max"}
+      {
+        "name": "screenXS",
+        "width": "480px（Min 480 / Max 575）",
+        "layout": "手机竖屏：单列，控件可降为 SM 档",
+        "notes": "`alias.ts` 硬编码值"
+      },
+      {
+        "name": "screenSM",
+        "width": "576px（Min 576 / Max 767）",
+        "layout": "大屏手机 / 小平板：两列栅格",
+        "notes": "`alias.ts` 硬编码值"
+      },
+      {
+        "name": "screenMD",
+        "width": "768px（Min 768 / Max 991）",
+        "layout": "平板：Sider 折叠为 80px，内容区两到三列",
+        "notes": "`alias.ts` 硬编码值"
+      },
+      {
+        "name": "screenLG",
+        "width": "992px（Min 992 / Max 1199）",
+        "layout": "笔记本：Sider 展开 200px，内容区三到四列",
+        "notes": "`alias.ts` 硬编码值"
+      },
+      {
+        "name": "screenXL",
+        "width": "1200px（Min 1200 / Max 1599）",
+        "layout": "桌面：完整中后台布局",
+        "notes": "`alias.ts` 硬编码值"
+      },
+      {
+        "name": "screenXXL",
+        "width": "1600px（Min 1600 / Max 1919）",
+        "layout": "大屏：内容区放宽，卡片网格加列",
+        "notes": "`alias.ts` 硬编码值"
+      },
+      {
+        "name": "screenXXXL",
+        "width": "1920px（Min 1920）",
+        "layout": "超大屏",
+        "notes": "`alias.ts` 硬编码值，无 Max"
+      }
     ],
     "touch": [
       "桌面端控件默认高 32px，触控场景应切到 `controlHeightLG` 40px。",
@@ -441,24 +1302,96 @@
   },
   "prompt": {
     "quick_colors": [
-      {"var": "--ant-color-primary", "value": "#1677FF", "role": "主色（colorPrimary seed）"},
-      {"var": "--ant-color-primary-hover", "value": "#4096FF", "role": "主色 hover（第 5 档）"},
-      {"var": "--ant-color-primary-active", "value": "#0958D9", "role": "主色 active（第 7 档）"},
-      {"var": "--ant-color-primary-bg", "value": "#E6F4FF", "role": "主色浅底（第 1 档）"},
-      {"var": "--ant-color-primary-border", "value": "#91CAFF", "role": "主色描边（第 3 档）"},
-      {"var": "--ant-color-success", "value": "#52C41A", "role": "成功"},
-      {"var": "--ant-color-warning", "value": "#FAAD14", "role": "警告"},
-      {"var": "--ant-color-error", "value": "#FF4D4F", "role": "错误"},
-      {"var": "--ant-color-text", "value": "rgba(0,0,0,0.88)", "role": "主要文字"},
-      {"var": "--ant-color-text-secondary", "value": "rgba(0,0,0,0.65)", "role": "次要文字"},
-      {"var": "--ant-color-text-tertiary", "value": "rgba(0,0,0,0.45)", "role": "三级文字 / 图标"},
-      {"var": "--ant-color-text-quaternary", "value": "rgba(0,0,0,0.25)", "role": "占位符 / 禁用"},
-      {"var": "--ant-color-bg-layout", "value": "#F5F5F5", "role": "页面底色"},
-      {"var": "--ant-color-bg-container", "value": "#FFFFFF", "role": "容器 / 卡片 / 表格"},
-      {"var": "--ant-color-border", "value": "#D9D9D9", "role": "组件描边"},
-      {"var": "--ant-color-border-secondary", "value": "#F0F0F0", "role": "次级描边"},
-      {"var": "--ant-color-bg-mask", "value": "rgba(0,0,0,0.45)", "role": "Modal 蒙层"},
-      {"var": "--ant-control-outline", "value": "rgba(5,145,255,0.1)", "role": "输入框聚焦外环 / 主按钮阴影"}
+      {
+        "var": "--ant-color-primary",
+        "value": "#1677FF",
+        "role": "主色（colorPrimary seed）"
+      },
+      {
+        "var": "--ant-color-primary-hover",
+        "value": "#4096FF",
+        "role": "主色 hover（第 5 档）"
+      },
+      {
+        "var": "--ant-color-primary-active",
+        "value": "#0958D9",
+        "role": "主色 active（第 7 档）"
+      },
+      {
+        "var": "--ant-color-primary-bg",
+        "value": "#E6F4FF",
+        "role": "主色浅底（第 1 档）"
+      },
+      {
+        "var": "--ant-color-primary-border",
+        "value": "#91CAFF",
+        "role": "主色描边（第 3 档）"
+      },
+      {
+        "var": "--ant-color-success",
+        "value": "#52C41A",
+        "role": "成功"
+      },
+      {
+        "var": "--ant-color-warning",
+        "value": "#FAAD14",
+        "role": "警告"
+      },
+      {
+        "var": "--ant-color-error",
+        "value": "#FF4D4F",
+        "role": "错误"
+      },
+      {
+        "var": "--ant-color-text",
+        "value": "rgba(0,0,0,0.88)",
+        "role": "主要文字"
+      },
+      {
+        "var": "--ant-color-text-secondary",
+        "value": "rgba(0,0,0,0.65)",
+        "role": "次要文字"
+      },
+      {
+        "var": "--ant-color-text-tertiary",
+        "value": "rgba(0,0,0,0.45)",
+        "role": "三级文字 / 图标"
+      },
+      {
+        "var": "--ant-color-text-quaternary",
+        "value": "rgba(0,0,0,0.25)",
+        "role": "占位符 / 禁用"
+      },
+      {
+        "var": "--ant-color-bg-layout",
+        "value": "#F5F5F5",
+        "role": "页面底色"
+      },
+      {
+        "var": "--ant-color-bg-container",
+        "value": "#FFFFFF",
+        "role": "容器 / 卡片 / 表格"
+      },
+      {
+        "var": "--ant-color-border",
+        "value": "#D9D9D9",
+        "role": "组件描边"
+      },
+      {
+        "var": "--ant-color-border-secondary",
+        "value": "#F0F0F0",
+        "role": "次级描边"
+      },
+      {
+        "var": "--ant-color-bg-mask",
+        "value": "rgba(0,0,0,0.45)",
+        "role": "Modal 蒙层"
+      },
+      {
+        "var": "--ant-control-outline",
+        "value": "rgba(5,145,255,0.1)",
+        "role": "输入框聚焦外环 / 主按钮阴影"
+      }
     ],
     "quick_type": [
       "字体：`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif`（无中文字体声明）",
@@ -472,18 +1405,54 @@
       "字重只有 400 与 600（`fontWeightStrong`）"
     ],
     "oneliners": [
-      {"name": "主按钮", "css": "height:32px; padding:0 15px; font-size:14px; font-weight:400; line-height:1.5714; border-radius:6px; border:1px solid #1677ff; background:#1677ff; color:#fff; box-shadow:0 2px 0 rgba(5,145,255,.1);"},
-      {"name": "主按钮 hover", "css": "background:#4096ff; border-color:#4096ff;"},
-      {"name": "主按钮 active", "css": "background:#0958d9; border-color:#0958d9;"},
-      {"name": "次按钮", "css": "height:32px; padding:0 15px; font-size:14px; border-radius:6px; border:1px solid #d9d9d9; background:#fff; color:rgba(0,0,0,.88); box-shadow:0 2px 0 rgba(0,0,0,.02);"},
-      {"name": "次按钮 hover", "css": "color:#4096ff; border-color:#4096ff;"},
-      {"name": "禁用按钮", "css": "background:rgba(0,0,0,.04); border-color:#d9d9d9; color:rgba(0,0,0,.25); cursor:not-allowed;"},
-      {"name": "输入框", "css": "height:32px; padding:4px 11px; font-size:14px; line-height:1.5714; border:1px solid #d9d9d9; border-radius:6px; background:#fff; color:rgba(0,0,0,.88);"},
-      {"name": "输入框聚焦", "css": "border-color:#1677ff; box-shadow:0 0 0 2px rgba(5,145,255,.1); outline:0;"},
-      {"name": "卡片", "css": "background:#fff; border-radius:8px; box-shadow:0 1px 2px -2px rgba(0,0,0,.16), 0 3px 6px 0 rgba(0,0,0,.12), 0 5px 12px 4px rgba(0,0,0,.09);"},
-      {"name": "菜单项", "css": "height:40px; padding:0 16px; border-radius:8px; color:rgba(0,0,0,.88);"},
-      {"name": "菜单项选中", "css": "color:#1677ff; background:#e6f4ff;"},
-      {"name": "表格表头", "css": "background:#fafafa; color:rgba(0,0,0,.88); padding:16px; font-size:14px;"}
+      {
+        "name": "主按钮",
+        "css": "height:32px; padding:0 15px; font-size:14px; font-weight:400; line-height:1.5714; border-radius:6px; border:1px solid #1677ff; background:#1677ff; color:#fff; box-shadow:0 2px 0 rgba(5,145,255,.1);"
+      },
+      {
+        "name": "主按钮 hover",
+        "css": "background:#4096ff; border-color:#4096ff;"
+      },
+      {
+        "name": "主按钮 active",
+        "css": "background:#0958d9; border-color:#0958d9;"
+      },
+      {
+        "name": "次按钮",
+        "css": "height:32px; padding:0 15px; font-size:14px; border-radius:6px; border:1px solid #d9d9d9; background:#fff; color:rgba(0,0,0,.88); box-shadow:0 2px 0 rgba(0,0,0,.02);"
+      },
+      {
+        "name": "次按钮 hover",
+        "css": "color:#4096ff; border-color:#4096ff;"
+      },
+      {
+        "name": "禁用按钮",
+        "css": "background:rgba(0,0,0,.04); border-color:#d9d9d9; color:rgba(0,0,0,.25); cursor:not-allowed;"
+      },
+      {
+        "name": "输入框",
+        "css": "height:32px; padding:4px 11px; font-size:14px; line-height:1.5714; border:1px solid #d9d9d9; border-radius:6px; background:#fff; color:rgba(0,0,0,.88);"
+      },
+      {
+        "name": "输入框聚焦",
+        "css": "border-color:#1677ff; box-shadow:0 0 0 2px rgba(5,145,255,.1); outline:0;"
+      },
+      {
+        "name": "卡片",
+        "css": "background:#fff; border-radius:8px; box-shadow:0 1px 2px -2px rgba(0,0,0,.16), 0 3px 6px 0 rgba(0,0,0,.12), 0 5px 12px 4px rgba(0,0,0,.09);"
+      },
+      {
+        "name": "菜单项",
+        "css": "height:40px; padding:0 16px; border-radius:8px; color:rgba(0,0,0,.88);"
+      },
+      {
+        "name": "菜单项选中",
+        "css": "color:#1677ff; background:#e6f4ff;"
+      },
+      {
+        "name": "表格表头",
+        "css": "background:#fafafa; color:rgba(0,0,0,.88); padding:16px; font-size:14px;"
+      }
     ],
     "prompts": [
       "做一个 Ant Design 桌面版风格的中后台列表页：页面底色 `#F5F5F5`，顶部 Layout Header 高 64px、背景 `#001529`、文字 `rgba(0,0,0,0.88)` 反白、内边距 `0 16px`；左侧 Sider 宽 200px、背景 `#001529`、菜单项高 40px 内边距 16px 圆角 8px、选中项文字 `#1677FF` 背景 `#E6F4FF`、hover 背景 `rgba(0,0,0,0.06)`；内容区卡片背景 `#FFFFFF` 圆角 8px 内边距 24px、投影 `0 1px 2px -2px rgba(0,0,0,0.16), 0 3px 6px 0 rgba(0,0,0,0.12), 0 5px 12px 4px rgba(0,0,0,0.09)`；右上角主按钮高 32px 圆角 6px 背景 `#1677FF` 白字 14px。",
@@ -617,16 +1586,200 @@
   },
   "preview_samples": {
     "cards": [
-      {"title": "卡片容器", "text": "容器 #FFFFFF 压在页面 #F5F5F5 上，圆角 8px，内边距 24px。", "foot": "Card"},
-      {"title": "文字层级", "text": "正文 14px rgba(0,0,0,0.88)，次要 14px rgba(0,0,0,0.65)。", "foot": "Typography"},
-      {"title": "描边", "text": "1px #D9D9D9 常规描边，#F0F0F0 次级描边。", "foot": "Border"}
+      {
+        "title": "卡片容器",
+        "text": "容器 #FFFFFF 压在页面 #F5F5F5 上，圆角 8px，内边距 24px。",
+        "foot": "Card"
+      },
+      {
+        "title": "文字层级",
+        "text": "正文 14px rgba(0,0,0,0.88)，次要 14px rgba(0,0,0,0.65)。",
+        "foot": "Typography"
+      },
+      {
+        "title": "描边",
+        "text": "1px #D9D9D9 常规描边，#F0F0F0 次级描边。",
+        "foot": "Border"
+      }
     ],
-    "tabs": ["概览", "列表", "详情", "设置"],
-    "tags": ["全部", "进行中", "已完成", "已归档"],
+    "tabs": [
+      "概览",
+      "列表",
+      "详情",
+      "设置"
+    ],
+    "tags": [
+      "全部",
+      "进行中",
+      "已完成",
+      "已归档"
+    ],
     "nav_title": "Ant Design",
     "primary_label": "确定",
     "secondary_label": "取消",
     "ghost_label": "查看详情",
     "placeholder": "请输入"
+  },
+  "host_env": {
+    "intro": "Ant Design 桌面版的宿主环境就是浏览器 + React / Vue 运行时，**没有小程序宿主这一层**。它的「主题定制机制」不是覆盖 Less 变量，而是 `ConfigProvider` + `theme` 的三层 token 派生：设计师只写十几个 seed token（`colorPrimary` / `fontSize` / `borderRadius` / `controlHeight` / `sizeUnit` / `sizeStep` / `motionUnit` …），`genColorMapToken` / `genFontMapToken` / `genSizeMapToken` / `genControlHeight` / `genCommonMapToken` 五个生成器把它们展开成上千个 map token 与 alias token，最后由组件消费。",
+    "blocks": [
+      {
+        "title": "ConfigProvider + theme：Seed → Map → Alias 三层派生",
+        "note": "以下机制与数值全部来自 `ant-design` 官方仓库（`components/theme/`），可直接引用。",
+        "rows": [
+          {
+            "key": "第 1 层 Seed",
+            "value": "colorPrimary / fontSize / borderRadius / controlHeight …",
+            "desc": "`themes/seed.ts` 声明的十几个手写值：`colorPrimary: '#1677ff'`、`fontSize: 14`、`borderRadius: 6`、`controlHeight: 32`、`sizeUnit: 4`、`sizeStep: 4`、`motionUnit: 0.1`"
+          },
+          {
+            "key": "第 2 层 Map",
+            "value": "genColorMapToken / genFontMapToken / genSizeMapToken …",
+            "desc": "五个生成器把 seed 展开成 map token：`colorPrimaryBg / BgHover / Border / BorderHover / Hover / Active / TextHover / Text / TextActive`、`fontSizeSM/LG/XL`、`sizeXXS…sizeXXL`"
+          },
+          {
+            "key": "第 3 层 Alias",
+            "value": "components/theme/util/alias.ts",
+            "desc": "把 map token 复用为语义 alias：`paddingXXS…paddingXL`、`colorSplit`、`controlOutline`、`colorBgTextHover` 等"
+          },
+          {
+            "key": "色阶生成算法",
+            "value": "@ant-design/colors generate()",
+            "desc": "HSV 空间派生 10 档：向上 5 个浅色（hueStep 2、saturationStep 0.16、brightnessStep 0.05），向下 4 个深色（saturationStep 0.05、brightnessStep 0.15）"
+          },
+          {
+            "key": "中性色派生",
+            "value": "colorTextBase alpha + FastColor.darken()",
+            "desc": "文字四级 alpha 0.88 / 0.65 / 0.45 / 0.25；背景与边框用 `FastColor.darken()`：colorBgLayout = darken(4) = `#F5F5F5`、colorBorder = darken(15) = `#D9D9D9`、colorBorderSecondary = darken(6) = `#F0F0F0`"
+          },
+          {
+            "key": "深色切换",
+            "value": "algorithm: theme.darkAlgorithm",
+            "desc": "`themes/dark/` 独立实现：`presetDarkPalettes` 预置色板替代 `generate()`、档位映射反转、`getSolidColor` 从 `darken` 换成 `lighten`"
+          },
+          {
+            "key": "基准值",
+            "value": "14px 正文 / 6px 圆角 / 32px 控件高 / 4px 尺寸单位",
+            "desc": "`fontSize` 14 → 10 级字阶 `14 × e^(i/5)`；`borderRadius` 6 → XS 2 / SM 4 / LG 8；`controlHeight` 32 → SM 24 / XS 16 / LG 40；`sizeUnit` 4 × `sizeStep` 4 → 4/8/12/16/20/24/32/48"
+          }
+        ],
+        "css": "/* 主题定制入口：ConfigProvider 的 theme，不是改源码 */\nimport { ConfigProvider, theme } from 'antd';\n\n<ConfigProvider\n  theme={{\n    token: {                 // 第 1 层 seed\n      colorPrimary: '#1677FF',\n      fontSize: 14,\n      borderRadius: 6,\n      controlHeight: 32,\n      sizeUnit: 4,\n      sizeStep: 4,\n      motionUnit: 0.1,\n    },\n    components: {            // 组件级 token 覆盖（可选）\n      Button: { fontWeight: 400 },\n      Modal: { borderRadiusLG: 8 },\n    },\n    algorithm: theme.defaultAlgorithm,   // 深色换成 theme.darkAlgorithm\n  }}\n>\n  <App />\n</ConfigProvider>",
+        "bullets": [
+          "改主色只改 `colorPrimary` 一个 seed，`colorPrimaryHover` / `Active` / `Bg` / `Border` / `Text*` 共 10 档全部由 `generate()` 重算。",
+          "不要手写 10 档色阶：官方值 `#E6F4FF / #BAE0FF / #91CAFF / #69B1FF / #4096FF / #1677FF / #0958D9 / #003EB3 / #002C8C / #001D66` 是 `generate('#1677ff')` 的输出，换 seed 就会整体变化。",
+          "文字色不要写灰阶 hex：`colorText` / `Secondary` / `Tertiary` / `Quaternary` 是 `colorTextBase` 加 alpha 0.88 / 0.65 / 0.45 / 0.25 派生。",
+          "组件类名（`ant-btn` / `ant-input` / `ant-card` / `ant-modal`）与 DOM 层级由组件自身渲染，不要改；定制只走 `theme.token` / `theme.components`。"
+        ]
+      },
+      {
+        "title": "官方 10 档色阶与语义映射（官方可核实）",
+        "note": "`genColorMapToken` 把 10 档依次映射为 Bg / BgHover / Border / BorderHover / Hover / Base / Active / TextHover / Text / TextActive，其中第 8/9/10 档复用第 5/6/7 档（`8: colors[4]`、`9: colors[5]`、`10: colors[6]`）。",
+        "rows": [
+          {
+            "key": "第 1 档 → colorPrimaryBg",
+            "value": "#E6F4FF",
+            "desc": "主色浅底；`controlItemBgActive`、Menu 选中项背景、按钮 light 底"
+          },
+          {
+            "key": "第 2 档 → colorPrimaryBgHover",
+            "value": "#BAE0FF",
+            "desc": "主色浅底 hover；`controlItemBgActiveHover`"
+          },
+          {
+            "key": "第 3 档 → colorPrimaryBorder",
+            "value": "#91CAFF",
+            "desc": "主色描边；按钮 light active 底"
+          },
+          {
+            "key": "第 4 档 → colorPrimaryBorderHover",
+            "value": "#69B1FF",
+            "desc": "主色描边 hover"
+          },
+          {
+            "key": "第 5 档 → colorPrimaryHover",
+            "value": "#4096FF",
+            "desc": "主按钮 hover、default 按钮 hover 边框与文字"
+          },
+          {
+            "key": "第 6 档 → colorPrimary",
+            "value": "#1677FF",
+            "desc": "品牌主色；主按钮底、链接、选中菜单项文字"
+          },
+          {
+            "key": "第 7 档 → colorPrimaryActive",
+            "value": "#0958D9",
+            "desc": "主按钮 active、default 按钮 active 边框与文字"
+          },
+          {
+            "key": "第 8/9/10 档 → TextHover / Text / TextActive",
+            "value": "#4096FF / #1677FF / #0958D9",
+            "desc": "复用第 5/6/7 档"
+          },
+          {
+            "key": "中性文字",
+            "value": "rgba(0,0,0,0.88) / 0.65 / 0.45 / 0.25",
+            "desc": "colorText / Secondary / Tertiary / Quaternary"
+          },
+          {
+            "key": "中性背景与边框",
+            "value": "#F5F5F5 / #FFFFFF / #D9D9D9 / #F0F0F0",
+            "desc": "colorBgLayout / colorBgContainer / colorBorder / colorBorderSecondary"
+          }
+        ],
+        "css": "/* 深浅两套都由算法派生，业务侧只声明 seed */\n:root{\n  /* 浅色（defaultAlgorithm） */\n  --ant-color-primary: #1677FF;\n  --ant-color-primary-hover: #4096FF;\n  --ant-color-primary-active: #0958D9;\n  --ant-color-primary-bg: #E6F4FF;\n  --ant-color-primary-border: #91CAFF;\n  --ant-color-text: rgba(0,0,0,0.88);\n  --ant-color-text-secondary: rgba(0,0,0,0.65);\n  --ant-color-text-tertiary: rgba(0,0,0,0.45);\n  --ant-color-text-quaternary: rgba(0,0,0,0.25);\n  --ant-color-bg-layout: #F5F5F5;\n  --ant-color-bg-container: #FFFFFF;\n  --ant-color-border: #D9D9D9;\n  --ant-color-border-secondary: #F0F0F0;\n  --ant-color-split: rgba(5,5,5,0.06);\n  --ant-control-outline: rgba(5,145,255,0.1);\n}",
+        "bullets": [
+          "这些 hex 是 `generate('#1677ff')` 在当前算法参数下的输出，不是可以随手改的常量；换 seed 后必须重新用 `getDesignToken()` 读取。",
+          "`colorSplit` `rgba(5,5,5,0.06)` 与 `controlOutline` `rgba(5,145,255,0.1)` 是 alias 层用 `getAlphaColor()` 叠出来的，同样不要手写。",
+          "深色下 `controlOutline` 变成 `rgba(23,117,249,0.31)`、`colorErrorOutline` 变成 `rgba(238,38,56,0.11)`，是算法派生而不是反相。"
+        ]
+      }
+    ]
+  },
+  "contrast_examples": {
+    "intro": "下面 4 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。",
+    "items": [
+      {
+        "title": "主题定制走 ConfigProvider，不改源码也不硬编码色阶",
+        "note": "Ant Design 的主题入口是 `theme.token`，10 档色阶由 `generate()` 派生。",
+        "good": "<ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>\n  <App />\n</ConfigProvider>\n\n/* 组件只读语义 token */\n.ant-btn-primary{ background: var(--ant-color-primary); }\n.ant-btn-primary:hover{ background: var(--ant-color-primary-hover); }",
+        "bad": "/* 手写 10 档 + 覆盖组件样式 */\n.ant-btn-primary{ background: #1677FF !important; }\n.ant-btn-primary:hover{ background: #4096FF !important; }\n.ant-btn-primary:active{ background: #0958D9 !important; }\n.my-brand .ant-btn{ border-radius: 6px; }",
+        "why": "手写色阶会在换 seed 时与算法脱节：`colorPrimaryHover` 是 `generate()` 的第 5 档，换主色后必须重算。`!important` 还会盖掉组件自身由 alias token 派生的阴影（`primaryShadow` 0 2px 0 rgba(5,145,255,0.1)）与聚焦外环。"
+      },
+      {
+        "title": "类名与 DOM 层级照官方，不自造包裹层",
+        "note": "`ant-btn` / `ant-input-affix-wrapper` / `ant-card-head` / `ant-modal-content` 是官方结构。",
+        "good": "<button type=\"button\" class=\"ant-btn ant-btn-primary ant-btn-lg ant-btn-block\">\n  <span>确认收货</span>\n</button>",
+        "bad": "<div class=\"my-btn-wrap\">\n  <button class=\"ant-btn primary large\">\n    确认收货\n  </button>\n</div>",
+        "why": "`ant-btn-lg` / `ant-btn-block` 是官方 size 修饰类，内边距与高度由 `controlHeight` 与 `paddingContentHorizontal - lineWidth` 反推（默认 15px）。自造包裹层会打断 `iconGap`（`marginXS` 8px）与 loading 图标的居中计算，也让 `ConfigProvider` 注入的 CSS 变量继承链失效。"
+      },
+      {
+        "title": "深色用 `theme.darkAlgorithm`，不手写深色 hex、不用反相",
+        "note": "官方深色是独立算法：`presetDarkPalettes` + 档位映射反转 + `lighten` 替代 `darken`。",
+        "good": "import { ConfigProvider, theme } from 'antd';\n\n<ConfigProvider theme={{\n  algorithm: theme.darkAlgorithm,\n  token: { colorPrimary: '#1677FF' },\n}}>\n  <App />\n</ConfigProvider>\n/* → colorPrimary #1668DC / colorBgContainer #141414 / colorBgElevated #1F1F1F */",
+        "bad": "[data-theme='dark']{ filter: invert(1) hue-rotate(180deg); }\n[data-theme='dark'] .ant-btn-primary{ background: #3086FF; }\n[data-theme='dark'] .ant-card{ background: #1a1a1a; }",
+        "why": "反相会把品牌色变成橙褐色并打乱 alpha 文字层级。官方深色算法把主色**压暗**到 `#1668DC`（`#1677FF` → `#1668DC`），与 `ant-design-mobile` 把主色**提亮**到 `#3086FF` 的方向相反；背景走 `colorBgBase` `#000` + `lighten`：`#141414` 容器 / `#1F1F1F` 浮层 / `#424242` 边框。手写 `#3086FF` 是把移动版做法搬到桌面版。"
+      },
+      {
+        "title": "不要把组件库 token 与 App 品牌 token 混为一谈",
+        "note": "`--ant-*` 是 antd 注入的 alias token；App 自己的品牌色应另起变量名。",
+        "good": "/* antd 侧：只改 seed */\n<ConfigProvider theme={{ token: { colorPrimary: '#1677FF' } }}>\n  <App />\n</ConfigProvider>\n\n/* App 侧：独立的品牌变量 */\n:root{\n  --app-brand: #1677FF;\n  --app-brand-pressed: #0958D9;\n}\n.app-hero{ background: var(--app-brand); }",
+        "bad": "/* 直接改 antd 的 alias 变量 */\n:root{\n  --ant-color-primary: #FF6A00;\n  --ant-color-primary-hover: #FF8A3D;\n  --ant-color-bg-container: #FFF7F0;\n}\n.ant-layout-header{ background: var(--ant-color-primary); }",
+        "why": "`--ant-*` 由 `ConfigProvider` 按当前 algorithm 运行时注入，手工改写会在下次渲染或切到 `darkAlgorithm` 时被覆盖，而且 hover / active / bg / border 不会跟着重算。App 品牌色应走自己的变量，或通过 `theme.token.colorPrimary` 交给算法统一派生。"
+      }
+    ]
+  },
+  "dark_implementation": {
+    "intro": "Ant Design 桌面版的深色是**算法派生**而不是反色：`themes/dark/colors.ts` 用 `presetDarkPalettes` 预置色板替代 `generate()`，`generateColorPalettes` 的档位映射被反转（`5: colors[6]`、`6: colors[5]`、`7: colors[4]`），`colorBgBase` 默认 `#000`、`colorTextBase` 默认 `#fff`，`getSolidColor` 从 `darken` 换成 `lighten`。结果是深色下 `colorPrimary` 从 `#1677FF` **压暗**到 `#1668DC`、`colorBgContainer` `#141414`、`colorBgElevated` `#1F1F1F`、`colorBgLayout` `#000000` —— 主色压暗而不是提亮，与 `ant-design-mobile` 把主色提亮到 `#3086FF` 的方向相反。正确做法是给 `ConfigProvider` 传 `algorithm: theme.darkAlgorithm`，不要手写深色 hex。",
+    "strategy": "ConfigProvider `algorithm: theme.darkAlgorithm`（官方算法派生）+ `prefers-color-scheme` / `[data-theme]` 手动覆盖 CSS 变量（仅用于脱离 antd 运行时的静态页面）",
+    "css": "/* 1. 官方推荐：交给算法派生（React 运行时），不要手写深色 hex\n   import { ConfigProvider, theme } from 'antd';\n   <ConfigProvider theme={{ algorithm: theme.darkAlgorithm, token: { colorPrimary: '#1677FF' } }}>\n     <App />\n   </ConfigProvider>                                   */\n\n/* 2. 浅色默认（defaultAlgorithm 派生值） */\n:root{\n  --ant-color-primary: #1677FF;        --ant-color-primary-hover: #4096FF;\n  --ant-color-primary-active: #0958D9; --ant-color-primary-bg: #E6F4FF;\n  --ant-color-primary-border: #91CAFF; --ant-control-outline: rgba(5,145,255,0.1);\n  --ant-color-text: rgba(0,0,0,0.88);          --ant-color-text-secondary: rgba(0,0,0,0.65);\n  --ant-color-text-tertiary: rgba(0,0,0,0.45); --ant-color-text-quaternary: rgba(0,0,0,0.25);\n  --ant-color-bg-layout: #F5F5F5;   --ant-color-bg-container: #FFFFFF;\n  --ant-color-bg-elevated: #FFFFFF; --ant-color-border: #D9D9D9;\n  --ant-color-border-secondary: #F0F0F0;\n}\n\n/* 3. 跟随系统深色（darkAlgorithm 派生值，主色压暗而非提亮） */\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme='light']){\n    --ant-color-primary: #1668DC;        --ant-color-primary-hover: #3C89E8;\n    --ant-color-primary-active: #1554AD; --ant-color-primary-bg: #15325B;\n    --ant-color-primary-border: #15325B; --ant-control-outline: rgba(23,117,249,0.31);\n    --ant-color-text: rgba(255,255,255,0.85);          --ant-color-text-secondary: rgba(255,255,255,0.65);\n    --ant-color-text-tertiary: rgba(255,255,255,0.45); --ant-color-text-quaternary: rgba(255,255,255,0.25);\n    --ant-color-bg-layout: #000000;   --ant-color-bg-container: #141414;\n    --ant-color-bg-elevated: #1F1F1F; --ant-color-border: #424242;\n    --ant-color-border-secondary: #303030;\n  }\n}\n\n/* 4. 手动覆盖（优先级高于系统） */\n:root[data-theme='dark']{\n  --ant-color-primary: #1668DC;        --ant-color-primary-hover: #3C89E8;\n  --ant-color-primary-active: #1554AD; --ant-color-primary-bg: #15325B;\n  --ant-color-primary-border: #15325B; --ant-control-outline: rgba(23,117,249,0.31);\n  --ant-color-text: rgba(255,255,255,0.85);          --ant-color-text-secondary: rgba(255,255,255,0.65);\n  --ant-color-text-tertiary: rgba(255,255,255,0.45); --ant-color-text-quaternary: rgba(255,255,255,0.25);\n  --ant-color-bg-layout: #000000;   --ant-color-bg-container: #141414;\n  --ant-color-bg-elevated: #1F1F1F; --ant-color-border: #424242;\n  --ant-color-border-secondary: #303030;\n}\n:root[data-theme='light']{ color-scheme: light; }\n\n/* 5. 组件只引用变量 */\nbody{ background: var(--ant-color-bg-layout); color: var(--ant-color-text); }\n.ant-card{ background: var(--ant-color-bg-container); }\n.ant-modal-content{ background: var(--ant-color-bg-elevated); }\n.ant-btn-primary{ background: var(--ant-color-primary); color: var(--ant-color-text-light-solid); }",
+    "bullets": [
+      "**必须用算法派生**：深色下所有值由 `themes/dark/` 重新计算，手写 hex 会在换 seed 时整体失配。",
+      "主色方向是**压暗**：`#1677FF` → `#1668DC`、hover `#3C89E8`、active `#1554AD`；`ant-design-mobile` 的 `#3086FF` 是提亮，两者方向相反，不要互相照搬。",
+      "背景靠色阶分层不靠阴影：`colorBgLayout` `#000000` / `colorBgContainer` `#141414` / `colorBgElevated` `#1F1F1F` / `colorBorder` `#424242`；深色 `colorShadow` 是 `rgba(255,255,255,0.2)`，阴影 alpha 被压到 0.01–0.024 几乎不可见。",
+      "文字 alpha 从黑墨换白墨并微调：0.88/0.65/0.45/0.25 → 0.85/0.65/0.45/0.25；填充 `rgba(0,0,0,0.15|0.06|0.04|0.02)` → `rgba(255,255,255,0.18|0.12|0.08|0.04)`。",
+      "功能色同步换档：成功 `#52C41A` → `#49AA19`、警告 `#FAAD14` → `#D89614`、错误 `#FF4D4F` → `#DC4446`。",
+      "聚焦外环 `controlOutline` 从 `rgba(5,145,255,0.1)` 变成 `rgba(23,117,249,0.31)`；`colorBgMask` 保持 `rgba(0,0,0,0.45)`。",
+      "结构、尺寸（14px / 6px / 32px / 4px 单位）与浅色完全一致；深色只改色值。"
+    ]
   }
 }

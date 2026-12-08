@@ -174,6 +174,155 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 }
 ```
 
+**HTML 结构：**
+
+```html
+<div class="wb-follow" role="group" aria-label="关注操作">
+  <button type="button" class="wb-follow-btn" aria-label="关注 张伟">
+    <span class="wb-follow-btn__icon" aria-hidden="true">+</span>
+    <span class="wb-follow-btn__label">加关注</span>
+  </button>
+  <button type="button" class="wb-follow-btn is-following" aria-pressed="true"
+          aria-label="已关注 张伟，点击取消关注">
+    已关注
+  </button>
+  <button type="button" class="wb-follow-btn" disabled aria-disabled="true">
+    对方已设置隐私
+  </button>
+  <button type="button" class="wb-follow-btn is-loading"
+          aria-busy="true" aria-live="polite">
+    <span class="wb-loading" aria-hidden="true"></span>
+    <span class="wb-follow-btn__label">正在提交</span>
+  </button>
+</div>
+```
+
+**React：**
+
+```jsx
+const followCss = `
+.wb-follow-btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 28px; padding: 0 12px;
+  background: var(--wb-brand);
+  color: var(--wb-text-anti);
+  border: 1px solid var(--wb-brand);
+  border-radius: var(--wb-radius-sm);
+  font-size: 12px; font-weight: 700; line-height: 1;
+  cursor: pointer;
+}
+.wb-follow-btn:hover{ background: var(--wb-brand-hover); border-color: var(--wb-brand-hover); }
+.wb-follow-btn.is-following{
+  background: var(--wb-bg-container);
+  color: var(--wb-text-tertiary);
+  border-color: var(--wb-border);
+}
+.wb-follow-btn:disabled{
+  background: var(--wb-bg-hover-fill);
+  color: var(--wb-text-tertiary);
+  border-color: var(--wb-border);
+  cursor: not-allowed;
+}
+.wb-follow-btn.is-loading{ pointer-events: none; opacity: .8; }
+`;
+
+export function WbFollowBtn({
+  following = false, loading = false, disabled = false,
+  name = '张伟', onToggle, ...rest
+}) {
+  const cls = [
+    'wb-follow-btn',
+    following && 'is-following',
+    loading && 'is-loading',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <>
+      <style>{followCss}</style>
+      <button
+        type="button"
+        className={cls}
+        disabled={disabled || loading}
+        aria-pressed={following}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || undefined}
+        aria-label={following ? `已关注 ${name}，点击取消关注` : `关注 ${name}`}
+        onClick={disabled || loading ? undefined : onToggle}
+        {...rest}
+      >
+        {loading && <span className="wb-loading" aria-hidden="true" />}
+        <span className="wb-follow-btn__label">
+          {loading ? '正在提交' : following ? '已关注' : '加关注'}
+        </span>
+      </button>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  following: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  name: { type: String, default: '张伟' }
+}), {})
+const emit = defineEmits(['toggle'])
+function onToggle () {
+  if (props.disabled || props.loading) return
+  emit('toggle', !props.following)
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="wb-follow-btn"
+    :class="{ 'is-following': following, 'is-loading': loading }"
+    :disabled="disabled || loading"
+    :aria-pressed="following"
+    :aria-busy="loading || undefined"
+    :aria-disabled="disabled || undefined"
+    :aria-label="following ? `已关注 ${name}，点击取消关注` : `关注 ${name}`"
+    @click="onToggle"
+  >
+    <span v-if="loading" class="wb-loading" aria-hidden="true"></span>
+    <span class="wb-follow-btn__label">
+      {{ loading ? '正在提交' : following ? '已关注' : '加关注' }}
+    </span>
+  </button>
+</template>
+
+<style scoped>
+.wb-follow-btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 28px; padding: 0 12px;
+  background: var(--wb-brand);
+  color: var(--wb-text-anti);
+  border: 1px solid var(--wb-brand);
+  border-radius: var(--wb-radius-sm);
+  font-size: 12px; font-weight: 700; line-height: 1;
+  cursor: pointer;
+}
+.wb-follow-btn:hover{ background: var(--wb-brand-hover); border-color: var(--wb-brand-hover); }
+.wb-follow-btn.is-following{
+  background: var(--wb-bg-container);
+  color: var(--wb-text-tertiary);
+  border-color: var(--wb-border);
+}
+.wb-follow-btn:disabled{
+  background: var(--wb-bg-hover-fill);
+  color: var(--wb-text-tertiary);
+  border-color: var(--wb-border);
+  cursor: not-allowed;
+}
+.wb-follow-btn.is-loading{ pointer-events: none; opacity: .8; }
+</style>
+```
+
 - 按钮文案必须描述动作本身（加关注 / 已关注 / 互相关注），禁止使用「确定」这类无信息量文案——官方 2011 版规范原文要求。
 - 应用内必须使用新浪微博统一按钮样式，第三方应用不得自定义按钮皮肤（官方规范 A5 / B5）。
 - 高度 28px 为推荐值，官方未公开按钮高度 token，需人工复核。
@@ -199,6 +348,185 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 .feed-card .topic{color:#0C73C2}
 ```
 
+**HTML 结构：**
+
+```html
+<article class="wb-feed-card" aria-labelledby="wb-card-1">
+  <header class="wb-feed-card__hd">
+    <a class="wb-feed-card__author" href="/u/1234567890">张伟</a>
+    <span class="wb-feed-card__meta">
+      <time datetime="2026-11-20T18:42">今天 18:42</time>
+      <span class="wb-feed-card__from">来自 微博网页版</span>
+    </span>
+  </header>
+  <div class="wb-feed-card__bd">
+    <p class="wb-feed-card__text">
+      新版信息流改完了，卡片间距统一走 20px 栅格单元。
+      <a class="wb-feed-card__topic" href="/topic/设计评审">#设计评审#</a>
+    </p>
+  </div>
+  <footer class="wb-feed-card__ft" role="group" aria-label="博文操作">
+    <button type="button" class="wb-feed-card__act" aria-label="转发 128">
+      转发 <span class="wb-count">128</span>
+    </button>
+    <button type="button" class="wb-feed-card__act" aria-label="评论 36">
+      评论 <span class="wb-count">36</span>
+    </button>
+    <button type="button" class="wb-feed-card__act" aria-pressed="false" aria-label="点赞 512">
+      赞 <span class="wb-count">512</span>
+    </button>
+  </footer>
+</article>
+```
+
+**React：**
+
+```jsx
+const cardCss = `
+.wb-feed-card{
+  background: var(--wb-bg-container);
+  border-bottom: 1px solid var(--wb-border);
+  padding: 15px 20px;
+}
+.wb-feed-card__author{ color: var(--wb-text-primary); font-size: 12px; font-weight: 700; }
+.wb-feed-card__meta{ color: var(--wb-text-tertiary); font-size: 12px; line-height: 1.4; }
+.wb-feed-card__text{
+  color: var(--wb-text-primary); font-size: 12px; line-height: 1.6; margin-top: 10px;
+}
+.wb-feed-card__topic{ color: var(--wb-link); }
+.wb-feed-card__act{
+  background: transparent; border: 0; padding: 0;
+  color: var(--wb-text-secondary); font-size: 12px; cursor: pointer;
+}
+.wb-feed-card__act:hover{ color: var(--wb-brand-hover); }
+.wb-feed-card__act:disabled{ color: var(--wb-text-tertiary); cursor: not-allowed; }
+.wb-feed-card__topic{ color: var(--wb-link); }
+.wb-count{ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif; }
+`;
+
+export function WbFeedCard({
+  author = '张伟', time = '今天 18:42', from = '来自 微博网页版',
+  text = '新版信息流改完了，卡片间距统一走 20px 栅格单元。',
+  topic = '设计评审',
+  repost = 128, comment = 36, like = 512,
+  liked = false, loading = false, disabled = false, onAct,
+}) {
+  return (
+    <>
+      <style>{cardCss}</style>
+      <article className="wb-feed-card" aria-busy={loading || undefined}>
+        <header className="wb-feed-card__hd">
+          <a className="wb-feed-card__author" href="/u/1234567890">{author}</a>
+          <span className="wb-feed-card__meta">
+            <time>{time}</time>
+            <span className="wb-feed-card__from">{from}</span>
+          </span>
+        </header>
+        <div className="wb-feed-card__bd">
+          <p className="wb-feed-card__text">
+            {loading ? '正在加载博文…' : text}
+            <a className="wb-feed-card__topic" href="/topic/设计评审">{`#${topic}#`}</a>
+          </p>
+        </div>
+        <footer className="wb-feed-card__ft" role="group" aria-label="博文操作">
+          <button type="button" className="wb-feed-card__act" disabled={disabled || loading}
+                  onClick={() => onAct && onAct('repost')}>
+            转发 <span className="wb-count">{repost}</span>
+          </button>
+          <button type="button" className="wb-feed-card__act" disabled={disabled || loading}
+                  onClick={() => onAct && onAct('comment')}>
+            评论 <span className="wb-count">{comment}</span>
+          </button>
+          <button type="button" className="wb-feed-card__act" disabled={disabled || loading}
+                  aria-pressed={liked} onClick={() => onAct && onAct('like')}>
+            赞 <span className="wb-count">{like}</span>
+          </button>
+        </footer>
+      </article>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  author: { type: String, default: '张伟' },
+  time: { type: String, default: '今天 18:42' },
+  from: { type: String, default: '来自 微博网页版' },
+  text: { type: String, default: '新版信息流改完了，卡片间距统一走 20px 栅格单元。' },
+  topic: { type: String, default: '设计评审' },
+  repost: { type: Number, default: 128 },
+  comment: { type: Number, default: 36 },
+  like: { type: Number, default: 512 },
+  liked: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['act'])
+function onAct (type) {
+  if (props.disabled || props.loading) return
+  emit('act', type)
+}
+</script>
+
+<template>
+  <article class="wb-feed-card" :aria-busy="loading || undefined">
+    <header class="wb-feed-card__hd">
+      <a class="wb-feed-card__author" href="/u/1234567890">{{ author }}</a>
+      <span class="wb-feed-card__meta">
+        <time>{{ time }}</time>
+        <span class="wb-feed-card__from">{{ from }}</span>
+      </span>
+    </header>
+    <div class="wb-feed-card__bd">
+      <p class="wb-feed-card__text">
+        {{ loading ? '正在加载博文…' : text }}
+        <a class="wb-feed-card__topic" href="/topic/设计评审">{{ `#${topic}#` }}</a>
+      </p>
+    </div>
+    <footer class="wb-feed-card__ft" role="group" aria-label="博文操作">
+      <button type="button" class="wb-feed-card__act" :disabled="disabled || loading"
+              @click="onAct('repost')">
+        转发 <span class="wb-count">{{ repost }}</span>
+      </button>
+      <button type="button" class="wb-feed-card__act" :disabled="disabled || loading"
+              @click="onAct('comment')">
+        评论 <span class="wb-count">{{ comment }}</span>
+      </button>
+      <button type="button" class="wb-feed-card__act" :disabled="disabled || loading"
+              :aria-pressed="liked" @click="onAct('like')">
+        赞 <span class="wb-count">{{ like }}</span>
+      </button>
+    </footer>
+  </article>
+</template>
+
+<style scoped>
+.wb-feed-card{
+  background: var(--wb-bg-container);
+  border-bottom: 1px solid var(--wb-border);
+  padding: 15px 20px;
+}
+.wb-feed-card__author{ color: var(--wb-text-primary); font-size: 12px; font-weight: 700; }
+.wb-feed-card__meta{ color: var(--wb-text-tertiary); font-size: 12px; line-height: 1.4; }
+.wb-feed-card__text{
+  color: var(--wb-text-primary); font-size: 12px; line-height: 1.6; margin-top: 10px;
+}
+.wb-feed-card__topic{ color: var(--wb-link); }
+.wb-feed-card__act{
+  background: transparent; border: 0; padding: 0;
+  color: var(--wb-text-secondary); font-size: 12px; cursor: pointer;
+}
+.wb-feed-card__act:hover{ color: var(--wb-brand-hover); }
+.wb-feed-card__act:disabled{ color: var(--wb-text-tertiary); cursor: not-allowed; }
+.wb-feed-card__topic{ color: var(--wb-link); }
+.wb-count{ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif; }
+</style>
+```
+
 - 卡片之间不投影，层级完全由 #F2F2F2 灰底与 #FFFFFF 容器的色差承担。
 - 官方明确要求禁止漂浮层、漂浮图标等干扰型交互效果，因此卡片上不得出现浮动操作条。
 - 内边距取官方栅格单元 15px（模块内）与 20px（模块间），不使用 8/12/16 这类常见 Web 间距。
@@ -221,6 +549,164 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
   font-size:12px;color:#636363;
 }
 .topbar .item.on{color:#FF8200}
+```
+
+**HTML 结构：**
+
+```html
+<nav class="wb-topbar" aria-label="微博主导航">
+  <a class="wb-topbar__item is-on" href="/home" aria-current="page">首页</a>
+  <a class="wb-topbar__item" href="/explore">发现</a>
+  <a class="wb-topbar__item" href="/hot">热搜</a>
+  <a class="wb-topbar__item" href="/msg">消息</a>
+  <form class="wb-topbar__search" role="search" aria-label="搜索微博">
+    <label class="wb-sr-only" for="wb-search-input">搜索微博</label>
+    <input id="wb-search-input" class="wb-topbar__input" type="search"
+           placeholder="搜索微博、话题或用户">
+    <button type="submit" class="wb-topbar__submit" aria-label="搜索">搜索</button>
+  </form>
+  <a class="wb-topbar__item" href="/profile">我的</a>
+  <button type="button" class="wb-topbar__item" aria-haspopup="true"
+          aria-expanded="false" aria-controls="wb-topbar-menu">
+    更多
+  </button>
+  <ul id="wb-topbar-menu" class="wb-topbar__menu" role="menu" hidden>
+    <li role="none"><a role="menuitem" href="/settings">账号设置</a></li>
+    <li role="none"><a role="menuitem" href="/logout">退出登录</a></li>
+  </ul>
+</nav>
+```
+
+**React：**
+
+```jsx
+const topbarCss = `
+.wb-topbar{
+  height: 25px; line-height: 25px;
+  display: flex; align-items: center; gap: 15px;
+  background: var(--wb-bg-container);
+  border-bottom: 1px solid var(--wb-border);
+  font-size: 12px; color: var(--wb-text-secondary);
+}
+.wb-topbar__item{ color: var(--wb-text-secondary); text-decoration: none; }
+.wb-topbar__item.is-on{ color: var(--wb-brand); }
+.wb-topbar__input{
+  height: 20px; padding: 0 8px;
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-radius-lg);
+  background: var(--wb-bg-topbar);
+  color: var(--wb-text-primary); font-size: 12px;
+}
+.wb-topbar__submit{
+  height: 20px; padding: 0 10px; border: 0;
+  background: var(--wb-brand); color: var(--wb-text-anti);
+  border-radius: var(--wb-radius-lg); font-size: 12px; cursor: pointer;
+}
+.wb-topbar__submit:disabled{ background: var(--wb-border); color: var(--wb-text-tertiary); }
+`;
+
+export function WbTopbar({
+  items = ['首页', '发现', '热搜', '消息'],
+  active = '首页',
+  loading = false,
+  disabled = false,
+  onSearch,
+}) {
+  return (
+    <>
+      <style>{topbarCss}</style>
+      <nav className="wb-topbar" aria-label="微博主导航" aria-busy={loading || undefined}>
+        {items.map((it) => (
+          <a
+            key={it}
+            className={'wb-topbar__item' + (it === active ? ' is-on' : '')}
+            href={'/' + it}
+            aria-current={it === active ? 'page' : undefined}
+          >
+            {it}
+          </a>
+        ))}
+        <form
+          className="wb-topbar__search"
+          role="search"
+          aria-label="搜索微博"
+          onSubmit={(e) => { e.preventDefault(); if (!disabled && !loading) onSearch && onSearch(); }}
+        >
+          <label className="wb-sr-only" htmlFor="wb-search-input">搜索微博</label>
+          <input id="wb-search-input" className="wb-topbar__input" type="search"
+                 placeholder="搜索微博、话题或用户" disabled={disabled} />
+          <button type="submit" className="wb-topbar__submit" disabled={disabled || loading}>
+            {loading ? '搜索中…' : '搜索'}
+          </button>
+        </form>
+      </nav>
+    </>
+  );
+}
+```
+
+**Vue 3：**
+
+```vue
+<script setup>
+const props = withDefaults(defineProps({
+  items: { type: Array, default: () => ['首页', '发现', '热搜', '消息'] },
+  active: { type: String, default: '首页' },
+  loading: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false }
+}), {})
+const emit = defineEmits(['search'])
+function onSubmit () {
+  if (props.disabled || props.loading) return
+  emit('search')
+}
+</script>
+
+<template>
+  <nav class="wb-topbar" aria-label="微博主导航" :aria-busy="loading || undefined">
+    <a
+      v-for="it in items"
+      :key="it"
+      class="wb-topbar__item"
+      :class="{ 'is-on': it === active }"
+      :href="'/' + it"
+      :aria-current="it === active ? 'page' : undefined"
+    >{{ it }}</a>
+    <form class="wb-topbar__search" role="search" aria-label="搜索微博" @submit.prevent="onSubmit">
+      <label class="wb-sr-only" for="wb-search-input">搜索微博</label>
+      <input id="wb-search-input" class="wb-topbar__input" type="search"
+             placeholder="搜索微博、话题或用户" :disabled="disabled">
+      <button type="submit" class="wb-topbar__submit" :disabled="disabled || loading">
+        {{ loading ? '搜索中…' : '搜索' }}
+      </button>
+    </form>
+  </nav>
+</template>
+
+<style scoped>
+.wb-topbar{
+  height: 25px; line-height: 25px;
+  display: flex; align-items: center; gap: 15px;
+  background: var(--wb-bg-container);
+  border-bottom: 1px solid var(--wb-border);
+  font-size: 12px; color: var(--wb-text-secondary);
+}
+.wb-topbar__item{ color: var(--wb-text-secondary); text-decoration: none; }
+.wb-topbar__item.is-on{ color: var(--wb-brand); }
+.wb-topbar__input{
+  height: 20px; padding: 0 8px;
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-radius-lg);
+  background: var(--wb-bg-topbar);
+  color: var(--wb-text-primary); font-size: 12px;
+}
+.wb-topbar__submit{
+  height: 20px; padding: 0 10px; border: 0;
+  background: var(--wb-brand); color: var(--wb-text-anti);
+  border-radius: var(--wb-radius-lg); font-size: 12px; cursor: pointer;
+}
+.wb-topbar__submit:disabled{ background: var(--wb-border); color: var(--wb-text-tertiary); }
+</style>
 ```
 
 - 25px 高度是官方一手数据，不要为了「更好看」改成 44px / 48px——那会破坏微博的密度性格。
@@ -251,6 +737,28 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 .popover{position:absolute;background:#FFFFFF;border:1px solid #E6E6E6}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="wb-dialog" role="dialog" aria-modal="true"
+     aria-labelledby="wb-dlg-title" aria-describedby="wb-dlg-desc">
+  <div class="wb-dialog__hd">
+    <h2 id="wb-dlg-title" class="wb-dialog__title">确认取消关注</h2>
+    <button type="button" class="wb-dialog__close" aria-label="关闭对话框">关闭</button>
+  </div>
+  <div class="wb-dialog__bd">
+    <p id="wb-dlg-desc">取消关注后，你将不再看到「张伟」的微博更新。</p>
+  </div>
+  <div class="wb-dialog__ft" role="group" aria-label="对话框操作">
+    <button type="button" class="wb-btn">取消</button>
+    <button type="button" class="wb-btn wb-btn--brand">确认取消关注</button>
+  </div>
+</div>
+<div class="wb-popover" role="tooltip" id="wb-tip-1">
+  <p class="wb-popover__text">转发到我的微博</p>
+</div>
+```
+
 - 对话框高度不允许太高以至超出用户屏幕之外（官方明文要求）。
 - 命令区必须含有关闭对话框的操作——不可只提供「确定」。
 - 弹层必须出现在操作对象附近，而不是屏幕居中。
@@ -273,6 +781,29 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
   padding:10px;text-align:center;font-size:12px;color:#333333}
 ```
 
+**HTML 结构：**
+
+```html
+<div class="wb-toast wb-toast--lg" role="alert" aria-live="assertive">
+  <p class="wb-toast__title">发布失败</p>
+  <p class="wb-toast__desc">正文超过 2000 字，请删减后重试。</p>
+  <ul class="wb-toast__list">
+    <li>当前正文 2143 字</li>
+    <li>超出 143 字</li>
+  </ul>
+  <div class="wb-toast__ft">
+    <button type="button" class="wb-btn">稍后再发</button>
+    <button type="button" class="wb-btn wb-btn--brand">我知道了</button>
+  </div>
+</div>
+<div class="wb-toast wb-toast--sm" role="status" aria-live="polite">
+  <p class="wb-toast__text">已收藏</p>
+</div>
+<div class="wb-toast wb-toast--sm" role="status" aria-live="polite" aria-busy="true">
+  <p class="wb-toast__text">正在发布…</p>
+</div>
+```
+
 - 370px 与 120px 是官方给定的固定宽度，不要用 300px / 200px 这类随意值。
 - 120px 轻型提示的文案不是用户必须看到的，因此不得承载关键信息。
 - 官方未公开 Toast 背景色与阴影，本例使用白色容器 + 描边为推荐值，需人工复核。
@@ -290,6 +821,37 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 ```css
 .publisher{width:490px;height:215px;background:#FFFFFF;border:1px solid #E6E6E6}
 .publisher.has-image{height:350px}
+```
+
+**HTML 结构：**
+
+```html
+<form class="wb-publisher" aria-label="发布微博">
+  <label class="wb-sr-only" for="wb-pub-input">发布微博正文</label>
+  <textarea id="wb-pub-input" class="wb-publisher__input" rows="6"
+            maxlength="2000" aria-describedby="wb-pub-count"
+            placeholder="分享新鲜事…">新版信息流改完了，卡片间距统一走 20px 栅格单元。#设计评审#</textarea>
+  <div class="wb-publisher__toolbar" role="group" aria-label="发布工具">
+    <button type="button" class="wb-publisher__tool" aria-label="添加图片">图片</button>
+    <button type="button" class="wb-publisher__tool" aria-label="添加话题">话题</button>
+    <button type="button" class="wb-publisher__tool" aria-label="添加表情">表情</button>
+    <span id="wb-pub-count" class="wb-publisher__count" aria-live="polite">剩余 1972 字</span>
+    <button type="submit" class="wb-btn wb-btn--brand">发布</button>
+  </div>
+</form>
+<form class="wb-publisher has-image" aria-label="发布带图微博">
+  <label class="wb-sr-only" for="wb-pub-input-2">发布微博正文</label>
+  <textarea id="wb-pub-input-2" class="wb-publisher__input" rows="4"
+            placeholder="分享新鲜事…"></textarea>
+  <ul class="wb-publisher__thumbs" aria-label="已添加 3 张图片">
+    <li class="wb-publisher__thumb"><img src="/img/1.jpg" alt="设计稿首页截图"></li>
+    <li class="wb-publisher__thumb"><img src="/img/2.jpg" alt="设计稿列表页截图"></li>
+    <li class="wb-publisher__thumb"><img src="/img/3.jpg" alt="设计稿深色模式截图"></li>
+  </ul>
+  <div class="wb-publisher__toolbar">
+    <button type="submit" class="wb-btn wb-btn--brand">发布</button>
+  </div>
+</form>
 ```
 
 - 第三方产品中需要分享微博的地方必须调用微博发布器，该发布器中的元素不允许修改（官方规范 A5.2）。
@@ -311,9 +873,127 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 .app-icon-sm{width:16px;height:16px}
 ```
 
+**HTML 结构：**
+
+```html
+<ul class="wb-app-icons" aria-label="应用图标">
+  <li class="wb-app-icon">
+    <img class="wb-app-icon__img" src="/app/80.png" width="80" height="80"
+         alt="天气小助手应用图标">
+    <span class="wb-app-icon__name">天气小助手</span>
+  </li>
+  <li class="wb-app-icon">
+    <img class="wb-app-icon__img" src="/app/80b.png" width="80" height="80"
+         alt="记账本应用图标">
+    <span class="wb-app-icon__name">记账本</span>
+  </li>
+  <li class="wb-app-icon wb-app-icon--sm">
+    <img class="wb-app-icon__img" src="/app/16.png" width="16" height="16"
+         alt="天气小助手页卡图标">
+  </li>
+  <li class="wb-app-icon wb-app-icon--sm">
+    <img class="wb-app-icon__img" src="/app/16b.png" width="16" height="16"
+         alt="记账本页卡图标">
+  </li>
+</ul>
+```
+
 - 图标设计中请避免使用任何与新浪相关的图案（官方明文要求）。
 - 16×16 必须重新绘制，禁止直接缩放 80×80。
 - 个人主页页卡 icon 高度限定 20px，含投影应在 22×22px 以内（官方 B6.1）。
+
+### 宿主环境规范
+
+微博的宿主环境分两层：**微博开放平台应用**（官方 2011 版《平台应用设计规范》与 2014 版《应用设计规范》两份文档给出画布、栅格、版式与图标尺寸）与**微博 Web**（官方登录页生产 CSS 给出可直接引用的类名体系与色值）。下面区分「官方可核实」与「官方未公开、需人工复核」两类数值。
+
+#### 微博开放平台应用（官方 2011 / 2014 版规范）
+
+以下数值全部来自官方两份设计规范明文，可直接引用；规范本身只覆盖桌面 Web 端。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 应用画布 | `宽 760px × 高 600px—2000px` | 第三方应用画布宽度 760px、高度 600px—2000px（2011 版平台应用规范） |
+| 应用内版块栅格 | `版块横向距离 25px / 版块之间 10px` | 2011 版应用内栅格：每个版块的横向距离 25px，版块之间的横向距离 10px |
+| 栅格单元三色 | `绿 10px / 红 15px / 紫 20px` | 官方视觉规范用三种单元块定义所有间距：绿色 = 10px、红色 = 15px、紫色 = 20px；单元块填充色值官方未公开，**需人工复核** |
+| 模数单位 | `30px` | 在栅格基础上做整体变化，例如 720/260 这样的两栏 |
+| 顶部导航高度 | `25px` | 官方 B3.1 明文给定；顶导文字行高锁死为 25px |
+| 两栏版式 | `560-20-380` | 主内容 560px、中缝 20px、侧栏 380px（官方 B6.2） |
+| 通栏版式 | `940px` | 官方 B6.2 给定；窄于 980px 时应转为流式宽度 |
+| 三栏版式 | `左导航 / 中主内容 / 右推荐帮助` | 次要内容一律放右栏（官方 B6.2） |
+| 应用图标 | `80×80px 与 16×16px` | 官方给定两档图标尺寸；官方明文禁止高光、圆角、水晶、发光等装饰性效果 |
+| 页卡 icon | `高度 20px，含投影 ≤ 22×22px` | 个人主页页卡 icon 限定高度 20px，高度含投影应在 22×22px 以内——这是官方全文唯一提及投影的地方 |
+| 发布器 | `490×215px / 带图 490×350px` | 官方给定两档发布器尺寸（见「微博发布器」组件） |
+| 提示框 | `370px（宽）/ 120px（宽）` | 官方给定大、小两档提示框宽度（见「提示框 Toast / Alert」组件） |
+| Logo 延展 | `≤ 20%` | 官方 Logo 规范要求延展不超过原标识的 20%；官方同时要求「轻薄化、平面化，避免过重的渐变质感、水晶和发光」 |
+| 漂浮层 | `官方禁止` | 官方禁止事项第 5 条明文禁止漂浮层、漂浮图标等干扰型交互效果 |
+| 强制五段式框架 | `顶导 / 页头 / 内容 / 底导 / 页尾` | 官方交互规范 A3.1 要求第三方产品严格包含五部分；顶导与页尾直接调用微博接口 |
+
+```css
+/* 开放平台应用宿主：760px 画布 + 25px 顶导 + 560-20-380 两栏 */
+.wb-app{
+  width: 760px;                       /* 官方画布宽度 */
+  min-height: 600px;                  /* 官方画布高度下限，上限 2000px */
+  margin: 0 auto;
+  background: var(--wb-bg-page);      /* #F2F2F2 */
+}
+.wb-app__topbar{ height: 25px; line-height: 25px; }
+.wb-app__main{ display: flex; gap: 20px; }   /* 中缝 20px */
+.wb-app__col-main{ width: 560px; }
+.wb-app__col-side{ width: 380px; }
+.wb-app__block{ padding: 0 25px; }           /* 版块横向距离 25px */
+.wb-app__block + .wb-app__block{ margin-top: 10px; }
+```
+
+- 应用内容区只有两种版式：内嵌个人主页收敛为 560-20-380 两栏与 940 通栏；不要自造第三种分栏。
+- 间距只走 10 / 15 / 20px 三档栅格单元与 30px 模数，不要引入 8px / 12px / 16px 这类通用 Web 间距。
+- 一级页面必须用标准页头，二级页面用窄版页头；官方明文「产品页面不可以只使用窄版页头」。
+- 图标禁止装饰性效果，Logo 延展不超过 20%，全站不得出现漂浮层。
+
+#### 微博 Web（官方登录页生产 CSS 类名体系）
+
+以下类名与数值全部来自官方登录页生产样式表 `ajax-CN6SsZgn.css`（本次实抓，HTTP 200），可直接引用。
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 品牌色类名 | `.bg-brand / .text-brand / .border-brand = #FF8200` | 官方 CSS 中 `.bg-brand` / `.text-brand` / `.border-brand` 均为 rgb(255 130 0) = #FF8200 |
+| 品牌 hover 类名 | `.hover:bg-brandhover = #FF5900` | 官方 CSS `.hover:bg-brandhover` 与 `.active:bg-brandhover` 均为 rgb(255 89 0)；**这是官方一手值，不是推导值** |
+| 主要文字类名 | `.text-main = #333333` | 正文主色，与第三方实测值一致 |
+| 次要文字类名 | `.text-mainb = #636363` | 官方值；原第三方值 #666666 与官方不符，已更正 |
+| 三级文字类名 | `.text-sub = #939393` | 官方值；原第三方值 #999999 与官方不符，已更正 |
+| 分割线类名 | `.border-lineb = #E6E6E6 / .border-line = #F2F2F2` | 官方两档分割线；原第三方值 #D9D9D9 与官方不符，已更正 |
+| 背景类名 | `.bg-line = #F2F2F2 / .bg-card = #FFFFFF / .bg-cardin = #F9F9F9` | 页面灰底 / 白色容器 / 次级容器；`.hover:bg-cardin` 同为 #F9F9F9 |
+| 圆角类名 | `.rounded-sm 2px / .rounded-lg 8px / .rounded-[12px] / .rounded-[22px] / .rounded-full 9999px` | 官方 CSS 给出五档圆角；**官方未按组件区分圆角，组件级映射需人工复核** |
+| 阴影类名 | `.shadow-sm / .shadow` | `.shadow-sm` = 0 1px 2px 0 rgb(0 0 0/.05)；`.shadow` = 0 1px 3px 0 rgb(0 0 0/.1), 0 1px 2px -1px rgb(0 0 0/.1)；**组件级阴影分级需人工复核** |
+| 响应式断点 | `未定义` | 官方两份设计规范均只定义桌面 Web 端布局，未给出任何响应式断点；官方登录页 CSS 亦未声明 `@media` 断点 |
+
+```css
+/* 微博 Web 宿主：变量与官方登录页 CSS 类名体系一一对应 */
+:root{
+  --wb-brand: #FF8200;          --wb-brand-hover: #FF5900;
+  --wb-text-primary: #333333;   --wb-text-secondary: #636363;
+  --wb-text-tertiary: #939393;  --wb-text-anti: #FFFFFF;
+  --wb-bg-page: #F2F2F2;        --wb-bg-container: #FFFFFF;
+  --wb-bg-topbar: #F9F9F9;      --wb-bg-hover-fill: #F9F9F9;
+  --wb-border: #E6E6E6;         --wb-border-hairline: #F2F2F2;
+  --wb-link: #0C73C2;           /* 第三方来源，需人工复核 */
+  --wb-radius-sm: 2px;          --wb-radius-lg: 8px;
+}
+.wb-page{ background: var(--wb-bg-page); }        /* 官方 .bg-line #F2F2F2 */
+.wb-card{ background: var(--wb-bg-container); }   /* 官方 .bg-card #FFFFFF */
+.wb-cardin{ background: var(--wb-bg-topbar); }    /* 官方 .bg-cardin #F9F9F9 */
+.wb-text-main{ color: var(--wb-text-primary); }   /* 官方 .text-main #333333 */
+.wb-text-mainb{ color: var(--wb-text-secondary); }/* 官方 .text-mainb #636363 */
+.wb-text-sub{ color: var(--wb-text-tertiary); }   /* 官方 .text-sub #939393 */
+.wb-border-lineb{ border-color: var(--wb-border); }/* 官方 .border-lineb #E6E6E6 */
+.wb-bg-brand{ background: var(--wb-brand); }      /* 官方 .bg-brand #FF8200 */
+.wb-rounded-sm{ border-radius: var(--wb-radius-sm); }   /* 2px */
+.wb-rounded-lg{ border-radius: var(--wb-radius-lg); }   /* 8px */
+```
+
+- 官方类名体系可以直接复用：`.bg-brand` / `.text-brand` / `.text-mainb` / `.text-sub` / `.border-lineb` / `.bg-cardin` / `.rounded-sm` / `.rounded-lg` / `.shadow-sm` 都有官方一手色值。
+- hover 用官方 `#FF5900`，不要自己按品牌橙推导暗一档——官方 CSS 已给出 `.hover:bg-brandhover`。
+- 官方**无 `@media`**：不要假设存在内置断点，窄屏适配由外层容器自行收敛。
+- 圆角与阴影官方只给了档位、没有给组件映射，组件级取值**需人工复核**。
 
 ## 5. Layout Principles
 
@@ -366,6 +1046,78 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 | Level 3 模态 | `强制压黑背景遮罩（色值官方未公开，需人工复核）` | 模态对话框，官方 B7.1 单独出图定义 | [来源](https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83) |
 | 图标投影（唯一例外） | `含投影总尺寸不得超过 22×22px（icon 本体 20px）` | 个人主页页卡 icon，仅此一处允许投影 | [来源](https://open.weibo.com/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83) |
 
+### 深色模式实现
+
+微博的深色主题**在官方登录页生产 CSS 中有完整的一手 token**（`.dark:*` 前缀类名），不是推导：页面灰底 `.dark:bg-linedark` = #222222、容器 `.dark:bg-carddark` = #191919、次级容器 `.dark:bg-cardindark` = #131313，文字 `.dark:text-maindark` = #BFBFBF / `.dark:text-mainbdark` = #999999 / `.dark:text-subdark` = #797979，分割线 `.dark:border-linedark` = #222222 / `.dark:border-linebdark` = #151515，品牌色 `.dark:bg-branddark` = #EA8011、hover `.dark:hover:bg-brandhoverdark` = #E54F00。
+
+**切换策略：** prefers-color-scheme + 手动覆盖（`:root[data-theme='light'|'dark']`）
+
+```css
+/* 1. 浅色默认（官方登录页 CSS 一手值） */
+:root, :root[data-theme='light']{
+  --wb-brand: #FF8200;            /* 官方 .bg-brand */
+  --wb-brand-hover: #FF5900;      /* 官方 .hover:bg-brandhover */
+  --wb-text-primary: #333333;     /* 官方 .text-main */
+  --wb-text-secondary: #636363;   /* 官方 .text-mainb */
+  --wb-text-tertiary: #939393;    /* 官方 .text-sub */
+  --wb-text-anti: #FFFFFF;
+  --wb-bg-page: #F2F2F2;          /* 官方 .bg-line */
+  --wb-bg-container: #FFFFFF;     /* 官方 .bg-card */
+  --wb-bg-topbar: #F9F9F9;        /* 官方 .bg-cardin */
+  --wb-border: #E6E6E6;           /* 官方 .border-lineb */
+  --wb-border-hairline: #F2F2F2;  /* 官方 .border-line */
+  --wb-bg-hover-fill: #F9F9F9;    /* 官方 .hover:bg-cardin */
+  --wb-link: #0C73C2;             /* 第三方来源，需人工复核 */
+  --wb-radius-sm: 2px;  --wb-radius-lg: 8px;  --wb-radius-12: 12px;
+}
+
+/* 2. 跟随系统深色（官方 .dark:* 一手值） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --wb-brand: #EA8011;          /* 官方 .dark:bg-branddark */
+    --wb-brand-hover: #E54F00;    /* 官方 .dark:hover:bg-brandhoverdark */
+    --wb-text-primary: #BFBFBF;   /* 官方 .dark:text-maindark */
+    --wb-text-secondary: #999999; /* 官方 .dark:text-mainbdark */
+    --wb-text-tertiary: #797979;  /* 官方 .dark:text-subdark */
+    --wb-text-anti: #FFFFFF;
+    --wb-bg-page: #222222;        /* 官方 .dark:bg-linedark */
+    --wb-bg-container: #191919;   /* 官方 .dark:bg-carddark */
+    --wb-bg-topbar: #131313;      /* 官方 .dark:bg-cardindark */
+    --wb-border: #151515;         /* 官方 .dark:border-linebdark */
+    --wb-border-hairline: #222222;/* 官方 .dark:border-linedark */
+    --wb-bg-hover-fill: #131313;  /* 同 .dark:bg-cardindark */
+    --wb-link: #0C73C2;           /* 第三方来源，需人工复核 */
+    --wb-radius-sm: 2px;  --wb-radius-lg: 8px;  --wb-radius-12: 12px;
+  }
+}
+
+/* 3. 手动覆盖（优先级高于系统） */
+:root[data-theme='dark']{
+  --wb-brand: #EA8011;            --wb-brand-hover: #E54F00;
+  --wb-text-primary: #BFBFBF;     --wb-text-secondary: #999999;
+  --wb-text-tertiary: #797979;    --wb-text-anti: #FFFFFF;
+  --wb-bg-page: #222222;          --wb-bg-container: #191919;
+  --wb-bg-topbar: #131313;        --wb-border: #151515;
+  --wb-border-hairline: #222222;  --wb-bg-hover-fill: #131313;
+  --wb-link: #0C73C2;             /* 第三方来源，需人工复核 */
+  --wb-radius-sm: 2px;  --wb-radius-lg: 8px;  --wb-radius-12: 12px;
+}
+
+/* 4. 组件只引用变量 */
+body{ background: var(--wb-bg-page); color: var(--wb-text-primary); }
+.wb-feed-card{ background: var(--wb-bg-container); border-bottom: 1px solid var(--wb-border); }
+.wb-topbar{ background: var(--wb-bg-container); border-bottom: 1px solid var(--wb-border); }
+.wb-follow-btn{ background: var(--wb-brand); color: var(--wb-text-anti); }
+.wb-follow-btn:hover{ background: var(--wb-brand-hover); }
+```
+
+- 深色不是纯黑：页面底 `#222222` / 容器 `#191919` / 次级容器 `#131313`，三级依次变暗——注意方向与多数设计系统相反，次级容器比页面底更暗。
+- 文字三级在深色下整体提亮但不超过 #BFBFBF：`#BFBFBF` / `#999999` / `#797979`；正文不用纯白，避免在 #191919 上产生眩光。
+- 品牌橙换档：`#FF8200` → `#EA8011`，hover `#FF5900` → `#E54F00`——不要在深色下沿用浅色品牌橙。
+- 分割线在深色下分成两档：`#151515`（`.dark:border-linebdark`，主要分割线）与 `#222222`（`.dark:border-linedark`，最轻一档）。
+- 组件 CSS 一律引用 `var(--wb-*)`，不出现字面 hex——切换主题不需要第二份样式表。
+- 结构、栅格间距（10 / 15 / 20px）、字号（12px / 14px）、圆角五档在两版完全一致；深色只改色值。
+
 ## 7. Do's and Don'ts
 
 ### Do
@@ -397,6 +1149,148 @@ font-family: Arial, Tahoma, "Helvetica Neue", sans-serif;
 - ❌ 不要在图标中使用任何与新浪相关的图案（官方明文要求）。
 - ❌ 不要自定义第三方应用内的按钮皮肤——必须使用新浪微博统一按钮样式。
 - ❌ 不要引入自动播放声音、自动弹出窗口、自动加关注等未经用户同意的自动功能（官方禁止事项）。
+
+### 正反例对比
+
+下面 5 条取自第 7 章 Don't 中最容易被违反的规则，每条给出可直接粘贴的 CSS 正反例。
+
+#### hover 用官方 #FF5900，不用推导值
+
+`.bg-brand` = #FF8200，`.hover:bg-brandhover` = #FF5900，均为官方登录页 CSS 一手值。
+
+**✅ 正确：**
+
+```css
+.wb-btn--brand{
+  background: var(--wb-brand);        /* 官方 .bg-brand #FF8200 */
+  color: var(--wb-text-anti);
+}
+.wb-btn--brand:hover{
+  background: var(--wb-brand-hover);  /* 官方 .hover:bg-brandhover #FF5900 */
+}
+.wb-btn--brand:active{
+  background: var(--wb-brand-hover);  /* 官方 .active:bg-brandhover #FF5900 */
+}
+```
+
+**❌ 错误：**
+
+```css
+.wb-btn--brand{ background: #FF8200; }
+.wb-btn--brand:hover{ background: #E67300; }  /* 自行推导的暗一档 */
+.wb-btn--brand:active{ background: #F07A00; } /* 自行推导的亮一档 */
+```
+
+**为什么：** 微博的 hover 与 active 在官方 CSS 里**指向同一个 token**（`bg-brandhover` = #FF5900），状态之间只有一档。自行按 HSL 推导会造出官方并不存在的第二、第三档，让全站按钮的按压反馈失去统一。
+
+#### 文字灰阶用官方 #636363 / #939393
+
+`.text-mainb` = #636363，`.text-sub` = #939393；第三方流传的 #666666 / #999999 已被官方值取代。
+
+**✅ 正确：**
+
+```css
+.wb-feed-card__text{ color: var(--wb-text-primary); }    /* 官方 .text-main #333333 */
+.wb-feed-card__meta{ color: var(--wb-text-tertiary); }  /* 官方 .text-sub #939393 */
+.wb-topbar{ color: var(--wb-text-secondary); }          /* 官方 .text-mainb #636363 */
+.wb-feed-card__from{ color: var(--wb-text-tertiary); }
+```
+
+**❌ 错误：**
+
+```css
+.wb-feed-card__text{ color: #333333; }
+.wb-feed-card__meta{ color: #999999; }
+.wb-topbar{ color: #666666; }
+.wb-feed-card__from{ color: #AAAAAA; }
+```
+
+**为什么：** 官方登录页 CSS 把次要文字定为 #636363、三级定为 #939393，与第三方的 #666666 / #999999 有肉眼可辨的差异。微博只有三级文字灰阶，主次完全靠这三级颜色拉开；引入第四档会让信息流的层级节奏失效。
+
+#### 分割线 #E6E6E6 与填充 #F9F9F9 都是官方值
+
+`.border-lineb` = #E6E6E6、`.border-line` = #F2F2F2、`.bg-cardin` / `.hover:bg-cardin` = #F9F9F9。
+
+**✅ 正确：**
+
+```css
+.wb-feed-card{
+  background: var(--wb-bg-container);            /* 官方 .bg-card #FFFFFF */
+  border-bottom: 1px solid var(--wb-border);     /* 官方 .border-lineb #E6E6E6 */
+}
+.wb-feed-card:hover{
+  background: var(--wb-bg-hover-fill);           /* 官方 .hover:bg-cardin #F9F9F9 */
+}
+```
+
+**❌ 错误：**
+
+```css
+.wb-feed-card{
+  background: #FFFFFF;
+  border-bottom: 1px solid #D9D9D9;  /* 第三方值，已被官方更正 */
+}
+.wb-feed-card:hover{
+  background: #F7F7F7;              /* 推导值，已被官方更正 */
+}
+```
+
+**为什么：** 官方把分割线定为 #E6E6E6（不是 #D9D9D9）、hover 填充定为 #F9F9F9（不是 #F7F7F7）。这两处是微博「白卡 + 极轻分割」性格的关键：#E6E6E6 足够轻、#F9F9F9 足够接近白，换成更重的值会让密集信息流显得脏。
+
+#### 圆角只走官方五档，组件不做自造值
+
+官方 CSS 给出 2 / 8 / 12 / 22 / 9999px 五档（`.rounded-sm` / `.rounded-lg` / `.rounded-[12px]` / `.rounded-[22px]` / `.rounded-full`）。
+
+**✅ 正确：**
+
+```css
+.wb-btn{ border-radius: var(--wb-radius-sm); }        /* 官方 .rounded-sm 2px */
+.wb-topbar__input{ border-radius: var(--wb-radius-lg); } /* 官方 .rounded-lg 8px */
+.wb-dialog{ border-radius: var(--wb-radius-12); }       /* 官方 .rounded-[12px] 12px */
+.wb-app-icon{ border-radius: 0; }                        /* 官方禁止图标圆角 */
+```
+
+**❌ 错误：**
+
+```css
+.wb-btn{ border-radius: 4px; }
+.wb-topbar__input{ border-radius: 6px; }
+.wb-dialog{ border-radius: 10px; }
+.wb-app-icon{ border-radius: 16px; }
+```
+
+**为什么：** 官方 CSS 只暴露五档圆角，且没有按组件区分。4px / 6px / 10px 这类「看起来差不多」的值不在官方档位内，会让全站圆角失去统一；给图标加圆角更是直接违反官方「避免使用过重的渐变质感、水晶和发光」的平面化要求。
+
+#### 卡片不投影，层级靠灰底 + 分割线 + 栅格间距
+
+官方全文唯一提及投影处是页卡 icon「高度含投影应在 22×22px 以内」；官方 CSS 最重的阴影只有 `.shadow`（0 1px 3px 0 rgb(0 0 0/.1)）。
+
+**✅ 正确：**
+
+```css
+.wb-page{ background: var(--wb-bg-page); }          /* 官方 .bg-line #F2F2F2 */
+.wb-feed-card{
+  background: var(--wb-bg-container);           /* 官方 .bg-card #FFFFFF */
+  border-bottom: 1px solid var(--wb-border);    /* 官方 .border-lineb #E6E6E6 */
+  box-shadow: none;
+  padding: 15px 20px;                            /* 官方 15px / 20px 栅格单元 */
+}
+```
+
+**❌ 错误：**
+
+```css
+.wb-page{ background: #FFFFFF; }
+.wb-feed-card{
+  background: #FFFFFF;
+  border-bottom: 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  margin-bottom: 16px;
+}
+```
+
+**为什么：** 微博的层级完全由「灰底 #F2F2F2 与白卡 #FFFFFF 的色差 + 1px #E6E6E6 分割线 + 10/15/20px 栅格间距」三件事完成。加重投影等于凭空引入第二套分层机制，与官方「轻薄化、平面化」的定调冲突；把栅格换成 16px 也脱离了官方单元。
 
 ## 8. Responsive Behavior
 
